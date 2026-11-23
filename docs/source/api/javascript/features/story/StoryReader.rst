@@ -17,7 +17,7 @@ src/features/story/StoryReader 模块
 * **模块标识**：``src/features/story/StoryReader``
 * **顶层函数/组件/Hook**：1
 * **类**：0
-* **局部函数与匿名回调**：54
+* **局部函数与匿名回调**：55
 
 主要依赖
 --------------------------------------------------------------------------------
@@ -27,13 +27,13 @@ src/features/story/StoryReader 模块
 顶层函数、组件与 Hook
 --------------------------------------------------------------------------------
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:1358:35613:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:1358:36332:FUNCTION
 
 .. js:function:: StoryReader({ story, open, onClose, onChangePart, onUpdatePartMedia, onSpeakPart, onStopSpeech, speechState, su…)
 
    渲染 ``StoryReader`` React 组件，并协调该界面的状态、事件和子组件。
 
-   **性质**：同步函数；导出 API；源码第 ``30``—``768`` 行。
+   **性质**：同步函数；导出 API；源码第 ``30``—``780`` 行。
 
    **参数**
 
@@ -52,7 +52,7 @@ src/features/story/StoryReader 模块
 
    **主要协作调用**：``useState``、``useLocalSetting``、``Number.isFinite``、``Number``、``Math.max``、``Math.min``、``useRef``、``useCallback``、``useMemo``、``parts.findIndex``、``resolveResourceUrl``、``Boolean``。
 
-   **内部回调数量**：38。这些回调会在本页“局部函数与匿名回调”中逐项列出。
+   **内部回调数量**：39。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
 局部函数与匿名回调
 --------------------------------------------------------------------------------
@@ -347,17 +347,40 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``video.pause``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:5710:7265:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:5735:6291:FUNCTION
 
-.. rubric:: ``useEffect callback @ 130``
+.. rubric:: ``useCallback callback @ 130``
 
 .. code-block:: javascript
 
-   useEffect callback @ 130()
+   useCallback callback @ 130(nextSequence)
+
+封装 ``Callback`` 的 React 状态、订阅与生命周期。
+
+**性质**：同步局部函数；源码第 ``130``—``141`` 行；所属函数 ``StoryReader``。
+
+**参数**
+
+``nextSequence``
+   调用方传入的 ``nextSequence`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+**主要协作调用**：``onStopSpeech``、``releaseStoryMedia``、``viewport.querySelectorAll``、``setSequence``。
+
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:6325:7883:FUNCTION
+
+.. rubric:: ``useEffect callback @ 143``
+
+.. code-block:: javascript
+
+   useEffect callback @ 143()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``130``—``166`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``143``—``179`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -375,17 +398,17 @@ src/features/story/StoryReader 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:7189:7222:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:7807:7840:FUNCTION
 
-.. rubric:: ``parts.some callback @ 165``
+.. rubric:: ``parts.some callback @ 178``
 
 .. code-block:: javascript
 
-   parts.some callback @ 165(item)
+   parts.some callback @ 178(item)
 
 作为 ``parts.some callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``165``—``165`` 行；所属函数 ``useEffect callback @ 130``。
+**性质**：同步局部函数；源码第 ``178``—``178`` 行；所属函数 ``useEffect callback @ 143``。
 
 **参数**
 
@@ -396,17 +419,17 @@ src/features/story/StoryReader 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:7356:7897:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:7990:8531:FUNCTION
 
-.. rubric:: ``useCallback callback @ 168``
+.. rubric:: ``useCallback callback @ 181``
 
 .. code-block:: javascript
 
-   useCallback callback @ 168()
+   useCallback callback @ 181()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``168``—``182`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``181``—``195`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -418,17 +441,17 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``setAutoPlayActive``、``setAutoPlayStage``、``setWaitingForNext``、``setVideoDone``、``setSpeechDone``、``setSuppressedVideoAutoplayKey``、``onStopSpeech``、``pauseVideo``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:7965:8294:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:8599:9068:FUNCTION
 
-.. rubric:: ``useCallback callback @ 184``
+.. rubric:: ``useCallback callback @ 197``
 
 .. code-block:: javascript
 
-   useCallback callback @ 184()
+   useCallback callback @ 197()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``184``—``193`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``197``—``208`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -438,19 +461,19 @@ src/features/story/StoryReader 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-**主要协作调用**：``setAutoPlayActive``、``setAutoPlayStage``、``pauseVideo``、``onClose``。
+**主要协作调用**：``setAutoPlayActive``、``setAutoPlayStage``、``pauseVideo``、``releaseStoryMedia``、``viewport.querySelectorAll``、``onClose``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:8335:8989:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:9109:9763:FUNCTION
 
-.. rubric:: ``useEffect callback @ 195``
+.. rubric:: ``useEffect callback @ 210``
 
 .. code-block:: javascript
 
-   useEffect callback @ 195()
+   useEffect callback @ 210()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``195``—``213`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``210``—``228`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -469,7 +492,7 @@ src/features/story/StoryReader 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:8409:8848:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:9183:9622:FUNCTION
 
 .. rubric:: ``handleKeyDown``
 
@@ -479,7 +502,7 @@ src/features/story/StoryReader 模块
 
 处理 ``Key Down`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``197``—``210`` 行；所属函数 ``useEffect callback @ 195``。
+**性质**：同步局部函数；源码第 ``212``—``225`` 行；所属函数 ``useEffect callback @ 210``。
 
 **参数**
 
@@ -492,17 +515,17 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``event.preventDefault``、``setPartPickerOpen``、``setSettingsOpen``、``closeReader``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:8923:8982:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:9697:9756:FUNCTION
 
-.. rubric:: ``returned callback @ 212``
+.. rubric:: ``returned callback @ 227``
 
 .. code-block:: javascript
 
-   returned callback @ 212()
+   returned callback @ 227()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``212``—``212`` 行；所属函数 ``useEffect callback @ 195``。
+**性质**：同步局部函数；源码第 ``227``—``227`` 行；所属函数 ``useEffect callback @ 210``。
 
 **参数**
 
@@ -518,17 +541,17 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``window.removeEventListener``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:9071:9100:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:9845:9874:FUNCTION
 
-.. rubric:: ``useEffect callback @ 215``
+.. rubric:: ``useEffect callback @ 230``
 
 .. code-block:: javascript
 
-   useEffect callback @ 215()
+   useEffect callback @ 230()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``215``—``215`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``230``—``230`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -540,17 +563,17 @@ src/features/story/StoryReader 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:9076:9100:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:9850:9874:FUNCTION
 
-.. rubric:: ``anonymous callback @ 215``
+.. rubric:: ``anonymous callback @ 230``
 
 .. code-block:: javascript
 
-   anonymous callback @ 215()
+   anonymous callback @ 230()
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``215``—``215`` 行；所属函数 ``useEffect callback @ 215``。
+**性质**：同步局部函数；源码第 ``230``—``230`` 行；所属函数 ``useEffect callback @ 230``。
 
 **参数**
 
@@ -562,17 +585,17 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``pauseVideo``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:9132:9333:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:9906:10107:FUNCTION
 
-.. rubric:: ``useEffect callback @ 217``
+.. rubric:: ``useEffect callback @ 232``
 
 .. code-block:: javascript
 
-   useEffect callback @ 217()
+   useEffect callback @ 232()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``217``—``221`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``232``—``236`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -588,17 +611,17 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``localStorage.setItem``、``String``、``onChangePart``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:9432:10848:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:10206:11622:FUNCTION
 
-.. rubric:: ``useCallback callback @ 224``
+.. rubric:: ``useCallback callback @ 239``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 224({ reset = true, playbackKey = '' })
+   async useCallback callback @ 239({ reset = true, playbackKey = '' })
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``224``—``255`` 行；所属函数 ``StoryReader``。
+**性质**：异步局部函数；源码第 ``239``—``270`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -611,17 +634,17 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``setVideoDone``、``video.pause``、``setVideoPlaybackError``、``video.play``、``console.warn``、``t``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:11087:11412:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:11861:12186:FUNCTION
 
-.. rubric:: ``useEffect callback @ 261``
+.. rubric:: ``useEffect callback @ 276``
 
 .. code-block:: javascript
 
-   useEffect callback @ 261()
+   useEffect callback @ 276()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``261``—``268`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``276``—``283`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -639,17 +662,17 @@ src/features/story/StoryReader 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:11283:11352:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:12057:12126:FUNCTION
 
-.. rubric:: ``window.setTimeout callback @ 264``
+.. rubric:: ``window.setTimeout callback @ 279``
 
 .. code-block:: javascript
 
-   window.setTimeout callback @ 264()
+   window.setTimeout callback @ 279()
 
 实现 ``window.setTimeout`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``264``—``266`` 行；所属函数 ``useEffect callback @ 261``。
+**性质**：同步局部函数；源码第 ``279``—``281`` 行；所属函数 ``useEffect callback @ 276``。
 
 **参数**
 
@@ -661,17 +684,17 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``playCurrentVideo``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:11372:11405:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:12146:12179:FUNCTION
 
-.. rubric:: ``returned callback @ 267``
+.. rubric:: ``returned callback @ 282``
 
 .. code-block:: javascript
 
-   returned callback @ 267()
+   returned callback @ 282()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``267``—``267`` 行；所属函数 ``useEffect callback @ 261``。
+**性质**：同步局部函数；源码第 ``282``—``282`` 行；所属函数 ``useEffect callback @ 276``。
 
 **参数**
 
@@ -687,17 +710,17 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``window.clearTimeout``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:11560:12144:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:12334:12921:FUNCTION
 
-.. rubric:: ``useCallback callback @ 271``
+.. rubric:: ``useCallback callback @ 286``
 
 .. code-block:: javascript
 
-   useCallback callback @ 271(playbackKey)
+   useCallback callback @ 286(playbackKey)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``271``—``284`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``286``—``299`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -708,21 +731,21 @@ src/features/story/StoryReader 模块
 
 根据执行分支返回结果；代表性返回表达式为 ``undefined``。
 
-**主要协作调用**：``parts.findIndex``、``setWaitingForNext``、``setAutoPlayStage``、``setSequence``。
+**主要协作调用**：``parts.findIndex``、``setWaitingForNext``、``setAutoPlayStage``、``changeSequence``。
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:11726:11814:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:12500:12588:FUNCTION
 
-.. rubric:: ``parts.findIndex callback @ 274``
+.. rubric:: ``parts.findIndex callback @ 289``
 
 .. code-block:: javascript
 
-   parts.findIndex callback @ 274(item)
+   parts.findIndex callback @ 289(item)
 
 实现 ``parts.findIndex`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``274``—``274`` 行；所属函数 ``useCallback callback @ 271``。
+**性质**：同步局部函数；源码第 ``289``—``289`` 行；所属函数 ``useCallback callback @ 286``。
 
 **参数**
 
@@ -733,17 +756,17 @@ src/features/story/StoryReader 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:12242:12813:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:13035:13606:FUNCTION
 
-.. rubric:: ``useCallback callback @ 289``
+.. rubric:: ``useCallback callback @ 304``
 
 .. code-block:: javascript
 
-   useCallback callback @ 289(playbackKey, targetPart)
+   useCallback callback @ 304(playbackKey, targetPart)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``289``—``299`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``304``—``314`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -759,17 +782,17 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``Boolean``、``onSpeakPart``、``setSpeechDone``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:13108:14434:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:13901:15227:FUNCTION
 
-.. rubric:: ``useEffect callback @ 306``
+.. rubric:: ``useEffect callback @ 321``
 
 .. code-block:: javascript
 
-   useEffect callback @ 306()
+   useEffect callback @ 321()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``306``—``339`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``321``—``354`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -787,17 +810,17 @@ src/features/story/StoryReader 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:13667:14372:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:14460:15165:FUNCTION
 
-.. rubric:: ``window.setTimeout callback @ 321``
+.. rubric:: ``window.setTimeout callback @ 336``
 
 .. code-block:: javascript
 
-   window.setTimeout callback @ 321()
+   window.setTimeout callback @ 336()
 
 实现 ``window.setTimeout`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``321``—``336`` 行；所属函数 ``useEffect callback @ 306``。
+**性质**：同步局部函数；源码第 ``336``—``351`` 行；所属函数 ``useEffect callback @ 321``。
 
 **参数**
 
@@ -809,17 +832,17 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``setAutoPlayStage``、``playCurrentVideo``、``startNarration``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:14394:14427:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:15187:15220:FUNCTION
 
-.. rubric:: ``returned callback @ 338``
+.. rubric:: ``returned callback @ 353``
 
 .. code-block:: javascript
 
-   returned callback @ 338()
+   returned callback @ 353()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``338``—``338`` 行；所属函数 ``useEffect callback @ 306``。
+**性质**：同步局部函数；源码第 ``353``—``353`` 行；所属函数 ``useEffect callback @ 321``。
 
 **参数**
 
@@ -835,17 +858,17 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``window.clearTimeout``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:14652:15426:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:15445:16219:FUNCTION
 
-.. rubric:: ``useEffect callback @ 351``
+.. rubric:: ``useEffect callback @ 366``
 
 .. code-block:: javascript
 
-   useEffect callback @ 351()
+   useEffect callback @ 366()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``351``—``371`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``366``—``386`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -857,17 +880,17 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``setSpeechDone``、``['loading', 'playing', 'paused'].includes``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:15539:16188:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:16332:16981:FUNCTION
 
-.. rubric:: ``useEffect callback @ 373``
+.. rubric:: ``useEffect callback @ 388``
 
 .. code-block:: javascript
 
-   useEffect callback @ 373()
+   useEffect callback @ 388()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``373``—``390`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``388``—``405`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -879,17 +902,17 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``advanceAutoPlay``、``setAutoPlayStage``、``playCurrentVideo``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:16427:17096:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:17220:17889:FUNCTION
 
-.. rubric:: ``useEffect callback @ 403``
+.. rubric:: ``useEffect callback @ 418``
 
 .. code-block:: javascript
 
-   useEffect callback @ 403()
+   useEffect callback @ 418()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``403``—``421`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``418``—``436`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -901,17 +924,17 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``setAutoPlayStage``、``setSpeechDone``、``startNarration``、``advanceAutoPlay``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:17218:17476:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:18011:18272:FUNCTION
 
-.. rubric:: ``useEffect callback @ 423``
+.. rubric:: ``useEffect callback @ 438``
 
 .. code-block:: javascript
 
-   useEffect callback @ 423()
+   useEffect callback @ 438()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``423``—``429`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``438``—``444`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -921,21 +944,21 @@ src/features/story/StoryReader 模块
 
 根据执行分支返回结果；代表性返回表达式为 ``undefined``。
 
-**主要协作调用**：``parts.find``、``setWaitingForNext``、``setSequence``。
+**主要协作调用**：``parts.find``、``setWaitingForNext``、``changeSequence``。
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:17332:17371:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:18125:18164:FUNCTION
 
-.. rubric:: ``parts.find callback @ 425``
+.. rubric:: ``parts.find callback @ 440``
 
 .. code-block:: javascript
 
-   parts.find callback @ 425(item)
+   parts.find callback @ 440(item)
 
 作为 ``parts.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``425``—``425`` 行；所属函数 ``useEffect callback @ 423``。
+**性质**：同步局部函数；源码第 ``440``—``440`` 行；所属函数 ``useEffect callback @ 438``。
 
 **参数**
 
@@ -946,7 +969,7 @@ src/features/story/StoryReader 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:17905:18247:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:18717:18966:FUNCTION
 
 .. rubric:: ``setPart``
 
@@ -956,7 +979,7 @@ src/features/story/StoryReader 模块
 
 设置与 ``Part`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``438``—``448`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``453``—``460`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -967,9 +990,9 @@ src/features/story/StoryReader 模块
 
 根据执行分支返回结果；代表性返回表达式为 ``undefined``。
 
-**主要协作调用**：``setPartPickerOpen``、``onStopSpeech``、``pauseVideo``、``setWaitingForNext``、``setSuppressedVideoAutoplayKey``、``setSequence``。
+**主要协作调用**：``setPartPickerOpen``、``setWaitingForNext``、``setSuppressedVideoAutoplayKey``、``changeSequence``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:18271:18409:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:18990:19128:FUNCTION
 
 .. rubric:: ``editMedia``
 
@@ -979,7 +1002,7 @@ src/features/story/StoryReader 模块
 
 实现 ``editMedia`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``450``—``454`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``462``—``466`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -992,7 +1015,7 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``stopAutoPlay``、``setSettingsOpen``、``setMediaEditor``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:18437:18554:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:19156:19273:FUNCTION
 
 .. rubric:: ``startAutoPlay``
 
@@ -1002,7 +1025,7 @@ src/features/story/StoryReader 模块
 
 启动与 ``Auto Play`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``456``—``460`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``468``—``472`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -1014,7 +1037,7 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``setSuppressedVideoAutoplayKey``、``setAutoPlayActive``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:18585:19622:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:19304:20341:FUNCTION
 
 .. rubric:: ``handleVideoEnded``
 
@@ -1024,7 +1047,7 @@ src/features/story/StoryReader 模块
 
 处理 ``Video Ended`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``462``—``484`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``474``—``496`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -1037,7 +1060,7 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``playCurrentVideo``、``setVideoDone``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:19656:20019:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:20375:20738:FUNCTION
 
 .. rubric:: ``handleVideoMetadata``
 
@@ -1047,7 +1070,7 @@ src/features/story/StoryReader 模块
 
 处理 ``Video Metadata`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``486``—``494`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``498``—``506`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -1060,17 +1083,17 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``Number``、``setVideoMetadata``、``video.getAttribute``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:22596:22622:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:23315:23341:FUNCTION
 
-.. rubric:: ``onClose callback @ 555``
+.. rubric:: ``onClose callback @ 567``
 
 .. code-block:: javascript
 
-   onClose callback @ 555()
+   onClose callback @ 567()
 
 处理 ``Close`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``555``—``555`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``567``—``567`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -1082,17 +1105,17 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``setMediaEditor``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:25290:25314:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:26009:26033:FUNCTION
 
-.. rubric:: ``onClick callback @ 598``
+.. rubric:: ``onClick callback @ 610``
 
 .. code-block:: javascript
 
-   onClick callback @ 598()
+   onClick callback @ 610()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``598``—``598`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``610``—``610`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -1104,17 +1127,17 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``editMedia``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:25516:25540:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:26235:26259:FUNCTION
 
-.. rubric:: ``onClick callback @ 601``
+.. rubric:: ``onClick callback @ 613``
 
 .. code-block:: javascript
 
-   onClick callback @ 601()
+   onClick callback @ 613()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``601``—``601`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``613``—``613`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -1126,17 +1149,17 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``editMedia``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:25971:26663:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:26690:27382:FUNCTION
 
-.. rubric:: ``Object.keys(FONT_SCALES).map callback @ 608``
+.. rubric:: ``Object.keys(FONT_SCALES).map callback @ 620``
 
 .. code-block:: javascript
 
-   Object.keys(FONT_SCALES).map callback @ 608(key)
+   Object.keys(FONT_SCALES).map callback @ 620(key)
 
 作为 ``Object.keys(FONT_SCALES).map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``608``—``619`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``620``—``631`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -1153,17 +1176,17 @@ src/features/story/StoryReader 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:26125:26316:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:26844:27035:FUNCTION
 
-.. rubric:: ``onClick callback @ 611``
+.. rubric:: ``onClick callback @ 623``
 
 .. code-block:: javascript
 
-   onClick callback @ 611()
+   onClick callback @ 623()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``611``—``614`` 行；所属函数 ``Object.keys(FONT_SCALES).map callback @ 608``。
+**性质**：同步局部函数；源码第 ``623``—``626`` 行；所属函数 ``Object.keys(FONT_SCALES).map callback @ 620``。
 
 **参数**
 
@@ -1179,17 +1202,17 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``setFontKey``、``localStorage.setItem``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:27506:27546:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:28225:28265:FUNCTION
 
-.. rubric:: ``onValueChange callback @ 632``
+.. rubric:: ``onValueChange callback @ 644``
 
 .. code-block:: javascript
 
-   onValueChange callback @ 632([value])
+   onValueChange callback @ 644([value])
 
 处理 ``Value Change`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``632``—``632`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``644``—``644`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -1202,17 +1225,17 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``setVideoVolume``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:28568:28612:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:29287:29331:FUNCTION
 
-.. rubric:: ``onChange callback @ 649``
+.. rubric:: ``onChange callback @ 661``
 
 .. code-block:: javascript
 
-   onChange callback @ 649(e)
+   onChange callback @ 661(e)
 
 处理 ``Change`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``649``—``649`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``661``—``661`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -1225,17 +1248,17 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``onSubtitlesToggle``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:31971:32006:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:32690:32725:FUNCTION
 
-.. rubric:: ``onClick callback @ 708``
+.. rubric:: ``onClick callback @ 720``
 
 .. code-block:: javascript
 
-   onClick callback @ 708()
+   onClick callback @ 720()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``708``—``708`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``720``—``720`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -1247,17 +1270,17 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``setPart``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:33406:33749:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:34125:34468:FUNCTION
 
-.. rubric:: ``onOpenAutoFocus callback @ 733``
+.. rubric:: ``onOpenAutoFocus callback @ 745``
 
 .. code-block:: javascript
 
-   onOpenAutoFocus callback @ 733(event)
+   onOpenAutoFocus callback @ 745(event)
 
 处理 ``Open Auto Focus`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``733``—``738`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``745``—``750`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -1270,17 +1293,17 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``event.preventDefault``、``partPickerRef.current?.querySelector``、``current?.focus``、``current?.scrollIntoView``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:34089:35124:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:34808:35843:FUNCTION
 
-.. rubric:: ``parts.map callback @ 742``
+.. rubric:: ``parts.map callback @ 754``
 
 .. code-block:: javascript
 
-   parts.map callback @ 742(item)
+   parts.map callback @ 754(item)
 
 作为 ``parts.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``742``—``753`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``754``—``765`` 行；所属函数 ``StoryReader``。
 
 **参数**
 
@@ -1295,17 +1318,17 @@ src/features/story/StoryReader 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:34471:34490:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:35190:35209:FUNCTION
 
-.. rubric:: ``onClick callback @ 748``
+.. rubric:: ``onClick callback @ 760``
 
 .. code-block:: javascript
 
-   onClick callback @ 748()
+   onClick callback @ 760()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``748``—``748`` 行；所属函数 ``parts.map callback @ 742``。
+**性质**：同步局部函数；源码第 ``760``—``760`` 行；所属函数 ``parts.map callback @ 754``。
 
 **参数**
 
@@ -1317,17 +1340,17 @@ src/features/story/StoryReader 模块
 
 **主要协作调用**：``setPart``。
 
-.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:35314:35349:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/StoryReader.jsx:36033:36068:FUNCTION
 
-.. rubric:: ``onClick callback @ 759``
+.. rubric:: ``onClick callback @ 771``
 
 .. code-block:: javascript
 
-   onClick callback @ 759()
+   onClick callback @ 771()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``759``—``759`` 行；所属函数 ``StoryReader``。
+**性质**：同步局部函数；源码第 ``771``—``771`` 行；所属函数 ``StoryReader``。
 
 **参数**
 

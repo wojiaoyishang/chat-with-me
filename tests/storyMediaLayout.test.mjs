@@ -64,7 +64,7 @@ async function setup(t, viewportWidth = 1440, options = {}) {
     const playback = {paused: [], loaded: [], played: []};
     Object.defineProperties(dom.window.HTMLMediaElement.prototype, {
         pause: {configurable: true, value() {playback.paused.push(this);}},
-        load: {configurable: true, value() {playback.loaded.push(this);}},
+        load: {configurable: true, value() {playback.loaded.push(this); options.load?.(this);}},
         play: {configurable: true, value() {playback.played.push(this); return options.play?.(this) || Promise.resolve();}},
     });
     globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -140,7 +140,7 @@ test('switching parts releases pending resources and starts the new video before
     const newVideo = ui.host.querySelector('video');
     assert.notEqual(newVideo, oldVideo);
     assert.equal(oldVideo.getAttribute('src'), null);
-    assert.equal(oldImage.getAttribute('src'), null);
+    assert.match(oldImage.getAttribute('src'), /^data:/);
     assert.ok(ui.playback.loaded.includes(oldVideo));
     await act(async () => new Promise(resolve => setTimeout(resolve, 10)));
     assert.ok(ui.playback.played.includes(newVideo));
@@ -164,6 +164,33 @@ test('changing a video URL inside the same part releases the previous native pla
     assert.equal(ui.host.querySelector('video').getAttribute('src'), '/replacement.mp4');
 });
 
+test('navigation cancels the old media while its viewport is still mounted', async t => {
+    const loads = [];
+    const ui = await setup(t, 1440, {load: video => loads.push({video, connected: video.isConnected})});
+    await ui.render();
+    const first = ui.host.querySelector('video');
+    await act(async () => [...ui.host.querySelectorAll('button')].find(button => button.textContent.includes('下一篇')).click());
+    assert.ok(loads.some(entry => entry.video === first && entry.connected), 'cancel before mounting replacement resources');
+    assert.equal(ui.host.querySelector('video').getAttribute('src'), '/second.mp4');
+});
+
+test('autoplay and resuming appended parts release downloads before advancing', async t => {
+    const loads = [];
+    const ui = await setup(t, 1440, {load: video => loads.push({video, connected: video.isConnected})});
+    await ui.render({parts: [ui.parts[0]]}, {onSpeakPart: () => false});
+    const first = ui.host.querySelector('video');
+    await act(async () => ui.host.querySelector('[title="自动播放"]').click());
+    await act(async () => new Promise(resolve => setTimeout(resolve, 60)));
+    assert.match(ui.host.querySelector('header').textContent, /自动播放等待中/);
+    await ui.render({parts: [...ui.parts, {partId: 'three', sequence: 3, videoUrl: '/third.mp4', videoAutoplay: false}]});
+    const second = ui.host.querySelector('video');
+    assert.equal(second.getAttribute('src'), '/second.mp4');
+    assert.ok(loads.some(entry => entry.video === first && entry.connected));
+    await act(async () => new Promise(resolve => setTimeout(resolve, 60)));
+    assert.equal(ui.host.querySelector('video').getAttribute('src'), '/third.mp4');
+    assert.ok(loads.some(entry => entry.video === second && entry.connected));
+});
+
 test('Strict Mode preserves live sources while rapid navigation releases every departing part', async t => {
     const ui = await setup(t);
     await ui.render({parts: [...ui.parts, {partId: 'three', sequence: 3, videoUrl: '/third.mp4', videoAutoplay: false}].map(part => ({...part, imageUrl: `/${part.partId}.png`}))});
@@ -176,7 +203,10 @@ test('Strict Mode preserves live sources while rapid navigation releases every d
     }
     assert.equal(ui.host.querySelector('video').getAttribute('src'), '/second.mp4');
     assert.equal(ui.host.querySelector('main img').getAttribute('src'), '/two.png');
-    for (const resource of departed) assert.equal(resource.getAttribute('src'), null);
+    for (const resource of departed) {
+        if (resource.tagName === 'IMG') assert.match(resource.getAttribute('src'), /^data:/);
+        else assert.equal(resource.getAttribute('src'), null);
+    }
     assert.ok(departed.filter(resource => resource.tagName === 'VIDEO').every(video => ui.playback.loaded.includes(video)));
 });
 
@@ -185,7 +215,7 @@ test('media cleanup clears responsive images and nested audio sources', async t 
     const container = document.createElement('div');
     container.innerHTML = '<img src="/image.png" srcset="/large.png 2x"><audio><source src="/voice.mp3"></audio>';
     releaseStoryMedia(container.querySelectorAll('img, audio'));
-    assert.equal(container.querySelector('img').getAttribute('src'), null);
+    assert.match(container.querySelector('img').getAttribute('src'), /^data:/);
     assert.equal(container.querySelector('img').getAttribute('srcset'), null);
     assert.equal(container.querySelector('source').getAttribute('src'), null);
     assert.ok(ui.playback.loaded.includes(container.querySelector('audio')));

@@ -4,11 +4,14 @@ export function releaseStoryMedia(resources) {
         try {
             if (resource.tagName === 'IMG') {
                 resource.removeAttribute('srcset');
-                resource.removeAttribute('src');
+                // Replace the request explicitly. Removing src alone can leave
+                // a queued image request alive after Chromium frees a socket.
+                resource.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
                 continue;
             }
             resource.pause();
             resource.removeAttribute('src');
+            resource.removeAttribute('poster');
             for (const source of resource.querySelectorAll('source')) source.removeAttribute('src');
             resource.load();
         } catch {

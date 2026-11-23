@@ -127,6 +127,19 @@ export default function StoryReader({
         }
     }, []);
 
+    const changeSequence = useCallback((nextSequence) => {
+        if (currentPartRef.current?.sequence !== nextSequence) {
+            // Release the old downloads before React mounts the next part and
+            // its media competes for the same browser connection pool.
+            renderedPartKeyRef.current = '';
+            activePlaybackKeyRef.current = '';
+            onStopSpeech?.();
+            const viewport = storyViewportRef.current;
+            if (viewport) releaseStoryMedia(viewport.querySelectorAll('video, audio, img'));
+        }
+        setSequence(nextSequence);
+    }, [onStopSpeech]);
+
     useEffect(() => {
         if (!open || !story?.storyId) {
             if (wasOpenRef.current) onStopSpeech?.();
@@ -162,8 +175,8 @@ export default function StoryReader({
         setWaitingForNext(false);
         setVideoPlaybackError('');
         setSuppressedVideoAutoplayKey('');
-        setSequence(parts.some((item) => item.sequence === saved) ? saved : parts[0]?.sequence || 1);
-    }, [open, story?.storyId, onStopSpeech, pauseVideo]);
+        changeSequence(parts.some((item) => item.sequence === saved) ? saved : parts[0]?.sequence || 1);
+    }, [open, story?.storyId, onStopSpeech, pauseVideo, changeSequence]);
 
     const stopAutoPlay = useCallback(() => {
         const currentPartKey = renderedPartKeyRef.current;
@@ -189,6 +202,8 @@ export default function StoryReader({
         videoDoneKeyRef.current = '';
         speechDoneKeyRef.current = '';
         pauseVideo(false);
+        const viewport = storyViewportRef.current;
+        if (viewport) releaseStoryMedia(viewport.querySelectorAll('video, audio, img'));
         onClose?.();
     }, [onClose, pauseVideo]);
 
@@ -280,9 +295,9 @@ export default function StoryReader({
                 return;
             }
             setWaitingForNext(false);
-            setSequence(next.sequence);
+            changeSequence(next.sequence);
         },
-        [autoPlayActive, parts, story?.storyId],
+        [autoPlayActive, parts, story?.storyId, changeSequence],
     );
 
     const startNarration = useCallback(
@@ -425,8 +440,8 @@ export default function StoryReader({
         const next = parts.find((item) => item.sequence > part.sequence);
         if (!next) return;
         setWaitingForNext(false);
-        setSequence(next.sequence);
-    }, [open, autoPlayActive, waitingForNext, part, parts]);
+        changeSequence(next.sequence);
+    }, [open, autoPlayActive, waitingForNext, part, parts, changeSequence]);
 
     if (!open || !story) return null;
 
@@ -439,12 +454,9 @@ export default function StoryReader({
         if (!next) return;
         setPartPickerOpen(false);
         if (next.sequence === part?.sequence) return;
-        activePlaybackKeyRef.current = '';
-        onStopSpeech?.();
-        pauseVideo(false);
         setWaitingForNext(false);
         setSuppressedVideoAutoplayKey('');
-        setSequence(next.sequence);
+        changeSequence(next.sequence);
     };
 
     const editMedia = (type) => {

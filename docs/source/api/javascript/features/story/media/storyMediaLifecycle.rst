@@ -22,13 +22,13 @@ Release pending downloads and playback owned by a departing Story surface.
 顶层函数、组件与 Hook
 --------------------------------------------------------------------------------
 
-.. CWM-AST-FUNCTION src/features/story/media/storyMediaLifecycle.js:0:695:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/media/storyMediaLifecycle.js:0:966:FUNCTION
 
 .. js:function:: releaseStoryMedia(resources)
 
    Release pending downloads and playback owned by a departing Story surface.
 
-   **性质**：同步函数；导出 API；源码第 ``2``—``18`` 行。
+   **性质**：同步函数；导出 API；源码第 ``2``—``21`` 行。
 
    **参数**
 
