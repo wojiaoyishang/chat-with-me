@@ -110,7 +110,11 @@ const WorkspaceTransferCard = memo(({
     const {t} = useTranslation();
     const config = useMemo(() => parseConfig(content), [content]);
     const resolvedToolCallId = String(toolCallId || config.toolCallId || config.tool_call_id || '').trim();
-    const liveTransfer = useWorkspaceTransferStore((state) => selectToolCallTransfer(state, resolvedToolCallId));
+    const transferId = String(config.transferId || config.transfer_id || '').trim();
+    const awaitingChildTransfer = !transferId && config.insideId && config.insideId !== 't0';
+    const liveTransfer = useWorkspaceTransferStore((state) => awaitingChildTransfer
+        ? null
+        : selectToolCallTransfer(state, resolvedToolCallId, transferId));
     const snapshot = liveTransfer ? {...config, ...liveTransfer} : config;
     const resolvedDirection = normalizeDirection(direction || snapshot.direction);
     const status = String(snapshot.status || fallbackStatus || 'running').trim().toLowerCase();
@@ -166,7 +170,7 @@ const WorkspaceTransferCard = memo(({
                 ? 'mt-2 w-full min-w-0 rounded-xl border border-border/80 bg-card/95 px-3 py-2'
                 : 'my-3 w-full min-w-0 rounded-2xl border border-border bg-card/95 px-3 py-2.5'}
             data-workspace-transfer-card="true"
-            data-workspace-transfer-id={liveTransfer?.transferId || undefined}
+            data-workspace-transfer-id={snapshot.transferId || undefined}
             data-workspace-transfer-tool-call-id={resolvedToolCallId || undefined}
             data-workspace-transfer-replacement-id={id || undefined}
         >

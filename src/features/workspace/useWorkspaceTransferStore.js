@@ -61,11 +61,11 @@ export const clearWorkspaceTransfers = () => {
     useWorkspaceTransferStore.getState().clearConversationTransfers();
 };
 
-export const selectToolCallTransfer = (state, toolCallId) => {
+export const selectToolCallTransfer = (state, toolCallId, transferId = null) => {
+    if (transferId) return state.transfersById[transferId] || null;
     if (!toolCallId) return null;
     const ids = state.toolCallTransferIds[toolCallId] || EMPTY_TRANSFERS;
-    const transferId = ids[ids.length - 1];
-    return transferId ? state.transfersById[transferId] || null : null;
+    return ids.length === 1 ? state.transfersById[ids[0]] || null : null;
 };
 
 export const selectExecutionTransfers = (state, executionId) => {

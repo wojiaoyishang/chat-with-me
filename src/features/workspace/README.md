@@ -9,14 +9,18 @@ Each transfer keeps `transferId` as its authoritative runtime identity and is in
 ## Conversation transfer cards
 
 `workspace_import_artifact`, `workspace_import_archive` and `workspace_export` now create one persistent
-Assistant-message Replace Card host for the concrete Tool Call:
+Assistant-message Replace Card host for each concrete tool invocation. Nested Python, order and batch
+calls include their `insideId`:
 
 ```text
-workspace-transfer:<toolCallId>
+workspace-transfer:<toolCallId>[:<insideId>]
 ```
 
 The replacement transport type is `workspaceTransfer`. Its persisted payload is only the stable/final card
-snapshot; live byte progress is read from `useWorkspaceTransferStore` through the matching `toolCallId`.
+snapshot. Before file transport starts, the backend binds the created `transferId` to that card.
+Live byte progress is read from `useWorkspaceTransferStore` using that exact `transferId`.
+An unavailable live transfer keeps its own persisted snapshot. Pending child cards wait for their binding.
+Legacy cards can use `toolCallId` only when it identifies a single transfer.
 This avoids rewriting the Conversation message on every progress event while still allowing replay after a
 refresh. The actual transfer remains keyed by `transferId`; the replacement id is only a presentation host.
 
