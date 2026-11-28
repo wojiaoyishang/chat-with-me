@@ -16,6 +16,7 @@ await build({
         builder.onLoad({ filter: /.*/, namespace: 'mock' }, () => ({ contents: `
             export const getLocalSetting=(key,fallback)=>globalThis.localPreferences.get(key)??fallback;
             export const setLocalSetting=(key,value)=>globalThis.localPreferences.set(key,value);
+            export const generateUUID=()=>crypto.randomUUID();
         ` }));
     } }],
     alias: { '@': path.join(root, 'src') },

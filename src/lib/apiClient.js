@@ -14,6 +14,11 @@ const apiClient = axios.create({
 let authRedirectInProgress = false;
 let authGeneration = 0;
 const requests = new Set();
+const remembersLogin = (data) => {
+    const fields = typeof data === 'string' ? new URLSearchParams(data) : data;
+    const value = typeof fields?.get === 'function' ? fields.get('rememberMe') : fields?.rememberMe;
+    return ['true', '1', 'on', 'yes'].includes(String(value).toLowerCase());
+};
 const isStaleRequest = (request) => request && (
     !isCurrentConnection(request.scope)
     || request.authGeneration !== authGeneration
@@ -58,16 +63,19 @@ apiClient.interceptors.request.use(
     (config) => {
         const scope = getBackendConnection();
         const url = backendApiUrl(config.url || '', scope);
-        const authMutation = /\/user\/logout\/?(?:\?|$)/.test(String(config.url))
-            || (String(config.method || 'get').toLowerCase() === 'post'
-                && /\/user\/login\/?(?:\?|$)/.test(String(config.url)));
+        const loginRequest = String(config.method || 'get').toLowerCase() === 'post'
+            && /\/user\/login\/?(?:\?|$)/.test(String(config.url));
+        const authMutation = loginRequest || /\/user\/logout\/?(?:\?|$)/.test(String(config.url));
         if (authMutation) {
             authGeneration += 1;
             for (const pending of requests) pending.controller.abort('Authentication changed');
             resetRealtimeAuthentication();
         }
         const controller = new AbortController();
-        const request = { scope, controller, authMutation, authGeneration, token: getConnectionToken(scope) };
+        const request = {
+            scope, controller, authMutation, authGeneration, token: getConnectionToken(scope),
+            rememberMe: loginRequest ? remembersLogin(config.data) : undefined,
+        };
         requests.add(request);
         config.__backendRequest = request;
         if (config.signal) {
@@ -116,7 +124,7 @@ apiClient.interceptors.response.use(
             authRedirectInProgress = false;
         }
         data._response = response;
-        if (data.accessToken) setConnectionToken(data.accessToken, request?.scope);
+        if (data.accessToken) setConnectionToken(data.accessToken, request?.scope, { rememberMe: request?.rememberMe });
         if (data.resourceTicket) setResourceTicket(data.resourceTicket, request?.scope);
         if (data.userId != null) setConnectionUserId(data.userId, request?.scope);
         return data;

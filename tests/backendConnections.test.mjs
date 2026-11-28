@@ -180,3 +180,89 @@ test('a successful SPA login restores future unauthorized redirects', async () =
         runtime.setConnectionToken(previousToken); runtime.setConnectionUserId(previousUser);
     }
 });
+
+test('remembered login survives a new browser session and keeps renewed credentials persistent', async () => {
+    const scope = runtime.getBackendConnection();
+    const key = `cwm:backend-token:${scope.id}`;
+    const originalSessionStorage = window.sessionStorage;
+    let token = 'remembered-login';
+    const requests = [];
+    runtime.api.defaults.adapter = async config => {
+        requests.push(config);
+        return {status: 200, headers: {}, config, data: {success: true, data: {accessToken: token}}};
+    };
+    try {
+        await runtime.api.post('/user/login', {username: 'user', password: 'digest', rememberMe: true});
+        assert.equal(localStorage.getItem(key), token);
+        window.sessionStorage = new Storage();
+        assert.equal(runtime.getConnectionToken(), token, 'closing the browser removes tab storage only');
+        await runtime.api.post('/client/session');
+        assert.equal(requests.at(-1).headers.Authorization, `Bearer ${token}`);
+        assert.equal(localStorage.getItem(key), token, 'session bootstrap retains the remember choice');
+
+        token = 'renewed-remembered-login';
+        await runtime.api.post('/user/session/refresh');
+        window.sessionStorage = new Storage();
+        assert.equal(runtime.getConnectionToken(), token, 'a new browser session reads the renewed token');
+        await runtime.switchBackend(scope.id === 'a' ? 'b' : 'a', {reload: false});
+        assert.notEqual(runtime.getConnectionToken(), token, 'other backends cannot inherit remembered credentials');
+        await runtime.switchBackend(scope.id, {reload: false});
+        assert.equal(runtime.getConnectionToken(), token);
+    } finally {
+        runtime.setConnectionToken('');
+        window.sessionStorage = originalSessionStorage;
+        runtime.setConnectionToken('');
+    }
+});
+
+test('login persistence follows form data and an unchecked login removes earlier remembered credentials', async () => {
+    const key = `cwm:backend-token:${runtime.getBackendConnection().id}`;
+    const originalSessionStorage = window.sessionStorage;
+    runtime.api.defaults.adapter = async config => ({status: 200, headers: {}, config,
+        data: {success: true, data: {accessToken: 'form-login'}}});
+    try {
+        for (const body of [new URLSearchParams({rememberMe: 'true'}), 'rememberMe=true', {rememberMe: true}]) {
+            await runtime.api.post('/user/login', body);
+            assert.equal(localStorage.getItem(key), 'form-login');
+        }
+        await runtime.api.post('/user/login', {rememberMe: false});
+        assert.equal(runtime.getConnectionToken(), 'form-login');
+        assert.equal(localStorage.getItem(key), null);
+        await runtime.api.post('/user/session/refresh');
+        assert.equal(localStorage.getItem(key), null, 'renewal cannot opt a temporary login into persistence');
+        window.sessionStorage = new Storage();
+        assert.equal(runtime.getConnectionToken(), '');
+    } finally {
+        window.sessionStorage = originalSessionStorage;
+        runtime.setConnectionToken('');
+    }
+});
+
+test('failed login preserves the current remember choice and expiration clears both credential stores', async () => {
+    const scope = runtime.getBackendConnection();
+    const key = `cwm:backend-token:${scope.id}`;
+    runtime.setConnectionToken('remembered-until-expiration', scope, {rememberMe: true});
+    runtime.api.defaults.adapter = async config => ({status: 200, headers: {}, config,
+        data: {success: false, code: 401, msg: 'expired'}});
+    await assert.rejects(runtime.api.post('/user/login', {rememberMe: false}, {skipAuthCheck: true}), /expired/);
+    assert.equal(localStorage.getItem(key), 'remembered-until-expiration');
+    await assert.rejects(runtime.api.get('/user/info'), /Authentication required/);
+    assert.equal(localStorage.getItem(key), null);
+    assert.equal(window.sessionStorage.getItem(key), null);
+    assert.equal(runtime.getConnectionToken(), '');
+});
+
+test('clearing or deleting a backend removes its remembered token and temporary resource credentials', () => {
+    const scope = runtime.saveBackendProfile({id: 'remembered-delete', url: 'https://remembered.example/api'});
+    const key = `cwm:backend-token:${scope.id}`;
+    runtime.setConnectionToken('remembered-delete-token', scope, {rememberMe: true});
+    runtime.setResourceTicket('resource', scope);
+    runtime.setConnectionUserId('7', scope);
+    runtime.setConnectionToken('', scope);
+    assert.equal(localStorage.getItem(key), null);
+    assert.equal(runtime.getResourceTicket(scope), '');
+    runtime.setConnectionToken('remembered-delete-token', scope, {rememberMe: true});
+    runtime.deleteBackendProfile(scope.id);
+    assert.equal(localStorage.getItem(key), null);
+    assert.equal(runtime.getConnectionToken(scope), '');
+});

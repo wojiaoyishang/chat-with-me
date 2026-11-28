@@ -85,6 +85,7 @@ export function deleteBackendProfile(id) {
     if (id === state.activeId) throw new Error('此连接仍是浏览器保存的当前后端，请先切换。');
     state.profiles = state.profiles.filter((item) => item.id !== id);
     persist(state);
+    setConnectionToken('', { id });
 }
 
 export async function switchBackend(profileId, { reload = true } = {}) {
@@ -143,19 +144,26 @@ export const setConnectionUserId = (userId, scope = getBackendConnection()) => b
 export const backendStorageKey = (key, userId = getConnectionUserId()) => `cwm:backend:${activeProfile.id}:${encodeURIComponent(String(userId))}:${key}`;
 export const backendOrigin = () => new URL(backendApiUrl()).origin;
 export function getConnectionToken(scope = getBackendConnection()) {
-    return browserStorage('sessionStorage')?.getItem(`cwm:backend-token:${scope.id}`) || '';
+    const key = `cwm:backend-token:${scope.id}`;
+    return browserStorage('sessionStorage')?.getItem(key) || browserStorage()?.getItem(key) || '';
 }
-export function setConnectionToken(token, scope = getBackendConnection()) {
+export function setConnectionToken(token, scope = getBackendConnection(), { rememberMe } = {}) {
     const storage = browserStorage('sessionStorage');
-    if (!storage) return;
+    const persistentStorage = browserStorage();
+    const key = `cwm:backend-token:${scope.id}`;
+    // Session exchanges and renewals retain the successful login's storage choice.
+    const persistToken = rememberMe ?? Boolean(persistentStorage?.getItem(key));
     if (token) {
-        if (storage.getItem(`cwm:backend-token:${scope.id}`) !== token) storage.removeItem(`cwm:backend-resources:${scope.id}`);
-        storage.setItem(`cwm:backend-token:${scope.id}`, token);
+        if (getConnectionToken(scope) !== token) storage?.removeItem(`cwm:backend-resources:${scope.id}`);
+        storage?.setItem(key, token);
+        if (persistToken) persistentStorage?.setItem(key, token);
+        else persistentStorage?.removeItem(key);
     }
     else {
-        storage.removeItem(`cwm:backend-token:${scope.id}`);
-        storage.removeItem(`cwm:backend-resources:${scope.id}`);
-        storage.removeItem(`cwm:backend-user:${scope.id}`);
+        persistentStorage?.removeItem(key);
+        storage?.removeItem(key);
+        storage?.removeItem(`cwm:backend-resources:${scope.id}`);
+        storage?.removeItem(`cwm:backend-user:${scope.id}`);
     }
 }
 
