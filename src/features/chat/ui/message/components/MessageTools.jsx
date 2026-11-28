@@ -16,7 +16,7 @@ import {messageHintsBeforeActions} from '../utils/messageBadgesModel.js';
 const isActiveSpeechStatus = (status) => ['loading', 'playing', 'paused'].includes(status);
 const toolButtonClassName = 'shrink-0 p-1.5 rounded-sm hover:bg-gray-200 transition-colors cursor-pointer';
 
-const MessageTools = memo(({ msg, msgId, conversationId, readonly = false, speechState, onSettingsOpenChange }) => {
+const MessageTools = memo(({ msg, msgId, conversationId, readonly = false, singleLine = false, speechState, onSettingsOpenChange }) => {
     const { t } = useTranslation();
     const showContextDebugButtons = useUserStore((state) => Boolean(state.user?.showContextDebugButtons));
     const freeze = useConversationMutationGuard(conversationId);
@@ -35,7 +35,7 @@ const MessageTools = memo(({ msg, msgId, conversationId, readonly = false, speec
     const isCancellingBackgroundTools = Boolean(backgroundTools.cancelling);
     const hintsBeforeActions = messageHintsBeforeActions(msg);
     const hints = (
-        <div data-message-hints="true" className="flex min-w-0 max-w-full flex-wrap items-center gap-1 empty:hidden">
+        <div data-message-hints="true" className={`flex items-center gap-1 empty:hidden ${singleLine ? 'shrink-0 flex-nowrap' : 'min-w-0 max-w-full flex-wrap'}`}>
             <TooltipInfo
                 tip={msg.tip}
                 useTextFormat={msg.useTextFormat ?? msg.extraInfo?.useTextFormat}
@@ -45,14 +45,14 @@ const MessageTools = memo(({ msg, msgId, conversationId, readonly = false, speec
                 msg={msg}
                 t={t}
             />
-            <MessageBadges badges={msg?.messageConfig?.badges}/>
+            <MessageBadges badges={msg?.messageConfig?.badges} singleLine={singleLine}/>
         </div>
     );
 
     return (
-        <div className="flex min-w-0 max-w-full flex-wrap items-center gap-x-2 gap-y-1">
+        <div className={`flex items-center gap-x-2 gap-y-1 ${singleLine ? 'w-max shrink-0 flex-nowrap' : 'min-w-0 max-w-full flex-wrap'}`}>
             {hintsBeforeActions && hints}
-            <div data-message-buttons="true" className="flex shrink-0 flex-wrap items-center gap-1 empty:hidden">
+            <div data-message-buttons="true" className={`flex shrink-0 items-center gap-1 empty:hidden ${singleLine ? 'flex-nowrap whitespace-nowrap' : 'flex-wrap'}`}>
             {hasActiveBackgroundTools && (
                 <Tooltip>
                     <TooltipTrigger asChild>

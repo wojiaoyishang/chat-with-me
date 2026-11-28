@@ -70,6 +70,7 @@ const MessageActions = memo(({
                     msgId={msgId}
                     conversationId={conversationId}
                     readonly={readonly}
+                    singleLine={isRight}
                     speechState={speechState}
                     onSettingsOpenChange={onSettingsOpenChange}
                 />}

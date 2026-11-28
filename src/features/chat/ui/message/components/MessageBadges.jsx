@@ -22,20 +22,20 @@ const TONES = Object.freeze({
     danger: 'border-red-200/80 bg-red-50 text-red-700 dark:border-red-400/30 dark:bg-red-400/10 dark:text-red-300',
 });
 
-export default function MessageBadges({badges}) {
+export default function MessageBadges({badges, singleLine = false}) {
     const items = normalizeMessageBadges(badges);
     if (!items.length) return null;
     return (
-        <span data-message-badges="true" className="flex min-w-0 max-w-full flex-wrap items-center gap-1">
+        <span data-message-badges="true" className={`flex items-center gap-1 ${singleLine ? 'shrink-0 flex-nowrap' : 'min-w-0 max-w-full flex-wrap'}`}>
             {items.map((badge) => {
                 const icon = Object.hasOwn(ICONS, badge.icon) ? badge.icon : 'info';
                 const tone = Object.hasOwn(TONES, badge.tone) ? badge.tone : 'neutral';
                 const Icon = ICONS[icon];
                 return (
                     <Badge key={badge.id} variant="outline" data-message-badge={badge.id} data-badge-icon={icon} data-badge-tone={tone}
-                        className={`min-h-5 max-w-full cursor-default whitespace-normal px-2 py-0.5 ${TONES[tone]}`}>
+                        className={`min-h-5 cursor-default px-2 py-0.5 ${singleLine ? 'shrink-0 whitespace-nowrap' : 'max-w-full whitespace-normal'} ${TONES[tone]}`}>
                         <Icon size={12} className="shrink-0" aria-hidden="true"/>
-                        <span className="min-w-0 whitespace-normal [overflow-wrap:anywhere]">{badge.label}</span>
+                        <span className={singleLine ? 'whitespace-nowrap' : 'min-w-0 whitespace-normal [overflow-wrap:anywhere]'}>{badge.label}</span>
                     </Badge>
                 );
             })}

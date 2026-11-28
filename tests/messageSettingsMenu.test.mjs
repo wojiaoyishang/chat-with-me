@@ -424,6 +424,35 @@ test('message hints group details and badges before user/system buttons and afte
     }
 });
 
+test('mobile right-aligned message controls and badges stay in one horizontally scrollable row', async t => {
+    const ui = await setup(t);
+    ui.fixture.mobile = true;
+    Object.defineProperty(window, 'innerWidth', {value: 320, configurable: true});
+    await ui.render({message: baseMessage({
+        tip: '消息详情', allowFork: true, allowProgenerate: true, allowRegenerate: true,
+        contextState: {forgotten: true},
+        messageConfig: serverConfig(false, {badges: [protectedBadge,
+            {id: 'long-label', label: '一条保留完整文字的较长消息标记'}]}),
+    }), relatedMessages: {previous: {messages: ['message-one', 'branch-two'], nextMessage: 'message-one'}}});
+    const scroll = ui.container.querySelector('[data-message-tools]');
+    const buttons = scroll.querySelector('[data-message-buttons]');
+    const hints = scroll.querySelector('[data-message-hints]');
+    assert.ok(buttons.querySelectorAll('button').length >= 7);
+    assert.match(scroll.className, /overflow-x-auto/);
+    for (const group of [buttons.parentElement, buttons, hints, hints.querySelector('[data-message-badges]')]) {
+        assert.equal(group.classList.contains('flex-wrap'), false);
+        assert.equal(group.classList.contains('flex-nowrap'), true);
+        assert.equal(group.classList.contains('shrink-0'), true);
+    }
+    for (const badge of hints.querySelectorAll('[data-message-badge]')) {
+        assert.ok(badge.classList.contains('whitespace-nowrap'));
+        assert.ok(badge.querySelector('span').classList.contains('whitespace-nowrap'));
+    }
+    assert.ok(ui.container.querySelector('[aria-label="打开消息分支选择器"]'));
+    await ui.open();
+    assert.ok(document.querySelector('[role="menu"]'), 'the more menu still opens from the scrollable toolbar');
+});
+
 test('backend arrays define multiple badges and their full labels independently from compression state', async t => {
     const ui = await setup(t);
     const badges = [
@@ -434,10 +463,13 @@ test('backend arrays define multiple badges and their full labels independently 
     const rendered = [...ui.container.querySelectorAll('[data-message-badge]')];
     assert.deepEqual(rendered.map(item => item.getAttribute('data-message-badge')), ['custom.first', 'custom.second']);
     assert.equal(rendered[0].textContent, badges[1].label, 'long badge labels are preserved in full');
-    assert.match(rendered[0].querySelector('span').className, /whitespace-normal/);
-    assert.match(ui.container.querySelector('[data-message-badges]').className, /flex-wrap/);
+    assert.match(rendered[0].querySelector('span').className, /whitespace-nowrap/);
+    assert.match(ui.container.querySelector('[data-message-badges]').className, /flex-nowrap/);
     assert.equal(ui.button('更多'), undefined, 'readonly badge visibility never enables editing');
     assert.equal(ui.fixture.gets.length, 0, 'badge rendering needs no per-message catalog request');
+    await ui.render({message: baseMessage({position: 'left', readonly: true, messageConfig: serverConfig(true, {badges})})});
+    assert.match(ui.container.querySelector('[data-message-badge] span').className, /whitespace-normal/);
+    assert.match(ui.container.querySelector('[data-message-badges]').className, /flex-wrap/);
     await ui.render({message: baseMessage({readonly: true, messageConfig: serverConfig(false, {badges: []})})});
     assert.equal(ui.container.querySelector('[data-message-badge]'), null, 'an empty backend list clears badges even if compressible is false');
 });
