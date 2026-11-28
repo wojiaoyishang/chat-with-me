@@ -14,14 +14,20 @@ test('inline execution nodes locate their own tool result or text without jumpin
     }
     Object.defineProperty(globalThis, 'navigator', {configurable: true, value: dom.window.navigator});
     globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+    dom.window.matchMedia = () => ({ matches: true });
     const {createRoot} = await import('react-dom/client');
     const scrolls = [];
     HTMLElement.prototype.scrollTo = function ({top}) { this.scrollTop = top; scrolls.push(top); };
+    Object.defineProperties(HTMLElement.prototype, {
+        scrollHeight: { configurable: true, get() { return 2000; } },
+        clientHeight: { configurable: true, get() { return 300; } },
+    });
     HTMLElement.prototype.getBoundingClientRect = function () {
         const container = document.querySelector('[data-execution-tool-call-id]')?.closest('.overflow-y-auto');
         const offset = this.hasAttribute('data-execution-guidance-editor') ? 550 : this.hasAttribute('data-card-block-id') ? 450
             : this.hasAttribute('data-execution-activity-id') ? 700 : this.hasAttribute('data-execution-tool-call-id') ? 400 : 0;
-        return {top: offset - (this === container ? 0 : container?.scrollTop || 0), bottom: offset + 40, height: 40};
+        return {top: offset - (this === container ? 0 : container?.scrollTop || 0), bottom: offset + 40,
+            width: 600, height: this === container ? 300 : 40};
     };
     await build({stdin: {contents: `export {default as Status} from './src/features/execution/ExecutionStatus.jsx';
         export {default as Host} from './src/features/execution/ExecutionHost.jsx';

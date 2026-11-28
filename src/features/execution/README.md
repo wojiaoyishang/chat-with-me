@@ -68,6 +68,12 @@ to its text field; provider reasoning/signatures are never rebuilt from UI group
   Opening one issues a separate browser-local navigation request, preserving the latest server snapshot.
   Execution Window expands the target tool, waits for its result replacement, scrolls only its own container,
   and briefly highlights the matching row. This disables automatic bottom following until explicitly resumed.
+  Navigation binds to the mounted scroll/content nodes and keeps the selected result anchored through
+  docking transitions, width reflow, delayed media and portal replacement. It waits for a visible viewport,
+  materializes the selected tool row before measuring, and recalculates the destination during the scroll
+  animation. Resize/mutation/load observers coalesce corrections after layout changes, with no continuous
+  frame polling once settled. Wheel, touch, keyboard or scrollbar navigation releases the anchor, as does
+  resuming automatic bottom following. Reduced-motion preferences use immediate positioning.
 
 ## Execution completion enforcement
 

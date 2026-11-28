@@ -173,5 +173,6 @@ export default function useExecutionAutoFollow({ open, executionId, navigationRe
 
     const toggleAutoFollow = useCallback(() => setAutoFollow((value) => !value), [setAutoFollow]);
 
-    return { autoFollow, setAutoFollow, toggleAutoFollow, scrollRef, attachScroll, attachContent: setContentNode };
+    return { autoFollow, setAutoFollow, toggleAutoFollow, scrollRef, scrollNode, contentNode,
+        attachScroll, attachContent: setContentNode };
 }

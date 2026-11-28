@@ -97,7 +97,7 @@ const ExecutionWindow = memo(
         onNavigationHandled }) => {
         const freeze = useConversationMutationGuard(execution?.conversationId);
         const [actionPending, setActionPending] = useState(false);
-        const { autoFollow, setAutoFollow, toggleAutoFollow, scrollRef, attachScroll, attachContent } =
+        const { autoFollow, setAutoFollow, toggleAutoFollow, scrollNode, contentNode, attachScroll, attachContent } =
             useExecutionAutoFollow({ open, executionId: execution?.executionId, navigationRequest });
         const status = String(execution?.status || '');
         const active = Boolean(execution?.active);
@@ -156,7 +156,7 @@ const ExecutionWindow = memo(
             return items;
         }, [activities, toolCards]);
         const highlightedKey = useExecutionNavigation({ request: navigationRequest, open, execution, timelineItems,
-            ownerMessageId, ownerReplacement, scrollRef, setAutoFollow, onHandled: onNavigationHandled });
+            ownerMessageId, scrollNode, contentNode, autoFollow, setAutoFollow, onHandled: onNavigationHandled });
 
         const requestAction = async (event) => {
             if (!freeze.canMutate()) return;
