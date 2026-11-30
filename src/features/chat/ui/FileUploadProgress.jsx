@@ -1,6 +1,7 @@
-import React, { useRef, useMemo, memo } from 'react';
+import { useRef, useMemo, memo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Progress } from "@/components/ui/progress";
-import { CheckCircle, XCircle, Loader2, X, RotateCw } from "lucide-react";
+import { XCircle, Loader2, X, RotateCw } from "lucide-react";
 import { Transition } from '@headlessui/react';
 
 /**
@@ -8,16 +9,15 @@ import { Transition } from '@headlessui/react';
  * 使用memo包裹，避免不必要的重新渲染
  */
 const FileUploadItem = memo(({ file, onRetry, onCancel }) => {
-    const isCompleted = file.progress >= 100;
+    const { t } = useTranslation();
+    const isSaving = file.progress >= 100;
     const isError = file.error;
 
     return (
         <div className="flex flex-col">
             <div className="flex justify-between items-center mb-1">
                 <div className="flex items-center">
-                    {isCompleted ? (
-                        <CheckCircle className="w-4 h-5 text-green-500 mr-1 flex-shrink-0" />
-                    ) : isError ? (
+                    {isError ? (
                         <XCircle className="w-4 h-5 text-red-500 mr-1 flex-shrink-0" />
                     ) : (
                         <Loader2 className="w-4 h-5 text-blue-500 mr-1 animate-spin flex-shrink-0" />
@@ -30,7 +30,7 @@ const FileUploadItem = memo(({ file, onRetry, onCancel }) => {
                 {/* 右侧：文字 + 重试图标（垂直居中） */}
                 <div className="flex items-center space-x-1">
                     <span className="text-sm text-gray-500">
-                        {isError ? "失败" : isCompleted ? "完成" : `${file.progress}%`}
+                        {isError ? t('file_upload_failed') : isSaving ? `100% · ${t('file_upload_processing')}` : `${file.progress}%`}
                     </span>
                     {isError && onRetry && (
                         <button
@@ -43,7 +43,7 @@ const FileUploadItem = memo(({ file, onRetry, onCancel }) => {
                         </button>
                     )}
 
-                    {(!isCompleted || isError) && (
+                    {onCancel && (!isSaving || isError) && (
                         <button
                             type="button"
                             onClick={(e) => {
@@ -61,7 +61,7 @@ const FileUploadItem = memo(({ file, onRetry, onCancel }) => {
             <Progress
                 value={isError ? 0 : file.progress}
                 className="h-2"
-                indicatorClassName={isError ? "bg-red-500" : isCompleted ? "bg-green-500" : ""}
+                aria-label={file.name}
             />
         </div>
     );

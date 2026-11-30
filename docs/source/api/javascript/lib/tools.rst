@@ -48,7 +48,7 @@ src/lib/tools 模块
 
    **内部回调数量**：2。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:1818:4514:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:1818:4529:FUNCTION
 
 .. js:function:: fileUpload(uploadFile, onProgressUpdate, onComplete, onError)
 
@@ -82,7 +82,7 @@ src/lib/tools 模块
 
    **内部回调数量**：5。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:4514:5143:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:4529:5158:FUNCTION
 
 .. js:function:: createFilePicker(accept, onSelect)
 
@@ -108,7 +108,7 @@ src/lib/tools 模块
 
    **内部回调数量**：1。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:5143:5937:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:5158:5952:FUNCTION
 
 .. js:function:: hasFolderInDragItems(items)
 
@@ -127,7 +127,7 @@ src/lib/tools 模块
 
    **主要协作调用**：``item.webkitGetAsEntry``、``item.getAsFile``。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:5937:6064:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:5952:6079:FUNCTION
 
 .. js:function:: getLastLine(str)
 
@@ -146,7 +146,7 @@ src/lib/tools 模块
 
    **主要协作调用**：``str.lastIndexOf``、``str.slice``。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:6064:7079:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:6079:7094:FUNCTION
 
 .. js:function:: setLocalSetting(key, value)
 
@@ -175,7 +175,7 @@ src/lib/tools 模块
 
    **主要协作调用**：``JSON.stringify``、``localStorage.getItem``、``JSON.parse``、``localStorage.setItem``、``window.dispatchEvent``、``console.log``、``console.error``。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:7079:7739:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:7094:7754:FUNCTION
 
 .. js:function:: getLocalSetting(key, defaultValue)
 
@@ -201,7 +201,7 @@ src/lib/tools 模块
 
    **主要协作调用**：``localStorage.getItem``、``JSON.parse``、``console.error``。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:7739:8798:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:7754:8813:FUNCTION
 
 .. js:function:: useLocalSetting(key, defaultValue)
 
@@ -230,7 +230,7 @@ src/lib/tools 模块
 
    **内部回调数量**：3。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:8798:10643:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:8813:10658:FUNCTION
 
 .. js:function:: copyTextToClipboard(text)
 
@@ -257,7 +257,7 @@ src/lib/tools 模块
 
    **内部回调数量**：2。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:10643:11472:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:10658:11487:FUNCTION
 
 .. js:function:: updateURL(path)
 
@@ -281,7 +281,7 @@ src/lib/tools 模块
 
    **主要协作调用**：``base.replace``、``path.startsWith``、``path.substring``、``currentPath.substring``、``currentPath.lastIndexOf``、``fullPath.startsWith``、``window.history.pushState``。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:11472:11567:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:11487:11582:FUNCTION
 
 .. js:function:: cn(...classes)
 
@@ -300,7 +300,7 @@ src/lib/tools 模块
 
    **主要协作调用**：``classes.filter(Boolean).join``、``classes.filter``。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:11567:12030:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:11582:12045:FUNCTION
 
 .. js:function:: getRelativeDate(date)
 
@@ -319,7 +319,7 @@ src/lib/tools 模块
 
    **主要协作调用**：``yesterday.setDate``、``yesterday.getDate``、``isSameDay``、``Math.floor``。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:12030:12248:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:12045:12263:FUNCTION
 
 .. js:function:: isSameDay(date1, date2)
 
@@ -341,7 +341,7 @@ src/lib/tools 模块
 
    **主要协作调用**：``date1.getFullYear``、``date2.getFullYear``、``date1.getMonth``、``date2.getMonth``、``date1.getDate``、``date2.getDate``。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:12248:12316:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:12263:12331:FUNCTION
 
 .. js:function:: isMobile()
 
@@ -361,7 +361,7 @@ src/lib/tools 模块
 
    * 读取或修改浏览器全局对象、页面或历史状态。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:12316:12450:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:12331:12465:FUNCTION
 
 .. js:function:: useIsMobile()
 
@@ -383,7 +383,7 @@ src/lib/tools 模块
 
    **主要协作调用**：``useSyncExternalStore``。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:12668:13371:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:12683:13386:FUNCTION
 
 .. js:function:: UnifiedLoadingScreen({ text, zIndex = '', compact = false })
 
@@ -400,7 +400,7 @@ src/lib/tools 模块
 
    根据执行分支返回结果；代表性返回表达式为 ``( <div className="flex flex-col items-center py-8"> <ThreeDotLoading /> {text && <span className="mt-3 text-xs text-gray-500 text-center">{text}</span>} </div> )``、``( <div className={\x60absolute ${zIndex} inset-0 bg-white flex items-center justify-center\x60}> <div className="flex flex-col items-center"> <ThreeDotLoading /> {text && <span classNam…``。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:13697:16043:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:13712:16058:FUNCTION
 
 .. js:function:: UnifiedErrorScreen({ title, subtitle, onRetry, retryText, zIndex = '', compact = false })
 
@@ -486,7 +486,7 @@ src/lib/tools 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:2882:3146:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:2882:3161:FUNCTION
 
 .. rubric:: ``onUploadProgress``
 
@@ -507,9 +507,9 @@ src/lib/tools 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-**主要协作调用**：``Math.round``、``onProgressUpdate``。
+**主要协作调用**：``Math.min``、``Math.floor``、``onProgressUpdate``。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:3173:4041:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:3188:4056:FUNCTION
 
 .. rubric:: ``apiClient .post(apiEndpoint.UPLOAD_ENDPOINT, formData, { headers: { 'Content-Type': 'multipart/form-data', }, signal: a… callback @ 83``
 
@@ -532,7 +532,7 @@ src/lib/tools 模块
 
 **主要协作调用**：``uploadFile.file.type?.startsWith``、``onComplete``。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:4058:4428:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:4073:4443:FUNCTION
 
 .. rubric:: ``apiClient .post(apiEndpoint.UPLOAD_ENDPOINT, formData, { headers: { 'Content-Type': 'multipart/form-data', }, signal: a… callback @ 105``
 
@@ -555,7 +555,7 @@ src/lib/tools 模块
 
 **主要协作调用**：``console.log``、``onError``。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:4456:4511:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:4471:4526:FUNCTION
 
 .. rubric:: ``returned callback @ 116``
 
@@ -577,7 +577,7 @@ src/lib/tools 模块
 
 **主要协作调用**：``abortController.abort``。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:4704:5140:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:4719:5155:FUNCTION
 
 .. rubric:: ``returned callback @ 128``
 
@@ -605,7 +605,7 @@ src/lib/tools 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:4935:5088:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:4950:5103:FUNCTION
 
 .. rubric:: ``anonymous callback @ 136``
 
@@ -628,7 +628,7 @@ src/lib/tools 模块
 
 **主要协作调用**：``onSelect``。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:7840:7880:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:7855:7895:FUNCTION
 
 .. rubric:: ``useState callback @ 243``
 
@@ -650,7 +650,7 @@ src/lib/tools 模块
 
 **主要协作调用**：``getLocalSetting``。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:7898:8533:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:7913:8548:FUNCTION
 
 .. rubric:: ``useEffect callback @ 245``
 
@@ -679,7 +679,7 @@ src/lib/tools 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:7933:8215:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:7948:8230:FUNCTION
 
 .. rubric:: ``syncSetting``
 
@@ -702,7 +702,7 @@ src/lib/tools 模块
 
 **主要协作调用**：``setValue``、``getLocalSetting``。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:8363:8526:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:8378:8541:FUNCTION
 
 .. rubric:: ``returned callback @ 257``
 
@@ -728,7 +728,7 @@ src/lib/tools 模块
 
 **主要协作调用**：``window.removeEventListener``。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:8581:8761:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:8596:8776:FUNCTION
 
 .. rubric:: ``updateValue``
 
@@ -751,7 +751,7 @@ src/lib/tools 模块
 
 **主要协作调用**：``nextValue``、``setLocalSetting``、``setValue``。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:9336:9391:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:9351:9406:FUNCTION
 
 .. rubric:: ``Array.from callback @ 285``
 
@@ -777,7 +777,7 @@ src/lib/tools 模块
 
 **主要协作调用**：``selection.getRangeAt(index).cloneRange``、``selection.getRangeAt``。
 
-.. CWM-AST-FUNCTION src/lib/tools.jsx:10587:10623:FUNCTION
+.. CWM-AST-FUNCTION src/lib/tools.jsx:10602:10638:FUNCTION
 
 .. rubric:: ``ranges.forEach callback @ 309``
 

@@ -9,6 +9,18 @@ const useFileUpload = ({conversationId, t}) => {
     const [uploadFiles, setUploadFiles] = useState([]);
     const [attachments, setAttachments] = useState([]);
 
+    const updateProgress = useCallback((uploadId, progress) => {
+        setUploadFiles((previous) => {
+            const index = previous.findIndex((file) => file.id === uploadId);
+            const file = previous[index];
+            if (!file || file.error || progress <= file.progress) return previous;
+            // The progress row compares old and new props. Keep its previous snapshot intact.
+            const next = [...previous];
+            next[index] = {...file, progress};
+            return next;
+        });
+    }, []);
+
     const handleFolderDetected = useCallback(() => {
         toast.error(t('folder_upload_not_supported'));
     }, [t]);
@@ -56,26 +68,18 @@ const useFileUpload = ({conversationId, t}) => {
         setUploadFiles(prev => [...prev, ...newUploadFiles]);
 
         newUploadFiles.forEach(uploadFile => {
-            const handleProgressUpdate = (uploadId, progress) => {
-                setUploadFiles(prev => {
-                    const idx = prev.findIndex(f => f.id === uploadId);
-                    if (idx === -1) return prev;
-                    const updated = [...prev];
-                    updated[idx].progress = progress;
-                    return updated;
-                });
-            };
-
             const handleComplete = (uploadId, attachment) => {
+                uploadIntervals.current.delete(uploadId);
                 setUploadFiles(prev => prev.filter(f => f.id !== uploadId));
                 setAttachments(prev => [...prev, attachment]);
             };
 
             const cleanup = fileUpload(
                 uploadFile,
-                handleProgressUpdate,
+                updateProgress,
                 handleComplete,
                 (error) => {
+                    uploadIntervals.current.delete(uploadFile.id);
                     toast.error(t('file_upload.error', {message: error?.message || 'Upload failed'}));
                     setUploadFiles(prev =>
                         prev.map(f => f.id === uploadFile.id ? {...f, error: true, progress: 0} : f)
@@ -89,7 +93,7 @@ const useFileUpload = ({conversationId, t}) => {
         setTimeout(() => {
             isProcessingRef.current = false;
         }, 500);
-    }, [conversationId, t]);
+    }, [conversationId, t, updateProgress]);
 
     const onAttachmentRemove = useCallback((attachment) => {
         setAttachments(prev => prev.filter(att => att.serverId !== attachment.serverId));
@@ -118,28 +122,27 @@ const useFileUpload = ({conversationId, t}) => {
                 error: null
             };
 
-            const handleProgressUpdate = (id, progress) => {
-                setUploadFiles(p => p.map(f => f.id === id ? {...f, progress} : f));
-            };
             const handleComplete = (id, attachment) => {
+                uploadIntervals.current.delete(id);
                 setUploadFiles(p => p.filter(f => f.id !== id));
                 setAttachments(p => [...p, attachment]);
             };
             const handleError = (error) => {
+                uploadIntervals.current.delete(uploadId);
                 toast.error(t('file_upload.error', {message: error?.message || t('unknown_error')}));
                 setUploadFiles(p => p.map(f => f.id === uploadId ? {...f, error: true, progress: 0} : f));
             };
 
             const cleanup = fileUpload(
                 updatedFile,
-                handleProgressUpdate,
+                updateProgress,
                 handleComplete,
                 handleError
             );
             uploadIntervals.current.set(uploadId, cleanup);
             return prev.map(f => f.id === uploadId ? updatedFile : f);
         });
-    }, [t]);
+    }, [t, updateProgress]);
 
     const handleCancelUpload = useCallback((uploadId) => {
         if (uploadIntervals.current.has(uploadId)) {

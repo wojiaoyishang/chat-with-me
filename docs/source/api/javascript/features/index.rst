@@ -231,7 +231,7 @@
    * - :doc:`src/features/chat/page/hooks/useFileUpload </api/javascript/features/chat/page/hooks/useFileUpload>`
      - 1
      - 0
-     - 42
+     - 39
      - ``src/features/chat/page/hooks/useFileUpload.js``
    * - :doc:`src/features/chat/page/hooks/useIndependentChatWindow </api/javascript/features/chat/page/hooks/useIndependentChatWindow>`
      - 1

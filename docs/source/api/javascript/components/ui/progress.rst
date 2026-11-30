@@ -27,13 +27,13 @@ src/components/ui/progress 模块
 顶层函数、组件与 Hook
 --------------------------------------------------------------------------------
 
-.. CWM-AST-FUNCTION src/components/ui/progress.tsx:126:704:FUNCTION
+.. CWM-AST-FUNCTION src/components/ui/progress.tsx:126:724:FUNCTION
 
 .. js:function:: Progress({ className, value, ...props })
 
    渲染 ``Progress`` React 组件，并协调该界面的状态、事件和子组件。
 
-   **性质**：同步函数；模块内部入口；源码第 ``6``—``27`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``6``—``28`` 行。
 
    **参数**
 
@@ -42,6 +42,6 @@ src/components/ui/progress 模块
 
    **返回值**
 
-   根据执行分支返回结果；代表性返回表达式为 ``( <ProgressPrimitive.Root data-slot="progress" className={cn( "bg-primary/20 relative h-2 w-full overflow-hidden rounded-full", className )} {...props} > <ProgressPrimitive.Indica…``。
+   根据执行分支返回结果；代表性返回表达式为 ``( <ProgressPrimitive.Root data-slot="progress" value={value} className={cn( "bg-primary/20 relative h-2 w-full overflow-hidden rounded-full", className )} {...props} > <ProgressPr…``。
 
    **主要协作调用**：``cn``。

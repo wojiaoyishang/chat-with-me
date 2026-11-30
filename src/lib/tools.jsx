@@ -75,7 +75,7 @@ export function fileUpload(uploadFile, onProgressUpdate, onComplete, onError) {
             signal: abortController.signal, // 传入 signal 用于取消请求
             onUploadProgress: (progressEvent) => {
                 if (progressEvent.total > 0) {
-                    const progress = Math.round((progressEvent.loaded / progressEvent.total) * 100);
+                    const progress = Math.min(100, Math.floor((progressEvent.loaded / progressEvent.total) * 100));
                     onProgressUpdate(uploadFile.id, progress);
                 }
             },
