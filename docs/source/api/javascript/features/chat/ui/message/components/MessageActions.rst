@@ -29,7 +29,7 @@ src/features/chat/ui/message/components/MessageActions 模块
 
 这些函数没有稳定的模块级导出名称，但仍会影响组件生命周期、事件处理和状态更新，因此逐项记录。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageActions.jsx:306:5253:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageActions.jsx:306:5294:FUNCTION
 
 .. rubric:: ``memo callback @ 7``
 
@@ -39,7 +39,7 @@ src/features/chat/ui/message/components/MessageActions 模块
 
 实现 ``memo`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``7``—``123`` 行。
+**性质**：同步局部函数；源码第 ``7``—``124`` 行。
 
 **参数**
 
@@ -74,7 +74,7 @@ src/features/chat/ui/message/components/MessageActions 模块
 
 根据执行分支返回结果；代表性返回表达式为 ``null``、``( <div className="shrink-0"> <MessagePaginator msg={msg} msgId={msgId} conversationId={conversationId} messages={messages} isRight={isRight} onSwitchMessage={onSwitchMessage} swit…``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageActions.jsx:2794:3610:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageActions.jsx:2794:3651:FUNCTION
 
 .. rubric:: ``renderTools``
 
@@ -84,7 +84,7 @@ src/features/chat/ui/message/components/MessageActions 模块
 
 渲染与 ``Tools`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``59``—``78`` 行；所属函数 ``memo callback @ 7``。
+**性质**：同步局部函数；源码第 ``59``—``79`` 行；所属函数 ``memo callback @ 7``。
 
 **参数**
 

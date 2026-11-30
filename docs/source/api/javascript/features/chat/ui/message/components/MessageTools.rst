@@ -51,13 +51,13 @@ src/features/chat/ui/message/components/MessageTools 模块
 
 这些函数没有稳定的模块级导出名称，但仍会影响组件生命周期、事件处理和状态更新，因此逐项记录。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageTools.jsx:1153:11239:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageTools.jsx:1153:11433:FUNCTION
 
 .. rubric:: ``memo callback @ 19``
 
 .. code-block:: javascript
 
-   memo callback @ 19({ msg, msgId, conversationId, readonly = false, speechState, onSettingsOpenChange })
+   memo callback @ 19({ msg, msgId, conversationId, readonly = false, singleLine = false, speechState, onSettingsOpenChan…)
 
 实现 ``memo`` 对应的前端处理。
 
@@ -65,18 +65,18 @@ src/features/chat/ui/message/components/MessageTools 模块
 
 **参数**
 
-``{ msg, msgId, conversationId, readonly = false, speechState, onSettingsOpenChange }``
-   调用方传入的 ``msg, msgId, conversationId, readonly = false, speechState, onSettingsOpenChange`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+``{ msg, msgId, conversationId, readonly = false, singleLine = false, speechState, onSettingsOpenChan…``
+   调用方传入的 ``msg, msgId, conversationId, readonly = false, singleLine = false, speechState, onSettingsOpenChan…`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
 
 **返回值**
 
-根据执行分支返回结果；代表性返回表达式为 ``( <div className="flex min-w-0 max-w-full flex-wrap items-center gap-x-2 gap-y-1"> {hintsBeforeActions && hints} <div data-message-buttons="true" className="flex shrink-0 flex-wra…``。
+根据执行分支返回结果；代表性返回表达式为 ``( <div className={\x60flex items-center gap-x-2 gap-y-1 ${singleLine ? 'w-max shrink-0 flex-nowrap' : 'min-w-0 max-w-full flex-wrap'}\x60}> {hintsBeforeActions && hints} <div data-messa…``。
 
 **主要协作调用**：``useTranslation``、``useUserStore``、``useConversationMutationGuard``、``canSpeakMessage``、``isActiveSpeechStatus``、``Boolean``、``messageHintsBeforeActions``、``t``。
 
 **内部回调数量**：11。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageTools.jsx:1331:1386:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageTools.jsx:1351:1406:FUNCTION
 
 .. rubric:: ``useUserStore callback @ 21``
 
@@ -99,7 +99,7 @@ src/features/chat/ui/message/components/MessageTools 模块
 
 **主要协作调用**：``Boolean``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageTools.jsx:1528:1620:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageTools.jsx:1548:1640:FUNCTION
 
 .. rubric:: ``mutate``
 
@@ -122,7 +122,7 @@ src/features/chat/ui/message/components/MessageTools 模块
 
 **主要协作调用**：``freeze.canMutate``、``handleMessageAction``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageTools.jsx:3241:3278:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageTools.jsx:3435:3472:FUNCTION
 
 .. rubric:: ``onClick callback @ 60``
 
@@ -144,7 +144,7 @@ src/features/chat/ui/message/components/MessageTools 模块
 
 **主要协作调用**：``mutate``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageTools.jsx:4429:4449:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageTools.jsx:4623:4643:FUNCTION
 
 .. rubric:: ``onClick callback @ 81``
 
@@ -166,7 +166,7 @@ src/features/chat/ui/message/components/MessageTools 模块
 
 **主要协作调用**：``mutate``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageTools.jsx:5135:5155:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageTools.jsx:5329:5349:FUNCTION
 
 .. rubric:: ``onClick callback @ 97``
 
@@ -188,7 +188,7 @@ src/features/chat/ui/message/components/MessageTools 模块
 
 **主要协作调用**：``mutate``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageTools.jsx:5771:5827:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageTools.jsx:5965:6021:FUNCTION
 
 .. rubric:: ``onClick callback @ 112``
 
@@ -210,7 +210,7 @@ src/features/chat/ui/message/components/MessageTools 模块
 
 **主要协作调用**：``handleMessageAction``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageTools.jsx:6437:6749:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageTools.jsx:6631:6943:FUNCTION
 
 .. rubric:: ``onClick callback @ 127``
 
@@ -232,7 +232,7 @@ src/features/chat/ui/message/components/MessageTools 模块
 
 **主要协作调用**：``handleMessageAction``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageTools.jsx:7825:7847:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageTools.jsx:8019:8041:FUNCTION
 
 .. rubric:: ``onClick callback @ 156``
 
@@ -254,7 +254,7 @@ src/features/chat/ui/message/components/MessageTools 模块
 
 **主要协作调用**：``mutate``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageTools.jsx:8593:8620:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageTools.jsx:8787:8814:FUNCTION
 
 .. rubric:: ``onClick callback @ 172``
 
@@ -276,7 +276,7 @@ src/features/chat/ui/message/components/MessageTools 模块
 
 **主要协作调用**：``mutate``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageTools.jsx:9330:9356:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageTools.jsx:9524:9550:FUNCTION
 
 .. rubric:: ``onClick callback @ 188``
 
@@ -298,7 +298,7 @@ src/features/chat/ui/message/components/MessageTools 模块
 
 **主要协作调用**：``mutate``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageTools.jsx:10053:10363:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageTools.jsx:10247:10557:FUNCTION
 
 .. rubric:: ``onClick callback @ 204``
 

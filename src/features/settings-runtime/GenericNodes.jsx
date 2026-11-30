@@ -1,5 +1,5 @@
 import { startTransition, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { Camera, ChevronDown, Copy, ExternalLink, Plus, RefreshCw, Trash2, CircleUserRound, Inbox } from 'lucide-react';
+import { ArrowDown, ArrowUp, Camera, ChevronDown, Copy, ExternalLink, Plus, RefreshCw, Trash2, CircleUserRound, Inbox } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -44,11 +44,21 @@ export function FileNode({ item, value, onChange, context }) {
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
     const [uploadedPreview, setUploadedPreview] = useState(null);
+    const [picked, setPicked] = useState({ names: [], byValue: new Map() });
+    const ordered = item.multiple && item.ordered;
+    const selected = Array.isArray(value) ? value : [];
+    const disabled = busy || context.disabled || item.disabled;
+    const atCapacity = ordered && Number.isInteger(item.maxFiles) && selected.length >= item.maxFiles;
     useSettingsLoadingToast(busy, '正在读取附件…');
     const preview = uploadedPreview || resolveValue(item.previewValue, { form: context.values, item: context.item, parentItem: context.parentItem });
     const choose = async (event) => {
         const files = [...(event.target.files || [])];
+        if (item.multiple) event.target.value = '';
         if (!files.length) return;
+        if (Number.isInteger(item.maxFiles) && files.length + (ordered ? selected.length : 0) > item.maxFiles) {
+            setError(`最多可选择 ${item.maxFiles} 个文件。`);
+            return;
+        }
         setBusy(true); setError('');
         try {
             const values = [];
@@ -60,13 +70,32 @@ export function FileNode({ item, value, onChange, context }) {
                     values.push(getValue(result, item.upload.resultPath || '', result));
                     if (item.upload.previewPath) setUploadedPreview(getValue(result, item.upload.previewPath));
                 } else {
-                    const text = await file.text();
+                    const text = (await file.text()).replace(/^\uFEFF/, '');
                     values.push(item.readAs === 'json' ? JSON.parse(text) : text);
                 }
             }
-            onChange(item.multiple ? values : values[0]);
+            setPicked((previous) => ({
+                names: item.multiple && !ordered ? files.map((file) => file.name) : [],
+                byValue: ordered ? new Map([
+                    ...selected.map((entry) => [entry, previous.byValue.get(entry)]),
+                    ...values.map((entry, index) => [entry, files[index].name]),
+                ]) : previous.byValue,
+            }));
+            onChange(ordered ? [...selected, ...values] : item.multiple ? values : values[0]);
         } catch (cause) { setError(cause.message); }
         finally { setBusy(false); }
+    };
+    const updateOrder = (index, direction) => {
+        const next = [...selected];
+        if (direction === 0) {
+            const [removed] = next.splice(index, 1);
+            if (!next.includes(removed)) setPicked((previous) => ({
+                ...previous, byValue: new Map([...previous.byValue].filter(([entry]) => entry !== removed)),
+            }));
+        }
+        else [next[index], next[index + direction]] = [next[index + direction], next[index]];
+        setError('');
+        onChange(next);
     };
     if (item.appearance === 'avatar') return <div className="shrink-0" data-settings-pending={busy || undefined} data-settings-invalid={Boolean(error) || undefined} data-settings-message={error || undefined}>
         <label className={`group relative block size-16 cursor-pointer rounded-full bg-muted focus-within:ring-2 focus-within:ring-ring ${context.disabled || item.disabled ? 'cursor-default opacity-60' : ''}`}>
@@ -79,8 +108,18 @@ export function FileNode({ item, value, onChange, context }) {
     return <div className={`flex min-w-0 flex-col gap-3 rounded-xl border border-border/65 bg-muted/10 p-3 ${preview ? 'sm:flex-row sm:items-center sm:gap-4' : ''}`} data-settings-pending={busy || undefined} data-settings-invalid={Boolean(error) || undefined} data-settings-message={error || undefined}>
         {preview && <div className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/60 bg-background"><img src={resolveResourceUrl(preview)} alt={item.text || '预览'} className="size-full object-contain" /></div>}
         <div className="min-w-0 flex-1 space-y-2">
-            <Input type="file" className="min-w-0 rounded-lg bg-background" accept={item.accept} multiple={item.multiple} aria-label={item.text || '选择文件'} disabled={busy || context.disabled || item.disabled} onChange={(event) => { void choose(event); }} />
-            {value != null && value !== '' && <p className="break-all text-xs text-muted-foreground">{item.valueLabel || '已选择内容'}</p>}
+            <Input type="file" className="min-w-0 rounded-lg bg-background" accept={item.accept} multiple={item.multiple} aria-label={item.text || '选择文件'} disabled={disabled || atCapacity} onChange={(event) => { void choose(event); }} />
+            {ordered && selected.length > 0 && <ol className="space-y-1.5" aria-label="附件顺序">
+                {selected.map((entry, index) => <li key={index} className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 rounded-md bg-background px-2 py-1">
+                    <span className="min-w-0 flex-1 break-all text-xs">{index + 1}. {picked.byValue.get(entry) || '附件'}</span>
+                    <div className="flex items-center">
+                        <Button type="button" size="icon" variant="ghost" className="size-8" aria-label={`上移第 ${index + 1} 个附件`} disabled={disabled || index === 0} onClick={() => updateOrder(index, -1)}><ArrowUp className="size-4" /></Button>
+                        <Button type="button" size="icon" variant="ghost" className="size-8" aria-label={`下移第 ${index + 1} 个附件`} disabled={disabled || index === selected.length - 1} onClick={() => updateOrder(index, 1)}><ArrowDown className="size-4" /></Button>
+                        <Button type="button" size="icon" variant="ghost" className="size-8" aria-label={`移除第 ${index + 1} 个附件`} disabled={disabled} onClick={() => updateOrder(index, 0)}><Trash2 className="size-4" /></Button>
+                    </div>
+                </li>)}
+            </ol>}
+            {!ordered && (item.multiple ? selected.length > 0 : value != null && value !== '') && <p className="break-all text-xs text-muted-foreground">{(item.multiple && picked.names.join(' · ')) || item.valueLabel || '已选择内容'}</p>}
             {error && <p role="alert" className="text-xs text-destructive">{error}</p>}
         </div>
     </div>;

@@ -280,13 +280,13 @@ A window owns one explicit backend selection. Business IDs are local to it.
 
    **内部回调数量**：1。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/runtime/backend/connection.js:4494:4878:FUNCTION
+.. CWM-AST-FUNCTION src/runtime/backend/connection.js:4494:4914:FUNCTION
 
 .. js:function:: deleteBackendProfile(id)
 
    删除与 ``Backend Profile`` 相关的数据或状态。
 
-   **性质**：同步函数；导出 API；源码第 ``81``—``88`` 行。
+   **性质**：同步函数；导出 API；源码第 ``81``—``89`` 行。
 
    **参数**
 
@@ -299,17 +299,17 @@ A window owns one explicit backend selection. Business IDs are local to it.
 
    **显式抛出**：``new Error('请先切换后端，再删除当前连接。')``、``new Error('默认连接不能删除。')``、``new Error('此连接仍是浏览器保存的当前后端，请先切换。')``。
 
-   **主要协作调用**：``readBackendProfiles``、``state.profiles.filter``、``persist``。
+   **主要协作调用**：``readBackendProfiles``、``state.profiles.filter``、``persist``、``setConnectionToken``。
 
    **内部回调数量**：1。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/runtime/backend/connection.js:4878:6127:FUNCTION
+.. CWM-AST-FUNCTION src/runtime/backend/connection.js:4914:6163:FUNCTION
 
 .. js:function:: switchBackend(profileId, { reload = true })
 
    实现 ``switchBackend`` 对应的前端处理。
 
-   **性质**：异步函数；导出 API；源码第 ``90``—``113`` 行。
+   **性质**：异步函数；导出 API；源码第 ``91``—``114`` 行。
 
    **参数**
 
@@ -333,13 +333,13 @@ A window owns one explicit backend selection. Business IDs are local to it.
 
    **内部回调数量**：3。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/runtime/backend/connection.js:6127:6976:FUNCTION
+.. CWM-AST-FUNCTION src/runtime/backend/connection.js:6163:7012:FUNCTION
 
 .. js:function:: backendApiUrl(path, scope)
 
    实现 ``backendApiUrl`` 对应的前端处理。
 
-   **性质**：同步函数；导出 API；源码第 ``115``—``129`` 行。
+   **性质**：同步函数；导出 API；源码第 ``116``—``130`` 行。
 
    **参数**
 
@@ -357,13 +357,13 @@ A window owns one explicit backend selection. Business IDs are local to it.
 
    **主要协作调用**：``getBackendConnection``、``String``、``scope.url.replace``、``/^https?:\/\//i.test``、``url.pathname.startsWith``、``value.startsWith``、``/(^|\/)\.\.(\/|$)/.test``、``value.replace``、``resolved.pathname.startsWith``。
 
-.. CWM-AST-FUNCTION src/runtime/backend/connection.js:6976:7551:FUNCTION
+.. CWM-AST-FUNCTION src/runtime/backend/connection.js:7012:7587:FUNCTION
 
 .. js:function:: backendSocketUrl(path, scope)
 
    实现 ``backendSocketUrl`` 对应的前端处理。
 
-   **性质**：同步函数；导出 API；源码第 ``131``—``139`` 行。
+   **性质**：同步函数；导出 API；源码第 ``132``—``140`` 行。
 
    **参数**
 
@@ -379,13 +379,13 @@ A window owns one explicit backend selection. Business IDs are local to it.
 
    **主要协作调用**：``getBackendConnection``、``path.startsWith``、``String(path).replace``、``String``、``backendApiUrl``。
 
-.. CWM-AST-FUNCTION src/runtime/backend/connection.js:7587:7681:FUNCTION
+.. CWM-AST-FUNCTION src/runtime/backend/connection.js:7623:7717:FUNCTION
 
 .. js:function:: getConnectionUserId()
 
    读取与 ``Connection User Id`` 相关的数据或状态。
 
-   **性质**：同步函数；导出 API；源码第 ``141``—``141`` 行。
+   **性质**：同步函数；导出 API；源码第 ``142``—``142`` 行。
 
    **参数**
 
@@ -401,13 +401,13 @@ A window owns one explicit backend selection. Business IDs are local to it.
 
    **主要协作调用**：``browserStorage('sessionStorage')?.getItem``、``browserStorage``。
 
-.. CWM-AST-FUNCTION src/runtime/backend/connection.js:7717:7857:FUNCTION
+.. CWM-AST-FUNCTION src/runtime/backend/connection.js:7753:7893:FUNCTION
 
 .. js:function:: setConnectionUserId(userId, scope)
 
    设置与 ``Connection User Id`` 相关的数据或状态。
 
-   **性质**：同步函数；导出 API；源码第 ``142``—``142`` 行。
+   **性质**：同步函数；导出 API；源码第 ``143``—``143`` 行。
 
    **参数**
 
@@ -427,13 +427,13 @@ A window owns one explicit backend selection. Business IDs are local to it.
 
    **主要协作调用**：``getBackendConnection``、``browserStorage('sessionStorage')?.setItem``、``browserStorage``、``String``。
 
-.. CWM-AST-FUNCTION src/runtime/backend/connection.js:7891:8011:FUNCTION
+.. CWM-AST-FUNCTION src/runtime/backend/connection.js:7927:8047:FUNCTION
 
 .. js:function:: backendStorageKey(key, userId)
 
    实现 ``backendStorageKey`` 对应的前端处理。
 
-   **性质**：同步函数；导出 API；源码第 ``143``—``143`` 行。
+   **性质**：同步函数；导出 API；源码第 ``144``—``144`` 行。
 
    **参数**
 
@@ -449,13 +449,13 @@ A window owns one explicit backend selection. Business IDs are local to it.
 
    **主要协作调用**：``getConnectionUserId``、``encodeURIComponent``、``String``。
 
-.. CWM-AST-FUNCTION src/runtime/backend/connection.js:8041:8079:FUNCTION
+.. CWM-AST-FUNCTION src/runtime/backend/connection.js:8077:8115:FUNCTION
 
 .. js:function:: backendOrigin()
 
    实现 ``backendOrigin`` 对应的前端处理。
 
-   **性质**：同步函数；导出 API；源码第 ``144``—``144`` 行。
+   **性质**：同步函数；导出 API；源码第 ``145``—``145`` 行。
 
    **参数**
 
@@ -467,13 +467,13 @@ A window owns one explicit backend selection. Business IDs are local to it.
 
    **主要协作调用**：``backendApiUrl``。
 
-.. CWM-AST-FUNCTION src/runtime/backend/connection.js:8080:8244:FUNCTION
+.. CWM-AST-FUNCTION src/runtime/backend/connection.js:8116:8335:FUNCTION
 
 .. js:function:: getConnectionToken(scope)
 
    读取与 ``Connection Token`` 相关的数据或状态。
 
-   **性质**：同步函数；导出 API；源码第 ``145``—``147`` 行。
+   **性质**：同步函数；导出 API；源码第 ``146``—``149`` 行。
 
    **参数**
 
@@ -482,21 +482,21 @@ A window owns one explicit backend selection. Business IDs are local to it.
 
    **返回值**
 
-   根据执行分支返回结果；代表性返回表达式为 ``browserStorage('sessionStorage')?.getItem(\x60cwm:backend-token:${scope.id}\x60) || ''``。
+   根据执行分支返回结果；代表性返回表达式为 ``browserStorage('sessionStorage')?.getItem(key) || browserStorage()?.getItem(key) || ''``。
 
    **副作用**
 
    * 读取或修改浏览器持久化状态。
 
-   **主要协作调用**：``getBackendConnection``、``browserStorage('sessionStorage')?.getItem``、``browserStorage``。
+   **主要协作调用**：``getBackendConnection``、``browserStorage('sessionStorage')?.getItem``、``browserStorage``、``browserStorage()?.getItem``。
 
-.. CWM-AST-FUNCTION src/runtime/backend/connection.js:8244:8822:FUNCTION
+.. CWM-AST-FUNCTION src/runtime/backend/connection.js:8335:9255:FUNCTION
 
-.. js:function:: setConnectionToken(token, scope)
+.. js:function:: setConnectionToken(token, scope, { rememberMe })
 
    设置与 ``Connection Token`` 相关的数据或状态。
 
-   **性质**：同步函数；导出 API；源码第 ``148``—``160`` 行。
+   **性质**：同步函数；导出 API；源码第 ``150``—``168`` 行。
 
    **参数**
 
@@ -506,23 +506,26 @@ A window owns one explicit backend selection. Business IDs are local to it.
    ``scope`` （默认值 ``getBackendConnection()``）
       调用方传入的 ``scope`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
 
+   ``{ rememberMe }`` （默认值 ``{}``）
+      调用方传入的 ``rememberMe`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+
    **返回值**
 
-   根据执行分支返回结果；代表性返回表达式为 ``undefined``。
+   无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
    **副作用**
 
    * 读取或修改浏览器持久化状态。
 
-   **主要协作调用**：``getBackendConnection``、``browserStorage``、``storage.getItem``、``storage.removeItem``、``storage.setItem``。
+   **主要协作调用**：``getBackendConnection``、``browserStorage``、``Boolean``、``persistentStorage?.getItem``、``getConnectionToken``、``storage?.removeItem``、``storage?.setItem``、``persistentStorage?.setItem``、``persistentStorage?.removeItem``。
 
-.. CWM-AST-FUNCTION src/runtime/backend/connection.js:8822:8990:FUNCTION
+.. CWM-AST-FUNCTION src/runtime/backend/connection.js:9255:9423:FUNCTION
 
 .. js:function:: getResourceTicket(scope)
 
    读取与 ``Resource Ticket`` 相关的数据或状态。
 
-   **性质**：同步函数；导出 API；源码第 ``162``—``164`` 行。
+   **性质**：同步函数；导出 API；源码第 ``170``—``172`` 行。
 
    **参数**
 
@@ -539,13 +542,13 @@ A window owns one explicit backend selection. Business IDs are local to it.
 
    **主要协作调用**：``getBackendConnection``、``browserStorage('sessionStorage')?.getItem``、``browserStorage``。
 
-.. CWM-AST-FUNCTION src/runtime/backend/connection.js:8990:9268:FUNCTION
+.. CWM-AST-FUNCTION src/runtime/backend/connection.js:9423:9701:FUNCTION
 
 .. js:function:: setResourceTicket(ticket, scope)
 
    设置与 ``Resource Ticket`` 相关的数据或状态。
 
-   **性质**：同步函数；导出 API；源码第 ``165``—``169`` 行。
+   **性质**：同步函数；导出 API；源码第 ``173``—``177`` 行。
 
    **参数**
 
@@ -565,13 +568,13 @@ A window owns one explicit backend selection. Business IDs are local to it.
 
    **主要协作调用**：``getBackendConnection``、``browserStorage``、``storage?.setItem``、``storage?.removeItem``。
 
-.. CWM-AST-FUNCTION src/runtime/backend/connection.js:9268:10128:FUNCTION
+.. CWM-AST-FUNCTION src/runtime/backend/connection.js:9701:10561:FUNCTION
 
 .. js:function:: authorizedResourceUrl(value, scope)
 
    实现 ``authorizedResourceUrl`` 对应的前端处理。
 
-   **性质**：同步函数；导出 API；源码第 ``170``—``181`` 行。
+   **性质**：同步函数；导出 API；源码第 ``178``—``189`` 行。
 
    **参数**
 
@@ -587,13 +590,13 @@ A window owns one explicit backend selection. Business IDs are local to it.
 
    **主要协作调用**：``getBackendConnection``、``getResourceTicket``、``backendApiUrl``、``url.pathname.startsWith``、``url.pathname.slice(base.pathname.length).replace``、``url.pathname.slice``、``/^\/(upload\/(?:preview\/)?[A-Za-z0-9._-]+|document\/preview\/[A-Za-z0-9._-]+|document\/[A-Za-z0-9._-]+\/(assets\/.+|fi…``、``url.searchParams.set``。
 
-.. CWM-AST-FUNCTION src/runtime/backend/connection.js:10128:10250:FUNCTION
+.. CWM-AST-FUNCTION src/runtime/backend/connection.js:10561:10683:FUNCTION
 
 .. js:function:: requestBackendManager()
 
    实现 ``requestBackendManager`` 对应的前端处理。
 
-   **性质**：同步函数；导出 API；源码第 ``183``—``185`` 行。
+   **性质**：同步函数；导出 API；源码第 ``191``—``193`` 行。
 
    **参数**
 
@@ -827,17 +830,17 @@ A window owns one explicit backend selection. Business IDs are local to it.
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/runtime/backend/connection.js:5078:5109:FUNCTION
+.. CWM-AST-FUNCTION src/runtime/backend/connection.js:5114:5145:FUNCTION
 
-.. rubric:: ``state.profiles.find callback @ 93``
+.. rubric:: ``state.profiles.find callback @ 94``
 
 .. code-block:: javascript
 
-   state.profiles.find callback @ 93(item)
+   state.profiles.find callback @ 94(item)
 
 作为 ``state.profiles.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``93``—``93`` 行；所属函数 ``switchBackend``。
+**性质**：同步局部函数；源码第 ``94``—``94`` 行；所属函数 ``switchBackend``。
 
 **参数**
 
@@ -848,17 +851,17 @@ A window owns one explicit backend selection. Business IDs are local to it.
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/runtime/backend/connection.js:5307:5371:FUNCTION
+.. CWM-AST-FUNCTION src/runtime/backend/connection.js:5343:5407:FUNCTION
 
-.. rubric:: ``[...preparations].map callback @ 98``
+.. rubric:: ``[...preparations].map callback @ 99``
 
 .. code-block:: javascript
 
-   [...preparations].map callback @ 98(prepare)
+   [...preparations].map callback @ 99(prepare)
 
 作为 ``[...preparations].map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``98``—``98`` 行；所属函数 ``switchBackend``。
+**性质**：同步局部函数；源码第 ``99``—``99`` 行；所属函数 ``switchBackend``。
 
 **参数**
 
@@ -871,7 +874,7 @@ A window owns one explicit backend selection. Business IDs are local to it.
 
 **主要协作调用**：``prepare``、``getBackendConnection``。
 
-.. CWM-AST-FUNCTION src/runtime/backend/connection.js:5511:5563:FUNCTION
+.. CWM-AST-FUNCTION src/runtime/backend/connection.js:5547:5599:FUNCTION
 
 .. rubric:: ``waitUntil``
 
@@ -881,7 +884,7 @@ A window owns one explicit backend selection. Business IDs are local to it.
 
 实现 ``waitUntil`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``100``—``100`` 行；所属函数 ``switchBackend``。
+**性质**：同步局部函数；源码第 ``101``—``101`` 行；所属函数 ``switchBackend``。
 
 **参数**
 

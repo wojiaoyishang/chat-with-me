@@ -17,23 +17,23 @@ A generic graph-valued form control. The server supplies all field, binding and 
 * **模块标识**：``src/components/configuration/NodeGraphField``
 * **顶层函数/组件/Hook**：4
 * **类**：0
-* **局部函数与匿名回调**：62
+* **局部函数与匿名回调**：67
 
 主要依赖
 --------------------------------------------------------------------------------
 
-``react``、``@xyflow/react``、``lucide-react``、``@/components/ui/badge``、``@/components/ui/button``、``@/components/ui/checkbox``、``@/components/ui/dialog``、``@/components/ui/input``、``@/components/ui/select``、``@/components/ui/switch``、``./nodeGraphModel.js``、``@xyflow/react/dist/style.css``。
+``react``、``@xyflow/react``、``lucide-react``、``sonner``、``@/components/ui/badge``、``@/components/ui/button``、``@/components/ui/checkbox``、``@/components/ui/dialog``、``@/components/ui/dropdown-menu``、``@/components/ui/input``、``@/components/ui/select``、``@/components/ui/switch``、``@/features/comfyui/ComfyVariadicEditor.jsx``、``@/features/comfyui/workflowExport.js``、``@/lib/downloadBlob.js``、``./nodeGraphModel.js``、``@xyflow/react/dist/style.css``。
 
 顶层函数、组件与 Hook
 --------------------------------------------------------------------------------
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:1150:1282:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:1562:1694:FUNCTION
 
 .. js:function:: preview(value)
 
    实现 ``preview`` 对应的前端处理。
 
-   **性质**：同步函数；模块内部入口；源码第 ``55``—``58`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``66``—``69`` 行。
 
    **参数**
 
@@ -46,13 +46,13 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
    **主要协作调用**：``String(typeof value === "object" ? JSON.stringify(value) : (value ?? "")) .replace(/\s+/g, " ") .slice``、``String(typeof value === "object" ? JSON.stringify(value) : (value ?? "")) .replace``、``String``、``JSON.stringify``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:1283:3666:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:1695:4196:FUNCTION
 
 .. js:function:: DiagramNode({ data, selected })
 
    渲染 ``DiagramNode`` React 组件，并协调该界面的状态、事件和子组件。
 
-   **性质**：同步函数；模块内部入口；源码第 ``60``—``133`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``71``—``147`` 行。
 
    **参数**
 
@@ -67,13 +67,13 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
    **内部回调数量**：5。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:3735:21042:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:4265:22174:FUNCTION
 
 .. js:function:: GraphCanvas({ graph, onChange, item, renderFields, context, disabled, })
 
    渲染 ``GraphCanvas`` React 组件，并协调该界面的状态、事件和子组件。
 
-   **性质**：同步函数；模块内部入口；源码第 ``137``—``589`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``151``—``616`` 行。
 
    **参数**
 
@@ -86,15 +86,15 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
    **主要协作调用**：``useState``、``useReactFlow``、``useNodesInitialized``、``useNodesState``、``useRef``、``useMemo``、``useCallback``、``(graph.nodes || []).find``、``useEffect``、``search.trim().toLowerCase``、``search.trim``、``(graph.nodes || []) .filter((node) => \x60${node.id} ${node.title || ""} ${node.classType || ""} ${(node.inputs || []).map…``。
 
-   **内部回调数量**：23。这些回调会在本页“局部函数与匿名回调”中逐项列出。
+   **内部回调数量**：24。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:21042:23742:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:22174:26099:FUNCTION
 
 .. js:function:: NodeGraphField({ item, value, onChange, context, renderFields, })
 
    A generic graph-valued form control. The server supplies all field, binding and output policies; the client owns only visual navigation and interaction.
 
-   **性质**：同步函数；导出 API；源码第 ``593``—``666`` 行。
+   **性质**：同步函数；导出 API；源码第 ``620``—``720`` 行。
 
    **参数**
 
@@ -105,26 +105,30 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
    根据执行分支返回结果；代表性返回表达式为 ``( <div className="space-y-3 rounded-xl border bg-muted/10 p-4"> <div className="flex flex-wrap items-center justify-between gap-3"> <div> <p className="text-sm font-medium"> {item…``。
 
-   **主要协作调用**：``useState``、``logicalParameters``、``graph.warnings.map``。
+   **副作用**
 
-   **内部回调数量**：2。这些回调会在本页“局部函数与匿名回调”中逐项列出。
+   * 创建、使用或释放浏览器二进制资源。
+
+   **主要协作调用**：``useState``、``logicalParameters``、``exportOptions.map``、``graph.warnings.map``。
+
+   **内部回调数量**：4。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
 局部函数与匿名回调
 --------------------------------------------------------------------------------
 
 这些函数没有稳定的模块级导出名称，但仍会影响组件生命周期、事件处理和状态更新，因此逐项记录。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:1515:1775:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:1927:2187:FUNCTION
 
-.. rubric:: ``data.targets.map callback @ 65``
+.. rubric:: ``data.targets.map callback @ 76``
 
 .. code-block:: javascript
 
-   data.targets.map callback @ 65(id, index)
+   data.targets.map callback @ 76(id, index)
 
 作为 ``data.targets.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``65``—``74`` 行；所属函数 ``DiagramNode``。
+**性质**：同步局部函数；源码第 ``76``—``85`` 行；所属函数 ``DiagramNode``。
 
 **参数**
 
@@ -138,17 +142,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:1802:2063:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:2214:2475:FUNCTION
 
-.. rubric:: ``data.sources.map callback @ 75``
+.. rubric:: ``data.sources.map callback @ 86``
 
 .. code-block:: javascript
 
-   data.sources.map callback @ 75(id, index)
+   data.sources.map callback @ 86(id, index)
 
 作为 ``data.sources.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``75``—``84`` 行；所属函数 ``DiagramNode``。
+**性质**：同步局部函数；源码第 ``86``—``95`` 行；所属函数 ``DiagramNode``。
 
 **参数**
 
@@ -162,17 +166,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:2627:2651:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:3039:3063:FUNCTION
 
-.. rubric:: ``(data.node.inputs || []) .filter callback @ 98``
+.. rubric:: ``(data.node.inputs || []) .filter callback @ 109``
 
 .. code-block:: javascript
 
-   (data.node.inputs || []) .filter callback @ 98(field)
+   (data.node.inputs || []) .filter callback @ 109(field)
 
 作为 ``(data.node.inputs || []) .filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``98``—``98`` 行；所属函数 ``DiagramNode``。
+**性质**：同步局部函数；源码第 ``109``—``109`` 行；所属函数 ``DiagramNode``。
 
 **参数**
 
@@ -183,17 +187,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:2691:2909:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:3103:3321:FUNCTION
 
-.. rubric:: ``(data.node.inputs || []) .filter((field) => !field.linked) .slice(0, 2) .map callback @ 100``
+.. rubric:: ``(data.node.inputs || []) .filter((field) => !field.linked) .slice(0, 2) .map callback @ 111``
 
 .. code-block:: javascript
 
-   (data.node.inputs || []) .filter((field) => !field.linked) .slice(0, 2) .map callback @ 100(field)
+   (data.node.inputs || []) .filter((field) => !field.linked) .slice(0, 2) .map callback @ 111(field)
 
 作为 ``(data.node.inputs || []) .filter((field) => !field.linked) .slice(0, 2) .map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``100``—``105`` 行；所属函数 ``DiagramNode``。
+**性质**：同步局部函数；源码第 ``111``—``116`` 行；所属函数 ``DiagramNode``。
 
 **参数**
 
@@ -206,17 +210,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``preview``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:3440:3549:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:3970:4079:FUNCTION
 
-.. rubric:: ``onClick callback @ 122``
+.. rubric:: ``onClick callback @ 136``
 
 .. code-block:: javascript
 
-   onClick callback @ 122(event)
+   onClick callback @ 136(event)
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``122``—``125`` 行；所属函数 ``DiagramNode``。
+**性质**：同步局部函数；源码第 ``136``—``139`` 行；所属函数 ``DiagramNode``。
 
 **参数**
 
@@ -229,17 +233,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``event.stopPropagation``、``data.onEnter``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:4325:4358:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:4855:4888:FUNCTION
 
-.. rubric:: ``useMemo callback @ 155``
+.. rubric:: ``useMemo callback @ 169``
 
 .. code-block:: javascript
 
-   useMemo callback @ 155()
+   useMemo callback @ 169()
 
 封装 ``Memo`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``155``—``155`` 行；所属函数 ``GraphCanvas``。
+**性质**：同步局部函数；源码第 ``169``—``169`` 行；所属函数 ``GraphCanvas``。
 
 **参数**
 
@@ -251,17 +255,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``scopedGraph``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:4407:4488:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:4937:5018:FUNCTION
 
-.. rubric:: ``useCallback callback @ 156``
+.. rubric:: ``useCallback callback @ 170``
 
 .. code-block:: javascript
 
-   useCallback callback @ 156(id)
+   useCallback callback @ 170(id)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``156``—``160`` 行；所属函数 ``GraphCanvas``。
+**性质**：同步局部函数；源码第 ``170``—``174`` 行；所属函数 ``GraphCanvas``。
 
 **参数**
 
@@ -274,17 +278,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``setScope``、``String``、``setSelected``、``setSearch``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:4539:4584:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:5069:5114:FUNCTION
 
-.. rubric:: ``(graph.nodes || []).find callback @ 162``
+.. rubric:: ``(graph.nodes || []).find callback @ 176``
 
 .. code-block:: javascript
 
-   (graph.nodes || []).find callback @ 162(node)
+   (graph.nodes || []).find callback @ 176(node)
 
 作为 ``(graph.nodes || []).find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``162``—``162`` 行；所属函数 ``GraphCanvas``。
+**性质**：同步局部函数；源码第 ``176``—``176`` 行；所属函数 ``GraphCanvas``。
 
 **参数**
 
@@ -297,17 +301,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``String``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:4617:6142:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:5147:6833:FUNCTION
 
-.. rubric:: ``useMemo callback @ 165``
+.. rubric:: ``useMemo callback @ 179``
 
 .. code-block:: javascript
 
-   useMemo callback @ 165()
+   useMemo callback @ 179()
 
 封装 ``Memo`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``165``—``211`` 行；所属函数 ``GraphCanvas``。
+**性质**：同步局部函数；源码第 ``179``—``228`` 行；所属函数 ``GraphCanvas``。
 
 **参数**
 
@@ -321,17 +325,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:4715:4830:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:5245:5360:FUNCTION
 
-.. rubric:: ``layer.nodes.every callback @ 170``
+.. rubric:: ``layer.nodes.every callback @ 184``
 
 .. code-block:: javascript
 
-   layer.nodes.every callback @ 170(node)
+   layer.nodes.every callback @ 184(node)
 
 作为 ``layer.nodes.every callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``170``—``172`` 行；所属函数 ``useMemo callback @ 165``。
+**性质**：同步局部函数；源码第 ``184``—``186`` 行；所属函数 ``useMemo callback @ 179``。
 
 **参数**
 
@@ -344,17 +348,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``Number.isFinite``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:4855:6141:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:5385:6832:FUNCTION
 
-.. rubric:: ``layoutGraph( layer.nodes, layer.edges, layer.nodes.every( (node) => Number.isFinite(node.position?.x) && Number.isFinit… callback @ 174``
+.. rubric:: ``layoutGraph( layer.nodes, layer.edges, layer.nodes.every( (node) => Number.isFinite(node.position?.x) && Number.isFinit… callback @ 188``
 
 .. code-block:: javascript
 
-   layoutGraph( layer.nodes, layer.edges, layer.nodes.every( (node) => Number.isFinite(node.position?.x) && Number.isFinit… callback @ 174(node)
+   layoutGraph( layer.nodes, layer.edges, layer.nodes.every( (node) => Number.isFinite(node.position?.x) && Number.isFinit… callback @ 188(node)
 
 实现 ``layoutGraph( layer.nodes, layer.edges, layer.nodes.every( (node) => Number.isFinite(node.position?.x) && Number.isFinit…`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``174``—``211`` 行；所属函数 ``useMemo callback @ 165``。
+**性质**：同步局部函数；源码第 ``188``—``228`` 行；所属函数 ``useMemo callback @ 179``。
 
 **参数**
 
@@ -365,21 +369,21 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 根据执行分支返回结果；代表性返回表达式为 ``{ id: String(node.id), type: "diagram", position: node.position, selected: String(node.id) === selectedId, data: { node, onEnter: enter, childCount: node.subgraphId ? related.size…``。
 
-**主要协作调用**：``childScopeNodeIds``、``String``、``bindings .filter((binding) => related.has(String(binding.nodeId))) .map``、``bindings .filter``、``outputs.some``、``layer.edges .filter((edge) => String(edge.source) === String(node.id)) .map``、``layer.edges .filter``、``layer.edges .filter((edge) => String(edge.target) === String(node.id)) .map``。
+**主要协作调用**：``childScopeNodeIds``、``String``、``bindings .filter((binding) => related.has(String(binding.nodeId))) .map``、``bindings .filter``、``(graph.variadicBindings || EMPTY_ITEMS).filter``、``outputs.some``、``layer.edges .filter((edge) => String(edge.source) === String(node.id)) .map``、``layer.edges .filter``、``layer.edges .filter((edge) => String(edge.target) === String(node.id)) .map``。
 
-**内部回调数量**：7。这些回调也会在本页逐项说明。
+**内部回调数量**：8。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:5369:5417:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:5899:5947:FUNCTION
 
-.. rubric:: ``bindings .filter callback @ 189``
+.. rubric:: ``bindings .filter callback @ 203``
 
 .. code-block:: javascript
 
-   bindings .filter callback @ 189(binding)
+   bindings .filter callback @ 203(binding)
 
 作为 ``bindings .filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``189``—``189`` 行；所属函数 ``layoutGraph( layer.nodes, layer.edges, layer.nodes.every( (node) => Number.isFinite(node.position?.x) && Number.isFinit… callback @ 174``。
+**性质**：同步局部函数；源码第 ``203``—``203`` 行；所属函数 ``layoutGraph( layer.nodes, layer.edges, layer.nodes.every( (node) => Number.isFinite(node.position?.x) && Number.isFinit… callback @ 188``。
 
 **参数**
 
@@ -392,17 +396,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``related.has``、``String``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:5440:5465:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:5970:5995:FUNCTION
 
-.. rubric:: ``bindings .filter((binding) => related.has(String(binding.nodeId))) .map callback @ 190``
+.. rubric:: ``bindings .filter((binding) => related.has(String(binding.nodeId))) .map callback @ 204``
 
 .. code-block:: javascript
 
-   bindings .filter((binding) => related.has(String(binding.nodeId))) .map callback @ 190(binding)
+   bindings .filter((binding) => related.has(String(binding.nodeId))) .map callback @ 204(binding)
 
 作为 ``bindings .filter((binding) => related.has(String(binding.nodeId))) .map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``190``—``190`` 行；所属函数 ``layoutGraph( layer.nodes, layer.edges, layer.nodes.every( (node) => Number.isFinite(node.position?.x) && Number.isFinit… callback @ 174``。
+**性质**：同步局部函数；源码第 ``204``—``204`` 行；所属函数 ``layoutGraph( layer.nodes, layer.edges, layer.nodes.every( (node) => Number.isFinite(node.position?.x) && Number.isFinit… callback @ 188``。
 
 **参数**
 
@@ -413,17 +417,40 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:5521:5581:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:6092:6155:FUNCTION
 
-.. rubric:: ``outputs.some callback @ 192``
+.. rubric:: ``(graph.variadicBindings || EMPTY_ITEMS).filter callback @ 207``
 
 .. code-block:: javascript
 
-   outputs.some callback @ 192(output)
+   (graph.variadicBindings || EMPTY_ITEMS).filter callback @ 207(rule)
+
+作为 ``(graph.variadicBindings || EMPTY_ITEMS).filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
+
+**性质**：同步局部函数；源码第 ``207``—``207`` 行；所属函数 ``layoutGraph( layer.nodes, layer.edges, layer.nodes.every( (node) => Number.isFinite(node.position?.x) && Number.isFinit… callback @ 188``。
+
+**参数**
+
+``rule``
+   调用方传入的 ``rule`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+**主要协作调用**：``related.has``、``String``。
+
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:6212:6272:FUNCTION
+
+.. rubric:: ``outputs.some callback @ 209``
+
+.. code-block:: javascript
+
+   outputs.some callback @ 209(output)
 
 作为 ``outputs.some callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``192``—``193`` 行；所属函数 ``layoutGraph( layer.nodes, layer.edges, layer.nodes.every( (node) => Number.isFinite(node.position?.x) && Number.isFinit… callback @ 174``。
+**性质**：同步局部函数；源码第 ``209``—``210`` 行；所属函数 ``layoutGraph( layer.nodes, layer.edges, layer.nodes.every( (node) => Number.isFinite(node.position?.x) && Number.isFinit… callback @ 188``。
 
 **参数**
 
@@ -436,17 +463,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``related.has``、``String``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:5701:5750:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:6392:6441:FUNCTION
 
-.. rubric:: ``layer.edges .filter callback @ 198``
+.. rubric:: ``layer.edges .filter callback @ 215``
 
 .. code-block:: javascript
 
-   layer.edges .filter callback @ 198(edge)
+   layer.edges .filter callback @ 215(edge)
 
 作为 ``layer.edges .filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``198``—``198`` 行；所属函数 ``layoutGraph( layer.nodes, layer.edges, layer.nodes.every( (node) => Number.isFinite(node.position?.x) && Number.isFinit… callback @ 174``。
+**性质**：同步局部函数；源码第 ``215``—``215`` 行；所属函数 ``layoutGraph( layer.nodes, layer.edges, layer.nodes.every( (node) => Number.isFinite(node.position?.x) && Number.isFinit… callback @ 188``。
 
 **参数**
 
@@ -459,17 +486,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``String``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:5775:5817:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:6466:6508:FUNCTION
 
-.. rubric:: ``layer.edges .filter((edge) => String(edge.source) === String(node.id)) .map callback @ 199``
+.. rubric:: ``layer.edges .filter((edge) => String(edge.source) === String(node.id)) .map callback @ 216``
 
 .. code-block:: javascript
 
-   layer.edges .filter((edge) => String(edge.source) === String(node.id)) .map callback @ 199(edge)
+   layer.edges .filter((edge) => String(edge.source) === String(node.id)) .map callback @ 216(edge)
 
 作为 ``layer.edges .filter((edge) => String(edge.source) === String(node.id)) .map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``199``—``199`` 行；所属函数 ``layoutGraph( layer.nodes, layer.edges, layer.nodes.every( (node) => Number.isFinite(node.position?.x) && Number.isFinit… callback @ 174``。
+**性质**：同步局部函数；源码第 ``216``—``216`` 行；所属函数 ``layoutGraph( layer.nodes, layer.edges, layer.nodes.every( (node) => Number.isFinite(node.position?.x) && Number.isFinit… callback @ 188``。
 
 **参数**
 
@@ -482,17 +509,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``String``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:5955:6004:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:6646:6695:FUNCTION
 
-.. rubric:: ``layer.edges .filter callback @ 205``
+.. rubric:: ``layer.edges .filter callback @ 222``
 
 .. code-block:: javascript
 
-   layer.edges .filter callback @ 205(edge)
+   layer.edges .filter callback @ 222(edge)
 
 作为 ``layer.edges .filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``205``—``205`` 行；所属函数 ``layoutGraph( layer.nodes, layer.edges, layer.nodes.every( (node) => Number.isFinite(node.position?.x) && Number.isFinit… callback @ 174``。
+**性质**：同步局部函数；源码第 ``222``—``222`` 行；所属函数 ``layoutGraph( layer.nodes, layer.edges, layer.nodes.every( (node) => Number.isFinite(node.position?.x) && Number.isFinit… callback @ 188``。
 
 **参数**
 
@@ -505,17 +532,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``String``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:6029:6075:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:6720:6766:FUNCTION
 
-.. rubric:: ``layer.edges .filter((edge) => String(edge.target) === String(node.id)) .map callback @ 206``
+.. rubric:: ``layer.edges .filter((edge) => String(edge.target) === String(node.id)) .map callback @ 223``
 
 .. code-block:: javascript
 
-   layer.edges .filter((edge) => String(edge.target) === String(node.id)) .map callback @ 206(edge)
+   layer.edges .filter((edge) => String(edge.target) === String(node.id)) .map callback @ 223(edge)
 
 作为 ``layer.edges .filter((edge) => String(edge.target) === String(node.id)) .map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``206``—``206`` 行；所属函数 ``layoutGraph( layer.nodes, layer.edges, layer.nodes.every( (node) => Number.isFinite(node.position?.x) && Number.isFinit… callback @ 174``。
+**性质**：同步局部函数；源码第 ``223``—``223`` 行；所属函数 ``layoutGraph( layer.nodes, layer.edges, layer.nodes.every( (node) => Number.isFinite(node.position?.x) && Number.isFinit… callback @ 188``。
 
 **参数**
 
@@ -528,17 +555,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``String``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:6219:6434:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:6910:7125:FUNCTION
 
-.. rubric:: ``useEffect callback @ 214``
+.. rubric:: ``useEffect callback @ 231``
 
 .. code-block:: javascript
 
-   useEffect callback @ 214()
+   useEffect callback @ 231()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``214``—``219`` 行；所属函数 ``GraphCanvas``。
+**性质**：同步局部函数；源码第 ``231``—``236`` 行；所属函数 ``GraphCanvas``。
 
 **参数**
 
@@ -552,17 +579,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:6369:6428:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:7060:7119:FUNCTION
 
-.. rubric:: ``setNodes callback @ 218``
+.. rubric:: ``setNodes callback @ 235``
 
 .. code-block:: javascript
 
-   setNodes callback @ 218(current)
+   setNodes callback @ 235(current)
 
 设置与 ``Nodes`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``218``—``218`` 行；所属函数 ``useEffect callback @ 214``。
+**性质**：同步局部函数；源码第 ``235``—``235`` 行；所属函数 ``useEffect callback @ 231``。
 
 **参数**
 
@@ -575,17 +602,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``reconcileDiagramNodes``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:6494:6670:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:7185:7361:FUNCTION
 
-.. rubric:: ``useEffect callback @ 220``
+.. rubric:: ``useEffect callback @ 237``
 
 .. code-block:: javascript
 
-   useEffect callback @ 220()
+   useEffect callback @ 237()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``220``—``224`` 行；所属函数 ``GraphCanvas``。
+**性质**：同步局部函数；源码第 ``237``—``241`` 行；所属函数 ``GraphCanvas``。
 
 **参数**
 
@@ -599,17 +626,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:6582:6618:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:7273:7309:FUNCTION
 
-.. rubric:: ``requestAnimationFrame callback @ 222``
+.. rubric:: ``requestAnimationFrame callback @ 239``
 
 .. code-block:: javascript
 
-   requestAnimationFrame callback @ 222()
+   requestAnimationFrame callback @ 239()
 
 实现 ``requestAnimationFrame`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``222``—``222`` 行；所属函数 ``useEffect callback @ 220``。
+**性质**：同步局部函数；源码第 ``239``—``239`` 行；所属函数 ``useEffect callback @ 237``。
 
 **参数**
 
@@ -621,17 +648,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``flow.fitView``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:6631:6665:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:7322:7356:FUNCTION
 
-.. rubric:: ``returned callback @ 223``
+.. rubric:: ``returned callback @ 240``
 
 .. code-block:: javascript
 
-   returned callback @ 223()
+   returned callback @ 240()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``223``—``223`` 行；所属函数 ``useEffect callback @ 220``。
+**性质**：同步局部函数；源码第 ``240``—``240`` 行；所属函数 ``useEffect callback @ 237``。
 
 **参数**
 
@@ -643,17 +670,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``cancelAnimationFrame``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:6715:7116:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:7406:7807:FUNCTION
 
-.. rubric:: ``useEffect callback @ 225``
+.. rubric:: ``useEffect callback @ 242``
 
 .. code-block:: javascript
 
-   useEffect callback @ 225()
+   useEffect callback @ 242()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``225``—``237`` 行；所属函数 ``GraphCanvas``。
+**性质**：同步局部函数；源码第 ``242``—``254`` 行；所属函数 ``GraphCanvas``。
 
 **参数**
 
@@ -667,17 +694,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:6843:6966:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:7534:7657:FUNCTION
 
-.. rubric:: ``anonymous callback @ 228``
+.. rubric:: ``anonymous callback @ 245``
 
 .. code-block:: javascript
 
-   anonymous callback @ 228()
+   anonymous callback @ 245()
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``228``—``231`` 行；所属函数 ``useEffect callback @ 225``。
+**性质**：同步局部函数；源码第 ``245``—``248`` 行；所属函数 ``useEffect callback @ 242``。
 
 **参数**
 
@@ -691,17 +718,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:6922:6958:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:7613:7649:FUNCTION
 
-.. rubric:: ``requestAnimationFrame callback @ 230``
+.. rubric:: ``requestAnimationFrame callback @ 247``
 
 .. code-block:: javascript
 
-   requestAnimationFrame callback @ 230()
+   requestAnimationFrame callback @ 247()
 
 实现 ``requestAnimationFrame`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``230``—``230`` 行；所属函数 ``anonymous callback @ 228``。
+**性质**：同步局部函数；源码第 ``247``—``247`` 行；所属函数 ``anonymous callback @ 245``。
 
 **参数**
 
@@ -713,17 +740,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``flow.fitView``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:7033:7111:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:7724:7802:FUNCTION
 
-.. rubric:: ``returned callback @ 233``
+.. rubric:: ``returned callback @ 250``
 
 .. code-block:: javascript
 
-   returned callback @ 233()
+   returned callback @ 250()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``233``—``236`` 行；所属函数 ``useEffect callback @ 225``。
+**性质**：同步局部函数；源码第 ``250``—``253`` 行；所属函数 ``useEffect callback @ 242``。
 
 **参数**
 
@@ -735,7 +762,7 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``observer.disconnect``、``cancelAnimationFrame``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:7143:7187:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:7834:7878:FUNCTION
 
 .. rubric:: ``update``
 
@@ -745,7 +772,7 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 更新与 ``update`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``238``—``238`` 行；所属函数 ``GraphCanvas``。
+**性质**：同步局部函数；源码第 ``255``—``255`` 行；所属函数 ``GraphCanvas``。
 
 **参数**
 
@@ -758,7 +785,7 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``onChange``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:7204:7477:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:7895:8168:FUNCTION
 
 .. rubric:: ``focus``
 
@@ -768,7 +795,7 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 实现 ``focus`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``239``—``251`` 行；所属函数 ``GraphCanvas``。
+**性质**：同步局部函数；源码第 ``256``—``268`` 行；所属函数 ``GraphCanvas``。
 
 **参数**
 
@@ -783,17 +810,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:7328:7465:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:8019:8156:FUNCTION
 
-.. rubric:: ``requestAnimationFrame callback @ 243``
+.. rubric:: ``requestAnimationFrame callback @ 260``
 
 .. code-block:: javascript
 
-   requestAnimationFrame callback @ 243()
+   requestAnimationFrame callback @ 260()
 
 实现 ``requestAnimationFrame`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``243``—``249`` 行；所属函数 ``focus``。
+**性质**：同步局部函数；源码第 ``260``—``266`` 行；所属函数 ``focus``。
 
 **参数**
 
@@ -805,17 +832,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``flow.fitView``、``String``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:7590:7792:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:8281:8483:FUNCTION
 
-.. rubric:: ``(graph.nodes || []) .filter callback @ 255``
+.. rubric:: ``(graph.nodes || []) .filter callback @ 272``
 
 .. code-block:: javascript
 
-   (graph.nodes || []) .filter callback @ 255(node)
+   (graph.nodes || []) .filter callback @ 272(node)
 
 作为 ``(graph.nodes || []) .filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``255``—``258`` 行；所属函数 ``GraphCanvas``。
+**性质**：同步局部函数；源码第 ``272``—``275`` 行；所属函数 ``GraphCanvas``。
 
 **参数**
 
@@ -830,17 +857,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:7692:7723:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:8383:8414:FUNCTION
 
-.. rubric:: ``(node.inputs || []).map callback @ 256``
+.. rubric:: ``(node.inputs || []).map callback @ 273``
 
 .. code-block:: javascript
 
-   (node.inputs || []).map callback @ 256(field)
+   (node.inputs || []).map callback @ 273(field)
 
 作为 ``(node.inputs || []).map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``256``—``256`` 行；所属函数 ``(graph.nodes || []) .filter callback @ 255``。
+**性质**：同步局部函数；源码第 ``273``—``273`` 行；所属函数 ``(graph.nodes || []) .filter callback @ 272``。
 
 **参数**
 
@@ -853,7 +880,7 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``preview``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:7855:8146:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:8546:8837:FUNCTION
 
 .. rubric:: ``setOutput``
 
@@ -863,7 +890,7 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 设置与 ``Output`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``262``—``272`` 行；所属函数 ``GraphCanvas``。
+**性质**：同步局部函数；源码第 ``279``—``289`` 行；所属函数 ``GraphCanvas``。
 
 **参数**
 
@@ -878,17 +905,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:8057:8125:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:8748:8816:FUNCTION
 
-.. rubric:: ``outputs.filter callback @ 270``
+.. rubric:: ``outputs.filter callback @ 287``
 
 .. code-block:: javascript
 
-   outputs.filter callback @ 270(entry)
+   outputs.filter callback @ 287(entry)
 
 作为 ``outputs.filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``270``—``270`` 行；所属函数 ``setOutput``。
+**性质**：同步局部函数；源码第 ``287``—``287`` 行；所属函数 ``setOutput``。
 
 **参数**
 
@@ -901,17 +928,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``String``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:8178:8224:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:8869:8915:FUNCTION
 
-.. rubric:: ``outputs.find callback @ 273``
+.. rubric:: ``outputs.find callback @ 290``
 
 .. code-block:: javascript
 
-   outputs.find callback @ 273(entry)
+   outputs.find callback @ 290(entry)
 
 作为 ``outputs.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``273``—``273`` 行；所属函数 ``GraphCanvas``。
+**性质**：同步局部函数；源码第 ``290``—``290`` 行；所属函数 ``GraphCanvas``。
 
 **参数**
 
@@ -924,17 +951,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``String``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:8460:8927:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:9151:9618:FUNCTION
 
-.. rubric:: ``scopeBreadcrumbs(graph, scopeId).map callback @ 278``
+.. rubric:: ``scopeBreadcrumbs(graph, scopeId).map callback @ 295``
 
 .. code-block:: javascript
 
-   scopeBreadcrumbs(graph, scopeId).map callback @ 278(scope, index)
+   scopeBreadcrumbs(graph, scopeId).map callback @ 295(scope, index)
 
 作为 ``scopeBreadcrumbs(graph, scopeId).map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``278``—``290`` 行；所属函数 ``GraphCanvas``。
+**性质**：同步局部函数；源码第 ``295``—``307`` 行；所属函数 ``GraphCanvas``。
 
 **参数**
 
@@ -950,17 +977,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:8791:8812:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:9482:9503:FUNCTION
 
-.. rubric:: ``onClick callback @ 285``
+.. rubric:: ``onClick callback @ 302``
 
 .. code-block:: javascript
 
-   onClick callback @ 285()
+   onClick callback @ 302()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``285``—``285`` 行；所属函数 ``scopeBreadcrumbs(graph, scopeId).map callback @ 278``。
+**性质**：同步局部函数；源码第 ``302``—``302`` 行；所属函数 ``scopeBreadcrumbs(graph, scopeId).map callback @ 295``。
 
 **参数**
 
@@ -972,17 +999,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``enter``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:9220:9260:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:9911:9951:FUNCTION
 
-.. rubric:: ``onChange callback @ 299``
+.. rubric:: ``onChange callback @ 316``
 
 .. code-block:: javascript
 
-   onChange callback @ 299(event)
+   onChange callback @ 316(event)
 
 处理 ``Change`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``299``—``299`` 行；所属函数 ``GraphCanvas``。
+**性质**：同步局部函数；源码第 ``316``—``316`` 行；所属函数 ``GraphCanvas``。
 
 **参数**
 
@@ -995,17 +1022,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``setSearch``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:9558:10174:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:10249:10865:FUNCTION
 
-.. rubric:: ``matches.map callback @ 305``
+.. rubric:: ``matches.map callback @ 322``
 
 .. code-block:: javascript
 
-   matches.map callback @ 305(node)
+   matches.map callback @ 322(node)
 
 作为 ``matches.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``305``—``319`` 行；所属函数 ``GraphCanvas``。
+**性质**：同步局部函数；源码第 ``322``—``336`` 行；所属函数 ``GraphCanvas``。
 
 **参数**
 
@@ -1018,17 +1045,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:9821:9841:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:10512:10532:FUNCTION
 
-.. rubric:: ``onClick callback @ 310``
+.. rubric:: ``onClick callback @ 327``
 
 .. code-block:: javascript
 
-   onClick callback @ 310()
+   onClick callback @ 327()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``310``—``310`` 行；所属函数 ``matches.map callback @ 305``。
+**性质**：同步局部函数；源码第 ``327``—``327`` 行；所属函数 ``matches.map callback @ 322``。
 
 **参数**
 
@@ -1040,17 +1067,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``focus``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:10422:10473:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:11113:11164:FUNCTION
 
-.. rubric:: ``onClick callback @ 329``
+.. rubric:: ``onClick callback @ 346``
 
 .. code-block:: javascript
 
-   onClick callback @ 329()
+   onClick callback @ 346()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``329``—``329`` 行；所属函数 ``GraphCanvas``。
+**性质**：同步局部函数；源码第 ``346``—``346`` 行；所属函数 ``GraphCanvas``。
 
 **参数**
 
@@ -1062,17 +1089,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``flow.fitView``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:10889:11347:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:11580:12038:FUNCTION
 
-.. rubric:: ``layer.edges.map callback @ 340``
+.. rubric:: ``layer.edges.map callback @ 357``
 
 .. code-block:: javascript
 
-   layer.edges.map callback @ 340(edge)
+   layer.edges.map callback @ 357(edge)
 
 作为 ``layer.edges.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``340``—``351`` 行；所属函数 ``GraphCanvas``。
+**性质**：同步局部函数；源码第 ``357``—``368`` 行；所属函数 ``GraphCanvas``。
 
 **参数**
 
@@ -1085,17 +1112,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``String``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:11375:11408:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:12066:12099:FUNCTION
 
-.. rubric:: ``onNodeClick callback @ 352``
+.. rubric:: ``onNodeClick callback @ 369``
 
 .. code-block:: javascript
 
-   onNodeClick callback @ 352(_, node)
+   onNodeClick callback @ 369(_, node)
 
 处理 ``Node Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``352``—``352`` 行；所属函数 ``GraphCanvas``。
+**性质**：同步局部函数；源码第 ``369``—``369`` 行；所属函数 ``GraphCanvas``。
 
 **参数**
 
@@ -1111,17 +1138,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``setSelected``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:11441:11529:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:12132:12220:FUNCTION
 
-.. rubric:: ``onNodeDoubleClick callback @ 353``
+.. rubric:: ``onNodeDoubleClick callback @ 370``
 
 .. code-block:: javascript
 
-   onNodeDoubleClick callback @ 353(_, node)
+   onNodeDoubleClick callback @ 370(_, node)
 
 处理 ``Node Double Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``353``—``354`` 行；所属函数 ``GraphCanvas``。
+**性质**：同步局部函数；源码第 ``370``—``371`` 行；所属函数 ``GraphCanvas``。
 
 **参数**
 
@@ -1137,17 +1164,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``enter``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:11572:11789:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:12263:12480:FUNCTION
 
-.. rubric:: ``onNodeDragStop callback @ 356``
+.. rubric:: ``onNodeDragStop callback @ 373``
 
 .. code-block:: javascript
 
-   onNodeDragStop callback @ 356()
+   onNodeDragStop callback @ 373()
 
 处理 ``Node Drag Stop`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``356``—``363`` 行；所属函数 ``GraphCanvas``。
+**性质**：同步局部函数；源码第 ``373``—``380`` 行；所属函数 ``GraphCanvas``。
 
 **参数**
 
@@ -1159,17 +1186,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``onChange``、``updateGraphPositions``、``flow.getNodes``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:13090:13122:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:13781:13813:FUNCTION
 
-.. rubric:: ``onClick callback @ 398``
+.. rubric:: ``onClick callback @ 415``
 
 .. code-block:: javascript
 
-   onClick callback @ 398()
+   onClick callback @ 415()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``398``—``398`` 行；所属函数 ``GraphCanvas``。
+**性质**：同步局部函数；源码第 ``415``—``415`` 行；所属函数 ``GraphCanvas``。
 
 **参数**
 
@@ -1181,17 +1208,40 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``enter``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:13303:19484:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:14304:14354:FUNCTION
 
-.. rubric:: ``(selected.inputs || []).map callback @ 404``
+.. rubric:: ``onChange callback @ 428``
 
 .. code-block:: javascript
 
-   (selected.inputs || []).map callback @ 404(field)
+   onChange callback @ 428(variadicBindings)
+
+处理 ``Change`` 用户交互或运行时事件。
+
+**性质**：同步局部函数；源码第 ``428``—``428`` 行；所属函数 ``GraphCanvas``。
+
+**参数**
+
+``variadicBindings``
+   调用方传入的 ``variadicBindings`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+**主要协作调用**：``update``。
+
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:14435:20616:FUNCTION
+
+.. rubric:: ``(selected.inputs || []).map callback @ 431``
+
+.. code-block:: javascript
+
+   (selected.inputs || []).map callback @ 431(field)
 
 作为 ``(selected.inputs || []).map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``404``—``547`` 行；所属函数 ``GraphCanvas``。
+**性质**：同步局部函数；源码第 ``431``—``574`` 行；所属函数 ``GraphCanvas``。
 
 **参数**
 
@@ -1206,17 +1256,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **内部回调数量**：8。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:13445:13720:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:14577:14852:FUNCTION
 
-.. rubric:: ``logicalParameters(bindings).filter callback @ 407``
+.. rubric:: ``logicalParameters(bindings).filter callback @ 434``
 
 .. code-block:: javascript
 
-   logicalParameters(bindings).filter callback @ 407(parameter)
+   logicalParameters(bindings).filter callback @ 434(parameter)
 
 作为 ``logicalParameters(bindings).filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``407``—``411`` 行；所属函数 ``(selected.inputs || []).map callback @ 404``。
+**性质**：同步局部函数；源码第 ``434``—``438`` 行；所属函数 ``(selected.inputs || []).map callback @ 431``。
 
 **参数**
 
@@ -1231,17 +1281,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:13625:13697:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:14757:14829:FUNCTION
 
-.. rubric:: ``(field.allowedKinds || []).some callback @ 410``
+.. rubric:: ``(field.allowedKinds || []).some callback @ 437``
 
 .. code-block:: javascript
 
-   (field.allowedKinds || []).some callback @ 410(kind)
+   (field.allowedKinds || []).some callback @ 437(kind)
 
 作为 ``(field.allowedKinds || []).some callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``410``—``410`` 行；所属函数 ``logicalParameters(bindings).filter callback @ 407``。
+**性质**：同步局部函数；源码第 ``437``—``437`` 行；所属函数 ``logicalParameters(bindings).filter callback @ 434``。
 
 **参数**
 
@@ -1252,17 +1302,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:14790:15089:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:15922:16221:FUNCTION
 
-.. rubric:: ``onCheckedChange callback @ 435``
+.. rubric:: ``onCheckedChange callback @ 462``
 
 .. code-block:: javascript
 
-   onCheckedChange callback @ 435(enabled)
+   onCheckedChange callback @ 462(enabled)
 
 处理 ``Checked Change`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``435``—``442`` 行；所属函数 ``(selected.inputs || []).map callback @ 404``。
+**性质**：同步局部函数；源码第 ``462``—``469`` 行；所属函数 ``(selected.inputs || []).map callback @ 431``。
 
 **参数**
 
@@ -1275,17 +1325,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``update``、``toggleBinding``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:15638:15669:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:16770:16801:FUNCTION
 
-.. rubric:: ``onClick callback @ 457``
+.. rubric:: ``onClick callback @ 484``
 
 .. code-block:: javascript
 
-   onClick callback @ 457()
+   onClick callback @ 484()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``457``—``457`` 行；所属函数 ``(selected.inputs || []).map callback @ 404``。
+**性质**：同步局部函数；源码第 ``484``—``484`` 行；所属函数 ``(selected.inputs || []).map callback @ 431``。
 
 **参数**
 
@@ -1297,17 +1347,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``focus``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:16423:16880:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:17555:18012:FUNCTION
 
-.. rubric:: ``state.targets.map callback @ 473``
+.. rubric:: ``state.targets.map callback @ 500``
 
 .. code-block:: javascript
 
-   state.targets.map callback @ 473(target)
+   state.targets.map callback @ 500(target)
 
 作为 ``state.targets.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``473``—``483`` 行；所属函数 ``(selected.inputs || []).map callback @ 404``。
+**性质**：同步局部函数；源码第 ``500``—``510`` 行；所属函数 ``(selected.inputs || []).map callback @ 431``。
 
 **参数**
 
@@ -1320,17 +1370,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:16701:16727:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:17833:17859:FUNCTION
 
-.. rubric:: ``onClick callback @ 479``
+.. rubric:: ``onClick callback @ 506``
 
 .. code-block:: javascript
 
-   onClick callback @ 479()
+   onClick callback @ 506()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``479``—``479`` 行；所属函数 ``state.targets.map callback @ 473``。
+**性质**：同步局部函数；源码第 ``506``—``506`` 行；所属函数 ``state.targets.map callback @ 500``。
 
 **参数**
 
@@ -1342,17 +1392,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``focus``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:17111:17185:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:18243:18317:FUNCTION
 
-.. rubric:: ``reusable.some callback @ 490``
+.. rubric:: ``reusable.some callback @ 517``
 
 .. code-block:: javascript
 
-   reusable.some callback @ 490(entry)
+   reusable.some callback @ 517(entry)
 
 作为 ``reusable.some callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``490``—``490`` 行；所属函数 ``(selected.inputs || []).map callback @ 404``。
+**性质**：同步局部函数；源码第 ``517``—``517`` 行；所属函数 ``(selected.inputs || []).map callback @ 431``。
 
 **参数**
 
@@ -1363,17 +1413,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:17382:17942:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:18514:19074:FUNCTION
 
-.. rubric:: ``onValueChange callback @ 495``
+.. rubric:: ``onValueChange callback @ 522``
 
 .. code-block:: javascript
 
-   onValueChange callback @ 495(name)
+   onValueChange callback @ 522(name)
 
 处理 ``Value Change`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``495``—``508`` 行；所属函数 ``(selected.inputs || []).map callback @ 404``。
+**性质**：同步局部函数；源码第 ``522``—``535`` 行；所属函数 ``(selected.inputs || []).map callback @ 431``。
 
 **参数**
 
@@ -1388,17 +1438,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:17452:17526:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:18584:18658:FUNCTION
 
-.. rubric:: ``reusable.find callback @ 497``
+.. rubric:: ``reusable.find callback @ 524``
 
 .. code-block:: javascript
 
-   reusable.find callback @ 497(entry)
+   reusable.find callback @ 524(entry)
 
 作为 ``reusable.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``497``—``497`` 行；所属函数 ``onValueChange callback @ 495``。
+**性质**：同步局部函数；源码第 ``524``—``524`` 行；所属函数 ``onValueChange callback @ 522``。
 
 **参数**
 
@@ -1409,17 +1459,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:18373:18605:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:19505:19737:FUNCTION
 
-.. rubric:: ``reusable.map callback @ 518``
+.. rubric:: ``reusable.map callback @ 545``
 
 .. code-block:: javascript
 
-   reusable.map callback @ 518(entry)
+   reusable.map callback @ 545(entry)
 
 作为 ``reusable.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``518``—``522`` 行；所属函数 ``(selected.inputs || []).map callback @ 404``。
+**性质**：同步局部函数；源码第 ``545``—``549`` 行；所属函数 ``(selected.inputs || []).map callback @ 431``。
 
 **参数**
 
@@ -1430,17 +1480,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:18849:19152:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:19981:20284:FUNCTION
 
-.. rubric:: ``renderFields callback @ 530``
+.. rubric:: ``renderFields callback @ 557``
 
 .. code-block:: javascript
 
-   renderFields callback @ 530(next)
+   renderFields callback @ 557(next)
 
 渲染与 ``Fields`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``530``—``537`` 行；所属函数 ``(selected.inputs || []).map callback @ 404``。
+**性质**：同步局部函数；源码第 ``557``—``564`` 行；所属函数 ``(selected.inputs || []).map callback @ 431``。
 
 **参数**
 
@@ -1453,17 +1503,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``update``、``updateBindingMetadata``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:20151:20504:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:21283:21636:FUNCTION
 
-.. rubric:: ``renderFields callback @ 562``
+.. rubric:: ``renderFields callback @ 589``
 
 .. code-block:: javascript
 
-   renderFields callback @ 562(next)
+   renderFields callback @ 589(next)
 
 渲染与 ``Fields`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``562``—``569`` 行；所属函数 ``GraphCanvas``。
+**性质**：同步局部函数；源码第 ``589``—``596`` 行；所属函数 ``GraphCanvas``。
 
 **参数**
 
@@ -1478,17 +1528,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:20271:20447:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:21403:21579:FUNCTION
 
-.. rubric:: ``outputs.map callback @ 564``
+.. rubric:: ``outputs.map callback @ 591``
 
 .. code-block:: javascript
 
-   outputs.map callback @ 564(entry)
+   outputs.map callback @ 591(entry)
 
 作为 ``outputs.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``564``—``567`` 行；所属函数 ``renderFields callback @ 562``。
+**性质**：同步局部函数；源码第 ``591``—``594`` 行；所属函数 ``renderFields callback @ 589``。
 
 **参数**
 
@@ -1501,17 +1551,91 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``String``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:22187:22206:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:22733:23010:FUNCTION
 
-.. rubric:: ``onClick callback @ 621``
+.. rubric:: ``exportGraph``
 
 .. code-block:: javascript
 
-   onClick callback @ 621()
+   exportGraph(format)
+
+实现 ``exportGraph`` 对应的前端处理。
+
+**性质**：同步局部函数；源码第 ``632``—``639`` 行；所属函数 ``NodeGraphField``。
+
+**参数**
+
+``format``
+   调用方传入的 ``format`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+**副作用**
+
+* 创建、使用或释放浏览器二进制资源。
+
+**主要协作调用**：``buildComfyWorkflowExport``、``downloadBlob``、``toast.error``。
+
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:24049:24301:FUNCTION
+
+.. rubric:: ``exportOptions.map callback @ 662``
+
+.. code-block:: javascript
+
+   exportOptions.map callback @ 662({ value: format, label })
+
+作为 ``exportOptions.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
+
+**性质**：同步局部函数；源码第 ``662``—``666`` 行；所属函数 ``NodeGraphField``。
+
+**参数**
+
+``{ value: format, label }``
+   调用方传入的 ``value: format, label`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+**主要协作调用**：``canExportComfyWorkflow``。
+
+**内部回调数量**：1。这些回调也会在本页逐项说明。
+
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:24190:24215:FUNCTION
+
+.. rubric:: ``onSelect callback @ 663``
+
+.. code-block:: javascript
+
+   onSelect callback @ 663()
+
+处理 ``Select`` 用户交互或运行时事件。
+
+**性质**：同步局部函数；源码第 ``663``—``663`` 行；所属函数 ``exportOptions.map callback @ 662``。
+
+**参数**
+
+无。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+**主要协作调用**：``exportGraph``。
+
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:24521:24540:FUNCTION
+
+.. rubric:: ``onClick callback @ 674``
+
+.. code-block:: javascript
+
+   onClick callback @ 674()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``621``—``621`` 行；所属函数 ``NodeGraphField``。
+**性质**：同步局部函数；源码第 ``674``—``674`` 行；所属函数 ``NodeGraphField``。
 
 **参数**
 
@@ -1523,17 +1647,17 @@ A generic graph-valued form control. The server supplies all field, binding and 
 
 **主要协作调用**：``setOpen``。
 
-.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:22637:22721:FUNCTION
+.. CWM-AST-FUNCTION src/components/configuration/NodeGraphField.jsx:24994:25078:FUNCTION
 
-.. rubric:: ``graph.warnings.map callback @ 634``
+.. rubric:: ``graph.warnings.map callback @ 688``
 
 .. code-block:: javascript
 
-   graph.warnings.map callback @ 634(warning, index)
+   graph.warnings.map callback @ 688(warning, index)
 
 作为 ``graph.warnings.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``634``—``636`` 行；所属函数 ``NodeGraphField``。
+**性质**：同步局部函数；源码第 ``688``—``690`` 行；所属函数 ``NodeGraphField``。
 
 **参数**
 

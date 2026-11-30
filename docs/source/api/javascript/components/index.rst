@@ -21,7 +21,7 @@
    * - :doc:`src/components/configuration/NodeGraphField </api/javascript/components/configuration/NodeGraphField>`
      - 4
      - 0
-     - 62
+     - 67
      - ``src/components/configuration/NodeGraphField.jsx``
    * - :doc:`src/components/configuration/nodeGraphModel </api/javascript/components/configuration/nodeGraphModel>`
      - 14

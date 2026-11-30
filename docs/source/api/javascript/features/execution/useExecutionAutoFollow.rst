@@ -46,13 +46,13 @@ src/features/execution/useExecutionAutoFollow 模块
 
    **主要协作调用**：``target?.closest``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionAutoFollow.js:192:8914:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionAutoFollow.js:192:8947:FUNCTION
 
 .. js:function:: useExecutionAutoFollow({ open, executionId, navigationRequest })
 
    封装 ``useExecutionAutoFollow`` Hook，向调用组件提供相关状态、动作与生命周期清理。
 
-   **性质**：同步函数；导出 API；源码第 ``7``—``177`` 行。
+   **性质**：同步函数；导出 API；源码第 ``7``—``178`` 行。
 
    **参数**
 
@@ -61,7 +61,7 @@ src/features/execution/useExecutionAutoFollow 模块
 
    **返回值**
 
-   根据执行分支返回结果；代表性返回表达式为 ``{ autoFollow, setAutoFollow, toggleAutoFollow, scrollRef, attachScroll, attachContent: setContentNode }``。
+   根据执行分支返回结果；代表性返回表达式为 ``{ autoFollow, setAutoFollow, toggleAutoFollow, scrollRef, scrollNode, contentNode, attachScroll, attachContent: setContentNode }``。
 
    **副作用**
 

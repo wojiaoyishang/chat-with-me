@@ -83,9 +83,9 @@ src/features/workspace/useWorkspaceTransferStore 模块
 
    **主要协作调用**：``useWorkspaceTransferStore.getState().clearConversationTransfers``、``useWorkspaceTransferStore.getState``。
 
-.. CWM-AST-FUNCTION src/features/workspace/useWorkspaceTransferStore.js:2358:2609:FUNCTION
+.. CWM-AST-FUNCTION src/features/workspace/useWorkspaceTransferStore.js:2358:2654:FUNCTION
 
-.. js:function:: selectToolCallTransfer(state, toolCallId)
+.. js:function:: selectToolCallTransfer(state, toolCallId, transferId)
 
    实现 ``selectToolCallTransfer`` 对应的前端处理。
 
@@ -99,11 +99,14 @@ src/features/workspace/useWorkspaceTransferStore 模块
    ``toolCallId``
       目标对象的公共或运行时标识。
 
+   ``transferId`` （默认值 ``null``）
+      目标对象的公共或运行时标识。
+
    **返回值**
 
-   根据执行分支返回结果；代表性返回表达式为 ``null``、``transferId ? state.transfersById[transferId] || null : null``。
+   根据执行分支返回结果；代表性返回表达式为 ``state.transfersById[transferId] || null``、``null``、``ids.length === 1 ? state.transfersById[ids[0]] || null : null``。
 
-.. CWM-AST-FUNCTION src/features/workspace/useWorkspaceTransferStore.js:2651:2869:FUNCTION
+.. CWM-AST-FUNCTION src/features/workspace/useWorkspaceTransferStore.js:2696:2914:FUNCTION
 
 .. js:function:: selectExecutionTransfers(state, executionId)
 
@@ -233,7 +236,7 @@ src/features/workspace/useWorkspaceTransferStore 模块
 
 **主要协作调用**：``set``。
 
-.. CWM-AST-FUNCTION src/features/workspace/useWorkspaceTransferStore.js:2809:2840:FUNCTION
+.. CWM-AST-FUNCTION src/features/workspace/useWorkspaceTransferStore.js:2854:2885:FUNCTION
 
 .. rubric:: ``(state.executionTransferIds[executionId] || EMPTY_TRANSFERS) .map callback @ 74``
 

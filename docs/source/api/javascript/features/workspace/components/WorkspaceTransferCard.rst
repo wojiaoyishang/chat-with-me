@@ -207,7 +207,7 @@ src/features/workspace/components/WorkspaceTransferCard 模块
 
 这些函数没有稳定的模块级导出名称，但仍会影响组件生命周期、事件处理和状态更新，因此逐项记录。
 
-.. CWM-AST-FUNCTION src/features/workspace/components/WorkspaceTransferCard.jsx:3736:12108:FUNCTION
+.. CWM-AST-FUNCTION src/features/workspace/components/WorkspaceTransferCard.jsx:3736:12341:FUNCTION
 
 .. rubric:: ``memo callback @ 102``
 
@@ -217,7 +217,7 @@ src/features/workspace/components/WorkspaceTransferCard 模块
 
 实现 ``memo`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``102``—``250`` 行。
+**性质**：同步局部函数；源码第 ``102``—``254`` 行。
 
 **参数**
 
@@ -228,7 +228,7 @@ src/features/workspace/components/WorkspaceTransferCard 模块
 
 根据执行分支返回结果；代表性返回表达式为 ``( <div className={compact ? 'mt-2 w-full min-w-0 rounded-xl border border-border/80 bg-card/95 px-3 py-2' : 'my-3 w-full min-w-0 rounded-2xl border border-border bg-card/95 px-3 p…``。
 
-**主要协作调用**：``useTranslation``、``useMemo``、``String(toolCallId || config.toolCallId || config.tool_call_id || '').trim``、``String``、``useWorkspaceTransferStore``、``normalizeDirection``、``String(snapshot.status || fallbackStatus || 'running').trim().toLowerCase``、``String(snapshot.status || fallbackStatus || 'running').trim``、``String(snapshot.stage || (status === 'running' ? 'preparing' : status)).trim().toLowerCase``、``String(snapshot.stage || (status === 'running' ? 'preparing' : status)).trim``、``TERMINAL_STATUSES.has``、``transferFileName``。
+**主要协作调用**：``useTranslation``、``useMemo``、``String(toolCallId || config.toolCallId || config.tool_call_id || '').trim``、``String``、``String(config.transferId || config.transfer_id || '').trim``、``useWorkspaceTransferStore``、``normalizeDirection``、``String(snapshot.status || fallbackStatus || 'running').trim().toLowerCase``、``String(snapshot.status || fallbackStatus || 'running').trim``、``String(snapshot.stage || (status === 'running' ? 'preparing' : status)).trim().toLowerCase``、``String(snapshot.stage || (status === 'running' ? 'preparing' : status)).trim``、``TERMINAL_STATUSES.has``。
 
 **内部回调数量**：3。这些回调也会在本页逐项说明。
 
@@ -254,17 +254,17 @@ src/features/workspace/components/WorkspaceTransferCard 模块
 
 **主要协作调用**：``parseConfig``。
 
-.. CWM-AST-FUNCTION src/features/workspace/components/WorkspaceTransferCard.jsx:4140:4200:FUNCTION
+.. CWM-AST-FUNCTION src/features/workspace/components/WorkspaceTransferCard.jsx:4319:4438:FUNCTION
 
-.. rubric:: ``useWorkspaceTransferStore callback @ 113``
+.. rubric:: ``useWorkspaceTransferStore callback @ 115``
 
 .. code-block:: javascript
 
-   useWorkspaceTransferStore callback @ 113(state)
+   useWorkspaceTransferStore callback @ 115(state)
 
 封装 ``WorkspaceTransferStore`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``113``—``113`` 行；所属函数 ``memo callback @ 102``。
+**性质**：同步局部函数；源码第 ``115``—``117`` 行；所属函数 ``memo callback @ 102``。
 
 **参数**
 
@@ -277,17 +277,17 @@ src/features/workspace/components/WorkspaceTransferCard 模块
 
 **主要协作调用**：``selectToolCallTransfer``。
 
-.. CWM-AST-FUNCTION src/features/workspace/components/WorkspaceTransferCard.jsx:9817:9851:FUNCTION
+.. CWM-AST-FUNCTION src/features/workspace/components/WorkspaceTransferCard.jsx:10050:10084:FUNCTION
 
-.. rubric:: ``onClick callback @ 207``
+.. rubric:: ``onClick callback @ 211``
 
 .. code-block:: javascript
 
-   onClick callback @ 207(event)
+   onClick callback @ 211(event)
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``207``—``207`` 行；所属函数 ``memo callback @ 102``。
+**性质**：同步局部函数；源码第 ``211``—``211`` 行；所属函数 ``memo callback @ 102``。
 
 **参数**
 

@@ -718,6 +718,11 @@
      - 0
      - 1
      - ``src/features/comfyui/ComfyRunResult.jsx``
+   * - :doc:`src/features/comfyui/ComfyVariadicEditor </api/javascript/features/comfyui/ComfyVariadicEditor>`
+     - 4
+     - 0
+     - 35
+     - ``src/features/comfyui/ComfyVariadicEditor.jsx``
    * - :doc:`src/features/comfyui/bindingModel </api/javascript/features/comfyui/bindingModel>`
      - 8
      - 0
@@ -743,6 +748,16 @@
      - 0
      - 0
      - ``src/features/comfyui/scopeModel.js``
+   * - :doc:`src/features/comfyui/variadicDraft </api/javascript/features/comfyui/variadicDraft>`
+     - 5
+     - 0
+     - 13
+     - ``src/features/comfyui/variadicDraft.js``
+   * - :doc:`src/features/comfyui/workflowExport </api/javascript/features/comfyui/workflowExport>`
+     - 7
+     - 0
+     - 8
+     - ``src/features/comfyui/workflowExport.js``
    * - :doc:`src/features/documents/DocumentCollaborators </api/javascript/features/documents/DocumentCollaborators>`
      - 2
      - 0
@@ -956,7 +971,7 @@
    * - :doc:`src/features/execution/useExecutionNavigation </api/javascript/features/execution/useExecutionNavigation>`
      - 1
      - 0
-     - 13
+     - 23
      - ``src/features/execution/useExecutionNavigation.js``
    * - :doc:`src/features/execution/useExecutionStore </api/javascript/features/execution/useExecutionStore>`
      - 17
@@ -1081,7 +1096,7 @@
    * - :doc:`src/features/settings-runtime/GenericNodes </api/javascript/features/settings-runtime/GenericNodes>`
      - 17
      - 0
-     - 155
+     - 166
      - ``src/features/settings-runtime/GenericNodes.jsx``
    * - :doc:`src/features/settings-runtime/RemoteSettingsPanel </api/javascript/features/settings-runtime/RemoteSettingsPanel>`
      - 2
@@ -1719,11 +1734,14 @@
    /api/javascript/features/chat/widgets/WidgetPresentationContext
    /api/javascript/features/comfyui/ComfyRunDialog
    /api/javascript/features/comfyui/ComfyRunResult
+   /api/javascript/features/comfyui/ComfyVariadicEditor
    /api/javascript/features/comfyui/bindingModel
    /api/javascript/features/comfyui/graphModel
    /api/javascript/features/comfyui/importModel
    /api/javascript/features/comfyui/runModel
    /api/javascript/features/comfyui/scopeModel
+   /api/javascript/features/comfyui/variadicDraft
+   /api/javascript/features/comfyui/workflowExport
    /api/javascript/features/documents/DocumentCollaborators
    /api/javascript/features/documents/DocumentConversationControls
    /api/javascript/features/documents/DocumentDiff

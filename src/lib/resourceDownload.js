@@ -1,6 +1,7 @@
 import { resolveCwmUrl } from './virtualUrl.js';
 import apiClient from './apiClient.js';
 import { BASE_BACKEND_URL } from '@/config.js';
+import { downloadBlob } from './downloadBlob.js';
 
 export function isDocumentDownloadUrl(value) {
     try {
@@ -53,12 +54,5 @@ async function downloadAuthorizedResource(url, preferredFilename) {
     const encoded = /filename\*=UTF-8''([^;]+)/i.exec(disposition);
     const plain = /filename="([^"]+)"/i.exec(disposition);
     const filename = preferredFilename || (encoded ? decodeURIComponent(encoded[1]) : plain?.[1] || 'download');
-    const objectUrl = URL.createObjectURL(response.data);
-    const link = document.createElement('a');
-    link.href = objectUrl;
-    link.download = filename;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    downloadBlob(response.data, filename);
 }

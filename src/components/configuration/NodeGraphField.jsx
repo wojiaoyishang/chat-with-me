@@ -13,10 +13,12 @@ import {
 import {
   ArrowUpRight,
   ChevronRight,
+  Download,
   FolderOpen,
   Network,
   Search,
 } from "lucide-react";
+import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -27,6 +29,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -36,6 +44,9 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
+import ComfyVariadicEditor from "@/features/comfyui/ComfyVariadicEditor.jsx";
+import { buildComfyWorkflowExport, canExportComfyWorkflow } from "@/features/comfyui/workflowExport.js";
+import { downloadBlob } from "@/lib/downloadBlob.js";
 import {
   bindingState,
   childScopeNodeIds,
@@ -107,6 +118,9 @@ function DiagramNode({ data, selected }) {
       <div className="mt-3 flex flex-wrap gap-1">
         {data.bindingCount > 0 && (
           <Badge variant="secondary">{data.bindingCount} 个参数</Badge>
+        )}
+        {data.variadicCount > 0 && (
+          <Badge variant="outline">{data.variadicCount} 组可变入参</Badge>
         )}
         {data.output && <Badge>产物</Badge>}
         {data.node.subgraphId && (
@@ -189,6 +203,9 @@ function GraphCanvas({
                 .filter((binding) => related.has(String(binding.nodeId)))
                 .map((binding) => binding.name),
             ).size,
+            variadicCount: (graph.variadicBindings || EMPTY_ITEMS).filter(
+              (rule) => related.has(String(rule.targetNodeId)),
+            ).length,
             output: outputs.some((output) =>
               related.has(String(output.nodeId)),
             ),
@@ -401,6 +418,16 @@ function GraphCanvas({
                   进入子图
                 </Button>
               )}
+              {graph.variadicEditor && Object.hasOwn(graph.prompt || {}, String(selected.id)) && (
+                <ComfyVariadicEditor
+                  key={selected.id}
+                  graph={graph}
+                  target={String(selected.id)}
+                  context={context}
+                  disabled={disabled}
+                  onChange={(variadicBindings) => update({ variadicBindings })}
+                />
+              )}
               {(selected.inputs || []).map((field) => {
                 const state = bindingState(bindings, field);
                 const reusable = logicalParameters(bindings).filter(
@@ -601,6 +628,15 @@ export default function NodeGraphField({
   const graph = value && typeof value === "object" ? value : {};
   const disabled =
     item.disabled === true || item.readOnly === true || context?.disabled === true;
+  const exportOptions = graph.exportOptions || EMPTY_ITEMS;
+  const exportGraph = (format) => {
+    try {
+      const file = buildComfyWorkflowExport(graph, format, context?.values?.name || graph.name);
+      downloadBlob(new Blob([file.text], { type: file.type }), file.filename);
+    } catch (error) {
+      toast.error(error.message || "导出失败。");
+    }
+  };
   return (
     <div className="space-y-3 rounded-xl border bg-muted/10 p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -610,19 +646,37 @@ export default function NodeGraphField({
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
             {graph.nodes?.length || 0} 个节点 ·{" "}
-            {logicalParameters(graph.bindings || []).length} 个参数 ·{" "}
+            {logicalParameters(graph.bindings || []).length + (graph.variadicBindings?.length || 0)} 个参数 ·{" "}
             {graph.outputBindings?.length || 0} 个产物
           </p>
         </div>
-        <Button
-          type="button"
-          variant="outline"
-          disabled={!graph.nodes?.length}
-          onClick={() => setOpen(true)}
-        >
-          <Network className="size-4" />
-          {item.openLabel || "打开图配置"}
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          {exportOptions.length > 0 && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button type="button" variant="outline" disabled={!graph.nodes?.length}>
+                  <Download className="size-4" />导出
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                {exportOptions.map(({ value: format, label }) => (
+                  <DropdownMenuItem key={format} disabled={!canExportComfyWorkflow(graph, format)} onSelect={() => exportGraph(format)}>
+                    {label}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+          <Button
+            type="button"
+            variant="outline"
+            disabled={!graph.nodes?.length}
+            onClick={() => setOpen(true)}
+          >
+            <Network className="size-4" />
+            {item.openLabel || "打开图配置"}
+          </Button>
+        </div>
       </div>
       {item.description && (
         <p className="text-xs leading-relaxed text-muted-foreground">

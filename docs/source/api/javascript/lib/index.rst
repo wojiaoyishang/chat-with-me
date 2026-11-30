@@ -14,7 +14,7 @@
      - 局部/回调
      - 源码
    * - :doc:`src/lib/apiClient </api/javascript/lib/apiClient>`
-     - 4
+     - 5
      - 1
      - 7
      - ``src/lib/apiClient.js``
@@ -28,6 +28,11 @@
      - 0
      - 1
      - ``src/lib/clientText.js``
+   * - :doc:`src/lib/downloadBlob </api/javascript/lib/downloadBlob>`
+     - 1
+     - 0
+     - 1
+     - ``src/lib/downloadBlob.js``
    * - :doc:`src/lib/horizontalWheel </api/javascript/lib/horizontalWheel>`
      - 1
      - 0
@@ -46,7 +51,7 @@
    * - :doc:`src/lib/resourceDownload </api/javascript/lib/resourceDownload>`
      - 4
      - 0
-     - 1
+     - 0
      - ``src/lib/resourceDownload.js``
    * - :doc:`src/lib/structuralShare </api/javascript/lib/structuralShare>`
      - 1
@@ -86,6 +91,7 @@
    /api/javascript/lib/apiClient
    /api/javascript/lib/browserHistoryLayers
    /api/javascript/lib/clientText
+   /api/javascript/lib/downloadBlob
    /api/javascript/lib/horizontalWheel
    /api/javascript/lib/idleWork
    /api/javascript/lib/mobileViewport
