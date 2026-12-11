@@ -4,7 +4,7 @@ import {Button} from '@/components/ui/button';
 import {Textarea} from '@/components/ui/textarea';
 import {Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle} from '@/components/ui/dialog';
 
-export default function MessageCompactionDialog({open, onOpenChange, onSubmit, pending, error, blocked, tool = false}) {
+export default function MessageCompactionDialog({open, onOpenChange, onSubmit, pending, error, blocked, tool = false, messageCount}) {
     const [instruction, setInstruction] = useState('');
     const inputId = useId();
     useEffect(() => {
@@ -14,8 +14,10 @@ export default function MessageCompactionDialog({open, onOpenChange, onSubmit, p
     return <Dialog open={open} onOpenChange={next => {if (!pending) onOpenChange(next);}}>
         <DialogContent className="sm:max-w-lg" onClick={event => event.stopPropagation()}>
             <DialogHeader>
-                <DialogTitle>{tool ? '压缩工具结果' : '压缩此消息'}</DialogTitle>
-                <DialogDescription>生成摘要供后续模型调用使用，原始记录保留。留空使用默认压缩要求。</DialogDescription>
+                <DialogTitle>{tool ? '压缩工具结果' : messageCount ? `压缩所选的 ${messageCount} 条消息` : '压缩此消息'}</DialogTitle>
+                <DialogDescription>{messageCount
+                    ? '相邻的所选消息会合成一份摘要，未选消息不变，原始记录保留。留空使用默认压缩要求。'
+                    : '生成摘要供后续模型调用使用，原始记录保留。留空使用默认压缩要求。'}</DialogDescription>
             </DialogHeader>
             <div className="space-y-2">
                 <label htmlFor={inputId} className="text-sm font-medium">本次压缩提示词</label>

@@ -264,13 +264,13 @@ src/components/setting/DynamicSettings 模块
 
    **内部回调数量**：7。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:52936:62592:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:52936:62644:FUNCTION
 
 .. js:function:: TextInputItem({ item, path })
 
    渲染 ``TextInputItem`` React 组件，并协调该界面的状态、事件和子组件。
 
-   **性质**：同步函数；模块内部入口；源码第 ``1116``—``1302`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``1116``—``1303`` 行。
 
    **参数**
 
@@ -285,13 +285,13 @@ src/components/setting/DynamicSettings 模块
 
    **内部回调数量**：9。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:62592:64770:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:62644:64822:FUNCTION
 
 .. js:function:: CheckboxItem({ item, path })
 
    渲染 ``CheckboxItem`` React 组件，并协调该界面的状态、事件和子组件。
 
-   **性质**：同步函数；模块内部入口；源码第 ``1305``—``1348`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``1306``—``1349`` 行。
 
    **参数**
 
@@ -306,13 +306,13 @@ src/components/setting/DynamicSettings 模块
 
    **内部回调数量**：2。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:64770:67825:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:64822:67877:FUNCTION
 
 .. js:function:: RadioItem({ item, path, groupPath })
 
    渲染 ``RadioItem`` React 组件，并协调该界面的状态、事件和子组件。
 
-   **性质**：同步函数；模块内部入口；源码第 ``1351``—``1419`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``1352``—``1420`` 行。
 
    **参数**
 
@@ -327,13 +327,13 @@ src/components/setting/DynamicSettings 模块
 
    **内部回调数量**：2。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:67825:68366:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:67877:68418:FUNCTION
 
 .. js:function:: getVisualViewportMetrics()
 
    读取与 ``Visual Viewport Metrics`` 相关的数据或状态。
 
-   **性质**：同步函数；模块内部入口；源码第 ``1422``—``1439`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``1423``—``1440`` 行。
 
    **参数**
 
@@ -347,13 +347,13 @@ src/components/setting/DynamicSettings 模块
 
    * 读取或修改浏览器全局对象、页面或历史状态。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:68366:77693:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:68418:77745:FUNCTION
 
 .. js:function:: SelectOptionsPortal({ open, anchorRef, options, selectedValue })
 
    渲染 ``SelectOptionsPortal`` React 组件，并协调该界面的状态、事件和子组件。
 
-   **性质**：同步函数；模块内部入口；源码第 ``1441``—``1621`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``1442``—``1622`` 行。
 
    **参数**
 
@@ -373,13 +373,13 @@ src/components/setting/DynamicSettings 模块
 
    **内部回调数量**：3。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:77693:82196:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:77745:82248:FUNCTION
 
 .. js:function:: SelectItem({ item, path })
 
    渲染 ``SelectItem`` React 组件，并协调该界面的状态、事件和子组件。
 
-   **性质**：同步函数；模块内部入口；源码第 ``1623``—``1721`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``1624``—``1722`` 行。
 
    **参数**
 
@@ -394,13 +394,13 @@ src/components/setting/DynamicSettings 模块
 
    **内部回调数量**：5。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:82309:83849:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:82361:83901:FUNCTION
 
 .. js:function:: JsonItem({ item, path })
 
    渲染 ``JsonItem`` React 组件，并协调该界面的状态、事件和子组件。
 
-   **性质**：同步函数；模块内部入口；源码第 ``1725``—``1752`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``1726``—``1753`` 行。
 
    **参数**
 
@@ -415,13 +415,13 @@ src/components/setting/DynamicSettings 模块
 
    **内部回调数量**：2。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:83849:84527:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:83901:84579:FUNCTION
 
 .. js:function:: OrderedOptionsItem({ item, path })
 
    渲染 ``OrderedOptionsItem`` React 组件，并协调该界面的状态、事件和子组件。
 
-   **性质**：同步函数；模块内部入口；源码第 ``1755``—``1769`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``1756``—``1770`` 行。
 
    **参数**
 
@@ -436,13 +436,13 @@ src/components/setting/DynamicSettings 模块
 
    **内部回调数量**：1。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:84527:89609:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:84579:89661:FUNCTION
 
 .. js:function:: TagsItem({ item, path })
 
    渲染 ``TagsItem`` React 组件，并协调该界面的状态、事件和子组件。
 
-   **性质**：同步函数；模块内部入口；源码第 ``1772``—``1892`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``1773``—``1893`` 行。
 
    **参数**
 
@@ -457,13 +457,13 @@ src/components/setting/DynamicSettings 模块
 
    **内部回调数量**：7。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:89609:92443:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:89661:92495:FUNCTION
 
 .. js:function:: GroupItem({ item, path })
 
    渲染 ``GroupItem`` React 组件，并协调该界面的状态、事件和子组件。
 
-   **性质**：同步函数；模块内部入口；源码第 ``1895``—``1943`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``1896``—``1944`` 行。
 
    **参数**
 
@@ -478,13 +478,13 @@ src/components/setting/DynamicSettings 模块
 
    **内部回调数量**：10。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:92443:93017:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:92495:93069:FUNCTION
 
 .. js:function:: HeadingItem({ item })
 
    渲染 ``HeadingItem`` React 组件，并协调该界面的状态、事件和子组件。
 
-   **性质**：同步函数；模块内部入口；源码第 ``1946``—``1959`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``1947``—``1960`` 行。
 
    **参数**
 
@@ -497,13 +497,13 @@ src/components/setting/DynamicSettings 模块
 
    **主要协作调用**：``item.text.trim``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:93017:95178:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:93069:95230:FUNCTION
 
 .. js:function:: InfoItem({ item })
 
    渲染 ``InfoItem`` React 组件，并协调该界面的状态、事件和子组件。
 
-   **性质**：同步函数；模块内部入口；源码第 ``1962``—``2000`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``1963``—``2001`` 行。
 
    **参数**
 
@@ -516,13 +516,13 @@ src/components/setting/DynamicSettings 模块
 
    **主要协作调用**：``title.trim``、``message.trim``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:95178:101279:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:95230:101331:FUNCTION
 
 .. js:function:: MultiSelectItem({ item, path })
 
    渲染 ``MultiSelectItem`` React 组件，并协调该界面的状态、事件和子组件。
 
-   **性质**：同步函数；模块内部入口；源码第 ``2002``—``2112`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``2003``—``2113`` 行。
 
    **参数**
 
@@ -537,13 +537,13 @@ src/components/setting/DynamicSettings 模块
 
    **内部回调数量**：7。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:101279:111438:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:101331:111490:FUNCTION
 
 .. js:function:: SettingItemRenderer({ item, path })
 
    渲染 ``SettingItemRenderer`` React 组件，并协调该界面的状态、事件和子组件。
 
-   **性质**：同步函数；模块内部入口；源码第 ``2115``—``2267`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``2116``—``2268`` 行。
 
    **参数**
 
@@ -562,13 +562,13 @@ src/components/setting/DynamicSettings 模块
 
    **内部回调数量**：4。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:111438:121837:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:111490:121889:FUNCTION
 
 .. js:function:: DynamicSettings({ config = [], onChange, initialValues, initialDialog, className, onImageUpload, runtimeContext = {…)
 
    渲染 ``DynamicSettings`` React 组件，并协调该界面的状态、事件和子组件。
 
-   **性质**：同步函数；导出 API；源码第 ``2270``—``2421`` 行。
+   **性质**：同步函数；导出 API；源码第 ``2271``—``2422`` 行。
 
    **参数**
 
@@ -590,13 +590,13 @@ src/components/setting/DynamicSettings 模块
 
    **内部回调数量**：26。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:121837:122824:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:121889:122876:FUNCTION
 
 .. js:function:: buildDefaults(config, initialValues)
 
    构造与 ``Defaults`` 相关的数据或状态。
 
-   **性质**：同步函数；模块内部入口；源码第 ``2423``—``2439`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``2424``—``2440`` 行。
 
    **参数**
 
@@ -2829,17 +2829,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``update``、``setDialogOpen``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:62384:62419:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:62436:62471:FUNCTION
 
-.. rubric:: ``onChange callback @ 1295``
+.. rubric:: ``onChange callback @ 1296``
 
 .. code-block:: javascript
 
-   onChange callback @ 1295(e)
+   onChange callback @ 1296(e)
 
 处理 ``Change`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``1295``—``1295`` 行；所属函数 ``TextInputItem``。
+**性质**：同步局部函数；源码第 ``1296``—``1296`` 行；所属函数 ``TextInputItem``。
 
 **参数**
 
@@ -2852,7 +2852,7 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``update``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:63027:63262:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:63079:63314:FUNCTION
 
 .. rubric:: ``toggleNull``
 
@@ -2862,7 +2862,7 @@ src/components/setting/DynamicSettings 模块
 
 切换与 ``Null`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1313``—``1320`` 行；所属函数 ``CheckboxItem``。
+**性质**：同步局部函数；源码第 ``1314``—``1321`` 行；所属函数 ``CheckboxItem``。
 
 **参数**
 
@@ -2876,17 +2876,17 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:63055:63253:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:63107:63305:FUNCTION
 
-.. rubric:: ``setIsNull callback @ 1314``
+.. rubric:: ``setIsNull callback @ 1315``
 
 .. code-block:: javascript
 
-   setIsNull callback @ 1314(prev)
+   setIsNull callback @ 1315(prev)
 
 设置与 ``Is Null`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1314``—``1319`` 行；所属函数 ``toggleNull``。
+**性质**：同步局部函数；源码第 ``1315``—``1320`` 行；所属函数 ``toggleNull``。
 
 **参数**
 
@@ -2899,17 +2899,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``update``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:64336:64360:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:64388:64412:FUNCTION
 
-.. rubric:: ``onCheckedChange callback @ 1338``
+.. rubric:: ``onCheckedChange callback @ 1339``
 
 .. code-block:: javascript
 
-   onCheckedChange callback @ 1338(v)
+   onCheckedChange callback @ 1339(v)
 
 处理 ``Checked Change`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``1338``—``1338`` 行；所属函数 ``CheckboxItem``。
+**性质**：同步局部函数；源码第 ``1339``—``1339`` 行；所属函数 ``CheckboxItem``。
 
 **参数**
 
@@ -2922,7 +2922,7 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``update``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:65827:66076:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:65879:66128:FUNCTION
 
 .. rubric:: ``toggleNull``
 
@@ -2932,7 +2932,7 @@ src/components/setting/DynamicSettings 模块
 
 切换与 ``Null`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1376``—``1383`` 行；所属函数 ``RadioItem``。
+**性质**：同步局部函数；源码第 ``1377``—``1384`` 行；所属函数 ``RadioItem``。
 
 **参数**
 
@@ -2946,17 +2946,17 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:65855:66067:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:65907:66119:FUNCTION
 
-.. rubric:: ``setIsNull callback @ 1377``
+.. rubric:: ``setIsNull callback @ 1378``
 
 .. code-block:: javascript
 
-   setIsNull callback @ 1377(prev)
+   setIsNull callback @ 1378(prev)
 
 设置与 ``Is Null`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1377``—``1382`` 行；所属函数 ``toggleNull``。
+**性质**：同步局部函数；源码第 ``1378``—``1383`` 行；所属函数 ``toggleNull``。
 
 **参数**
 
@@ -2969,17 +2969,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``update``、``path.slice``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:67436:67475:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:67488:67527:FUNCTION
 
-.. rubric:: ``onClick callback @ 1409``
+.. rubric:: ``onClick callback @ 1410``
 
 .. code-block:: javascript
 
-   onClick callback @ 1409()
+   onClick callback @ 1410()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``1409``—``1409`` 行；所属函数 ``RadioItem``。
+**性质**：同步局部函数；源码第 ``1410``—``1410`` 行；所属函数 ``RadioItem``。
 
 **参数**
 
@@ -2991,17 +2991,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``update``、``path.slice``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:68612:70095:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:68664:70147:FUNCTION
 
-.. rubric:: ``useEffect callback @ 1446``
+.. rubric:: ``useEffect callback @ 1447``
 
 .. code-block:: javascript
 
-   useEffect callback @ 1446()
+   useEffect callback @ 1447()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1446``—``1469`` 行；所属函数 ``SelectOptionsPortal``。
+**性质**：同步局部函数；源码第 ``1447``—``1470`` 行；所属函数 ``SelectOptionsPortal``。
 
 **参数**
 
@@ -3020,7 +3020,7 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:68842:69953:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:68894:70005:FUNCTION
 
 .. rubric:: ``escape``
 
@@ -3030,7 +3030,7 @@ src/components/setting/DynamicSettings 模块
 
 实现 ``escape`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1450``—``1466`` 行；所属函数 ``useEffect callback @ 1446``。
+**性质**：同步局部函数；源码第 ``1451``—``1467`` 行；所属函数 ``useEffect callback @ 1447``。
 
 **参数**
 
@@ -3047,17 +3047,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``surfaceRef.current?.contains``、``anchorRef.current?.contains``、``event.preventDefault``、``event.stopPropagation``、``trigger?.getAttribute``、``Object.defineProperty``、``trigger.dispatchEvent``、``trigger?.focus``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:70029:70087:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:70081:70139:FUNCTION
 
-.. rubric:: ``returned callback @ 1468``
+.. rubric:: ``returned callback @ 1469``
 
 .. code-block:: javascript
 
-   returned callback @ 1468()
+   returned callback @ 1469()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1468``—``1468`` 行；所属函数 ``useEffect callback @ 1446``。
+**性质**：同步局部函数；源码第 ``1469``—``1469`` 行；所属函数 ``useEffect callback @ 1447``。
 
 **参数**
 
@@ -3073,17 +3073,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``window.removeEventListener``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:70134:74005:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:70186:74057:FUNCTION
 
-.. rubric:: ``useEffect callback @ 1471``
+.. rubric:: ``useEffect callback @ 1472``
 
 .. code-block:: javascript
 
-   useEffect callback @ 1471()
+   useEffect callback @ 1472()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1471``—``1556`` 行；所属函数 ``SelectOptionsPortal``。
+**性质**：同步局部函数；源码第 ``1472``—``1557`` 行；所属函数 ``SelectOptionsPortal``。
 
 **参数**
 
@@ -3102,7 +3102,7 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：3。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:70275:73070:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:70327:73122:FUNCTION
 
 .. rubric:: ``updatePos``
 
@@ -3112,7 +3112,7 @@ src/components/setting/DynamicSettings 模块
 
 更新与 ``Pos`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1478``—``1536`` 行；所属函数 ``useEffect callback @ 1471``。
+**性质**：同步局部函数；源码第 ``1479``—``1537`` 行；所属函数 ``useEffect callback @ 1472``。
 
 **参数**
 
@@ -3124,7 +3124,7 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``anchorRef.current.getBoundingClientRect``、``getVisualViewportMetrics``、``Math.min``、``Math.max``、``setOptionsPosition``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:73108:73258:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:73160:73310:FUNCTION
 
 .. rubric:: ``scheduleUpdatePos``
 
@@ -3134,7 +3134,7 @@ src/components/setting/DynamicSettings 模块
 
 实现 ``scheduleUpdatePos`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1538``—``1541`` 行；所属函数 ``useEffect callback @ 1471``。
+**性质**：同步局部函数；源码第 ``1539``—``1542`` 行；所属函数 ``useEffect callback @ 1472``。
 
 **参数**
 
@@ -3150,17 +3150,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``window.cancelAnimationFrame``、``window.requestAnimationFrame``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:73591:73997:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:73643:74049:FUNCTION
 
-.. rubric:: ``returned callback @ 1549``
+.. rubric:: ``returned callback @ 1550``
 
 .. code-block:: javascript
 
-   returned callback @ 1549()
+   returned callback @ 1550()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1549``—``1555`` 行；所属函数 ``useEffect callback @ 1471``。
+**性质**：同步局部函数；源码第 ``1550``—``1556`` 行；所属函数 ``useEffect callback @ 1472``。
 
 **参数**
 
@@ -3176,17 +3176,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``window.cancelAnimationFrame``、``window.removeEventListener``、``window.visualViewport?.removeEventListener``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:75550:77576:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:75602:77628:FUNCTION
 
-.. rubric:: ``options.map callback @ 1587``
+.. rubric:: ``options.map callback @ 1588``
 
 .. code-block:: javascript
 
-   options.map callback @ 1587(opt)
+   options.map callback @ 1588(opt)
 
 作为 ``options.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1587``—``1615`` 行；所属函数 ``SelectOptionsPortal``。
+**性质**：同步局部函数；源码第 ``1588``—``1616`` 行；所属函数 ``SelectOptionsPortal``。
 
 **参数**
 
@@ -3199,17 +3199,17 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:76068:77510:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:76120:77562:FUNCTION
 
-.. rubric:: ``anonymous callback @ 1593``
+.. rubric:: ``anonymous callback @ 1594``
 
 .. code-block:: javascript
 
-   anonymous callback @ 1593({ selected: isSel })
+   anonymous callback @ 1594({ selected: isSel })
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1593``—``1613`` 行；所属函数 ``options.map callback @ 1587``。
+**性质**：同步局部函数；源码第 ``1594``—``1614`` 行；所属函数 ``options.map callback @ 1588``。
 
 **参数**
 
@@ -3220,17 +3220,17 @@ src/components/setting/DynamicSettings 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:78252:78274:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:78304:78326:FUNCTION
 
-.. rubric:: ``options.find callback @ 1633``
+.. rubric:: ``options.find callback @ 1634``
 
 .. code-block:: javascript
 
-   options.find callback @ 1633(o)
+   options.find callback @ 1634(o)
 
 作为 ``options.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1633``—``1633`` 行；所属函数 ``SelectItem``。
+**性质**：同步局部函数；源码第 ``1634``—``1634`` 行；所属函数 ``SelectItem``。
 
 **参数**
 
@@ -3241,17 +3241,17 @@ src/components/setting/DynamicSettings 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:78478:78516:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:78530:78568:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1637``
+.. rubric:: ``useCallback callback @ 1638``
 
 .. code-block:: javascript
 
-   useCallback callback @ 1637(nextValue)
+   useCallback callback @ 1638(nextValue)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1637``—``1637`` 行；所属函数 ``SelectItem``。
+**性质**：同步局部函数；源码第 ``1638``—``1638`` 行；所属函数 ``SelectItem``。
 
 **参数**
 
@@ -3264,17 +3264,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``update``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:78552:78603:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:78604:78655:FUNCTION
 
-.. rubric:: ``useEffect callback @ 1639``
+.. rubric:: ``useEffect callback @ 1640``
 
 .. code-block:: javascript
 
-   useEffect callback @ 1639()
+   useEffect callback @ 1640()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1639``—``1641`` 行；所属函数 ``SelectItem``。
+**性质**：同步局部函数；源码第 ``1640``—``1642`` 行；所属函数 ``SelectItem``。
 
 **参数**
 
@@ -3286,7 +3286,7 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``setIsNull``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:78641:78873:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:78693:78925:FUNCTION
 
 .. rubric:: ``toggleNull``
 
@@ -3296,7 +3296,7 @@ src/components/setting/DynamicSettings 模块
 
 切换与 ``Null`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1643``—``1650`` 行；所属函数 ``SelectItem``。
+**性质**：同步局部函数；源码第 ``1644``—``1651`` 行；所属函数 ``SelectItem``。
 
 **参数**
 
@@ -3310,17 +3310,17 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:78669:78864:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:78721:78916:FUNCTION
 
-.. rubric:: ``setIsNull callback @ 1644``
+.. rubric:: ``setIsNull callback @ 1645``
 
 .. code-block:: javascript
 
-   setIsNull callback @ 1644(prev)
+   setIsNull callback @ 1645(prev)
 
 设置与 ``Is Null`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1644``—``1649`` 行；所属函数 ``toggleNull``。
+**性质**：同步局部函数；源码第 ``1645``—``1650`` 行；所属函数 ``toggleNull``。
 
 **参数**
 
@@ -3333,17 +3333,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``update``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:80278:82137:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:80330:82189:FUNCTION
 
-.. rubric:: ``anonymous callback @ 1692``
+.. rubric:: ``anonymous callback @ 1693``
 
 .. code-block:: javascript
 
-   anonymous callback @ 1692({ open })
+   anonymous callback @ 1693({ open })
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1692``—``1717`` 行；所属函数 ``SelectItem``。
+**性质**：同步局部函数；源码第 ``1693``—``1718`` 行；所属函数 ``SelectItem``。
 
 **参数**
 
@@ -3354,17 +3354,17 @@ src/components/setting/DynamicSettings 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:82898:82959:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:82950:83011:FUNCTION
 
-.. rubric:: ``onClick callback @ 1734``
+.. rubric:: ``onClick callback @ 1735``
 
 .. code-block:: javascript
 
-   onClick callback @ 1734()
+   onClick callback @ 1735()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``1734``—``1734`` 行；所属函数 ``JsonItem``。
+**性质**：同步局部函数；源码第 ``1735``—``1735`` 行；所属函数 ``JsonItem``。
 
 **参数**
 
@@ -3376,17 +3376,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``update``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:83650:83678:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:83702:83730:FUNCTION
 
-.. rubric:: ``onChange callback @ 1745``
+.. rubric:: ``onChange callback @ 1746``
 
 .. code-block:: javascript
 
-   onChange callback @ 1745(next)
+   onChange callback @ 1746(next)
 
 处理 ``Change`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``1745``—``1745`` 行；所属函数 ``JsonItem``。
+**性质**：同步局部函数；源码第 ``1746``—``1746`` 行；所属函数 ``JsonItem``。
 
 **参数**
 
@@ -3399,17 +3399,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``update``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:84357:84387:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:84409:84439:FUNCTION
 
-.. rubric:: ``onChange callback @ 1764``
+.. rubric:: ``onChange callback @ 1765``
 
 .. code-block:: javascript
 
-   onChange callback @ 1764(value)
+   onChange callback @ 1765(value)
 
 处理 ``Change`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``1764``—``1764`` 行；所属函数 ``OrderedOptionsItem``。
+**性质**：同步局部函数；源码第 ``1765``—``1765`` 行；所属函数 ``OrderedOptionsItem``。
 
 **参数**
 
@@ -3422,17 +3422,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``update``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:84974:85025:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:85026:85077:FUNCTION
 
-.. rubric:: ``useEffect callback @ 1781``
+.. rubric:: ``useEffect callback @ 1782``
 
 .. code-block:: javascript
 
-   useEffect callback @ 1781()
+   useEffect callback @ 1782()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1781``—``1783`` 行；所属函数 ``TagsItem``。
+**性质**：同步局部函数；源码第 ``1782``—``1784`` 行；所属函数 ``TagsItem``。
 
 **参数**
 
@@ -3444,7 +3444,7 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``setIsNull``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:85063:85293:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:85115:85345:FUNCTION
 
 .. rubric:: ``toggleNull``
 
@@ -3454,7 +3454,7 @@ src/components/setting/DynamicSettings 模块
 
 切换与 ``Null`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1785``—``1792`` 行；所属函数 ``TagsItem``。
+**性质**：同步局部函数；源码第 ``1786``—``1793`` 行；所属函数 ``TagsItem``。
 
 **参数**
 
@@ -3468,17 +3468,17 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:85091:85284:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:85143:85336:FUNCTION
 
-.. rubric:: ``setIsNull callback @ 1786``
+.. rubric:: ``setIsNull callback @ 1787``
 
 .. code-block:: javascript
 
-   setIsNull callback @ 1786(prev)
+   setIsNull callback @ 1787(prev)
 
 设置与 ``Is Null`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1786``—``1791`` 行；所属函数 ``toggleNull``。
+**性质**：同步局部函数；源码第 ``1787``—``1792`` 行；所属函数 ``toggleNull``。
 
 **参数**
 
@@ -3491,7 +3491,7 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``update``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:85316:85590:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:85368:85642:FUNCTION
 
 .. rubric:: ``addTag``
 
@@ -3501,7 +3501,7 @@ src/components/setting/DynamicSettings 模块
 
 新增与 ``Tag`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1794``—``1803`` 行；所属函数 ``TagsItem``。
+**性质**：同步局部函数；源码第 ``1795``—``1804`` 行；所属函数 ``TagsItem``。
 
 **参数**
 
@@ -3513,7 +3513,7 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``inputValue.trim``、``tags.includes``、``setInputValue``、``update``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:85616:85775:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:85668:85827:FUNCTION
 
 .. rubric:: ``removeTag``
 
@@ -3523,7 +3523,7 @@ src/components/setting/DynamicSettings 模块
 
 移除与 ``Tag`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1805``—``1811`` 行；所属函数 ``TagsItem``。
+**性质**：同步局部函数；源码第 ``1806``—``1812`` 行；所属函数 ``TagsItem``。
 
 **参数**
 
@@ -3538,17 +3538,17 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:85726:85754:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:85778:85806:FUNCTION
 
-.. rubric:: ``tags.filter callback @ 1809``
+.. rubric:: ``tags.filter callback @ 1810``
 
 .. code-block:: javascript
 
-   tags.filter callback @ 1809(tag)
+   tags.filter callback @ 1810(tag)
 
 作为 ``tags.filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1809``—``1809`` 行；所属函数 ``removeTag``。
+**性质**：同步局部函数；源码第 ``1810``—``1810`` 行；所属函数 ``removeTag``。
 
 **参数**
 
@@ -3559,7 +3559,7 @@ src/components/setting/DynamicSettings 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:85805:85922:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:85857:85974:FUNCTION
 
 .. rubric:: ``handleKeyDown``
 
@@ -3569,7 +3569,7 @@ src/components/setting/DynamicSettings 模块
 
 处理 ``Key Down`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``1813``—``1818`` 行；所属函数 ``TagsItem``。
+**性质**：同步局部函数；源码第 ``1814``—``1819`` 行；所属函数 ``TagsItem``。
 
 **参数**
 
@@ -3582,17 +3582,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``e.preventDefault``、``addTag``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:86818:88126:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:86870:88178:FUNCTION
 
-.. rubric:: ``tags.map callback @ 1837``
+.. rubric:: ``tags.map callback @ 1838``
 
 .. code-block:: javascript
 
-   tags.map callback @ 1837(tag, index)
+   tags.map callback @ 1838(tag, index)
 
 作为 ``tags.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1837``—``1858`` 行；所属函数 ``TagsItem``。
+**性质**：同步局部函数；源码第 ``1838``—``1859`` 行；所属函数 ``TagsItem``。
 
 **参数**
 
@@ -3608,17 +3608,17 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:87622:87776:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:87674:87828:FUNCTION
 
-.. rubric:: ``onClick callback @ 1849``
+.. rubric:: ``onClick callback @ 1850``
 
 .. code-block:: javascript
 
-   onClick callback @ 1849(e)
+   onClick callback @ 1850(e)
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``1849``—``1852`` 行；所属函数 ``tags.map callback @ 1837``。
+**性质**：同步局部函数；源码第 ``1850``—``1853`` 行；所属函数 ``tags.map callback @ 1838``。
 
 **参数**
 
@@ -3631,17 +3631,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``e.stopPropagation``、``removeTag``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:88724:88760:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:88776:88812:FUNCTION
 
-.. rubric:: ``onChange callback @ 1867``
+.. rubric:: ``onChange callback @ 1868``
 
 .. code-block:: javascript
 
-   onChange callback @ 1867(e)
+   onChange callback @ 1868(e)
 
 处理 ``Change`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``1867``—``1867`` 行；所属函数 ``TagsItem``。
+**性质**：同步局部函数；源码第 ``1868``—``1868`` 行；所属函数 ``TagsItem``。
 
 **参数**
 
@@ -3654,17 +3654,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``setInputValue``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:90356:90381:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:90408:90433:FUNCTION
 
-.. rubric:: ``item.children?.some callback @ 1907``
+.. rubric:: ``item.children?.some callback @ 1908``
 
 .. code-block:: javascript
 
-   item.children?.some callback @ 1907(c)
+   item.children?.some callback @ 1908(c)
 
 作为 ``item.children?.some callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1907``—``1907`` 行；所属函数 ``GroupItem``。
+**性质**：同步局部函数；源码第 ``1908``—``1908`` 行；所属函数 ``GroupItem``。
 
 **参数**
 
@@ -3675,28 +3675,7 @@ src/components/setting/DynamicSettings 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:90458:90483:FUNCTION
-
-.. rubric:: ``item.children.filter callback @ 1909``
-
-.. code-block:: javascript
-
-   item.children.filter callback @ 1909(c)
-
-作为 ``item.children.filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
-
-**性质**：同步局部函数；源码第 ``1909``—``1909`` 行；所属函数 ``GroupItem``。
-
-**参数**
-
-``c``
-   调用方传入的 ``c`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
-
-**返回值**
-
-无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
-
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:90541:90566:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:90510:90535:FUNCTION
 
 .. rubric:: ``item.children.filter callback @ 1910``
 
@@ -3717,17 +3696,17 @@ src/components/setting/DynamicSettings 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:90714:90740:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:90593:90618:FUNCTION
 
-.. rubric:: ``radioChildren.find callback @ 1914``
+.. rubric:: ``item.children.filter callback @ 1911``
 
 .. code-block:: javascript
 
-   radioChildren.find callback @ 1914(c)
+   item.children.filter callback @ 1911(c)
 
-作为 ``radioChildren.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
+作为 ``item.children.filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1914``—``1914`` 行；所属函数 ``GroupItem``。
+**性质**：同步局部函数；源码第 ``1911``—``1911`` 行；所属函数 ``GroupItem``。
 
 **参数**
 
@@ -3738,17 +3717,38 @@ src/components/setting/DynamicSettings 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:91019:91041:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:90766:90792:FUNCTION
 
-.. rubric:: ``onValueChange callback @ 1920``
+.. rubric:: ``radioChildren.find callback @ 1915``
 
 .. code-block:: javascript
 
-   onValueChange callback @ 1920(v)
+   radioChildren.find callback @ 1915(c)
+
+作为 ``radioChildren.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
+
+**性质**：同步局部函数；源码第 ``1915``—``1915`` 行；所属函数 ``GroupItem``。
+
+**参数**
+
+``c``
+   调用方传入的 ``c`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:91071:91093:FUNCTION
+
+.. rubric:: ``onValueChange callback @ 1921``
+
+.. code-block:: javascript
+
+   onValueChange callback @ 1921(v)
 
 处理 ``Value Change`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``1920``—``1920`` 行；所属函数 ``GroupItem``。
+**性质**：同步局部函数；源码第 ``1921``—``1921`` 行；所属函数 ``GroupItem``。
 
 **参数**
 
@@ -3761,17 +3761,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``update``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:91102:91324:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:91154:91376:FUNCTION
 
-.. rubric:: ``radioChildren.map callback @ 1922``
+.. rubric:: ``radioChildren.map callback @ 1923``
 
 .. code-block:: javascript
 
-   radioChildren.map callback @ 1922(child, index)
+   radioChildren.map callback @ 1923(child, index)
 
 作为 ``radioChildren.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1922``—``1924`` 行；所属函数 ``GroupItem``。
+**性质**：同步局部函数；源码第 ``1923``—``1925`` 行；所属函数 ``GroupItem``。
 
 **参数**
 
@@ -3787,17 +3787,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``pathParts``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:91397:91653:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:91449:91705:FUNCTION
 
-.. rubric:: ``nonRadioChildren.map callback @ 1926``
+.. rubric:: ``nonRadioChildren.map callback @ 1927``
 
 .. code-block:: javascript
 
-   nonRadioChildren.map callback @ 1926(child, index)
+   nonRadioChildren.map callback @ 1927(child, index)
 
 作为 ``nonRadioChildren.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1926``—``1928`` 行；所属函数 ``GroupItem``。
+**性质**：同步局部函数；源码第 ``1927``—``1929`` 行；所属函数 ``GroupItem``。
 
 **参数**
 
@@ -3813,17 +3813,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``pathParts``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:91754:91782:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:91806:91834:FUNCTION
 
-.. rubric:: ``item.children?.some callback @ 1932``
+.. rubric:: ``item.children?.some callback @ 1933``
 
 .. code-block:: javascript
 
-   item.children?.some callback @ 1932(c)
+   item.children?.some callback @ 1933(c)
 
 作为 ``item.children?.some callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1932``—``1932`` 行；所属函数 ``GroupItem``。
+**性质**：同步局部函数；源码第 ``1933``—``1933`` 行；所属函数 ``GroupItem``。
 
 **参数**
 
@@ -3834,17 +3834,17 @@ src/components/setting/DynamicSettings 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:91832:91920:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:91884:91972:FUNCTION
 
-.. rubric:: ``item.children?.some callback @ 1933``
+.. rubric:: ``item.children?.some callback @ 1934``
 
 .. code-block:: javascript
 
-   item.children?.some callback @ 1933(child)
+   item.children?.some callback @ 1934(child)
 
 作为 ``item.children?.some callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1933``—``1933`` 行；所属函数 ``GroupItem``。
+**性质**：同步局部函数；源码第 ``1934``—``1934`` 行；所属函数 ``GroupItem``。
 
 **参数**
 
@@ -3857,17 +3857,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``['card', 'group', 'resource', 'async-operation', 'tabs'].includes``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:92164:92382:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:92216:92434:FUNCTION
 
-.. rubric:: ``item.children?.map callback @ 1937``
+.. rubric:: ``item.children?.map callback @ 1938``
 
 .. code-block:: javascript
 
-   item.children?.map callback @ 1937(child, index)
+   item.children?.map callback @ 1938(child, index)
 
 作为 ``item.children?.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1937``—``1939`` 行；所属函数 ``GroupItem``。
+**性质**：同步局部函数；源码第 ``1938``—``1940`` 行；所属函数 ``GroupItem``。
 
 **参数**
 
@@ -3883,17 +3883,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``pathParts``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:95701:95807:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:95753:95859:FUNCTION
 
-.. rubric:: ``options.filter callback @ 2011``
+.. rubric:: ``options.filter callback @ 2012``
 
 .. code-block:: javascript
 
-   options.filter callback @ 2011(option)
+   options.filter callback @ 2012(option)
 
 作为 ``options.filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``2011``—``2012`` 行；所属函数 ``MultiSelectItem``。
+**性质**：同步局部函数；源码第 ``2012``—``2013`` 行；所属函数 ``MultiSelectItem``。
 
 **参数**
 
@@ -3906,17 +3906,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``\x60${option.label} ${option.value}\x60.toLowerCase().includes``、``\x60${option.label} ${option.value}\x60.toLowerCase``、``search.trim().toLowerCase``、``search.trim``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:96347:96460:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:96399:96512:FUNCTION
 
-.. rubric:: ``onOpenChange callback @ 2025``
+.. rubric:: ``onOpenChange callback @ 2026``
 
 .. code-block:: javascript
 
-   onOpenChange callback @ 2025(next)
+   onOpenChange callback @ 2026(next)
 
 处理 ``Open Change`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2025``—``2028`` 行；所属函数 ``MultiSelectItem``。
+**性质**：同步局部函数；源码第 ``2026``—``2029`` 行；所属函数 ``MultiSelectItem``。
 
 **参数**
 
@@ -3929,17 +3929,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``setOpen``、``setSearch``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:97838:97878:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:97890:97930:FUNCTION
 
-.. rubric:: ``onChange callback @ 2050``
+.. rubric:: ``onChange callback @ 2051``
 
 .. code-block:: javascript
 
-   onChange callback @ 2050(event)
+   onChange callback @ 2051(event)
 
 处理 ``Change`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2050``—``2050`` 行；所属函数 ``MultiSelectItem``。
+**性质**：同步局部函数；源码第 ``2051``—``2051`` 行；所属函数 ``MultiSelectItem``。
 
 **参数**
 
@@ -3952,17 +3952,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``setSearch``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:98354:98556:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:98406:98608:FUNCTION
 
-.. rubric:: ``onCheckedChange callback @ 2058``
+.. rubric:: ``onCheckedChange callback @ 2059``
 
 .. code-block:: javascript
 
-   onCheckedChange callback @ 2058(checked)
+   onCheckedChange callback @ 2059(checked)
 
 处理 ``Checked Change`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2058``—``2061`` 行；所属函数 ``MultiSelectItem``。
+**性质**：同步局部函数；源码第 ``2059``—``2062`` 行；所属函数 ``MultiSelectItem``。
 
 **参数**
 
@@ -3977,17 +3977,17 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:98499:98523:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:98551:98575:FUNCTION
 
-.. rubric:: ``options.map callback @ 2060``
+.. rubric:: ``options.map callback @ 2061``
 
 .. code-block:: javascript
 
-   options.map callback @ 2060(option)
+   options.map callback @ 2061(option)
 
 作为 ``options.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``2060``—``2060`` 行；所属函数 ``onCheckedChange callback @ 2058``。
+**性质**：同步局部函数；源码第 ``2061``—``2061`` 行；所属函数 ``onCheckedChange callback @ 2059``。
 
 **参数**
 
@@ -3998,17 +3998,17 @@ src/components/setting/DynamicSettings 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:98942:99032:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:98994:99084:FUNCTION
 
-.. rubric:: ``onClick callback @ 2069``
+.. rubric:: ``onClick callback @ 2070``
 
 .. code-block:: javascript
 
-   onClick callback @ 2069()
+   onClick callback @ 2070()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2069``—``2070`` 行；所属函数 ``MultiSelectItem``。
+**性质**：同步局部函数；源码第 ``2070``—``2071`` 行；所属函数 ``MultiSelectItem``。
 
 **参数**
 
@@ -4022,17 +4022,17 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:99006:99030:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:99058:99082:FUNCTION
 
-.. rubric:: ``options.map callback @ 2070``
+.. rubric:: ``options.map callback @ 2071``
 
 .. code-block:: javascript
 
-   options.map callback @ 2070(option)
+   options.map callback @ 2071(option)
 
 作为 ``options.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``2070``—``2070`` 行；所属函数 ``onClick callback @ 2069``。
+**性质**：同步局部函数；源码第 ``2071``—``2071`` 行；所属函数 ``onClick callback @ 2070``。
 
 **参数**
 
@@ -4043,17 +4043,17 @@ src/components/setting/DynamicSettings 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:99275:99297:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:99327:99349:FUNCTION
 
-.. rubric:: ``onClick callback @ 2075``
+.. rubric:: ``onClick callback @ 2076``
 
 .. code-block:: javascript
 
-   onClick callback @ 2075()
+   onClick callback @ 2076()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2075``—``2075`` 行；所属函数 ``MultiSelectItem``。
+**性质**：同步局部函数；源码第 ``2076``—``2076`` 行；所属函数 ``MultiSelectItem``。
 
 **参数**
 
@@ -4065,17 +4065,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``update``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:99538:100890:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:99590:100942:FUNCTION
 
-.. rubric:: ``filtered.map callback @ 2080``
+.. rubric:: ``filtered.map callback @ 2081``
 
 .. code-block:: javascript
 
-   filtered.map callback @ 2080(option)
+   filtered.map callback @ 2081(option)
 
 作为 ``filtered.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``2080``—``2101`` 行；所属函数 ``MultiSelectItem``。
+**性质**：同步局部函数；源码第 ``2081``—``2102`` 行；所属函数 ``MultiSelectItem``。
 
 **参数**
 
@@ -4090,17 +4090,17 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:100013:100695:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:100065:100747:FUNCTION
 
-.. rubric:: ``onCheckedChange callback @ 2087``
+.. rubric:: ``onCheckedChange callback @ 2088``
 
 .. code-block:: javascript
 
-   onCheckedChange callback @ 2087(checked)
+   onCheckedChange callback @ 2088(checked)
 
 处理 ``Checked Change`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2087``—``2097`` 行；所属函数 ``filtered.map callback @ 2080``。
+**性质**：同步局部函数；源码第 ``2088``—``2098`` 行；所属函数 ``filtered.map callback @ 2081``。
 
 **参数**
 
@@ -4115,17 +4115,17 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:100180:100204:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:100232:100256:FUNCTION
 
-.. rubric:: ``options.map callback @ 2089``
+.. rubric:: ``options.map callback @ 2090``
 
 .. code-block:: javascript
 
-   options.map callback @ 2089(option)
+   options.map callback @ 2090(option)
 
 作为 ``options.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``2089``—``2089`` 行；所属函数 ``onCheckedChange callback @ 2087``。
+**性质**：同步局部函数；源码第 ``2090``—``2090`` 行；所属函数 ``onCheckedChange callback @ 2088``。
 
 **参数**
 
@@ -4136,17 +4136,17 @@ src/components/setting/DynamicSettings 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:100577:100610:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:100629:100662:FUNCTION
 
-.. rubric:: ``previous.filter callback @ 2095``
+.. rubric:: ``previous.filter callback @ 2096``
 
 .. code-block:: javascript
 
-   previous.filter callback @ 2095(value)
+   previous.filter callback @ 2096(value)
 
 作为 ``previous.filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``2095``—``2095`` 行；所属函数 ``onCheckedChange callback @ 2087``。
+**性质**：同步局部函数；源码第 ``2096``—``2096`` 行；所属函数 ``onCheckedChange callback @ 2088``。
 
 **参数**
 
@@ -4157,35 +4157,15 @@ src/components/setting/DynamicSettings 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:101984:101993:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:102036:102045:FUNCTION
 
-.. rubric:: ``anonymous callback @ 2122``
+.. rubric:: ``anonymous callback @ 2123``
 
 .. code-block:: javascript
 
-   anonymous callback @ 2122()
+   anonymous callback @ 2123()
 
 实现 ``anonymous`` 对应的前端处理。
-
-**性质**：同步局部函数；源码第 ``2122``—``2122`` 行；所属函数 ``SettingItemRenderer``。
-
-**参数**
-
-无。
-
-**返回值**
-
-无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
-
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:102055:102132:FUNCTION
-
-.. rubric:: ``useMemo callback @ 2123``
-
-.. code-block:: javascript
-
-   useMemo callback @ 2123()
-
-封装 ``Memo`` 的 React 状态、订阅与生命周期。
 
 **性质**：同步局部函数；源码第 ``2123``—``2123`` 行；所属函数 ``SettingItemRenderer``。
 
@@ -4197,17 +4177,37 @@ src/components/setting/DynamicSettings 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:102170:103049:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:102107:102184:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2124``
+.. rubric:: ``useMemo callback @ 2124``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2124()
+   useMemo callback @ 2124()
+
+封装 ``Memo`` 的 React 状态、订阅与生命周期。
+
+**性质**：同步局部函数；源码第 ``2124``—``2124`` 行；所属函数 ``SettingItemRenderer``。
+
+**参数**
+
+无。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:102222:103101:FUNCTION
+
+.. rubric:: ``useEffect callback @ 2125``
+
+.. code-block:: javascript
+
+   useEffect callback @ 2125()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2124``—``2138`` 行；所属函数 ``SettingItemRenderer``。
+**性质**：同步局部函数；源码第 ``2125``—``2139`` 行；所属函数 ``SettingItemRenderer``。
 
 **参数**
 
@@ -4225,7 +4225,7 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：4。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:102336:102599:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:102388:102651:FUNCTION
 
 .. rubric:: ``load``
 
@@ -4235,7 +4235,7 @@ src/components/setting/DynamicSettings 模块
 
 加载与 ``load`` 相关的数据或状态。
 
-**性质**：异步局部函数；源码第 ``2128``—``2132`` 行；所属函数 ``useEffect callback @ 2124``。
+**性质**：异步局部函数；源码第 ``2129``—``2133`` 行；所属函数 ``useEffect callback @ 2125``。
 
 **参数**
 
@@ -4247,17 +4247,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``context.client.read``、``getValue``、``context.hydrate``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:102628:102692:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:102680:102744:FUNCTION
 
-.. rubric:: ``load().catch callback @ 2133``
+.. rubric:: ``load().catch callback @ 2134``
 
 .. code-block:: javascript
 
-   load().catch callback @ 2133(cause)
+   load().catch callback @ 2134(cause)
 
 处理 ``load().catch callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``2133``—``2133`` 行；所属函数 ``useEffect callback @ 2124``。
+**性质**：同步局部函数；源码第 ``2134``—``2134`` 行；所属函数 ``useEffect callback @ 2125``。
 
 **参数**
 
@@ -4270,17 +4270,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``console.error``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:102749:102787:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:102801:102839:FUNCTION
 
-.. rubric:: ``context.client.subscribe callback @ 2134``
+.. rubric:: ``context.client.subscribe callback @ 2135``
 
 .. code-block:: javascript
 
-   context.client.subscribe callback @ 2134()
+   context.client.subscribe callback @ 2135()
 
 实现 ``context.client.subscribe`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2134``—``2134`` 行；所属函数 ``useEffect callback @ 2124``。
+**性质**：同步局部函数；源码第 ``2135``—``2135`` 行；所属函数 ``useEffect callback @ 2125``。
 
 **参数**
 
@@ -4294,17 +4294,17 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:102775:102783:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:102827:102835:FUNCTION
 
-.. rubric:: ``load().catch callback @ 2134``
+.. rubric:: ``load().catch callback @ 2135``
 
 .. code-block:: javascript
 
-   load().catch callback @ 2134()
+   load().catch callback @ 2135()
 
 处理 ``load().catch callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``2134``—``2134`` 行；所属函数 ``context.client.subscribe callback @ 2134``。
+**性质**：同步局部函数；源码第 ``2135``—``2135`` 行；所属函数 ``context.client.subscribe callback @ 2135``。
 
 **参数**
 
@@ -4314,17 +4314,17 @@ src/components/setting/DynamicSettings 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:102805:102894:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:102857:102946:FUNCTION
 
-.. rubric:: ``returned callback @ 2135``
+.. rubric:: ``returned callback @ 2136``
 
 .. code-block:: javascript
 
-   returned callback @ 2135()
+   returned callback @ 2136()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2135``—``2135`` 行；所属函数 ``useEffect callback @ 2124``。
+**性质**：同步局部函数；源码第 ``2136``—``2136`` 行；所属函数 ``useEffect callback @ 2125``。
 
 **参数**
 
@@ -4340,7 +4340,7 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``unsubscribe``、``context.storageBindings.current.delete``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:103959:110977:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:104011:111029:FUNCTION
 
 .. rubric:: ``render``
 
@@ -4350,7 +4350,7 @@ src/components/setting/DynamicSettings 模块
 
 渲染与 ``render`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2163``—``2262`` 行；所属函数 ``SettingItemRenderer``。
+**性质**：同步局部函数；源码第 ``2164``—``2263`` 行；所属函数 ``SettingItemRenderer``。
 
 **参数**
 
@@ -4364,17 +4364,17 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：12。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:104227:104394:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:104279:104446:FUNCTION
 
-.. rubric:: ``settingsChildFields(item).map callback @ 2166``
+.. rubric:: ``settingsChildFields(item).map callback @ 2167``
 
 .. code-block:: javascript
 
-   settingsChildFields(item).map callback @ 2166(field, index)
+   settingsChildFields(item).map callback @ 2167(field, index)
 
 作为 ``settingsChildFields(item).map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``2166``—``2166`` 行；所属函数 ``render``。
+**性质**：同步局部函数；源码第 ``2167``—``2167`` 行；所属函数 ``render``。
 
 **参数**
 
@@ -4390,36 +4390,15 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``pathParts``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:104649:104683:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:104701:104735:FUNCTION
 
-.. rubric:: ``fields.find callback @ 2171``
+.. rubric:: ``fields.find callback @ 2172``
 
 .. code-block:: javascript
 
-   fields.find callback @ 2171(field)
+   fields.find callback @ 2172(field)
 
 作为 ``fields.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
-
-**性质**：同步局部函数；源码第 ``2171``—``2171`` 行；所属函数 ``render``。
-
-**参数**
-
-``field``
-   调用方传入的 ``field`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
-
-**返回值**
-
-无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
-
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:104729:104756:FUNCTION
-
-.. rubric:: ``fields.filter callback @ 2172``
-
-.. code-block:: javascript
-
-   fields.filter callback @ 2172(field)
-
-作为 ``fields.filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
 **性质**：同步局部函数；源码第 ``2172``—``2172`` 行；所属函数 ``render``。
 
@@ -4432,7 +4411,28 @@ src/components/setting/DynamicSettings 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:104791:104959:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:104781:104808:FUNCTION
+
+.. rubric:: ``fields.filter callback @ 2173``
+
+.. code-block:: javascript
+
+   fields.filter callback @ 2173(field)
+
+作为 ``fields.filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
+
+**性质**：同步局部函数；源码第 ``2173``—``2173`` 行；所属函数 ``render``。
+
+**参数**
+
+``field``
+   调用方传入的 ``field`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:104843:105011:FUNCTION
 
 .. rubric:: ``renderField``
 
@@ -4442,7 +4442,7 @@ src/components/setting/DynamicSettings 模块
 
 渲染与 ``Field`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2173``—``2173`` 行；所属函数 ``render``。
+**性质**：同步局部函数；源码第 ``2174``—``2174`` 行；所属函数 ``render``。
 
 **参数**
 
@@ -4458,17 +4458,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``pathParts``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:105550:105743:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:105602:105795:FUNCTION
 
-.. rubric:: ``renderPane callback @ 2180``
+.. rubric:: ``renderPane callback @ 2181``
 
 .. code-block:: javascript
 
-   renderPane callback @ 2180(options)
+   renderPane callback @ 2181(options)
 
 渲染与 ``Pane`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2180``—``2180`` 行；所属函数 ``render``。
+**性质**：同步局部函数；源码第 ``2181``—``2181`` 行；所属函数 ``render``。
 
 **参数**
 
@@ -4483,17 +4483,17 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:105575:105742:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:105627:105794:FUNCTION
 
-.. rubric:: ``options.map callback @ 2180``
+.. rubric:: ``options.map callback @ 2181``
 
 .. code-block:: javascript
 
-   options.map callback @ 2180(field, index)
+   options.map callback @ 2181(field, index)
 
 作为 ``options.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``2180``—``2180`` 行；所属函数 ``renderPane callback @ 2180``。
+**性质**：同步局部函数；源码第 ``2181``—``2181`` 行；所属函数 ``renderPane callback @ 2181``。
 
 **参数**
 
@@ -4509,17 +4509,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``pathParts``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:106634:106670:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:106686:106722:FUNCTION
 
-.. rubric:: ``onChange callback @ 2196``
+.. rubric:: ``onChange callback @ 2197``
 
 .. code-block:: javascript
 
-   onChange callback @ 2196(next)
+   onChange callback @ 2197(next)
 
 处理 ``Change`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2196``—``2196`` 行；所属函数 ``render``。
+**性质**：同步局部函数；源码第 ``2197``—``2197`` 行；所属函数 ``render``。
 
 **参数**
 
@@ -4532,17 +4532,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``context.update``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:106890:106926:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:106942:106978:FUNCTION
 
-.. rubric:: ``onChange callback @ 2198``
+.. rubric:: ``onChange callback @ 2199``
 
 .. code-block:: javascript
 
-   onChange callback @ 2198(next)
+   onChange callback @ 2199(next)
 
 处理 ``Change`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2198``—``2198`` 行；所属函数 ``render``。
+**性质**：同步局部函数；源码第 ``2199``—``2199`` 行；所属函数 ``render``。
 
 **参数**
 
@@ -4555,17 +4555,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``context.update``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:107324:107360:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:107376:107412:FUNCTION
 
-.. rubric:: ``onChange callback @ 2204``
+.. rubric:: ``onChange callback @ 2205``
 
 .. code-block:: javascript
 
-   onChange callback @ 2204(next)
+   onChange callback @ 2205(next)
 
 处理 ``Change`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2204``—``2204`` 行；所属函数 ``render``。
+**性质**：同步局部函数；源码第 ``2205``—``2205`` 行；所属函数 ``render``。
 
 **参数**
 
@@ -4578,17 +4578,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``context.update``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:107877:107913:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:107929:107965:FUNCTION
 
-.. rubric:: ``onChange callback @ 2211``
+.. rubric:: ``onChange callback @ 2212``
 
 .. code-block:: javascript
 
-   onChange callback @ 2211(next)
+   onChange callback @ 2212(next)
 
 处理 ``Change`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2211``—``2211`` 行；所属函数 ``render``。
+**性质**：同步局部函数；源码第 ``2212``—``2212`` 行；所属函数 ``render``。
 
 **参数**
 
@@ -4601,17 +4601,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``context.update``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:108987:109023:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:109039:109075:FUNCTION
 
-.. rubric:: ``onChange callback @ 2229``
+.. rubric:: ``onChange callback @ 2230``
 
 .. code-block:: javascript
 
-   onChange callback @ 2229(next)
+   onChange callback @ 2230(next)
 
 处理 ``Change`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2229``—``2229`` 行；所属函数 ``render``。
+**性质**：同步局部函数；源码第 ``2230``—``2230`` 行；所属函数 ``render``。
 
 **参数**
 
@@ -4624,17 +4624,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``context.update``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:109909:110134:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:109961:110186:FUNCTION
 
-.. rubric:: ``(item.options || []).filter callback @ 2246``
+.. rubric:: ``(item.options || []).filter callback @ 2247``
 
 .. code-block:: javascript
 
-   (item.options || []).filter callback @ 2246(option)
+   (item.options || []).filter callback @ 2247(option)
 
 作为 ``(item.options || []).filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``2246``—``2248`` 行；所属函数 ``render``。
+**性质**：同步局部函数；源码第 ``2247``—``2249`` 行；所属函数 ``render``。
 
 **参数**
 
@@ -4647,17 +4647,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``Array.isArray``、``allowed.includes``、``matchesCondition``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:110676:110712:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:110728:110764:FUNCTION
 
-.. rubric:: ``onChange callback @ 2260``
+.. rubric:: ``onChange callback @ 2261``
 
 .. code-block:: javascript
 
-   onChange callback @ 2260(next)
+   onChange callback @ 2261(next)
 
 处理 ``Change`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2260``—``2260`` 行；所属函数 ``render``。
+**性质**：同步局部函数；源码第 ``2261``—``2261`` 行；所属函数 ``render``。
 
 **参数**
 
@@ -4670,17 +4670,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``context.update``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:111743:111785:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:111795:111837:FUNCTION
 
-.. rubric:: ``useState callback @ 2271``
+.. rubric:: ``useState callback @ 2272``
 
 .. code-block:: javascript
 
-   useState callback @ 2271()
+   useState callback @ 2272()
 
 封装 ``State`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2271``—``2271`` 行；所属函数 ``DynamicSettings``。
+**性质**：同步局部函数；源码第 ``2272``—``2272`` 行；所属函数 ``DynamicSettings``。
 
 **参数**
 
@@ -4692,17 +4692,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``buildDefaults``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:112225:112309:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:112277:112361:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2282``
+.. rubric:: ``useEffect callback @ 2283``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2282()
+   useEffect callback @ 2283()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2282``—``2282`` 行；所属函数 ``DynamicSettings``。
+**性质**：同步局部函数；源码第 ``2283``—``2283`` 行；所属函数 ``DynamicSettings``。
 
 **参数**
 
@@ -4714,17 +4714,17 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:112267:112306:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:112319:112358:FUNCTION
 
-.. rubric:: ``returned callback @ 2282``
+.. rubric:: ``returned callback @ 2283``
 
 .. code-block:: javascript
 
-   returned callback @ 2282()
+   returned callback @ 2283()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2282``—``2282`` 行；所属函数 ``useEffect callback @ 2282``。
+**性质**：同步局部函数；源码第 ``2283``—``2283`` 行；所属函数 ``useEffect callback @ 2283``。
 
 **参数**
 
@@ -4734,17 +4734,17 @@ src/components/setting/DynamicSettings 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:112676:112941:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:112728:112993:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2289``
+.. rubric:: ``useEffect callback @ 2290``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2289()
+   useEffect callback @ 2290()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2289``—``2293`` 行；所属函数 ``DynamicSettings``。
+**性质**：同步局部函数；源码第 ``2290``—``2294`` 行；所属函数 ``DynamicSettings``。
 
 **参数**
 
@@ -4758,17 +4758,17 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:112853:112932:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:112905:112984:FUNCTION
 
-.. rubric:: ``setDescriptorDialog callback @ 2292``
+.. rubric:: ``setDescriptorDialog callback @ 2293``
 
 .. code-block:: javascript
 
-   setDescriptorDialog callback @ 2292(current)
+   setDescriptorDialog callback @ 2293(current)
 
 设置与 ``Descriptor Dialog`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2292``—``2292`` 行；所属函数 ``useEffect callback @ 2289``。
+**性质**：同步局部函数；源码第 ``2293``—``2293`` 行；所属函数 ``useEffect callback @ 2290``。
 
 **参数**
 
@@ -4779,17 +4779,17 @@ src/components/setting/DynamicSettings 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:113325:113449:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:113377:113501:FUNCTION
 
-.. rubric:: ``useCallback callback @ 2299``
+.. rubric:: ``useCallback callback @ 2300``
 
 .. code-block:: javascript
 
-   useCallback callback @ 2299()
+   useCallback callback @ 2300()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2299``—``2300`` 行；所属函数 ``DynamicSettings``。
+**性质**：同步局部函数；源码第 ``2300``—``2301`` 行；所属函数 ``DynamicSettings``。
 
 **参数**
 
@@ -4803,17 +4803,17 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:113351:113448:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:113403:113500:FUNCTION
 
-.. rubric:: ``setDescriptorDialog callback @ 2299``
+.. rubric:: ``setDescriptorDialog callback @ 2300``
 
 .. code-block:: javascript
 
-   setDescriptorDialog callback @ 2299(current)
+   setDescriptorDialog callback @ 2300(current)
 
 设置与 ``Descriptor Dialog`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2299``—``2300`` 行；所属函数 ``useCallback callback @ 2299``。
+**性质**：同步局部函数；源码第 ``2300``—``2301`` 行；所属函数 ``useCallback callback @ 2300``。
 
 **参数**
 
@@ -4824,17 +4824,17 @@ src/components/setting/DynamicSettings 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:113518:113677:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:113570:113729:FUNCTION
 
-.. rubric:: ``useCallback callback @ 2301``
+.. rubric:: ``useCallback callback @ 2302``
 
 .. code-block:: javascript
 
-   useCallback callback @ 2301()
+   useCallback callback @ 2302()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2301``—``2302`` 行；所属函数 ``DynamicSettings``。
+**性质**：同步局部函数；源码第 ``2302``—``2303`` 行；所属函数 ``DynamicSettings``。
 
 **参数**
 
@@ -4848,17 +4848,17 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:113544:113676:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:113596:113728:FUNCTION
 
-.. rubric:: ``setDescriptorDialog callback @ 2301``
+.. rubric:: ``setDescriptorDialog callback @ 2302``
 
 .. code-block:: javascript
 
-   setDescriptorDialog callback @ 2301(current)
+   setDescriptorDialog callback @ 2302(current)
 
 设置与 ``Descriptor Dialog`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2301``—``2302`` 行；所属函数 ``useCallback callback @ 2301``。
+**性质**：同步局部函数；源码第 ``2302``—``2303`` 行；所属函数 ``useCallback callback @ 2302``。
 
 **参数**
 
@@ -4869,17 +4869,17 @@ src/components/setting/DynamicSettings 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:113747:114014:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:113799:114066:FUNCTION
 
-.. rubric:: ``useCallback callback @ 2303``
+.. rubric:: ``useCallback callback @ 2304``
 
 .. code-block:: javascript
 
-   useCallback callback @ 2303(value)
+   useCallback callback @ 2304(value)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2303``—``2309`` 行；所属函数 ``DynamicSettings``。
+**性质**：同步局部函数；源码第 ``2304``—``2310`` 行；所属函数 ``DynamicSettings``。
 
 **参数**
 
@@ -4894,17 +4894,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``current.apply``、``closeDescriptorDialog``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:114109:114276:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:114161:114328:FUNCTION
 
-.. rubric:: ``useCallback callback @ 2310``
+.. rubric:: ``useCallback callback @ 2311``
 
 .. code-block:: javascript
 
-   useCallback callback @ 2310(value)
+   useCallback callback @ 2311(value)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2310``—``2311`` 行；所属函数 ``DynamicSettings``。
+**性质**：同步局部函数；源码第 ``2311``—``2312`` 行；所属函数 ``DynamicSettings``。
 
 **参数**
 
@@ -4919,17 +4919,17 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:114140:114275:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:114192:114327:FUNCTION
 
-.. rubric:: ``setDescriptorDialog callback @ 2310``
+.. rubric:: ``setDescriptorDialog callback @ 2311``
 
 .. code-block:: javascript
 
-   setDescriptorDialog callback @ 2310(current)
+   setDescriptorDialog callback @ 2311(current)
 
 设置与 ``Descriptor Dialog`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2310``—``2311`` 行；所属函数 ``useCallback callback @ 2310``。
+**性质**：同步局部函数；源码第 ``2311``—``2312`` 行；所属函数 ``useCallback callback @ 2311``。
 
 **参数**
 
@@ -4940,17 +4940,17 @@ src/components/setting/DynamicSettings 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:114392:114542:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:114444:114594:FUNCTION
 
-.. rubric:: ``useCallback callback @ 2313``
+.. rubric:: ``useCallback callback @ 2314``
 
 .. code-block:: javascript
 
-   useCallback callback @ 2313(path, value)
+   useCallback callback @ 2314(path, value)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2313``—``2317`` 行；所属函数 ``DynamicSettings``。
+**性质**：同步局部函数；源码第 ``2314``—``2318`` 行；所属函数 ``DynamicSettings``。
 
 **参数**
 
@@ -4966,17 +4966,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``setValue``、``setValues``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:114581:115697:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:114633:115749:FUNCTION
 
-.. rubric:: ``useCallback callback @ 2318``
+.. rubric:: ``useCallback callback @ 2319``
 
 .. code-block:: javascript
 
-   useCallback callback @ 2318(path, value)
+   useCallback callback @ 2319(path, value)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2318``—``2336`` 行；所属函数 ``DynamicSettings``。
+**性质**：同步局部函数；源码第 ``2319``—``2337`` 行；所属函数 ``DynamicSettings``。
 
 **参数**
 
@@ -4998,17 +4998,17 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：3。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:115190:115261:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:115242:115313:FUNCTION
 
-.. rubric:: ``Object.entries(next).filter callback @ 2329``
+.. rubric:: ``Object.entries(next).filter callback @ 2330``
 
 .. code-block:: javascript
 
-   Object.entries(next).filter callback @ 2329([key, item])
+   Object.entries(next).filter callback @ 2330([key, item])
 
 作为 ``Object.entries(next).filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``2329``—``2329`` 行；所属函数 ``useCallback callback @ 2318``。
+**性质**：同步局部函数；源码第 ``2330``—``2330`` 行；所属函数 ``useCallback callback @ 2319``。
 
 **参数**
 
@@ -5021,17 +5021,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``JSON.stringify``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:115499:115632:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:115551:115684:FUNCTION
 
-.. rubric:: ``Promise.resolve(client.read(binding.key, binding)).then callback @ 2333``
+.. rubric:: ``Promise.resolve(client.read(binding.key, binding)).then callback @ 2334``
 
 .. code-block:: javascript
 
-   Promise.resolve(client.read(binding.key, binding)).then callback @ 2333(current)
+   Promise.resolve(client.read(binding.key, binding)).then callback @ 2334(current)
 
 处理 ``Promise.resolve(client.read(binding.key, binding)).then callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``2333``—``2334`` 行；所属函数 ``useCallback callback @ 2318``。
+**性质**：同步局部函数；源码第 ``2334``—``2335`` 行；所属函数 ``useCallback callback @ 2319``。
 
 **参数**
 
@@ -5044,17 +5044,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``client.write``、``setValue``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:115640:115677:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:115692:115729:FUNCTION
 
-.. rubric:: ``Promise.resolve(client.read(binding.key, binding)).then((current) => client.write(binding.key, binding.path ? setValue(… callback @ 2334``
+.. rubric:: ``Promise.resolve(client.read(binding.key, binding)).then((current) => client.write(binding.key, binding.path ? setValue(… callback @ 2335``
 
 .. code-block:: javascript
 
-   Promise.resolve(client.read(binding.key, binding)).then((current) => client.write(binding.key, binding.path ? setValue(… callback @ 2334(cause)
+   Promise.resolve(client.read(binding.key, binding)).then((current) => client.write(binding.key, binding.path ? setValue(… callback @ 2335(cause)
 
 实现 ``Promise.resolve(client.read(binding.key, binding)).then((current) => client.write(binding.key, binding.path ? setValue(…`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2334``—``2334`` 行；所属函数 ``useCallback callback @ 2318``。
+**性质**：同步局部函数；源码第 ``2335``—``2335`` 行；所属函数 ``useCallback callback @ 2319``。
 
 **参数**
 
@@ -5067,17 +5067,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``toast.error``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:115745:116105:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:115797:116157:FUNCTION
 
-.. rubric:: ``useCallback callback @ 2337``
+.. rubric:: ``useCallback callback @ 2338``
 
 .. code-block:: javascript
 
-   useCallback callback @ 2337(patch, target)
+   useCallback callback @ 2338(patch, target)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2337``—``2342`` 行；所属函数 ``DynamicSettings``。
+**性质**：同步局部函数；源码第 ``2338``—``2343`` 行；所属函数 ``DynamicSettings``。
 
 **参数**
 
@@ -5093,17 +5093,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``setValue``、``target.replace``、``setValues``、``onChangeRef.current``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:116145:116417:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:116197:116469:FUNCTION
 
-.. rubric:: ``useCallback callback @ 2343``
+.. rubric:: ``useCallback callback @ 2344``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 2343(id)
+   async useCallback callback @ 2344(id)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``2343``—``2347`` 行；所属函数 ``DynamicSettings``。
+**性质**：异步局部函数；源码第 ``2344``—``2348`` 行；所属函数 ``DynamicSettings``。
 
 **参数**
 
@@ -5122,17 +5122,17 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:116333:116357:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:116385:116409:FUNCTION
 
-.. rubric:: ``[...resourceRefreshers.current.values()].map callback @ 2345``
+.. rubric:: ``[...resourceRefreshers.current.values()].map callback @ 2346``
 
 .. code-block:: javascript
 
-   [...resourceRefreshers.current.values()].map callback @ 2345(callback)
+   [...resourceRefreshers.current.values()].map callback @ 2346(callback)
 
 作为 ``[...resourceRefreshers.current.values()].map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``2345``—``2345`` 行；所属函数 ``useCallback callback @ 2343``。
+**性质**：同步局部函数；源码第 ``2346``—``2346`` 行；所属函数 ``useCallback callback @ 2344``。
 
 **参数**
 
@@ -5145,17 +5145,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``callback``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:116466:116701:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:116518:116753:FUNCTION
 
-.. rubric:: ``useCallback callback @ 2348``
+.. rubric:: ``useCallback callback @ 2349``
 
 .. code-block:: javascript
 
-   useCallback callback @ 2348(id, callback)
+   useCallback callback @ 2349(id, callback)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2348``—``2352`` 行；所属函数 ``DynamicSettings``。
+**性质**：同步局部函数；源码第 ``2349``—``2353`` 行；所属函数 ``DynamicSettings``。
 
 **参数**
 
@@ -5177,17 +5177,17 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:116510:116519:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:116562:116571:FUNCTION
 
-.. rubric:: ``returned callback @ 2349``
+.. rubric:: ``returned callback @ 2350``
 
 .. code-block:: javascript
 
-   returned callback @ 2349()
+   returned callback @ 2350()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2349``—``2349`` 行；所属函数 ``useCallback callback @ 2348``。
+**性质**：同步局部函数；源码第 ``2350``—``2350`` 行；所属函数 ``useCallback callback @ 2349``。
 
 **参数**
 
@@ -5197,17 +5197,17 @@ src/components/setting/DynamicSettings 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:116591:116693:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:116643:116745:FUNCTION
 
-.. rubric:: ``returned callback @ 2351``
+.. rubric:: ``returned callback @ 2352``
 
 .. code-block:: javascript
 
-   returned callback @ 2351()
+   returned callback @ 2352()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2351``—``2351`` 行；所属函数 ``useCallback callback @ 2348``。
+**性质**：同步局部函数；源码第 ``2352``—``2352`` 行；所属函数 ``useCallback callback @ 2349``。
 
 **参数**
 
@@ -5223,17 +5223,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``resourceRefreshers.current.get``、``resourceRefreshers.current.delete``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:116743:116797:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:116795:116849:FUNCTION
 
-.. rubric:: ``useCallback callback @ 2353``
+.. rubric:: ``useCallback callback @ 2354``
 
 .. code-block:: javascript
 
-   useCallback callback @ 2353(event, callback)
+   useCallback callback @ 2354(event, callback)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2353``—``2353`` 行；所属函数 ``DynamicSettings``。
+**性质**：同步局部函数；源码第 ``2354``—``2354`` 行；所属函数 ``DynamicSettings``。
 
 **参数**
 
@@ -5253,17 +5253,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``onEvent({ event }).then``、``onEvent``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:116838:117095:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:116890:117147:FUNCTION
 
-.. rubric:: ``useCallback callback @ 2354``
+.. rubric:: ``useCallback callback @ 2355``
 
 .. code-block:: javascript
 
-   useCallback callback @ 2354(path)
+   useCallback callback @ 2355(path)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2354``—``2358`` 行；所属函数 ``DynamicSettings``。
+**性质**：同步局部函数；源码第 ``2355``—``2359`` 行；所属函数 ``DynamicSettings``。
 
 **参数**
 
@@ -5283,7 +5283,7 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``path.startsWith``、``runtimeRef.current.navigate``、``window.location.assign``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:117305:117513:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:117357:117565:FUNCTION
 
 .. rubric:: ``scope``
 
@@ -5293,7 +5293,7 @@ src/components/setting/DynamicSettings 模块
 
 实现 ``scope`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2362``—``2362`` 行；所属函数 ``DynamicSettings``。
+**性质**：同步局部函数；源码第 ``2363``—``2363`` 行；所属函数 ``DynamicSettings``。
 
 **参数**
 
@@ -5305,7 +5305,7 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``settingsPublicContext``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:117535:117668:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:117587:117720:FUNCTION
 
 .. rubric:: ``openDialog``
 
@@ -5315,7 +5315,7 @@ src/components/setting/DynamicSettings 模块
 
 打开与 ``Dialog`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2363``—``2363`` 行；所属函数 ``DynamicSettings``。
+**性质**：同步局部函数；源码第 ``2364``—``2364`` 行；所属函数 ``DynamicSettings``。
 
 **参数**
 
@@ -5333,17 +5333,17 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:117581:117667:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:117633:117719:FUNCTION
 
-.. rubric:: ``setDescriptorDialog callback @ 2363``
+.. rubric:: ``setDescriptorDialog callback @ 2364``
 
 .. code-block:: javascript
 
-   setDescriptorDialog callback @ 2363(current)
+   setDescriptorDialog callback @ 2364(current)
 
 设置与 ``Descriptor Dialog`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2363``—``2363`` 行；所属函数 ``openDialog``。
+**性质**：同步局部函数；源码第 ``2364``—``2364`` 行；所属函数 ``openDialog``。
 
 **参数**
 
@@ -5354,7 +5354,7 @@ src/components/setting/DynamicSettings 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:117692:118023:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:117744:118075:FUNCTION
 
 .. rubric:: ``captureDraft``
 
@@ -5364,7 +5364,7 @@ src/components/setting/DynamicSettings 模块
 
 实现 ``captureDraft`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2364``—``2369`` 行；所属函数 ``DynamicSettings``。
+**性质**：同步局部函数；源码第 ``2365``—``2370`` 行；所属函数 ``DynamicSettings``。
 
 **参数**
 
@@ -5376,7 +5376,7 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:117862:117886:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:117914:117938:FUNCTION
 
 .. rubric:: ``readForm``
 
@@ -5385,26 +5385,6 @@ src/components/setting/DynamicSettings 模块
    readForm()
 
 实现 ``readForm`` 对应的前端处理。
-
-**性质**：同步局部函数；源码第 ``2367``—``2367`` 行；所属函数 ``captureDraft``。
-
-**参数**
-
-无。
-
-**返回值**
-
-无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
-
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:117915:118009:FUNCTION
-
-.. rubric:: ``isCurrent``
-
-.. code-block:: javascript
-
-   isCurrent()
-
-判断与 ``Current`` 相关的数据或状态。
 
 **性质**：同步局部函数；源码第 ``2368``—``2368`` 行；所属函数 ``captureDraft``。
 
@@ -5416,9 +5396,29 @@ src/components/setting/DynamicSettings 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:117967:118061:FUNCTION
+
+.. rubric:: ``isCurrent``
+
+.. code-block:: javascript
+
+   isCurrent()
+
+判断与 ``Current`` 相关的数据或状态。
+
+**性质**：同步局部函数；源码第 ``2369``—``2369`` 行；所属函数 ``captureDraft``。
+
+**参数**
+
+无。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
 **主要协作调用**：``isActive``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:118195:118279:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:118247:118331:FUNCTION
 
 .. rubric:: ``notify``
 
@@ -5428,7 +5428,7 @@ src/components/setting/DynamicSettings 模块
 
 实现 ``notify`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2373``—``2373`` 行；所属函数 ``DynamicSettings``。
+**性质**：同步局部函数；源码第 ``2374``—``2374`` 行；所属函数 ``DynamicSettings``。
 
 **参数**
 
@@ -5444,7 +5444,7 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``toast.error``、``toast.success``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:118301:118349:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:118353:118401:FUNCTION
 
 .. rubric:: ``updateUser``
 
@@ -5454,7 +5454,7 @@ src/components/setting/DynamicSettings 模块
 
 更新与 ``User`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2374``—``2374`` 行；所属函数 ``DynamicSettings``。
+**性质**：同步局部函数；源码第 ``2375``—``2375`` 行；所属函数 ``DynamicSettings``。
 
 **参数**
 
@@ -5467,7 +5467,7 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``runtimeRef.current.updateUser``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:118667:118869:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:118719:118921:FUNCTION
 
 .. rubric:: ``execute``
 
@@ -5477,7 +5477,7 @@ src/components/setting/DynamicSettings 模块
 
 执行与 ``execute`` 相关的数据或状态。
 
-**性质**：异步局部函数；源码第 ``2380``—``2380`` 行；所属函数 ``DynamicSettings``。
+**性质**：异步局部函数；源码第 ``2381``—``2381`` 行；所属函数 ``DynamicSettings``。
 
 **参数**
 
@@ -5492,7 +5492,7 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``validateSettingsScope``、``toast.error``、``controller.execute``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:119014:119179:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:119066:119231:FUNCTION
 
 .. rubric:: ``resolve``
 
@@ -5502,7 +5502,7 @@ src/components/setting/DynamicSettings 模块
 
 解析并确定与 ``resolve`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2383``—``2383`` 行；所属函数 ``DynamicSettings``。
+**性质**：同步局部函数；源码第 ``2384``—``2384`` 行；所属函数 ``DynamicSettings``。
 
 **参数**
 
@@ -5518,17 +5518,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``resolveValue``、``settingsPublicContext``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:119227:119648:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:119279:119700:FUNCTION
 
-.. rubric:: ``useCallback callback @ 2385``
+.. rubric:: ``useCallback callback @ 2386``
 
 .. code-block:: javascript
 
-   useCallback callback @ 2385(options, initial, changed, extra)
+   useCallback callback @ 2386(options, initial, changed, extra)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2385``—``2389`` 行；所属函数 ``DynamicSettings``。
+**性质**：同步局部函数；源码第 ``2386``—``2390`` 行；所属函数 ``DynamicSettings``。
 
 **参数**
 
@@ -5550,17 +5550,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``Object.hasOwn``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:119755:120175:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:119807:120227:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2391``
+.. rubric:: ``useEffect callback @ 2392``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2391()
+   useEffect callback @ 2392()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2391``—``2398`` 行；所属函数 ``DynamicSettings``。
+**性质**：同步局部函数；源码第 ``2392``—``2399`` 行；所属函数 ``DynamicSettings``。
 
 **参数**
 
@@ -5578,7 +5578,7 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:119830:120017:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:119882:120069:FUNCTION
 
 .. rubric:: ``changed``
 
@@ -5588,7 +5588,7 @@ src/components/setting/DynamicSettings 模块
 
 实现 ``changed`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2393``—``2395`` 行；所属函数 ``useEffect callback @ 2391``。
+**性质**：同步局部函数；源码第 ``2394``—``2396`` 行；所属函数 ``useEffect callback @ 2392``。
 
 **参数**
 
@@ -5601,17 +5601,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``onChangeRef.current``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:120101:120167:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:120153:120219:FUNCTION
 
-.. rubric:: ``returned callback @ 2397``
+.. rubric:: ``returned callback @ 2398``
 
 .. code-block:: javascript
 
-   returned callback @ 2397()
+   returned callback @ 2398()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2397``—``2397`` 行；所属函数 ``useEffect callback @ 2391``。
+**性质**：同步局部函数；源码第 ``2398``—``2398`` 行；所属函数 ``useEffect callback @ 2392``。
 
 **参数**
 
@@ -5623,17 +5623,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``host?.removeEventListener``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:120210:120927:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:120262:120979:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2399``
+.. rubric:: ``useEffect callback @ 2400``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2399()
+   useEffect callback @ 2400()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2399``—``2411`` 行；所属函数 ``DynamicSettings``。
+**性质**：同步局部函数；源码第 ``2400``—``2412`` 行；所属函数 ``DynamicSettings``。
 
 **参数**
 
@@ -5645,17 +5645,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``JSON.stringify``、``buildDefaults``、``setValues``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:121025:121162:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:121077:121214:FUNCTION
 
-.. rubric:: ``ref callback @ 2413``
+.. rubric:: ``ref callback @ 2414``
 
 .. code-block:: javascript
 
-   ref callback @ 2413(node)
+   ref callback @ 2414(node)
 
 实现 ``ref`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2413``—``2413`` 行；所属函数 ``DynamicSettings``。
+**性质**：同步局部函数；源码第 ``2414``—``2414`` 行；所属函数 ``DynamicSettings``。
 
 **参数**
 
@@ -5666,17 +5666,17 @@ src/components/setting/DynamicSettings 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:121321:121476:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:121373:121528:FUNCTION
 
-.. rubric:: ``config.map callback @ 2415``
+.. rubric:: ``config.map callback @ 2416``
 
 .. code-block:: javascript
 
-   config.map callback @ 2415(field, index)
+   config.map callback @ 2416(field, index)
 
 作为 ``config.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``2415``—``2415`` 行；所属函数 ``DynamicSettings``。
+**性质**：同步局部函数；源码第 ``2416``—``2416`` 行；所属函数 ``DynamicSettings``。
 
 **参数**
 
@@ -5692,7 +5692,7 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``pathParts``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:121965:122775:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:122017:122827:FUNCTION
 
 .. rubric:: ``assignRows``
 
@@ -5702,7 +5702,7 @@ src/components/setting/DynamicSettings 模块
 
 实现 ``assignRows`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2425``—``2436`` 行；所属函数 ``buildDefaults``。
+**性质**：同步局部函数；源码第 ``2426``—``2437`` 行；所属函数 ``buildDefaults``。
 
 **参数**
 
@@ -5720,17 +5720,17 @@ src/components/setting/DynamicSettings 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:122455:122533:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:122507:122585:FUNCTION
 
-.. rubric:: ``list.map callback @ 2432``
+.. rubric:: ``list.map callback @ 2433``
 
 .. code-block:: javascript
 
-   list.map callback @ 2432(entry)
+   list.map callback @ 2433(entry)
 
 作为 ``list.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``2432``—``2432`` 行；所属函数 ``assignRows``。
+**性质**：同步局部函数；源码第 ``2433``—``2433`` 行；所属函数 ``assignRows``。
 
 **参数**
 
@@ -5743,17 +5743,17 @@ src/components/setting/DynamicSettings 模块
 
 **主要协作调用**：``generateInternalId``。
 
-.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:122567:122637:FUNCTION
+.. CWM-AST-FUNCTION src/components/setting/DynamicSettings.jsx:122619:122689:FUNCTION
 
-.. rubric:: ``list.forEach callback @ 2433``
+.. rubric:: ``list.forEach callback @ 2434``
 
 .. code-block:: javascript
 
-   list.forEach callback @ 2433(_, index)
+   list.forEach callback @ 2434(_, index)
 
 作为 ``list.forEach callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``2433``—``2433`` 行；所属函数 ``assignRows``。
+**性质**：同步局部函数；源码第 ``2434``—``2434`` 行；所属函数 ``assignRows``。
 
 **参数**
 

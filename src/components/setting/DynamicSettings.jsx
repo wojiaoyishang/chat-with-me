@@ -1291,6 +1291,7 @@ function TextInputItem({ item, path }) {
                         type={inputType}
                         aria-label={item.text || item.name}
                         autoComplete={item.autoComplete || (inputType === 'password' ? 'new-password' : 'off')}
+                        inputMode={item.inputMode}
                         value={val}
                         onChange={(e) => update(path, e.target.value)}
                         placeholder={item.placeholder || ''}

@@ -29,7 +29,7 @@ src/features/chat/page/components/MessageSummaryItem 模块
 
 这些函数没有稳定的模块级导出名称，但仍会影响组件生命周期、事件处理和状态更新，因此逐项记录。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/MessageSummaryItem.jsx:831:4915:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/MessageSummaryItem.jsx:844:5148:FUNCTION
 
 .. rubric:: ``memo callback @ 27``
 
@@ -39,7 +39,7 @@ src/features/chat/page/components/MessageSummaryItem 模块
 
 实现 ``memo`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``27``—``109`` 行。
+**性质**：同步局部函数；源码第 ``27``—``112`` 行。
 
 **参数**
 
@@ -54,17 +54,17 @@ src/features/chat/page/components/MessageSummaryItem 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/MessageSummaryItem.jsx:2159:2180:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/MessageSummaryItem.jsx:2392:2413:FUNCTION
 
-.. rubric:: ``onClick callback @ 58``
+.. rubric:: ``onClick callback @ 61``
 
 .. code-block:: javascript
 
-   onClick callback @ 58()
+   onClick callback @ 61()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``58``—``58`` 行；所属函数 ``memo callback @ 27``。
+**性质**：同步局部函数；源码第 ``61``—``61`` 行；所属函数 ``memo callback @ 27``。
 
 **参数**
 
@@ -76,17 +76,17 @@ src/features/chat/page/components/MessageSummaryItem 模块
 
 **主要协作调用**：``onClick``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/MessageSummaryItem.jsx:3830:3851:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/MessageSummaryItem.jsx:4063:4084:FUNCTION
 
-.. rubric:: ``onClick callback @ 91``
+.. rubric:: ``onClick callback @ 94``
 
 .. code-block:: javascript
 
-   onClick callback @ 91()
+   onClick callback @ 94()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``91``—``91`` 行；所属函数 ``memo callback @ 27``。
+**性质**：同步局部函数；源码第 ``94``—``94`` 行；所属函数 ``memo callback @ 27``。
 
 **参数**
 

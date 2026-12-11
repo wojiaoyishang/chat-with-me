@@ -93,21 +93,28 @@ test('the actual ChatPage message.updated handler applies metadata without scrol
     assert.notEqual(start, -1);
     const end = source.indexOf("case 'message.created':", start);
     assert.notEqual(end, -1);
-    const handler = new Function('payload', 'messagesRef', 'setMessages', 'applyMessageConfigUpdate', 'reply', 'scrollToBottomAfterRender', 'setMessagesOrder', `switch('message.updated') {${source.slice(start, end)}}`);
+    const handler = new Function('payload', 'messagesRef', 'setMessages', 'applyMessageConfigUpdate', 'reply',
+        'scrollToBottomAfterRender', 'setMessagesOrder', 'messageSummariesRef', 'setMessageSummaries',
+        'mergeMessageConfig', 'mergeMessageContextState', `switch('message.updated') {${source.slice(start, end)}}`);
     const messagesRef = {current: {message: {content: '正文', messageConfig: config(true, 1)}}};
+    const messageSummariesRef = {current: [{messageId: 'message', preview: '正文', messageConfig: config(true, 1),
+        contextState: {compactions: [{artifactId: 'previous'}]}}]};
     const order = ['message'];
     const updates = [], replies = [];
     handler(
-        {messageId: 'message', messageConfig: config(false, 2), reply: true},
+        {messageId: 'message', messageConfig: config(false, 2), contextRevision: 9, reply: true},
         messagesRef,
         next => updates.push(next), applyMessageConfigUpdate,
         payload => replies.push(payload),
         () => assert.fail('configuration metadata must not scroll the chat'),
         () => assert.fail('configuration metadata must not change the visible branch order'),
+        messageSummariesRef, updater => updater(messageSummariesRef.current), mergeMessageConfig, mergeMessageContextState,
     );
     assert.equal(updates.length, 1);
     assert.equal(updates[0], messagesRef.current);
     assert.equal(messagesRef.current.message.messageConfig.compressible, false);
+    assert.equal(messageSummariesRef.current[0].messageConfig.compressible, false);
+    assert.deepEqual(messageSummariesRef.current[0].contextState, {});
     assert.deepEqual(order, ['message']);
     assert.deepEqual(replies, [{success: true}]);
 });

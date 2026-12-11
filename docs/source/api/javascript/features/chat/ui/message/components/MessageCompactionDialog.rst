@@ -27,18 +27,18 @@ src/features/chat/ui/message/components/MessageCompactionDialog 模块
 顶层函数、组件与 Hook
 --------------------------------------------------------------------------------
 
-.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageCompactionDialog.jsx:307:1959:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageCompactionDialog.jsx:307:2122:FUNCTION
 
-.. js:function:: MessageCompactionDialog({open, onOpenChange, onSubmit, pending, error, blocked, tool = false})
+.. js:function:: MessageCompactionDialog({open, onOpenChange, onSubmit, pending, error, blocked, tool = false, messageCount})
 
    渲染 ``MessageCompactionDialog`` React 组件，并协调该界面的状态、事件和子组件。
 
-   **性质**：同步函数；导出 API；源码第 ``7``—``35`` 行。
+   **性质**：同步函数；导出 API；源码第 ``7``—``37`` 行。
 
    **参数**
 
-   ``{open, onOpenChange, onSubmit, pending, error, blocked, tool = false}``
-      调用方传入的 ``open, onOpenChange, onSubmit, pending, error, blocked, tool = false`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+   ``{open, onOpenChange, onSubmit, pending, error, blocked, tool = false, messageCount}``
+      调用方传入的 ``open, onOpenChange, onSubmit, pending, error, blocked, tool = false, messageCount`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
 
    **返回值**
 
@@ -53,7 +53,7 @@ src/features/chat/ui/message/components/MessageCompactionDialog 模块
 
 这些函数没有稳定的模块级导出名称，但仍会影响组件生命周期、事件处理和状态更新，因此逐项记录。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageCompactionDialog.jsx:529:580:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageCompactionDialog.jsx:543:594:FUNCTION
 
 .. rubric:: ``useEffect callback @ 10``
 
@@ -75,7 +75,7 @@ src/features/chat/ui/message/components/MessageCompactionDialog 模块
 
 **主要协作调用**：``setInstruction``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageCompactionDialog.jsx:637:680:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageCompactionDialog.jsx:651:694:FUNCTION
 
 .. rubric:: ``onOpenChange callback @ 14``
 
@@ -98,7 +98,7 @@ src/features/chat/ui/message/components/MessageCompactionDialog 模块
 
 **主要协作调用**：``onOpenChange``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageCompactionDialog.jsx:739:771:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageCompactionDialog.jsx:753:785:FUNCTION
 
 .. rubric:: ``onClick callback @ 15``
 
@@ -121,17 +121,17 @@ src/features/chat/ui/message/components/MessageCompactionDialog 模块
 
 **主要协作调用**：``event.stopPropagation``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageCompactionDialog.jsx:1186:1229:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageCompactionDialog.jsx:1349:1392:FUNCTION
 
-.. rubric:: ``onChange callback @ 22``
+.. rubric:: ``onChange callback @ 24``
 
 .. code-block:: javascript
 
-   onChange callback @ 22(event)
+   onChange callback @ 24(event)
 
 处理 ``Change`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``22``—``22`` 行；所属函数 ``MessageCompactionDialog``。
+**性质**：同步局部函数；源码第 ``24``—``24`` 行；所属函数 ``MessageCompactionDialog``。
 
 **参数**
 
@@ -144,17 +144,17 @@ src/features/chat/ui/message/components/MessageCompactionDialog 模块
 
 **主要协作调用**：``setInstruction``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageCompactionDialog.jsx:1607:1632:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageCompactionDialog.jsx:1770:1795:FUNCTION
 
-.. rubric:: ``onClick callback @ 28``
+.. rubric:: ``onClick callback @ 30``
 
 .. code-block:: javascript
 
-   onClick callback @ 28()
+   onClick callback @ 30()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``28``—``28`` 行；所属函数 ``MessageCompactionDialog``。
+**性质**：同步局部函数；源码第 ``30``—``30`` 行；所属函数 ``MessageCompactionDialog``。
 
 **参数**
 
@@ -166,17 +166,17 @@ src/features/chat/ui/message/components/MessageCompactionDialog 模块
 
 **主要协作调用**：``onOpenChange``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageCompactionDialog.jsx:1718:1757:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/message/components/MessageCompactionDialog.jsx:1881:1920:FUNCTION
 
-.. rubric:: ``onClick callback @ 29``
+.. rubric:: ``onClick callback @ 31``
 
 .. code-block:: javascript
 
-   onClick callback @ 29()
+   onClick callback @ 31()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``29``—``29`` 行；所属函数 ``MessageCompactionDialog``。
+**性质**：同步局部函数；源码第 ``31``—``31`` 行；所属函数 ``MessageCompactionDialog``。
 
 **参数**
 

@@ -17,7 +17,7 @@ src/features/chat/ChatPage 模块
 * **模块标识**：``src/features/chat/ChatPage``
 * **顶层函数/组件/Hook**：13
 * **类**：0
-* **局部函数与匿名回调**：297
+* **局部函数与匿名回调**：300
 
 主要依赖
 --------------------------------------------------------------------------------
@@ -27,13 +27,13 @@ src/features/chat/ChatPage 模块
 顶层函数、组件与 Hook
 --------------------------------------------------------------------------------
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:4284:4384:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:4308:4408:FUNCTION
 
 .. js:function:: normalizeVoiceRecognitionEngine(value)
 
    规范化与 ``Voice Recognition Engine`` 相关的数据或状态。
 
-   **性质**：同步函数；模块内部入口；源码第 ``90``—``92`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``91``—``93`` 行。
 
    **参数**
 
@@ -46,13 +46,13 @@ src/features/chat/ChatPage 模块
 
    **主要协作调用**：``String(value || 'remote').toLowerCase``、``String``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:4433:4574:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:4457:4598:FUNCTION
 
 .. js:function:: getBrowserSpeechRecognitionConstructor()
 
    读取与 ``Browser Speech Recognition Constructor`` 相关的数据或状态。
 
-   **性质**：同步函数；模块内部入口；源码第 ``94``—``97`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``95``—``98`` 行。
 
    **参数**
 
@@ -66,13 +66,13 @@ src/features/chat/ChatPage 模块
 
    * 读取或修改浏览器全局对象、页面或历史状态。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:4619:4860:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:4643:4884:FUNCTION
 
 .. js:function:: normalizeSpeechRecognitionLanguage(language)
 
    规范化与 ``Speech Recognition Language`` 相关的数据或状态。
 
-   **性质**：同步函数；模块内部入口；源码第 ``99``—``105`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``100``—``106`` 行。
 
    **参数**
 
@@ -85,13 +85,13 @@ src/features/chat/ChatPage 模块
 
    **主要协作调用**：``String(language || '').trim``、``String``、``value.toLowerCase().startsWith``、``value.toLowerCase``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:4991:5157:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:5015:5181:FUNCTION
 
 .. js:function:: sleep(delay)
 
    实现 ``sleep`` 对应的前端处理。
 
-   **性质**：同步函数；模块内部入口；源码第 ``111``—``115`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``112``—``116`` 行。
 
    **参数**
 
@@ -108,13 +108,13 @@ src/features/chat/ChatPage 模块
 
    **内部回调数量**：1。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:5182:5235:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:5206:5259:FUNCTION
 
 .. js:function:: getAsrEndpoint()
 
    读取与 ``Asr Endpoint`` 相关的数据或状态。
 
-   **性质**：同步函数；模块内部入口；源码第 ``117``—``117`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``118``—``118`` 行。
 
    **参数**
 
@@ -126,13 +126,13 @@ src/features/chat/ChatPage 模块
 
    **主要协作调用**：``String(apiEndpoint?.ASR_ENDPOINT || '').trim``、``String``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:5265:5420:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:5289:5444:FUNCTION
 
 .. js:function:: joinAsrTaskEndpoint(endpoint, id)
 
    实现 ``joinAsrTaskEndpoint`` 对应的前端处理。
 
-   **性质**：同步函数；模块内部入口；源码第 ``119``—``122`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``120``—``123`` 行。
 
    **参数**
 
@@ -148,13 +148,13 @@ src/features/chat/ChatPage 模块
 
    **主要协作调用**：``String(endpoint || '').replace``、``String``、``encodeURIComponent``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:5441:5607:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:5465:5631:FUNCTION
 
 .. js:function:: hasAsrText(data)
 
    实现 ``hasAsrText`` 对应的前端处理。
 
-   **性质**：同步函数；模块内部入口；源码第 ``124``—``129`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``125``—``130`` 行。
 
    **参数**
 
@@ -167,13 +167,13 @@ src/features/chat/ChatPage 模块
 
    **主要协作调用**：``Object.prototype.hasOwnProperty.call``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:5631:5683:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:5655:5707:FUNCTION
 
 .. js:function:: isAsrFinished(data)
 
    判断与 ``Asr Finished`` 相关的数据或状态。
 
-   **性质**：同步函数；模块内部入口；源码第 ``131``—``131`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``132``—``132`` 行。
 
    **参数**
 
@@ -186,13 +186,13 @@ src/features/chat/ChatPage 模块
 
    **主要协作调用**：``hasAsrText``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:5710:5810:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:5734:5834:FUNCTION
 
 .. js:function:: getAsrTextResult(data)
 
    读取与 ``Asr Text Result`` 相关的数据或状态。
 
-   **性质**：同步函数；模块内部入口；源码第 ``133``—``136`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``134``—``137`` 行。
 
    **参数**
 
@@ -205,13 +205,13 @@ src/features/chat/ChatPage 模块
 
    **主要协作调用**：``hasAsrText``、``String``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:5834:5979:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:5858:6003:FUNCTION
 
 .. js:function:: getAsrTimeout(data)
 
    读取与 ``Asr Timeout`` 相关的数据或状态。
 
-   **性质**：同步函数；模块内部入口；源码第 ``138``—``141`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``139``—``142`` 行。
 
    **参数**
 
@@ -224,13 +224,13 @@ src/features/chat/ChatPage 模块
 
    **主要协作调用**：``Number``、``Number.isFinite``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:6010:6610:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:6034:6634:FUNCTION
 
 .. js:function:: getPcm16kRequestBody(payload)
 
    读取与 ``Pcm16k Request Body`` 相关的数据或状态。
 
-   **性质**：同步函数；模块内部入口；源码第 ``143``—``161`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``144``—``162`` 行。
 
    **参数**
 
@@ -247,13 +247,13 @@ src/features/chat/ChatPage 模块
 
    **主要协作调用**：``ArrayBuffer.isView``、``pcm16k.buffer.slice``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:6642:6786:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:6666:6810:FUNCTION
 
 .. js:function:: translateWithFallback(t, key, fallback, options)
 
    实现 ``translateWithFallback`` 对应的前端处理。
 
-   **性质**：同步函数；模块内部入口；源码第 ``163``—``166`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``164``—``167`` 行。
 
    **参数**
 
@@ -275,13 +275,13 @@ src/features/chat/ChatPage 模块
 
    **主要协作调用**：``t``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:6787:187267:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:6811:188125:FUNCTION
 
 .. js:function:: ChatPage({ conversationId, documentId, pageType, onNewConversationId, showWindowButton = true, standaloneWin…)
 
    渲染 ``ChatPage`` React 组件，并协调该界面的状态、事件和子组件。
 
-   **性质**：同步函数；模块内部入口；源码第 ``169``—``4056`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``170``—``4069`` 行。
 
    **参数**
 
@@ -310,17 +310,17 @@ src/features/chat/ChatPage 模块
 
 这些函数没有稳定的模块级导出名称，但仍会影响组件生命周期、事件处理和状态更新，因此逐项记录。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:5019:5156:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:5043:5180:FUNCTION
 
-.. rubric:: ``anonymous callback @ 112``
+.. rubric:: ``anonymous callback @ 113``
 
 .. code-block:: javascript
 
-   anonymous callback @ 112(resolve)
+   anonymous callback @ 113(resolve)
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``112``—``115`` 行；所属函数 ``sleep``。
+**性质**：同步局部函数；源码第 ``113``—``116`` 行；所属函数 ``sleep``。
 
 **参数**
 
@@ -337,17 +337,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``timer``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:8846:8898:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:8870:8922:FUNCTION
 
-.. rubric:: ``useMemo callback @ 212``
+.. rubric:: ``useMemo callback @ 213``
 
 .. code-block:: javascript
 
-   useMemo callback @ 212()
+   useMemo callback @ 213()
 
 封装 ``Memo`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``212``—``212`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``213``—``213`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -359,17 +359,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``pendingBodyForwarding``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:9053:9116:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:9077:9140:FUNCTION
 
-.. rubric:: ``useCallback callback @ 215``
+.. rubric:: ``useCallback callback @ 216``
 
 .. code-block:: javascript
 
-   useCallback callback @ 215(duration)
+   useCallback callback @ 216(duration)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``215``—``215`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``216``—``216`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -382,17 +382,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``streamBatchRef.current?.observeRenderCost``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:12245:12373:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:12269:12397:FUNCTION
 
-.. rubric:: ``useEffect callback @ 274``
+.. rubric:: ``useEffect callback @ 275``
 
 .. code-block:: javascript
 
-   useEffect callback @ 274()
+   useEffect callback @ 275()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``274``—``276`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``275``—``277`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -404,17 +404,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``setIsSidebarOpen``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:12784:12822:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:12808:12846:FUNCTION
 
-.. rubric:: ``useState callback @ 281``
+.. rubric:: ``useState callback @ 282``
 
 .. code-block:: javascript
 
-   useState callback @ 281()
+   useState callback @ 282()
 
 封装 ``State`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``281``—``281`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``282``—``282`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -426,17 +426,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``Date.now``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:12981:13926:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:13005:13950:FUNCTION
 
-.. rubric:: ``useCallback callback @ 284``
+.. rubric:: ``useCallback callback @ 285``
 
 .. code-block:: javascript
 
-   useCallback callback @ 284(target)
+   useCallback callback @ 285(target)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``284``—``302`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``285``—``303`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -455,7 +455,7 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：3。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:13250:13486:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:13274:13510:FUNCTION
 
 .. rubric:: ``save``
 
@@ -465,7 +465,7 @@ src/features/chat/ChatPage 模块
 
 保存与 ``save`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``289``—``292`` 行；所属函数 ``useCallback callback @ 284``。
+**性质**：同步局部函数；源码第 ``290``—``293`` 行；所属函数 ``useCallback callback @ 285``。
 
 **参数**
 
@@ -480,7 +480,7 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``isCurrentConnection``、``apiClient.patch``、``encodeURIComponent``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:13513:13760:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:13537:13784:FUNCTION
 
 .. rubric:: ``onValues``
 
@@ -490,7 +490,7 @@ src/features/chat/ChatPage 模块
 
 处理 ``Values`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``293``—``297`` 行；所属函数 ``useCallback callback @ 284``。
+**性质**：同步局部函数；源码第 ``294``—``298`` 行；所属函数 ``useCallback callback @ 285``。
 
 **参数**
 
@@ -503,7 +503,7 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``isCurrentConnection``、``setAdvancedSettingsValues``、``setInitialSettingValues``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:13786:13842:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:13810:13866:FUNCTION
 
 .. rubric:: ``onError``
 
@@ -513,7 +513,7 @@ src/features/chat/ChatPage 模块
 
 处理 ``Error`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``298``—``298`` 行；所属函数 ``useCallback callback @ 284``。
+**性质**：同步局部函数；源码第 ``299``—``299`` 行；所属函数 ``useCallback callback @ 285``。
 
 **参数**
 
@@ -526,17 +526,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``toast.error``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:13947:14067:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:13971:14091:FUNCTION
 
-.. rubric:: ``useEffect callback @ 303``
+.. rubric:: ``useEffect callback @ 304``
 
 .. code-block:: javascript
 
-   useEffect callback @ 303()
+   useEffect callback @ 304()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``303``—``305`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``304``—``306`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -548,17 +548,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:13952:14067:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:13976:14091:FUNCTION
 
-.. rubric:: ``anonymous callback @ 303``
+.. rubric:: ``anonymous callback @ 304``
 
 .. code-block:: javascript
 
-   anonymous callback @ 303()
+   anonymous callback @ 304()
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``303``—``305`` 行；所属函数 ``useEffect callback @ 303``。
+**性质**：同步局部函数；源码第 ``304``—``306`` 行；所属函数 ``useEffect callback @ 304``。
 
 **参数**
 
@@ -572,17 +572,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:14051:14059:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:14075:14083:FUNCTION
 
-.. rubric:: ``writer.flush().catch callback @ 304``
+.. rubric:: ``writer.flush().catch callback @ 305``
 
 .. code-block:: javascript
 
-   writer.flush().catch callback @ 304()
+   writer.flush().catch callback @ 305()
 
 处理 ``writer.flush().catch callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``304``—``304`` 行；所属函数 ``anonymous callback @ 303``。
+**性质**：同步局部函数；源码第 ``305``—``305`` 行；所属函数 ``anonymous callback @ 304``。
 
 **参数**
 
@@ -592,17 +592,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:14378:14968:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:14402:14992:FUNCTION
 
-.. rubric:: ``useCallback callback @ 311``
+.. rubric:: ``useCallback callback @ 312``
 
 .. code-block:: javascript
 
-   useCallback callback @ 311(data)
+   useCallback callback @ 312(data)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``311``—``321`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``312``—``322`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -621,17 +621,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:14505:14589:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:14529:14613:FUNCTION
 
-.. rubric:: ``setConversationMeta callback @ 313``
+.. rubric:: ``setConversationMeta callback @ 314``
 
 .. code-block:: javascript
 
-   setConversationMeta callback @ 313(current)
+   setConversationMeta callback @ 314(current)
 
 设置与 ``Conversation Meta`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``313``—``313`` 行；所属函数 ``useCallback callback @ 311``。
+**性质**：同步局部函数；源码第 ``314``—``314`` 行；所属函数 ``useCallback callback @ 312``。
 
 **参数**
 
@@ -642,17 +642,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:14643:14685:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:14667:14709:FUNCTION
 
-.. rubric:: ``modelCatalogRef.current.find callback @ 314``
+.. rubric:: ``modelCatalogRef.current.find callback @ 315``
 
 .. code-block:: javascript
 
-   modelCatalogRef.current.find callback @ 314(entry)
+   modelCatalogRef.current.find callback @ 315(entry)
 
 作为 ``modelCatalogRef.current.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``314``—``314`` 行；所属函数 ``useCallback callback @ 311``。
+**性质**：同步局部函数；源码第 ``315``—``315`` 行；所属函数 ``useCallback callback @ 312``。
 
 **参数**
 
@@ -663,17 +663,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:15023:15678:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:15047:15702:FUNCTION
 
-.. rubric:: ``useCallback callback @ 322``
+.. rubric:: ``useCallback callback @ 323``
 
 .. code-block:: javascript
 
-   useCallback callback @ 322()
+   useCallback callback @ 323()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``322``—``336`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``323``—``337`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -691,17 +691,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：3。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:15275:15283:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:15299:15307:FUNCTION
 
-.. rubric:: ``agentConfigurationQueueRef.current .catch callback @ 327``
+.. rubric:: ``agentConfigurationQueueRef.current .catch callback @ 328``
 
 .. code-block:: javascript
 
-   agentConfigurationQueueRef.current .catch callback @ 327()
+   agentConfigurationQueueRef.current .catch callback @ 328()
 
 处理 ``agentConfigurationQueueRef.current .catch callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``327``—``327`` 行；所属函数 ``useCallback callback @ 322``。
+**性质**：同步局部函数；源码第 ``328``—``328`` 行；所属函数 ``useCallback callback @ 323``。
 
 **参数**
 
@@ -711,17 +711,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:15303:15597:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:15327:15621:FUNCTION
 
-.. rubric:: ``agentConfigurationQueueRef.current .catch(() => {}) .then callback @ 328``
+.. rubric:: ``agentConfigurationQueueRef.current .catch(() => {}) .then callback @ 329``
 
 .. code-block:: javascript
 
-   async agentConfigurationQueueRef.current .catch(() => {}) .then callback @ 328()
+   async agentConfigurationQueueRef.current .catch(() => {}) .then callback @ 329()
 
 处理 ``agentConfigurationQueueRef.current .catch(() => {}) .then callback`` 对应的事件或订阅结果。
 
-**性质**：异步局部函数；源码第 ``328``—``334`` 行；所属函数 ``useCallback callback @ 322``。
+**性质**：异步局部函数；源码第 ``329``—``335`` 行；所属函数 ``useCallback callback @ 323``。
 
 **参数**
 
@@ -737,17 +737,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``apiClient.post``、``encodeURIComponent``、``applyAgentConfiguration``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:15618:15670:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:15642:15694:FUNCTION
 
-.. rubric:: ``agentConfigurationQueueRef.current .catch(() => {}) .then(async () => { const data = await apiClient.post( \x60/chat/agent… callback @ 335``
+.. rubric:: ``agentConfigurationQueueRef.current .catch(() => {}) .then(async () => { const data = await apiClient.post( \x60/chat/agent… callback @ 336``
 
 .. code-block:: javascript
 
-   agentConfigurationQueueRef.current .catch(() => {}) .then(async () => { const data = await apiClient.post( `/chat/agent… callback @ 335(error)
+   agentConfigurationQueueRef.current .catch(() => {}) .then(async () => { const data = await apiClient.post( `/chat/agent… callback @ 336(error)
 
 实现 ``agentConfigurationQueueRef.current .catch(() => {}) .then(async () => { const data = await apiClient.post( \x60/chat/agent…`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``335``—``335`` 行；所属函数 ``useCallback callback @ 322``。
+**性质**：同步局部函数；源码第 ``336``—``336`` 行；所属函数 ``useCallback callback @ 323``。
 
 **参数**
 
@@ -760,17 +760,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``toast.error``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:15756:16494:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:15780:16518:FUNCTION
 
-.. rubric:: ``useCallback callback @ 338``
+.. rubric:: ``useCallback callback @ 339``
 
 .. code-block:: javascript
 
-   useCallback callback @ 338(patch)
+   useCallback callback @ 339(patch)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``338``—``350`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``339``—``351`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -783,17 +783,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``flushAgentConfiguration``、``clearTimeout``、``setTimeout``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:16552:16685:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:16576:16709:FUNCTION
 
-.. rubric:: ``useEffect callback @ 354``
+.. rubric:: ``useEffect callback @ 355``
 
 .. code-block:: javascript
 
-   useEffect callback @ 354()
+   useEffect callback @ 355()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``354``—``357`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``355``—``358`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -805,17 +805,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:16566:16685:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:16590:16709:FUNCTION
 
-.. rubric:: ``anonymous callback @ 354``
+.. rubric:: ``anonymous callback @ 355``
 
 .. code-block:: javascript
 
-   anonymous callback @ 354()
+   anonymous callback @ 355()
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``354``—``357`` 行；所属函数 ``useEffect callback @ 354``。
+**性质**：同步局部函数；源码第 ``355``—``358`` 行；所属函数 ``useEffect callback @ 355``。
 
 **参数**
 
@@ -827,17 +827,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``clearTimeout``、``flushAgentConfiguration``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:17113:17176:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:17137:17200:FUNCTION
 
-.. rubric:: ``useEffect callback @ 367``
+.. rubric:: ``useEffect callback @ 368``
 
 .. code-block:: javascript
 
-   useEffect callback @ 367()
+   useEffect callback @ 368()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``367``—``369`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``368``—``370`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -847,17 +847,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:17211:17448:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:17235:17472:FUNCTION
 
-.. rubric:: ``useEffect callback @ 372``
+.. rubric:: ``useEffect callback @ 373``
 
 .. code-block:: javascript
 
-   useEffect callback @ 372()
+   useEffect callback @ 373()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``372``—``377`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``373``—``378`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -869,17 +869,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:17225:17448:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:17249:17472:FUNCTION
 
-.. rubric:: ``anonymous callback @ 372``
+.. rubric:: ``anonymous callback @ 373``
 
 .. code-block:: javascript
 
-   anonymous callback @ 372()
+   anonymous callback @ 373()
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``372``—``377`` 行；所属函数 ``useEffect callback @ 372``。
+**性质**：同步局部函数；源码第 ``373``—``378`` 行；所属函数 ``useEffect callback @ 373``。
 
 **参数**
 
@@ -891,17 +891,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``clearTimeout``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:17522:18423:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:17546:18447:FUNCTION
 
-.. rubric:: ``useCallback callback @ 381``
+.. rubric:: ``useCallback callback @ 382``
 
 .. code-block:: javascript
 
-   useCallback callback @ 381(nextState)
+   useCallback callback @ 382(nextState)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``381``—``398`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``382``—``399`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -916,17 +916,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:18130:18398:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:18154:18422:FUNCTION
 
-.. rubric:: ``setTimeout callback @ 391``
+.. rubric:: ``setTimeout callback @ 392``
 
 .. code-block:: javascript
 
-   setTimeout callback @ 391()
+   setTimeout callback @ 392()
 
 设置与 ``Timeout`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``391``—``396`` 行；所属函数 ``useCallback callback @ 381``。
+**性质**：同步局部函数；源码第 ``392``—``397`` 行；所属函数 ``useCallback callback @ 382``。
 
 **参数**
 
@@ -940,17 +940,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:18180:18301:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:18204:18325:FUNCTION
 
-.. rubric:: ``setContextCompactionState callback @ 392``
+.. rubric:: ``setContextCompactionState callback @ 393``
 
 .. code-block:: javascript
 
-   setContextCompactionState callback @ 392(current)
+   setContextCompactionState callback @ 393(current)
 
 设置与 ``Context Compaction State`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``392``—``393`` 行；所属函数 ``setTimeout callback @ 391``。
+**性质**：同步局部函数；源码第 ``393``—``394`` 行；所属函数 ``setTimeout callback @ 392``。
 
 **参数**
 
@@ -961,17 +961,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:18716:18883:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:18740:18907:FUNCTION
 
-.. rubric:: ``useEffect callback @ 405``
+.. rubric:: ``useEffect callback @ 406``
 
 .. code-block:: javascript
 
-   useEffect callback @ 405()
+   useEffect callback @ 406()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``405``—``410`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``406``—``411`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -983,17 +983,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``setIsDeletingMessage``、``setPendingDeleteMsgId``、``setShowDeleteConfirm``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:20049:20199:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:20073:20223:FUNCTION
 
-.. rubric:: ``useCallback callback @ 450``
+.. rubric:: ``useCallback callback @ 451``
 
 .. code-block:: javascript
 
-   useCallback callback @ 450()
+   useCallback callback @ 451()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``450``—``453`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``451``—``454`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -1005,7 +1005,7 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``openChatWindow``、``toast.error``、``t``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:20281:20373:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:20305:20397:FUNCTION
 
 .. rubric:: ``handleWindowMode``
 
@@ -1015,7 +1015,7 @@ src/features/chat/ChatPage 模块
 
 处理 ``Window Mode`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``454``—``457`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``455``—``458`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -1027,17 +1027,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``toggleWindowMode``、``openIndependentChat``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:20423:21114:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:20447:21138:FUNCTION
 
-.. rubric:: ``useCallback callback @ 459``
+.. rubric:: ``useCallback callback @ 460``
 
 .. code-block:: javascript
 
-   useCallback callback @ 459(messageIds, runId)
+   useCallback callback @ 460(messageIds, runId)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``459``—``471`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``460``—``472`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -1059,17 +1059,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：3。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:20558:20595:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:20582:20619:FUNCTION
 
-.. rubric:: ``(Array.isArray(messageIds) ? messageIds : [messageIds]) .map callback @ 461``
+.. rubric:: ``(Array.isArray(messageIds) ? messageIds : [messageIds]) .map callback @ 462``
 
 .. code-block:: javascript
 
-   (Array.isArray(messageIds) ? messageIds : [messageIds]) .map callback @ 461(value)
+   (Array.isArray(messageIds) ? messageIds : [messageIds]) .map callback @ 462(value)
 
 作为 ``(Array.isArray(messageIds) ? messageIds : [messageIds]) .map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``461``—``461`` 行；所属函数 ``useCallback callback @ 459``。
+**性质**：同步局部函数；源码第 ``462``—``462`` 行；所属函数 ``useCallback callback @ 460``。
 
 **参数**
 
@@ -1082,17 +1082,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``String(value || '').trim``、``String``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:20701:20762:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:20725:20786:FUNCTION
 
-.. rubric:: ``normalizedIds.forEach callback @ 465``
+.. rubric:: ``normalizedIds.forEach callback @ 466``
 
 .. code-block:: javascript
 
-   normalizedIds.forEach callback @ 465(messageId)
+   normalizedIds.forEach callback @ 466(messageId)
 
 作为 ``normalizedIds.forEach callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``465``—``465`` 行；所属函数 ``useCallback callback @ 459``。
+**性质**：同步局部函数；源码第 ``466``—``466`` 行；所属函数 ``useCallback callback @ 460``。
 
 **参数**
 
@@ -1105,17 +1105,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``liveStreamMessageIdsRef.current.add``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:20989:21030:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:21013:21054:FUNCTION
 
-.. rubric:: ``normalizedIds.forEach callback @ 469``
+.. rubric:: ``normalizedIds.forEach callback @ 470``
 
 .. code-block:: javascript
 
-   normalizedIds.forEach callback @ 469(messageId)
+   normalizedIds.forEach callback @ 470(messageId)
 
 作为 ``normalizedIds.forEach callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``469``—``469`` 行；所属函数 ``useCallback callback @ 459``。
+**性质**：同步局部函数；源码第 ``470``—``470`` 行；所属函数 ``useCallback callback @ 460``。
 
 **参数**
 
@@ -1128,17 +1128,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``runMessages.add``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:21165:21772:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:21189:21796:FUNCTION
 
-.. rubric:: ``useCallback callback @ 473``
+.. rubric:: ``useCallback callback @ 474``
 
 .. code-block:: javascript
 
-   useCallback callback @ 473(runId)
+   useCallback callback @ 474(runId)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``473``—``485`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``474``—``486`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -1157,17 +1157,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:21494:21764:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:21518:21788:FUNCTION
 
-.. rubric:: ``runMessages.forEach callback @ 479``
+.. rubric:: ``runMessages.forEach callback @ 480``
 
 .. code-block:: javascript
 
-   runMessages.forEach callback @ 479(messageId)
+   runMessages.forEach callback @ 480(messageId)
 
 作为 ``runMessages.forEach callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``479``—``484`` 行；所属函数 ``useCallback callback @ 473``。
+**性质**：同步局部函数；源码第 ``480``—``485`` 行；所属函数 ``useCallback callback @ 474``。
 
 **参数**
 
@@ -1182,17 +1182,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:21601:21658:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:21625:21682:FUNCTION
 
-.. rubric:: ``Array.from(liveStreamRunMessagesRef.current.values()).some callback @ 480``
+.. rubric:: ``Array.from(liveStreamRunMessagesRef.current.values()).some callback @ 481``
 
 .. code-block:: javascript
 
-   Array.from(liveStreamRunMessagesRef.current.values()).some callback @ 480(messageIds)
+   Array.from(liveStreamRunMessagesRef.current.values()).some callback @ 481(messageIds)
 
 作为 ``Array.from(liveStreamRunMessagesRef.current.values()).some callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``480``—``481`` 行；所属函数 ``runMessages.forEach callback @ 479``。
+**性质**：同步局部函数；源码第 ``481``—``482`` 行；所属函数 ``runMessages.forEach callback @ 480``。
 
 **参数**
 
@@ -1205,17 +1205,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``messageIds.has``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:21832:22922:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:21856:22946:FUNCTION
 
-.. rubric:: ``useCallback callback @ 487``
+.. rubric:: ``useCallback callback @ 488``
 
 .. code-block:: javascript
 
-   useCallback callback @ 487(messageIds)
+   useCallback callback @ 488(messageIds)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``487``—``511`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``488``—``512`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -1234,17 +1234,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:22250:22287:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:22274:22311:FUNCTION
 
-.. rubric:: ``(Array.isArray(messageIds) ? messageIds : [messageIds]) .map callback @ 494``
+.. rubric:: ``(Array.isArray(messageIds) ? messageIds : [messageIds]) .map callback @ 495``
 
 .. code-block:: javascript
 
-   (Array.isArray(messageIds) ? messageIds : [messageIds]) .map callback @ 494(value)
+   (Array.isArray(messageIds) ? messageIds : [messageIds]) .map callback @ 495(value)
 
 作为 ``(Array.isArray(messageIds) ? messageIds : [messageIds]) .map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``494``—``494`` 行；所属函数 ``useCallback callback @ 487``。
+**性质**：同步局部函数；源码第 ``495``—``495`` 行；所属函数 ``useCallback callback @ 488``。
 
 **参数**
 
@@ -1257,17 +1257,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``String(value || '').trim``、``String``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:22734:22801:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:22758:22825:FUNCTION
 
-.. rubric:: ``nextOrder.every callback @ 505``
+.. rubric:: ``nextOrder.every callback @ 506``
 
 .. code-block:: javascript
 
-   nextOrder.every callback @ 505(messageId, index)
+   nextOrder.every callback @ 506(messageId, index)
 
 作为 ``nextOrder.every callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``505``—``505`` 行；所属函数 ``useCallback callback @ 487``。
+**性质**：同步局部函数；源码第 ``506``—``506`` 行；所属函数 ``useCallback callback @ 488``。
 
 **参数**
 
@@ -1281,17 +1281,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:22971:23812:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:22995:23836:FUNCTION
 
-.. rubric:: ``useCallback callback @ 514``
+.. rubric:: ``useCallback callback @ 515``
 
 .. code-block:: javascript
 
-   useCallback callback @ 514(sourceMessages)
+   useCallback callback @ 515(sourceMessages)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``514``—``530`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``515``—``531`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -1306,17 +1306,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:23040:23811:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:23064:23835:FUNCTION
 
-.. rubric:: ``produce callback @ 515``
+.. rubric:: ``produce callback @ 516``
 
 .. code-block:: javascript
 
-   produce callback @ 515(draft)
+   produce callback @ 516(draft)
 
 实现 ``produce`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``515``—``530`` 行；所属函数 ``useCallback callback @ 514``。
+**性质**：同步局部函数；源码第 ``516``—``531`` 行；所属函数 ``useCallback callback @ 515``。
 
 **参数**
 
@@ -1331,17 +1331,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:23103:23795:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:23127:23819:FUNCTION
 
-.. rubric:: ``Object.keys(draft || {}).forEach callback @ 516``
+.. rubric:: ``Object.keys(draft || {}).forEach callback @ 517``
 
 .. code-block:: javascript
 
-   Object.keys(draft || {}).forEach callback @ 516(key)
+   Object.keys(draft || {}).forEach callback @ 517(key)
 
 作为 ``Object.keys(draft || {}).forEach callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``516``—``529`` 行；所属函数 ``produce callback @ 515``。
+**性质**：同步局部函数；源码第 ``517``—``530`` 行；所属函数 ``produce callback @ 516``。
 
 **参数**
 
@@ -1354,17 +1354,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：3。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:23413:23535:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:23437:23559:FUNCTION
 
-.. rubric:: ``anonymous callback @ 522``
+.. rubric:: ``anonymous callback @ 523``
 
 .. code-block:: javascript
 
-   anonymous callback @ 522(componentKey, componentRef)
+   anonymous callback @ 523(componentKey, componentRef)
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``522``—``524`` 行；所属函数 ``Object.keys(draft || {}).forEach callback @ 516``。
+**性质**：同步局部函数；源码第 ``523``—``525`` 行；所属函数 ``Object.keys(draft || {}).forEach callback @ 517``。
 
 **参数**
 
@@ -1378,17 +1378,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:23587:23687:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:23611:23711:FUNCTION
 
-.. rubric:: ``anonymous callback @ 525``
+.. rubric:: ``anonymous callback @ 526``
 
 .. code-block:: javascript
 
-   anonymous callback @ 525(componentKey)
+   anonymous callback @ 526(componentKey)
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``525``—``527`` 行；所属函数 ``Object.keys(draft || {}).forEach callback @ 516``。
+**性质**：同步局部函数；源码第 ``526``—``528`` 行；所属函数 ``Object.keys(draft || {}).forEach callback @ 517``。
 
 **参数**
 
@@ -1399,17 +1399,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:23732:23776:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:23756:23800:FUNCTION
 
-.. rubric:: ``anonymous callback @ 528``
+.. rubric:: ``anonymous callback @ 529``
 
 .. code-block:: javascript
 
-   anonymous callback @ 528(componentKey)
+   anonymous callback @ 529(componentKey)
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``528``—``528`` 行；所属函数 ``Object.keys(draft || {}).forEach callback @ 516``。
+**性质**：同步局部函数；源码第 ``529``—``529`` 行；所属函数 ``Object.keys(draft || {}).forEach callback @ 517``。
 
 **参数**
 
@@ -1420,17 +1420,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:23879:26536:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:23903:26560:FUNCTION
 
-.. rubric:: ``useCallback callback @ 535``
+.. rubric:: ``useCallback callback @ 536``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 535({ silent = false, append = false })
+   async useCallback callback @ 536({ silent = false, append = false })
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``535``—``593`` 行；所属函数 ``ChatPage``。
+**性质**：异步局部函数；源码第 ``536``—``594`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -1447,17 +1447,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``setMessageSummaries``、``setMessageSummaryLoading``、``getMessageSummaryAppendCursor``、``apiClient.get``、``collected.push``、``mergeMessageSummaryItems``、``toast.error``、``t``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:26662:27101:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:26686:27125:FUNCTION
 
-.. rubric:: ``useCallback callback @ 598``
+.. rubric:: ``useCallback callback @ 599``
 
 .. code-block:: javascript
 
-   useCallback callback @ 598(modelListRef)
+   useCallback callback @ 599(modelListRef)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``598``—``610`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``599``—``611`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -1472,17 +1472,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:26884:27069:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:26908:27093:FUNCTION
 
-.. rubric:: ``requestAnimationFrame callback @ 602``
+.. rubric:: ``requestAnimationFrame callback @ 603``
 
 .. code-block:: javascript
 
-   requestAnimationFrame callback @ 602()
+   requestAnimationFrame callback @ 603()
 
 实现 ``requestAnimationFrame`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``602``—``607`` 行；所属函数 ``useCallback callback @ 598``。
+**性质**：同步局部函数；源码第 ``603``—``608`` 行；所属函数 ``useCallback callback @ 599``。
 
 **参数**
 
@@ -1494,17 +1494,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``selectedItem.scrollIntoView``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:27156:27374:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:27180:27398:FUNCTION
 
-.. rubric:: ``useCallback callback @ 612``
+.. rubric:: ``useCallback callback @ 613``
 
 .. code-block:: javascript
 
-   useCallback callback @ 612(open)
+   useCallback callback @ 613(open)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``612``—``619`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``613``—``620`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -1517,17 +1517,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``setIsModelPopoverOpen``、``setPreviewModel``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:27453:27874:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:27477:27898:FUNCTION
 
-.. rubric:: ``useCallback callback @ 623``
+.. rubric:: ``useCallback callback @ 624``
 
 .. code-block:: javascript
 
-   useCallback callback @ 623(model)
+   useCallback callback @ 624(model)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``623``—``632`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``624``—``633`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -1540,17 +1540,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``queueAgentConfiguration``、``setSelectedModel``、``setAdvancedSettings``、``Array.isArray``、``setIsModelPopoverOpen``、``setPreviewModel``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:28014:28128:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:28038:28152:FUNCTION
 
-.. rubric:: ``useCallback callback @ 636``
+.. rubric:: ``useCallback callback @ 637``
 
 .. code-block:: javascript
 
-   useCallback callback @ 636(model)
+   useCallback callback @ 637(model)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``636``—``640`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``637``—``641`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -1563,17 +1563,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``setPreviewModel``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:28591:28717:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:28615:28741:FUNCTION
 
-.. rubric:: ``useCallback callback @ 659``
+.. rubric:: ``useCallback callback @ 660``
 
 .. code-block:: javascript
 
-   useCallback callback @ 659()
+   useCallback callback @ 660()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``659``—``661`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``660``—``662`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -1585,17 +1585,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``normalizeVoiceRecognitionEngine``、``getLocalSetting``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:28784:29064:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:28808:29088:FUNCTION
 
-.. rubric:: ``useCallback callback @ 663``
+.. rubric:: ``useCallback callback @ 664``
 
 .. code-block:: javascript
 
-   useCallback callback @ 663()
+   useCallback callback @ 664()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``663``—``668`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``664``—``669`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -1607,17 +1607,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``normalizeSpeechRecognitionLanguage``、``getLocalSetting``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:29139:30238:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:29163:30262:FUNCTION
 
-.. rubric:: ``useCallback callback @ 670``
+.. rubric:: ``useCallback callback @ 671``
 
 .. code-block:: javascript
 
-   useCallback callback @ 670({ cancel = false })
+   useCallback callback @ 671({ cancel = false })
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``670``—``703`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``671``—``704`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -1636,17 +1636,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:29459:30230:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:29483:30254:FUNCTION
 
-.. rubric:: ``anonymous callback @ 679``
+.. rubric:: ``anonymous callback @ 680``
 
 .. code-block:: javascript
 
-   anonymous callback @ 679(resolve)
+   anonymous callback @ 680(resolve)
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``679``—``702`` 行；所属函数 ``useCallback callback @ 670``。
+**性质**：同步局部函数；源码第 ``680``—``703`` 行；所属函数 ``useCallback callback @ 671``。
 
 **参数**
 
@@ -1665,7 +1665,7 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:29533:29836:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:29557:29860:FUNCTION
 
 .. rubric:: ``settle``
 
@@ -1675,7 +1675,7 @@ src/features/chat/ChatPage 模块
 
 实现 ``settle`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``681``—``687`` 行；所属函数 ``anonymous callback @ 679``。
+**性质**：同步局部函数；源码第 ``682``—``688`` 行；所属函数 ``anonymous callback @ 680``。
 
 **参数**
 
@@ -1691,17 +1691,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``window.clearTimeout``、``\x60${session.finalTranscript} ${session.interimTranscript}\x60.trim``、``resolve``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:30300:32128:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:30324:32152:FUNCTION
 
-.. rubric:: ``useCallback callback @ 705``
+.. rubric:: ``useCallback callback @ 706``
 
 .. code-block:: javascript
 
-   useCallback callback @ 705()
+   useCallback callback @ 706()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``705``—``760`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``706``—``761`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -1715,17 +1715,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：3。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:31055:31669:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:31079:31693:FUNCTION
 
-.. rubric:: ``anonymous callback @ 727``
+.. rubric:: ``anonymous callback @ 728``
 
 .. code-block:: javascript
 
-   anonymous callback @ 727(event)
+   anonymous callback @ 728(event)
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``727``—``742`` 行；所属函数 ``useCallback callback @ 705``。
+**性质**：同步局部函数；源码第 ``728``—``743`` 行；所属函数 ``useCallback callback @ 706``。
 
 **参数**
 
@@ -1738,17 +1738,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``\x60${session.finalTranscript} ${transcript}\x60.trim``、``\x60${interimTranscript} ${transcript}\x60.trim``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:31701:31775:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:31725:31799:FUNCTION
 
-.. rubric:: ``anonymous callback @ 744``
+.. rubric:: ``anonymous callback @ 745``
 
 .. code-block:: javascript
 
-   anonymous callback @ 744(event)
+   anonymous callback @ 745(event)
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``744``—``746`` 行；所属函数 ``useCallback callback @ 705``。
+**性质**：同步局部函数；源码第 ``745``—``747`` 行；所属函数 ``useCallback callback @ 706``。
 
 **参数**
 
@@ -1759,17 +1759,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:31805:31814:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:31829:31838:FUNCTION
 
-.. rubric:: ``anonymous callback @ 748``
+.. rubric:: ``anonymous callback @ 749``
 
 .. code-block:: javascript
 
-   anonymous callback @ 748()
+   anonymous callback @ 749()
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``748``—``748`` 行；所属函数 ``useCallback callback @ 705``。
+**性质**：同步局部函数；源码第 ``749``—``749`` 行；所属函数 ``useCallback callback @ 706``。
 
 **参数**
 
@@ -1779,17 +1779,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:32253:32791:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:32277:32815:FUNCTION
 
-.. rubric:: ``useCallback callback @ 762``
+.. rubric:: ``useCallback callback @ 763``
 
 .. code-block:: javascript
 
-   useCallback callback @ 762()
+   useCallback callback @ 763()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``762``—``778`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``763``—``779`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -1801,17 +1801,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``getDefaultVoiceRecognitionEngine``、``startBrowserSpeechRecognition``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:32912:36145:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:32936:36169:FUNCTION
 
-.. rubric:: ``useCallback callback @ 781``
+.. rubric:: ``useCallback callback @ 782``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 781(payload)
+   async useCallback callback @ 782(payload)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``781``—``866`` 行；所属函数 ``ChatPage``。
+**性质**：异步局部函数；源码第 ``782``—``867`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -1830,17 +1830,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``getAsrEndpoint``、``toast.error``、``translateWithFallback``、``getPcm16kRequestBody``、``apiClient.post``、``getAsrTextResult``、``isAsrFinished``、``getAsrTimeout``、``Date.now``、``joinAsrTaskEndpoint``、``sleep``、``Math.min``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:36212:37078:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:36236:37102:FUNCTION
 
-.. rubric:: ``useCallback callback @ 871``
+.. rubric:: ``useCallback callback @ 872``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 871(payload)
+   async useCallback callback @ 872(payload)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``871``—``893`` 行；所属函数 ``ChatPage``。
+**性质**：异步局部函数；源码第 ``872``—``894`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -1853,17 +1853,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``getDefaultVoiceRecognitionEngine``、``stopBrowserSpeechRecognition``、``['aborted', 'no-speech'].includes``、``String``、``toast.error``、``t``、``toast.info``、``handleRemoteVoicePcmReady``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:37243:37372:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:37267:37396:FUNCTION
 
-.. rubric:: ``useCallback callback @ 897``
+.. rubric:: ``useCallback callback @ 898``
 
 .. code-block:: javascript
 
-   useCallback callback @ 897()
+   useCallback callback @ 898()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``897``—``900`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``898``—``901`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -1875,17 +1875,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``stopBrowserSpeechRecognition``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:37888:38005:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:37912:38029:FUNCTION
 
-.. rubric:: ``useCallback callback @ 916``
+.. rubric:: ``useCallback callback @ 917``
 
 .. code-block:: javascript
 
-   useCallback callback @ 916()
+   useCallback callback @ 917()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``916``—``918`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``917``—``919`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -1897,17 +1897,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``Date.now``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:38060:38171:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:38084:38195:FUNCTION
 
-.. rubric:: ``useCallback callback @ 920``
+.. rubric:: ``useCallback callback @ 921``
 
 .. code-block:: javascript
 
-   useCallback callback @ 920(duration)
+   useCallback callback @ 921(duration)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``920``—``922`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``921``—``923`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -1920,17 +1920,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``Date.now``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:38226:38628:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:38250:38652:FUNCTION
 
-.. rubric:: ``useCallback callback @ 924``
+.. rubric:: ``useCallback callback @ 925``
 
 .. code-block:: javascript
 
-   useCallback callback @ 924()
+   useCallback callback @ 925()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``924``—``933`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``925``—``934`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -1942,17 +1942,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``Date.now``、``setShowScrollToBottomButton``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:38754:38997:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:38778:39021:FUNCTION
 
-.. rubric:: ``useCallback callback @ 935``
+.. rubric:: ``useCallback callback @ 936``
 
 .. code-block:: javascript
 
-   useCallback callback @ 935()
+   useCallback callback @ 936()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``935``—``941`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``936``—``942`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -1964,17 +1964,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``checkScrollPosition``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:39207:39628:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:39231:39652:FUNCTION
 
-.. rubric:: ``useCallback callback @ 944``
+.. rubric:: ``useCallback callback @ 945``
 
 .. code-block:: javascript
 
-   useCallback callback @ 944()
+   useCallback callback @ 945()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``944``—``952`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``945``—``953`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -1986,17 +1986,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``clearTimeout``、``cancelAnimationFrame``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:39650:39761:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:39674:39785:FUNCTION
 
-.. rubric:: ``useEffect callback @ 954``
+.. rubric:: ``useEffect callback @ 955``
 
 .. code-block:: javascript
 
-   useEffect callback @ 954()
+   useEffect callback @ 955()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``954``—``957`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``955``—``958`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -2008,17 +2008,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``cancelAfterRenderScroll``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:39901:42098:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:39925:42122:FUNCTION
 
-.. rubric:: ``useCallback callback @ 961``
+.. rubric:: ``useCallback callback @ 962``
 
 .. code-block:: javascript
 
-   useCallback callback @ 961(shouldAutoScroll, options)
+   useCallback callback @ 962(shouldAutoScroll, options)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``961``—``1014`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``962``—``1015`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -2036,7 +2036,7 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:40165:41308:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:40189:41332:FUNCTION
 
 .. rubric:: ``doScroll``
 
@@ -2046,7 +2046,7 @@ src/features/chat/ChatPage 模块
 
 实现 ``doScroll`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``966``—``993`` 行；所属函数 ``useCallback callback @ 961``。
+**性质**：同步局部函数；源码第 ``967``—``994`` 行；所属函数 ``useCallback callback @ 962``。
 
 **参数**
 
@@ -2058,7 +2058,7 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``isUserAutoScrollUnlocked``、``markProgrammaticScroll``、``smoothScrollToBottom``、``requestScrollToBottom``、``checkScrollPosition``、``setShowScrollToBottomButton``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:41344:41902:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:41368:41926:FUNCTION
 
 .. rubric:: ``runAfterPaint``
 
@@ -2068,7 +2068,7 @@ src/features/chat/ChatPage 模块
 
 实现 ``runAfterPaint`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``995``—``1007`` 行；所属函数 ``useCallback callback @ 961``。
+**性质**：同步局部函数；源码第 ``996``—``1008`` 行；所属函数 ``useCallback callback @ 962``。
 
 **参数**
 
@@ -2082,17 +2082,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:41518:41886:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:41542:41910:FUNCTION
 
-.. rubric:: ``requestAnimationFrame callback @ 998``
+.. rubric:: ``requestAnimationFrame callback @ 999``
 
 .. code-block:: javascript
 
-   requestAnimationFrame callback @ 998()
+   requestAnimationFrame callback @ 999()
 
 实现 ``requestAnimationFrame`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``998``—``1006`` 行；所属函数 ``runAfterPaint``。
+**性质**：同步局部函数；源码第 ``999``—``1007`` 行；所属函数 ``runAfterPaint``。
 
 **参数**
 
@@ -2106,17 +2106,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:41747:41866:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:41771:41890:FUNCTION
 
-.. rubric:: ``requestAnimationFrame callback @ 1002``
+.. rubric:: ``requestAnimationFrame callback @ 1003``
 
 .. code-block:: javascript
 
-   requestAnimationFrame callback @ 1002()
+   requestAnimationFrame callback @ 1003()
 
 实现 ``requestAnimationFrame`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1002``—``1005`` 行；所属函数 ``requestAnimationFrame callback @ 998``。
+**性质**：同步局部函数；源码第 ``1003``—``1006`` 行；所属函数 ``requestAnimationFrame callback @ 999``。
 
 **参数**
 
@@ -2128,17 +2128,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``doScroll``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:42505:42894:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:42529:42918:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1028``
+.. rubric:: ``useCallback callback @ 1029``
 
 .. code-block:: javascript
 
-   useCallback callback @ 1028()
+   useCallback callback @ 1029()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1028``—``1038`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``1029``—``1039`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -2150,17 +2150,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``restoreLatestMessagesRef.current``、``markProgrammaticScroll``、``handleScrollToBottomClick``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:44728:44800:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:44752:44824:FUNCTION
 
-.. rubric:: ``useEffect callback @ 1090``
+.. rubric:: ``useEffect callback @ 1091``
 
 .. code-block:: javascript
 
-   useEffect callback @ 1090()
+   useEffect callback @ 1091()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1090``—``1092`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``1091``—``1093`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -2172,17 +2172,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``setAvatarHistoryOpen``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:44968:45061:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:44992:45085:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1094``
+.. rubric:: ``useCallback callback @ 1095``
 
 .. code-block:: javascript
 
-   useCallback callback @ 1094()
+   useCallback callback @ 1095()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1094``—``1097`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``1095``—``1098`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -2196,17 +2196,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:45036:45053:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:45060:45077:FUNCTION
 
-.. rubric:: ``setAvatarSceneOpen callback @ 1096``
+.. rubric:: ``setAvatarSceneOpen callback @ 1097``
 
 .. code-block:: javascript
 
-   setAvatarSceneOpen callback @ 1096(value)
+   setAvatarSceneOpen callback @ 1097(value)
 
 设置与 ``Avatar Scene Open`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1096``—``1096`` 行；所属函数 ``useCallback callback @ 1094``。
+**性质**：同步局部函数；源码第 ``1097``—``1097`` 行；所属函数 ``useCallback callback @ 1095``。
 
 **参数**
 
@@ -2217,17 +2217,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:45113:45155:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:45137:45179:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1098``
+.. rubric:: ``useCallback callback @ 1099``
 
 .. code-block:: javascript
 
-   useCallback callback @ 1098()
+   useCallback callback @ 1099()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1098``—``1098`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``1099``—``1099`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -2241,17 +2241,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:45137:45154:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:45161:45178:FUNCTION
 
-.. rubric:: ``setAvatarExpanded callback @ 1098``
+.. rubric:: ``setAvatarExpanded callback @ 1099``
 
 .. code-block:: javascript
 
-   setAvatarExpanded callback @ 1098(value)
+   setAvatarExpanded callback @ 1099(value)
 
 设置与 ``Avatar Expanded`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1098``—``1098`` 行；所属函数 ``useCallback callback @ 1098``。
+**性质**：同步局部函数；源码第 ``1099``—``1099`` 行；所属函数 ``useCallback callback @ 1099``。
 
 **参数**
 
@@ -2262,17 +2262,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:45203:45285:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:45227:45309:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1099``
+.. rubric:: ``useCallback callback @ 1100``
 
 .. code-block:: javascript
 
-   useCallback callback @ 1099()
+   useCallback callback @ 1100()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1099``—``1102`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``1100``—``1103`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -2284,17 +2284,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``setAvatarExpanded``、``setAvatarSceneOpen``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:45680:45752:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:45704:45776:FUNCTION
 
-.. rubric:: ``useEffect callback @ 1116``
+.. rubric:: ``useEffect callback @ 1117``
 
 .. code-block:: javascript
 
-   useEffect callback @ 1116()
+   useEffect callback @ 1117()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1116``—``1118`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``1117``—``1119`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -2306,17 +2306,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``closeAvatarScene``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:45917:46012:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:45941:46036:FUNCTION
 
-.. rubric:: ``useEffect callback @ 1121``
+.. rubric:: ``useEffect callback @ 1122``
 
 .. code-block:: javascript
 
-   useEffect callback @ 1121()
+   useEffect callback @ 1122()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1121``—``1123`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``1122``—``1124`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -2328,17 +2328,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``freezeVoiceStop``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:46187:46333:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:46211:46357:FUNCTION
 
-.. rubric:: ``useEffect callback @ 1126``
+.. rubric:: ``useEffect callback @ 1127``
 
 .. code-block:: javascript
 
-   useEffect callback @ 1126()
+   useEffect callback @ 1127()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1126``—``1129`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``1127``—``1130`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -2350,17 +2350,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``Boolean``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:46645:46689:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:46669:46713:FUNCTION
 
-.. rubric:: ``useEffect callback @ 1134``
+.. rubric:: ``useEffect callback @ 1135``
 
 .. code-block:: javascript
 
-   useEffect callback @ 1134()
+   useEffect callback @ 1135()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1134``—``1136`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``1135``—``1137`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -2372,17 +2372,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``syncStreamingSpeech``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:46762:47633:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:46786:47657:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1138``
+.. rubric:: ``useCallback callback @ 1139``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 1138()
+   async useCallback callback @ 1139()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``1138``—``1158`` 行；所属函数 ``ChatPage``。
+**性质**：异步局部函数；源码第 ``1139``—``1159`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -2398,17 +2398,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``setStories``、``apiClient.get``、``Array.isArray``、``console.error``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:47689:48444:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:47713:48468:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1161``
+.. rubric:: ``useCallback callback @ 1162``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 1161(storyId)
+   async useCallback callback @ 1162(storyId)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``1161``—``1179`` 行；所属函数 ``ChatPage``。
+**性质**：异步局部函数；源码第 ``1162``—``1180`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -2425,17 +2425,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``apiClient.get``、``setActiveStory``、``setStoryReaderOpen``、``toast.error``、``t``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:48528:49619:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:48552:49643:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1184``
+.. rubric:: ``useCallback callback @ 1185``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 1184(storyId, partId, changes)
+   async useCallback callback @ 1185(storyId, partId, changes)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``1184``—``1207`` 行；所属函数 ``ChatPage``。
+**性质**：异步局部函数；源码第 ``1185``—``1208`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -2458,17 +2458,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:48958:49087:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:48982:49111:FUNCTION
 
-.. rubric:: ``setStories callback @ 1192``
+.. rubric:: ``setStories callback @ 1193``
 
 .. code-block:: javascript
 
-   setStories callback @ 1192(current)
+   setStories callback @ 1193(current)
 
 设置与 ``Stories`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1192``—``1193`` 行；所属函数 ``useCallback callback @ 1184``。
+**性质**：同步局部函数；源码第 ``1193``—``1194`` 行；所属函数 ``useCallback callback @ 1185``。
 
 **参数**
 
@@ -2483,17 +2483,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:48999:49086:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:49023:49110:FUNCTION
 
-.. rubric:: ``current.map callback @ 1193``
+.. rubric:: ``current.map callback @ 1194``
 
 .. code-block:: javascript
 
-   current.map callback @ 1193(item)
+   current.map callback @ 1194(item)
 
 作为 ``current.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1193``—``1193`` 行；所属函数 ``setStories callback @ 1192``。
+**性质**：同步局部函数；源码第 ``1194``—``1194`` 行；所属函数 ``setStories callback @ 1193``。
 
 **参数**
 
@@ -2506,17 +2506,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``Number``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:49131:49520:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:49155:49544:FUNCTION
 
-.. rubric:: ``setActiveStory callback @ 1195``
+.. rubric:: ``setActiveStory callback @ 1196``
 
 .. code-block:: javascript
 
-   setActiveStory callback @ 1195(current)
+   setActiveStory callback @ 1196(current)
 
 设置与 ``Active Story`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1195``—``1204`` 行；所属函数 ``useCallback callback @ 1184``。
+**性质**：同步局部函数；源码第 ``1196``—``1205`` 行；所属函数 ``useCallback callback @ 1185``。
 
 **参数**
 
@@ -2531,17 +2531,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:49372:49463:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:49396:49487:FUNCTION
 
-.. rubric:: ``(current.parts || []).map callback @ 1200``
+.. rubric:: ``(current.parts || []).map callback @ 1201``
 
 .. code-block:: javascript
 
-   (current.parts || []).map callback @ 1200(item)
+   (current.parts || []).map callback @ 1201(item)
 
 作为 ``(current.parts || []).map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1200``—``1201`` 行；所属函数 ``setActiveStory callback @ 1195``。
+**性质**：同步局部函数；源码第 ``1201``—``1202`` 行；所属函数 ``setActiveStory callback @ 1196``。
 
 **参数**
 
@@ -2554,17 +2554,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``Number``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:49694:51006:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:49718:51030:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1212``
+.. rubric:: ``useCallback callback @ 1213``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 1212(storyId, title)
+   async useCallback callback @ 1213(storyId, title)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``1212``—``1242`` 行；所属函数 ``ChatPage``。
+**性质**：异步局部函数；源码第 ``1213``—``1243`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -2584,17 +2584,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:50159:50348:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:50183:50372:FUNCTION
 
-.. rubric:: ``setStories callback @ 1222``
+.. rubric:: ``setStories callback @ 1223``
 
 .. code-block:: javascript
 
-   setStories callback @ 1222(current)
+   setStories callback @ 1223(current)
 
 设置与 ``Stories`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1222``—``1225`` 行；所属函数 ``useCallback callback @ 1212``。
+**性质**：同步局部函数；源码第 ``1223``—``1226`` 行；所属函数 ``useCallback callback @ 1213``。
 
 **参数**
 
@@ -2609,17 +2609,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:50208:50321:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:50232:50345:FUNCTION
 
-.. rubric:: ``current.map callback @ 1223``
+.. rubric:: ``current.map callback @ 1224``
 
 .. code-block:: javascript
 
-   current.map callback @ 1223(item)
+   current.map callback @ 1224(item)
 
 作为 ``current.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1223``—``1224`` 行；所属函数 ``setStories callback @ 1222``。
+**性质**：同步局部函数；源码第 ``1224``—``1225`` 行；所属函数 ``setStories callback @ 1223``。
 
 **参数**
 
@@ -2632,17 +2632,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``Number``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:50408:50530:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:50432:50554:FUNCTION
 
-.. rubric:: ``setActiveStory callback @ 1227``
+.. rubric:: ``setActiveStory callback @ 1228``
 
 .. code-block:: javascript
 
-   setActiveStory callback @ 1227(current)
+   setActiveStory callback @ 1228(current)
 
 设置与 ``Active Story`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1227``—``1228`` 行；所属函数 ``useCallback callback @ 1212``。
+**性质**：同步局部函数；源码第 ``1228``—``1229`` 行；所属函数 ``useCallback callback @ 1213``。
 
 **参数**
 
@@ -2655,17 +2655,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``Number``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:51081:52183:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:51105:52207:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1247``
+.. rubric:: ``useCallback callback @ 1248``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 1247(storyId)
+   async useCallback callback @ 1248(storyId)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``1247``—``1272`` 行；所属函数 ``ChatPage``。
+**性质**：异步局部函数；源码第 ``1248``—``1273`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -2682,17 +2682,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:51391:51470:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:51415:51494:FUNCTION
 
-.. rubric:: ``setStories callback @ 1253``
+.. rubric:: ``setStories callback @ 1254``
 
 .. code-block:: javascript
 
-   setStories callback @ 1253(current)
+   setStories callback @ 1254(current)
 
 设置与 ``Stories`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1253``—``1253`` 行；所属函数 ``useCallback callback @ 1247``。
+**性质**：同步局部函数；源码第 ``1254``—``1254`` 行；所属函数 ``useCallback callback @ 1248``。
 
 **参数**
 
@@ -2707,17 +2707,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:51419:51469:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:51443:51493:FUNCTION
 
-.. rubric:: ``current.filter callback @ 1253``
+.. rubric:: ``current.filter callback @ 1254``
 
 .. code-block:: javascript
 
-   current.filter callback @ 1253(item)
+   current.filter callback @ 1254(item)
 
 作为 ``current.filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1253``—``1253`` 行；所属函数 ``setStories callback @ 1253``。
+**性质**：同步局部函数；源码第 ``1254``—``1254`` 行；所属函数 ``setStories callback @ 1254``。
 
 **参数**
 
@@ -2730,17 +2730,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``Number``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:51504:51754:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:51528:51778:FUNCTION
 
-.. rubric:: ``setActiveStory callback @ 1254``
+.. rubric:: ``setActiveStory callback @ 1255``
 
 .. code-block:: javascript
 
-   setActiveStory callback @ 1254(current)
+   setActiveStory callback @ 1255(current)
 
 设置与 ``Active Story`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1254``—``1260`` 行；所属函数 ``useCallback callback @ 1247``。
+**性质**：同步局部函数；源码第 ``1255``—``1261`` 行；所属函数 ``useCallback callback @ 1248``。
 
 **参数**
 
@@ -2753,17 +2753,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``Number``、``setStoryReaderOpen``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:52261:52590:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:52285:52614:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1277``
+.. rubric:: ``useCallback callback @ 1278``
 
 .. code-block:: javascript
 
-   useCallback callback @ 1277(story, part)
+   useCallback callback @ 1278(story, part)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1277``—``1284`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``1278``—``1285`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -2779,17 +2779,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``[part.title, part.bodyMarkdown].filter(Boolean).join``、``[part.title, part.bodyMarkdown].filter``、``handleSpeakContentRequest``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:52677:52724:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:52701:52748:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1288``
+.. rubric:: ``useCallback callback @ 1289``
 
 .. code-block:: javascript
 
-   useCallback callback @ 1288()
+   useCallback callback @ 1289()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1288``—``1290`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``1289``—``1291`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -2801,17 +2801,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``cancelActiveSpeech``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:52764:52894:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:52788:52918:FUNCTION
 
-.. rubric:: ``useEffect callback @ 1292``
+.. rubric:: ``useEffect callback @ 1293``
 
 .. code-block:: javascript
 
-   useEffect callback @ 1292()
+   useEffect callback @ 1293()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1292``—``1297`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``1293``—``1298`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -2823,17 +2823,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``setStories``、``loadStories``、``setStoryReaderOpen``、``setActiveStory``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:52943:56650:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:52967:56674:FUNCTION
 
-.. rubric:: ``useEffect callback @ 1300``
+.. rubric:: ``useEffect callback @ 1301``
 
 .. code-block:: javascript
 
-   useEffect callback @ 1300()
+   useEffect callback @ 1301()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1300``—``1373`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``1301``—``1374`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -2851,17 +2851,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:53171:56649:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:53195:56673:FUNCTION
 
-.. rubric:: ``onEvent({ event: ['story.open', 'story.changed', 'story.deleted', 'story.permissions.changed'], conversationId, include… callback @ 1305``
+.. rubric:: ``onEvent({ event: ['story.open', 'story.changed', 'story.deleted', 'story.permissions.changed'], conversationId, include… callback @ 1306``
 
 .. code-block:: javascript
 
-   onEvent({ event: ['story.open', 'story.changed', 'story.deleted', 'story.permissions.changed'], conversationId, include… callback @ 1305({ event, payload })
+   onEvent({ event: ['story.open', 'story.changed', 'story.deleted', 'story.permissions.changed'], conversationId, include… callback @ 1306({ event, payload })
 
 处理 ``Event({ event: ['story.open', 'story.changed', 'story.deleted', 'story.permissions.changed'], conversation Id, include…`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``1305``—``1373`` 行；所属函数 ``useEffect callback @ 1300``。
+**性质**：同步局部函数；源码第 ``1306``—``1374`` 行；所属函数 ``useEffect callback @ 1301``。
 
 **参数**
 
@@ -2876,17 +2876,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：5。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:53528:53601:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:53552:53625:FUNCTION
 
-.. rubric:: ``setStories callback @ 1313``
+.. rubric:: ``setStories callback @ 1314``
 
 .. code-block:: javascript
 
-   setStories callback @ 1313(current)
+   setStories callback @ 1314(current)
 
 设置与 ``Stories`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1313``—``1313`` 行；所属函数 ``onEvent({ event: ['story.open', 'story.changed', 'story.deleted', 'story.permissions.changed'], conversationId, include… callback @ 1305``。
+**性质**：同步局部函数；源码第 ``1314``—``1314`` 行；所属函数 ``onEvent({ event: ['story.open', 'story.changed', 'story.deleted', 'story.permissions.changed'], conversationId, include… callback @ 1306``。
 
 **参数**
 
@@ -2901,17 +2901,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:53556:53600:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:53580:53624:FUNCTION
 
-.. rubric:: ``current.filter callback @ 1313``
+.. rubric:: ``current.filter callback @ 1314``
 
 .. code-block:: javascript
 
-   current.filter callback @ 1313(item)
+   current.filter callback @ 1314(item)
 
 作为 ``current.filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1313``—``1313`` 行；所属函数 ``setStories callback @ 1313``。
+**性质**：同步局部函数；源码第 ``1314``—``1314`` 行；所属函数 ``setStories callback @ 1314``。
 
 **参数**
 
@@ -2924,17 +2924,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``Number``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:53639:53907:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:53663:53931:FUNCTION
 
-.. rubric:: ``setActiveStory callback @ 1314``
+.. rubric:: ``setActiveStory callback @ 1315``
 
 .. code-block:: javascript
 
-   setActiveStory callback @ 1314(current)
+   setActiveStory callback @ 1315(current)
 
 设置与 ``Active Story`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1314``—``1320`` 行；所属函数 ``onEvent({ event: ['story.open', 'story.changed', 'story.deleted', 'story.permissions.changed'], conversationId, include… callback @ 1305``。
+**性质**：同步局部函数；源码第 ``1315``—``1321`` 行；所属函数 ``onEvent({ event: ['story.open', 'story.changed', 'story.deleted', 'story.permissions.changed'], conversationId, include… callback @ 1306``。
 
 **参数**
 
@@ -2947,17 +2947,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``Number``、``setStoryReaderOpen``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:54384:54907:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:54408:54931:FUNCTION
 
-.. rubric:: ``loadStories().then callback @ 1331``
+.. rubric:: ``loadStories().then callback @ 1332``
 
 .. code-block:: javascript
 
-   loadStories().then callback @ 1331(values)
+   loadStories().then callback @ 1332(values)
 
 处理 ``loadStories().then callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``1331``—``1341`` 行；所属函数 ``onEvent({ event: ['story.open', 'story.changed', 'story.deleted', 'story.permissions.changed'], conversationId, include… callback @ 1305``。
+**性质**：同步局部函数；源码第 ``1332``—``1342`` 行；所属函数 ``onEvent({ event: ['story.open', 'story.changed', 'story.deleted', 'story.permissions.changed'], conversationId, include… callback @ 1306``。
 
 **参数**
 
@@ -2972,17 +2972,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:54437:54883:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:54461:54907:FUNCTION
 
-.. rubric:: ``setActiveStory callback @ 1332``
+.. rubric:: ``setActiveStory callback @ 1333``
 
 .. code-block:: javascript
 
-   setActiveStory callback @ 1332(current)
+   setActiveStory callback @ 1333(current)
 
 设置与 ``Active Story`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1332``—``1340`` 行；所属函数 ``loadStories().then callback @ 1331``。
+**性质**：同步局部函数；源码第 ``1333``—``1341`` 行；所属函数 ``loadStories().then callback @ 1332``。
 
 **参数**
 
@@ -2997,17 +2997,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:54575:54633:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:54599:54657:FUNCTION
 
-.. rubric:: ``values.some callback @ 1334``
+.. rubric:: ``values.some callback @ 1335``
 
 .. code-block:: javascript
 
-   values.some callback @ 1334(item)
+   values.some callback @ 1335(item)
 
 作为 ``values.some callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1334``—``1334`` 行；所属函数 ``setActiveStory callback @ 1332``。
+**性质**：同步局部函数；源码第 ``1335``—``1335`` 行；所属函数 ``setActiveStory callback @ 1333``。
 
 **参数**
 
@@ -3020,17 +3020,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``Number``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:54956:55537:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:54980:55561:FUNCTION
 
-.. rubric:: ``setStories callback @ 1344``
+.. rubric:: ``setStories callback @ 1345``
 
 .. code-block:: javascript
 
-   setStories callback @ 1344(current)
+   setStories callback @ 1345(current)
 
 设置与 ``Stories`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1344``—``1354`` 行；所属函数 ``onEvent({ event: ['story.open', 'story.changed', 'story.deleted', 'story.permissions.changed'], conversationId, include… callback @ 1305``。
+**性质**：同步局部函数；源码第 ``1345``—``1355`` 行；所属函数 ``onEvent({ event: ['story.open', 'story.changed', 'story.deleted', 'story.permissions.changed'], conversationId, include… callback @ 1306``。
 
 **参数**
 
@@ -3045,17 +3045,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:55023:55087:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:55047:55111:FUNCTION
 
-.. rubric:: ``current.findIndex callback @ 1345``
+.. rubric:: ``current.findIndex callback @ 1346``
 
 .. code-block:: javascript
 
-   current.findIndex callback @ 1345(item)
+   current.findIndex callback @ 1346(item)
 
 实现 ``current.findIndex`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1345``—``1345`` 行；所属函数 ``setStories callback @ 1344``。
+**性质**：同步局部函数；源码第 ``1346``—``1346`` 行；所属函数 ``setStories callback @ 1345``。
 
 **参数**
 
@@ -3068,17 +3068,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``Number``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:55571:56633:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:55595:56657:FUNCTION
 
-.. rubric:: ``setActiveStory callback @ 1355``
+.. rubric:: ``setActiveStory callback @ 1356``
 
 .. code-block:: javascript
 
-   setActiveStory callback @ 1355(current)
+   setActiveStory callback @ 1356(current)
 
 设置与 ``Active Story`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1355``—``1372`` 行；所属函数 ``onEvent({ event: ['story.open', 'story.changed', 'story.deleted', 'story.permissions.changed'], conversationId, include… callback @ 1305``。
+**性质**：同步局部函数；源码第 ``1356``—``1373`` 行；所属函数 ``onEvent({ event: ['story.open', 'story.changed', 'story.deleted', 'story.permissions.changed'], conversationId, include… callback @ 1306``。
 
 **参数**
 
@@ -3093,17 +3093,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：3。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:56147:56190:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:56171:56214:FUNCTION
 
-.. rubric:: ``existing.filter callback @ 1363``
+.. rubric:: ``existing.filter callback @ 1364``
 
 .. code-block:: javascript
 
-   existing.filter callback @ 1363(item)
+   existing.filter callback @ 1364(item)
 
 作为 ``existing.filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1363``—``1363`` 行；所属函数 ``setActiveStory callback @ 1355``。
+**性质**：同步局部函数；源码第 ``1364``—``1364`` 行；所属函数 ``setActiveStory callback @ 1356``。
 
 **参数**
 
@@ -3114,17 +3114,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:56210:56272:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:56234:56296:FUNCTION
 
-.. rubric:: ``[...existing.filter((item) => item.partId !== value.part.partId), value.part].sort callback @ 1364``
+.. rubric:: ``[...existing.filter((item) => item.partId !== value.part.partId), value.part].sort callback @ 1365``
 
 .. code-block:: javascript
 
-   [...existing.filter((item) => item.partId !== value.part.partId), value.part].sort callback @ 1364(a, b)
+   [...existing.filter((item) => item.partId !== value.part.partId), value.part].sort callback @ 1365(a, b)
 
 作为 ``[...existing.filter((item) => item.partId !== value.part.partId), value.part].sort callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1364``—``1364`` 行；所属函数 ``setActiveStory callback @ 1355``。
+**性质**：同步局部函数；源码第 ``1365``—``1365`` 行；所属函数 ``setActiveStory callback @ 1356``。
 
 **参数**
 
@@ -3138,17 +3138,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:56441:56532:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:56465:56556:FUNCTION
 
-.. rubric:: ``(current.parts || []).map callback @ 1367``
+.. rubric:: ``(current.parts || []).map callback @ 1368``
 
 .. code-block:: javascript
 
-   (current.parts || []).map callback @ 1367(item)
+   (current.parts || []).map callback @ 1368(item)
 
 作为 ``(current.parts || []).map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1367``—``1368`` 行；所属函数 ``setActiveStory callback @ 1355``。
+**性质**：同步局部函数；源码第 ``1368``—``1369`` 行；所属函数 ``setActiveStory callback @ 1356``。
 
 **参数**
 
@@ -3159,17 +3159,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:56799:57711:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:56823:57735:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1379``
+.. rubric:: ``useCallback callback @ 1380``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 1379(targetConversationId)
+   async useCallback callback @ 1380(targetConversationId)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``1379``—``1399`` 行；所属函数 ``ChatPage``。
+**性质**：异步局部函数；源码第 ``1380``—``1400`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -3184,17 +3184,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:57299:57334:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:57323:57358:FUNCTION
 
-.. rubric:: ``(Array.isArray(advancedSettingsValues?.workspaceIds) ? advancedSettingsValues.workspaceIds : advancedSettingsValues?.wo… callback @ 1389``
+.. rubric:: ``(Array.isArray(advancedSettingsValues?.workspaceIds) ? advancedSettingsValues.workspaceIds : advancedSettingsValues?.wo… callback @ 1390``
 
 .. code-block:: javascript
 
-   (Array.isArray(advancedSettingsValues?.workspaceIds) ? advancedSettingsValues.workspaceIds : advancedSettingsValues?.wo… callback @ 1389(item)
+   (Array.isArray(advancedSettingsValues?.workspaceIds) ? advancedSettingsValues.workspaceIds : advancedSettingsValues?.wo… callback @ 1390(item)
 
 实现 ``(Array.isArray(advancedSettingsValues?.workspaceIds) ? advancedSettingsValues.workspaceIds : advancedSettingsValues?.wo…`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1389``—``1389`` 行；所属函数 ``useCallback callback @ 1379``。
+**性质**：同步局部函数；源码第 ``1390``—``1390`` 行；所属函数 ``useCallback callback @ 1380``。
 
 **参数**
 
@@ -3207,17 +3207,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``String(item || '').trim``、``String``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:57797:65333:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:57821:65357:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1404``
+.. rubric:: ``useCallback callback @ 1405``
 
 .. code-block:: javascript
 
-   useCallback callback @ 1404({ messageContent, toolsStatus, isEditMessage = false, editMessageId, attachments, sendButtonStatus,…)
+   useCallback callback @ 1405({ messageContent, toolsStatus, isEditMessage = false, editMessageId, attachments, sendButtonStatus,…)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1404``—``1559`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``1405``—``1560`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -3238,7 +3238,7 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：4。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:58870:62036:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:58894:62060:FUNCTION
 
 .. rubric:: ``sendMessage``
 
@@ -3248,7 +3248,7 @@ src/features/chat/ChatPage 模块
 
 发送与 ``Message`` 相关的数据或状态。
 
-**性质**：异步局部函数；源码第 ``1434``—``1498`` 行；所属函数 ``useCallback callback @ 1404``。
+**性质**：异步局部函数；源码第 ``1435``—``1499`` 行；所属函数 ``useCallback callback @ 1405``。
 
 **参数**
 
@@ -3267,17 +3267,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:60952:61908:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:60976:61932:FUNCTION
 
-.. rubric:: ``emitEvent(eventPayload).then callback @ 1478``
+.. rubric:: ``emitEvent(eventPayload).then callback @ 1479``
 
 .. code-block:: javascript
 
-   emitEvent(eventPayload).then callback @ 1478(payload)
+   emitEvent(eventPayload).then callback @ 1479(payload)
 
 处理 ``emitEvent(eventPayload).then callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``1478``—``1494`` 行；所属函数 ``sendMessage``。
+**性质**：同步局部函数；源码第 ``1479``—``1495`` 行；所属函数 ``sendMessage``。
 
 **参数**
 
@@ -3290,17 +3290,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``generateUUID``、``releaseSubmission``、``toast.error``、``t``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:61916:62020:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:61940:62044:FUNCTION
 
-.. rubric:: ``emitEvent(eventPayload).then((payload) => { if (payload.success) { currentTurnIdempotencyKeyRef.current = generateUUID(… callback @ 1494``
+.. rubric:: ``emitEvent(eventPayload).then((payload) => { if (payload.success) { currentTurnIdempotencyKeyRef.current = generateUUID(… callback @ 1495``
 
 .. code-block:: javascript
 
-   emitEvent(eventPayload).then((payload) => { if (payload.success) { currentTurnIdempotencyKeyRef.current = generateUUID(… callback @ 1494(error)
+   emitEvent(eventPayload).then((payload) => { if (payload.success) { currentTurnIdempotencyKeyRef.current = generateUUID(… callback @ 1495(error)
 
 发送事件与 ``Event(event Payload).then((payload) => { if (payload.success) { current Turn Idempotency Key Ref.current = generate UUID(…`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1494``—``1497`` 行；所属函数 ``sendMessage``。
+**性质**：同步局部函数；源码第 ``1495``—``1498`` 行；所属函数 ``sendMessage``。
 
 **参数**
 
@@ -3315,7 +3315,7 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``releaseSubmission``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:62772:63004:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:62796:63028:FUNCTION
 
 .. rubric:: ``releaseSubmission``
 
@@ -3325,7 +3325,7 @@ src/features/chat/ChatPage 模块
 
 实现 ``releaseSubmission`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1508``—``1513`` 行；所属函数 ``useCallback callback @ 1404``。
+**性质**：同步局部函数；源码第 ``1509``—``1514`` 行；所属函数 ``useCallback callback @ 1405``。
 
 **参数**
 
@@ -3337,17 +3337,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``setTurnSubmission``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:63541:64795:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:63565:64819:FUNCTION
 
-.. rubric:: ``emitEvent({ event: 'conversation.create', payload: { idempotencyKey: currentTurnIdempotencyKeyRef.current, toolsStatus,… callback @ 1527``
+.. rubric:: ``emitEvent({ event: 'conversation.create', payload: { idempotencyKey: currentTurnIdempotencyKeyRef.current, toolsStatus,… callback @ 1528``
 
 .. code-block:: javascript
 
-   emitEvent({ event: 'conversation.create', payload: { idempotencyKey: currentTurnIdempotencyKeyRef.current, toolsStatus,… callback @ 1527(payload)
+   emitEvent({ event: 'conversation.create', payload: { idempotencyKey: currentTurnIdempotencyKeyRef.current, toolsStatus,… callback @ 1528(payload)
 
 发送事件与 ``Event({ event: 'conversation.create', payload: { idempotency Key: current Turn Idempotency Key Ref.current, tools Status,…`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1527``—``1546`` 行；所属函数 ``useCallback callback @ 1404``。
+**性质**：同步局部函数；源码第 ``1528``—``1547`` 行；所属函数 ``useCallback callback @ 1405``。
 
 **参数**
 
@@ -3364,17 +3364,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:64534:64602:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:64558:64626:FUNCTION
 
-.. rubric:: ``persistPendingWorkspaceSelection(payload.value).then callback @ 1540``
+.. rubric:: ``persistPendingWorkspaceSelection(payload.value).then callback @ 1541``
 
 .. code-block:: javascript
 
-   persistPendingWorkspaceSelection(payload.value).then callback @ 1540()
+   persistPendingWorkspaceSelection(payload.value).then callback @ 1541()
 
 处理 ``persistPendingWorkspaceSelection(payload.value).then callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``1540``—``1541`` 行；所属函数 ``emitEvent({ event: 'conversation.create', payload: { idempotencyKey: currentTurnIdempotencyKeyRef.current, toolsStatus,… callback @ 1527``。
+**性质**：同步局部函数；源码第 ``1541``—``1542`` 行；所属函数 ``emitEvent({ event: 'conversation.create', payload: { idempotencyKey: currentTurnIdempotencyKeyRef.current, toolsStatus,… callback @ 1528``。
 
 **参数**
 
@@ -3386,17 +3386,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``sendMessage``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:64828:65112:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:64852:65136:FUNCTION
 
-.. rubric:: ``emitEvent({ event: 'conversation.create', payload: { idempotencyKey: currentTurnIdempotencyKeyRef.current, toolsStatus,… callback @ 1547``
+.. rubric:: ``emitEvent({ event: 'conversation.create', payload: { idempotencyKey: currentTurnIdempotencyKeyRef.current, toolsStatus,… callback @ 1548``
 
 .. code-block:: javascript
 
-   emitEvent({ event: 'conversation.create', payload: { idempotencyKey: currentTurnIdempotencyKeyRef.current, toolsStatus,… callback @ 1547(error)
+   emitEvent({ event: 'conversation.create', payload: { idempotencyKey: currentTurnIdempotencyKeyRef.current, toolsStatus,… callback @ 1548(error)
 
 发送事件与 ``Event({ event: 'conversation.create', payload: { idempotency Key: current Turn Idempotency Key Ref.current, tools Status,…`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1547``—``1551`` 行；所属函数 ``useCallback callback @ 1404``。
+**性质**：同步局部函数；源码第 ``1548``—``1552`` 行；所属函数 ``useCallback callback @ 1405``。
 
 **参数**
 
@@ -3409,17 +3409,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``releaseSubmission``、``toast.error``、``t``、``String``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:65765:69316:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:65789:69340:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1577``
+.. rubric:: ``useCallback callback @ 1578``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 1577({ toolsStatus = {}, composerStatus = 'normal' })
+   async useCallback callback @ 1578({ toolsStatus = {}, composerStatus = 'normal' })
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``1577``—``1649`` 行；所属函数 ``ChatPage``。
+**性质**：异步局部函数；源码第 ``1578``—``1650`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -3441,7 +3441,7 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:66987:67511:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:67011:67535:FUNCTION
 
 .. rubric:: ``startForConversation``
 
@@ -3451,7 +3451,7 @@ src/features/chat/ChatPage 模块
 
 启动与 ``For Conversation`` 相关的数据或状态。
 
-**性质**：异步局部函数；源码第 ``1603``—``1614`` 行；所属函数 ``useCallback callback @ 1577``。
+**性质**：异步局部函数；源码第 ``1604``—``1615`` 行；所属函数 ``useCallback callback @ 1578``。
 
 **参数**
 
@@ -3464,17 +3464,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``realtimeVoice.start``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:69712:72705:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:69736:72729:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1665``
+.. rubric:: ``useCallback callback @ 1666``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 1665()
+   async useCallback callback @ 1666()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``1665``—``1732`` 行；所属函数 ``ChatPage``。
+**性质**：异步局部函数；源码第 ``1666``—``1733`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -3493,17 +3493,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:70371:72330:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:70395:72354:FUNCTION
 
-.. rubric:: ``anonymous callback @ 1680``
+.. rubric:: ``anonymous callback @ 1681``
 
 .. code-block:: javascript
 
-   async anonymous callback @ 1680()
+   async anonymous callback @ 1681()
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：异步局部函数；源码第 ``1680``—``1721`` 行；所属函数 ``useCallback callback @ 1665``。
+**性质**：异步局部函数；源码第 ``1681``—``1722`` 行；所属函数 ``useCallback callback @ 1666``。
 
 **参数**
 
@@ -3522,17 +3522,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:71194:71234:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:71218:71258:FUNCTION
 
-.. rubric:: ``(data.messagesOrder || []).filter callback @ 1695``
+.. rubric:: ``(data.messagesOrder || []).filter callback @ 1696``
 
 .. code-block:: javascript
 
-   (data.messagesOrder || []).filter callback @ 1695(messageId)
+   (data.messagesOrder || []).filter callback @ 1696(messageId)
 
 作为 ``(data.messagesOrder || []).filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1695``—``1695`` 行；所属函数 ``anonymous callback @ 1680``。
+**性质**：同步局部函数；源码第 ``1696``—``1696`` 行；所属函数 ``anonymous callback @ 1681``。
 
 **参数**
 
@@ -3545,17 +3545,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``loadedIds.has``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:71763:71868:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:71787:71892:FUNCTION
 
-.. rubric:: ``anonymous callback @ 1709``
+.. rubric:: ``anonymous callback @ 1710``
 
 .. code-block:: javascript
 
-   anonymous callback @ 1709(resolve)
+   anonymous callback @ 1710(resolve)
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1709``—``1711`` 行；所属函数 ``anonymous callback @ 1680``。
+**性质**：同步局部函数；源码第 ``1710``—``1712`` 行；所属函数 ``anonymous callback @ 1681``。
 
 **参数**
 
@@ -3570,17 +3570,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:71816:71852:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:71840:71876:FUNCTION
 
-.. rubric:: ``requestAnimationFrame callback @ 1710``
+.. rubric:: ``requestAnimationFrame callback @ 1711``
 
 .. code-block:: javascript
 
-   requestAnimationFrame callback @ 1710()
+   requestAnimationFrame callback @ 1711()
 
 实现 ``requestAnimationFrame`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1710``—``1710`` 行；所属函数 ``anonymous callback @ 1709``。
+**性质**：同步局部函数；源码第 ``1711``—``1711`` 行；所属函数 ``anonymous callback @ 1710``。
 
 **参数**
 
@@ -3592,17 +3592,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``requestAnimationFrame``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:72342:72622:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:72366:72646:FUNCTION
 
-.. rubric:: ``(async () => { const data = await apiClient.get(apiEndpoint.CHAT_MESSAGES_ENDPOINT, { params: { conversationId: convers… callback @ 1721``
+.. rubric:: ``(async () => { const data = await apiClient.get(apiEndpoint.CHAT_MESSAGES_ENDPOINT, { params: { conversationId: convers… callback @ 1722``
 
 .. code-block:: javascript
 
-   (async () => { const data = await apiClient.get(apiEndpoint.CHAT_MESSAGES_ENDPOINT, { params: { conversationId: convers… callback @ 1721()
+   (async () => { const data = await apiClient.get(apiEndpoint.CHAT_MESSAGES_ENDPOINT, { params: { conversationId: convers… callback @ 1722()
 
 实现 ``(async () => { const data = await apiClient.get(apiEndpoint.CHAT_MESSAGES_ENDPOINT, { params: { conversationId: convers…`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1721``—``1728`` 行；所属函数 ``useCallback callback @ 1665``。
+**性质**：同步局部函数；源码第 ``1722``—``1729`` 行；所属函数 ``useCallback callback @ 1666``。
 
 **参数**
 
@@ -3614,17 +3614,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``setIsLoadingMoreHistory``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:72956:74685:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:72980:74709:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1743``
+.. rubric:: ``useCallback callback @ 1744``
 
 .. code-block:: javascript
 
-   useCallback callback @ 1743(messageId, behavior)
+   useCallback callback @ 1744(messageId, behavior)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1743``—``1770`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``1744``—``1771`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -3646,17 +3646,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:74517:74642:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:74541:74666:FUNCTION
 
-.. rubric:: ``window.setTimeout callback @ 1766``
+.. rubric:: ``window.setTimeout callback @ 1767``
 
 .. code-block:: javascript
 
-   window.setTimeout callback @ 1766()
+   window.setTimeout callback @ 1767()
 
 实现 ``window.setTimeout`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1766``—``1768`` 行；所属函数 ``useCallback callback @ 1743``。
+**性质**：同步局部函数；源码第 ``1767``—``1769`` 行；所属函数 ``useCallback callback @ 1744``。
 
 **参数**
 
@@ -3670,17 +3670,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:74565:74626:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:74589:74650:FUNCTION
 
-.. rubric:: ``setHighlightedMessageId callback @ 1767``
+.. rubric:: ``setHighlightedMessageId callback @ 1768``
 
 .. code-block:: javascript
 
-   setHighlightedMessageId callback @ 1767(current)
+   setHighlightedMessageId callback @ 1768(current)
 
 设置与 ``Highlighted Message Id`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1767``—``1767`` 行；所属函数 ``window.setTimeout callback @ 1766``。
+**性质**：同步局部函数；源码第 ``1768``—``1768`` 行；所属函数 ``window.setTimeout callback @ 1767``。
 
 **参数**
 
@@ -3693,17 +3693,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``String``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:74846:76834:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:74870:76858:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1774``
+.. rubric:: ``useCallback callback @ 1775``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 1774()
+   async useCallback callback @ 1775()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``1774``—``1818`` 行；所属函数 ``ChatPage``。
+**性质**：异步局部函数；源码第 ``1775``—``1819`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -3722,17 +3722,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:76359:76637:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:76383:76661:FUNCTION
 
-.. rubric:: ``requestAnimationFrame callback @ 1805``
+.. rubric:: ``requestAnimationFrame callback @ 1806``
 
 .. code-block:: javascript
 
-   requestAnimationFrame callback @ 1805()
+   requestAnimationFrame callback @ 1806()
 
 实现 ``requestAnimationFrame`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1805``—``1812`` 行；所属函数 ``useCallback callback @ 1774``。
+**性质**：同步局部函数；源码第 ``1806``—``1813`` 行；所属函数 ``useCallback callback @ 1775``。
 
 **参数**
 
@@ -3746,17 +3746,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:76405:76621:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:76429:76645:FUNCTION
 
-.. rubric:: ``requestAnimationFrame callback @ 1806``
+.. rubric:: ``requestAnimationFrame callback @ 1807``
 
 .. code-block:: javascript
 
-   requestAnimationFrame callback @ 1806()
+   requestAnimationFrame callback @ 1807()
 
 实现 ``requestAnimationFrame`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1806``—``1811`` 行；所属函数 ``requestAnimationFrame callback @ 1805``。
+**性质**：同步局部函数；源码第 ``1807``—``1812`` 行；所属函数 ``requestAnimationFrame callback @ 1806``。
 
 **参数**
 
@@ -3768,17 +3768,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``markProgrammaticScroll``、``executePendingScroll``、``checkScrollPosition``、``setHistoryAutoLoadReady``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:77092:77354:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:77116:77378:FUNCTION
 
-.. rubric:: ``useEffect callback @ 1830``
+.. rubric:: ``useEffect callback @ 1831``
 
 .. code-block:: javascript
 
-   useEffect callback @ 1830()
+   useEffect callback @ 1831()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1830``—``1837`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``1831``—``1838`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -3790,17 +3790,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:77180:77347:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:77204:77371:FUNCTION
 
-.. rubric:: ``returned callback @ 1832``
+.. rubric:: ``returned callback @ 1833``
 
 .. code-block:: javascript
 
-   returned callback @ 1832()
+   returned callback @ 1833()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1832``—``1836`` 行；所属函数 ``useEffect callback @ 1830``。
+**性质**：同步局部函数；源码第 ``1833``—``1837`` 行；所属函数 ``useEffect callback @ 1831``。
 
 **参数**
 
@@ -3810,17 +3810,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:77429:78364:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:77453:78388:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1839``
+.. rubric:: ``useCallback callback @ 1840``
 
 .. code-block:: javascript
 
-   useCallback callback @ 1839(data)
+   useCallback callback @ 1840(data)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1839``—``1858`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``1840``—``1859`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -3837,17 +3837,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``streamBatchRef.current?.flush``、``decorateMessages``、``Object.entries``、``mergeLiveMessageWithSnapshot``、``liveStreamMessageIdsRef.current.has``、``setMessages``、``setMessagesOrder``、``setHistoryAutoLoadReady``、``setShowScrollToBottomButton``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:78698:79539:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:78722:79563:FUNCTION
 
-.. rubric:: ``useEffect callback @ 1863``
+.. rubric:: ``useEffect callback @ 1864``
 
 .. code-block:: javascript
 
-   useEffect callback @ 1863()
+   useEffect callback @ 1864()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1863``—``1876`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``1864``—``1877`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -3861,17 +3861,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:79117:79372:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:79141:79396:FUNCTION
 
-.. rubric:: ``anonymous callback @ 1868``
+.. rubric:: ``anonymous callback @ 1869``
 
 .. code-block:: javascript
 
-   anonymous callback @ 1868(entries)
+   anonymous callback @ 1869(entries)
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1868``—``1873`` 行；所属函数 ``useEffect callback @ 1863``。
+**性质**：同步局部函数；源码第 ``1869``—``1874`` 行；所属函数 ``useEffect callback @ 1864``。
 
 **参数**
 
@@ -3886,17 +3886,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:79160:79189:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:79184:79213:FUNCTION
 
-.. rubric:: ``entries.some callback @ 1869``
+.. rubric:: ``entries.some callback @ 1870``
 
 .. code-block:: javascript
 
-   entries.some callback @ 1869(entry)
+   entries.some callback @ 1870(entry)
 
 作为 ``entries.some callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1869``—``1869`` 行；所属函数 ``anonymous callback @ 1868``。
+**性质**：同步局部函数；源码第 ``1870``—``1870`` 行；所属函数 ``anonymous callback @ 1869``。
 
 **参数**
 
@@ -3907,17 +3907,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:79236:79360:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:79260:79384:FUNCTION
 
-.. rubric:: ``loadMoreHistory().catch callback @ 1870``
+.. rubric:: ``loadMoreHistory().catch callback @ 1871``
 
 .. code-block:: javascript
 
-   loadMoreHistory().catch callback @ 1870(error)
+   loadMoreHistory().catch callback @ 1871(error)
 
 处理 ``loadMoreHistory().catch callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``1870``—``1872`` 行；所属函数 ``anonymous callback @ 1868``。
+**性质**：同步局部函数；源码第 ``1871``—``1873`` 行；所属函数 ``anonymous callback @ 1869``。
 
 **参数**
 
@@ -3930,17 +3930,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``toast.error``、``t``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:79504:79532:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:79528:79556:FUNCTION
 
-.. rubric:: ``returned callback @ 1875``
+.. rubric:: ``returned callback @ 1876``
 
 .. code-block:: javascript
 
-   returned callback @ 1875()
+   returned callback @ 1876()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1875``—``1875`` 行；所属函数 ``useEffect callback @ 1863``。
+**性质**：同步局部函数；源码第 ``1876``—``1876`` 行；所属函数 ``useEffect callback @ 1864``。
 
 **参数**
 
@@ -3952,17 +3952,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``observer.disconnect``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:79653:80304:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:79677:80328:FUNCTION
 
-.. rubric:: ``useEffect callback @ 1878``
+.. rubric:: ``useEffect callback @ 1879``
 
 .. code-block:: javascript
 
-   useEffect callback @ 1878()
+   useEffect callback @ 1879()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1878``—``1892`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``1879``—``1893`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -3981,17 +3981,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:80121:80296:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:80145:80320:FUNCTION
 
-.. rubric:: ``jumpToMessage(targetMessageId).then callback @ 1887``
+.. rubric:: ``jumpToMessage(targetMessageId).then callback @ 1888``
 
 .. code-block:: javascript
 
-   jumpToMessage(targetMessageId).then callback @ 1887(success)
+   jumpToMessage(targetMessageId).then callback @ 1888(success)
 
 处理 ``jumpToMessage(targetMessageId).then callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``1887``—``1891`` 行；所属函数 ``useEffect callback @ 1878``。
+**性质**：同步局部函数；源码第 ``1888``—``1892`` 行；所属函数 ``useEffect callback @ 1879``。
 
 **参数**
 
@@ -4002,17 +4002,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:80451:84291:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:80475:84315:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1895``
+.. rubric:: ``useCallback callback @ 1896``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 1895(msgId, newMsgId)
+   async useCallback callback @ 1896(msgId, newMsgId)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``1895``—``1988`` 行；所属函数 ``ChatPage``。
+**性质**：异步局部函数；源码第 ``1896``—``1989`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -4035,17 +4035,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:82975:84156:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:82999:84180:FUNCTION
 
-.. rubric:: ``produce callback @ 1950``
+.. rubric:: ``produce callback @ 1951``
 
 .. code-block:: javascript
 
-   produce callback @ 1950(draft)
+   produce callback @ 1951(draft)
 
 实现 ``produce`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1950``—``1983`` 行；所属函数 ``useCallback callback @ 1895``。
+**性质**：同步局部函数；源码第 ``1951``—``1984`` 行；所属函数 ``useCallback callback @ 1896``。
 
 **参数**
 
@@ -4058,17 +4058,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：3。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:83642:83764:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:83666:83788:FUNCTION
 
-.. rubric:: ``anonymous callback @ 1969``
+.. rubric:: ``anonymous callback @ 1970``
 
 .. code-block:: javascript
 
-   anonymous callback @ 1969(componentKey, componentRef)
+   anonymous callback @ 1970(componentKey, componentRef)
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1969``—``1971`` 行；所属函数 ``produce callback @ 1950``。
+**性质**：同步局部函数；源码第 ``1970``—``1972`` 行；所属函数 ``produce callback @ 1951``。
 
 **参数**
 
@@ -4082,17 +4082,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:83847:83947:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:83871:83971:FUNCTION
 
-.. rubric:: ``anonymous callback @ 1974``
+.. rubric:: ``anonymous callback @ 1975``
 
 .. code-block:: javascript
 
-   anonymous callback @ 1974(componentKey)
+   anonymous callback @ 1975(componentKey)
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1974``—``1976`` 行；所属函数 ``produce callback @ 1950``。
+**性质**：同步局部函数；源码第 ``1975``—``1977`` 行；所属函数 ``produce callback @ 1951``。
 
 **参数**
 
@@ -4103,17 +4103,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:84023:84123:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:84047:84147:FUNCTION
 
-.. rubric:: ``anonymous callback @ 1979``
+.. rubric:: ``anonymous callback @ 1980``
 
 .. code-block:: javascript
 
-   anonymous callback @ 1979(componentKey)
+   anonymous callback @ 1980(componentKey)
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1979``—``1981`` 行；所属函数 ``produce callback @ 1950``。
+**性质**：同步局部函数；源码第 ``1980``—``1982`` 行；所属函数 ``produce callback @ 1951``。
 
 **参数**
 
@@ -4124,17 +4124,17 @@ src/features/chat/ChatPage 模块
 
 根据执行分支返回结果；代表性返回表达式为 ``mountPoints[componentKey]``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:84472:85558:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:84496:85582:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1994``
+.. rubric:: ``useCallback callback @ 1995``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 1994(msgId, result)
+   async useCallback callback @ 1995(msgId, result)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``1994``—``2013`` 行；所属函数 ``ChatPage``。
+**性质**：异步局部函数；源码第 ``1995``—``2014`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -4154,17 +4154,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``streamBatchRef.current?.flush``、``projectMessageDeletion``、``setRandomMark``、``generateUUID``、``setMessages``、``setMessagesOrder``、``loadSwitchMessage``、``scrollToBottomAfterRender``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:85741:87361:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:85765:87385:FUNCTION
 
-.. rubric:: ``useCallback callback @ 2018``
+.. rubric:: ``useCallback callback @ 2019``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 2018(msgId, { closeDialog = false })
+   async useCallback callback @ 2019(msgId, { closeDialog = false })
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``2018``—``2048`` 行；所属函数 ``ChatPage``。
+**性质**：异步局部函数；源码第 ``2019``—``2049`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -4180,17 +4180,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``canMutateConversation``、``setIsDeletingMessage``、``apiClient.delete``、``deleteMessageLocally``、``loadMessageSummaries``、``markRuntimeInspectorStale``、``setPendingDeleteMsgId``、``setShowDeleteConfirm``、``toast.error``、``t``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:87532:88863:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:87556:88887:FUNCTION
 
-.. rubric:: ``useCallback callback @ 2053``
+.. rubric:: ``useCallback callback @ 2054``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 2053(msg, msgId, targetMessageOrDelta, options)
+   async useCallback callback @ 2054(msg, msgId, targetMessageOrDelta, options)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``2053``—``2084`` 行；所属函数 ``ChatPage``。
+**性质**：异步局部函数；源码第 ``2054``—``2085`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -4218,7 +4218,7 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``canMutateConversation``、``msg.messages.indexOf``、``emitEvent``、``t``、``loadSwitchMessage``、``loadMessageSummaries``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:88996:90101:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:89020:90125:FUNCTION
 
 .. rubric:: ``emitMessagesLoaded``
 
@@ -4228,7 +4228,7 @@ src/features/chat/ChatPage 模块
 
 发送事件与 ``Messages Loaded`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2088``—``2114`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``2089``—``2115`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -4247,17 +4247,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:89009:89020:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:89033:89044:FUNCTION
 
-.. rubric:: ``anonymous callback @ 2088``
+.. rubric:: ``anonymous callback @ 2089``
 
 .. code-block:: javascript
 
-   anonymous callback @ 2088()
+   anonymous callback @ 2089()
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2088``—``2088`` 行；所属函数 ``emitMessagesLoaded``。
+**性质**：同步局部函数；源码第 ``2089``—``2089`` 行；所属函数 ``emitMessagesLoaded``。
 
 **参数**
 
@@ -4267,17 +4267,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:89046:90090:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:89070:90114:FUNCTION
 
-.. rubric:: ``setTimeout callback @ 2089``
+.. rubric:: ``setTimeout callback @ 2090``
 
 .. code-block:: javascript
 
-   setTimeout callback @ 2089()
+   setTimeout callback @ 2090()
 
 设置与 ``Timeout`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2089``—``2113`` 行；所属函数 ``emitMessagesLoaded``。
+**性质**：同步局部函数；源码第 ``2090``—``2114`` 行；所属函数 ``emitMessagesLoaded``。
 
 **参数**
 
@@ -4295,7 +4295,7 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:89640:89746:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:89664:89770:FUNCTION
 
 .. rubric:: ``onTimeout``
 
@@ -4305,7 +4305,7 @@ src/features/chat/ChatPage 模块
 
 处理 ``Timeout`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2102``—``2104`` 行；所属函数 ``setTimeout callback @ 2089``。
+**性质**：同步局部函数；源码第 ``2103``—``2105`` 行；所属函数 ``setTimeout callback @ 2090``。
 
 **参数**
 
@@ -4317,17 +4317,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``isCurrent``、``toast.warning``、``t``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:89768:90078:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:89792:90102:FUNCTION
 
-.. rubric:: ``emitEvent({ event: 'conversation.messages.loaded', payload: { idempotencyKey: messagesLoadedIdempotencyKeyRef.current,… callback @ 2105``
+.. rubric:: ``emitEvent({ event: 'conversation.messages.loaded', payload: { idempotencyKey: messagesLoadedIdempotencyKeyRef.current,… callback @ 2106``
 
 .. code-block:: javascript
 
-   emitEvent({ event: 'conversation.messages.loaded', payload: { idempotencyKey: messagesLoadedIdempotencyKeyRef.current,… callback @ 2105(payload)
+   emitEvent({ event: 'conversation.messages.loaded', payload: { idempotencyKey: messagesLoadedIdempotencyKeyRef.current,… callback @ 2106(payload)
 
 发送事件与 ``Event({ event: 'conversation.messages.loaded', payload: { idempotency Key: messages Loaded Idempotency Key Ref.current,…`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2105``—``2112`` 行；所属函数 ``setTimeout callback @ 2089``。
+**性质**：同步局部函数；源码第 ``2106``—``2113`` 行；所属函数 ``setTimeout callback @ 2090``。
 
 **参数**
 
@@ -4340,17 +4340,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``isCurrent``、``generateUUID``、``console.error``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:90118:92232:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:90142:92256:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2116``
+.. rubric:: ``useEffect callback @ 2117``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2116()
+   useEffect callback @ 2117()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2116``—``2178`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``2117``—``2179`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -4364,7 +4364,7 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：4。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:90319:91373:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:90343:91397:FUNCTION
 
 .. rubric:: ``scheduleCheck``
 
@@ -4374,7 +4374,7 @@ src/features/chat/ChatPage 模块
 
 实现 ``scheduleCheck`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2123``—``2149`` 行；所属函数 ``useEffect callback @ 2116``。
+**性质**：同步局部函数；源码第 ``2124``—``2150`` 行；所属函数 ``useEffect callback @ 2117``。
 
 **参数**
 
@@ -4388,17 +4388,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:90696:91361:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:90720:91385:FUNCTION
 
-.. rubric:: ``requestAnimationFrame callback @ 2132``
+.. rubric:: ``requestAnimationFrame callback @ 2133``
 
 .. code-block:: javascript
 
-   requestAnimationFrame callback @ 2132()
+   requestAnimationFrame callback @ 2133()
 
 实现 ``requestAnimationFrame`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2132``—``2148`` 行；所属函数 ``scheduleCheck``。
+**性质**：同步局部函数；源码第 ``2133``—``2149`` 行；所属函数 ``scheduleCheck``。
 
 **参数**
 
@@ -4410,7 +4410,7 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``markProgrammaticScroll``、``requestScrollToBottom``、``checkScrollPosition``、``isUserAutoScrollUnlocked``、``setShowScrollToBottomButton``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:91473:91653:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:91497:91677:FUNCTION
 
 .. rubric:: ``observeElement``
 
@@ -4420,7 +4420,7 @@ src/features/chat/ChatPage 模块
 
 实现 ``observeElement`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2153``—``2157`` 行；所属函数 ``useEffect callback @ 2116``。
+**性质**：同步局部函数；源码第 ``2154``—``2158`` 行；所属函数 ``useEffect callback @ 2117``。
 
 **参数**
 
@@ -4433,17 +4433,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``observedElements.has``、``observedElements.add``、``resizeObserver.observe``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:91810:91924:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:91834:91948:FUNCTION
 
-.. rubric:: ``anonymous callback @ 2162``
+.. rubric:: ``anonymous callback @ 2163``
 
 .. code-block:: javascript
 
-   anonymous callback @ 2162()
+   anonymous callback @ 2163()
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2162``—``2165`` 行；所属函数 ``useEffect callback @ 2116``。
+**性质**：同步局部函数；源码第 ``2163``—``2166`` 行；所属函数 ``useEffect callback @ 2117``。
 
 **参数**
 
@@ -4455,17 +4455,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``Array.from(container.children).forEach``、``Array.from``、``scheduleCheck``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:92030:92225:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:92054:92249:FUNCTION
 
-.. rubric:: ``returned callback @ 2171``
+.. rubric:: ``returned callback @ 2172``
 
 .. code-block:: javascript
 
-   returned callback @ 2171()
+   returned callback @ 2172()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2171``—``2177`` 行；所属函数 ``useEffect callback @ 2116``。
+**性质**：同步局部函数；源码第 ``2172``—``2178`` 行；所属函数 ``useEffect callback @ 2117``。
 
 **参数**
 
@@ -4477,17 +4477,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``cancelAnimationFrame``、``resizeObserver.disconnect``、``mutationObserver.disconnect``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:92480:95834:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:92504:95858:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2188``
+.. rubric:: ``useEffect callback @ 2189``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2188()
+   useEffect callback @ 2189()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2188``—``2274`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``2189``—``2275`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -4505,7 +4505,7 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：6。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:92714:92822:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:92738:92846:FUNCTION
 
 .. rubric:: ``getDistanceToBottom``
 
@@ -4515,7 +4515,7 @@ src/features/chat/ChatPage 模块
 
 读取与 ``Distance To Bottom`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2195``—``2197`` 行；所属函数 ``useEffect callback @ 2188``。
+**性质**：同步局部函数；源码第 ``2196``—``2198`` 行；所属函数 ``useEffect callback @ 2189``。
 
 **参数**
 
@@ -4525,7 +4525,7 @@ src/features/chat/ChatPage 模块
 
 根据执行分支返回结果；代表性返回表达式为 ``container.scrollHeight - container.scrollTop - container.clientHeight``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:92852:93172:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:92876:93196:FUNCTION
 
 .. rubric:: ``handleWheel``
 
@@ -4535,7 +4535,7 @@ src/features/chat/ChatPage 模块
 
 处理 ``Wheel`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2199``—``2207`` 行；所属函数 ``useEffect callback @ 2188``。
+**性质**：同步局部函数；源码第 ``2200``—``2208`` 行；所属函数 ``useEffect callback @ 2189``。
 
 **参数**
 
@@ -4548,7 +4548,7 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``Math.abs``、``disableSpeechAutoFollowByUser``、``unlockAutoScrollByUser``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:93207:93298:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:93231:93322:FUNCTION
 
 .. rubric:: ``handleTouchStart``
 
@@ -4558,7 +4558,7 @@ src/features/chat/ChatPage 模块
 
 处理 ``Touch Start`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2209``—``2211`` 行；所属函数 ``useEffect callback @ 2188``。
+**性质**：同步局部函数；源码第 ``2210``—``2212`` 行；所属函数 ``useEffect callback @ 2189``。
 
 **参数**
 
@@ -4569,7 +4569,7 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:93332:93977:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:93356:94001:FUNCTION
 
 .. rubric:: ``handleTouchMove``
 
@@ -4579,7 +4579,7 @@ src/features/chat/ChatPage 模块
 
 处理 ``Touch Move`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2213``—``2230`` 行；所属函数 ``useEffect callback @ 2188``。
+**性质**：同步局部函数；源码第 ``2214``—``2231`` 行；所属函数 ``useEffect callback @ 2189``。
 
 **参数**
 
@@ -4592,7 +4592,7 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``Math.abs``、``disableSpeechAutoFollowByUser``、``unlockAutoScrollByUser``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:94008:95183:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:94032:95207:FUNCTION
 
 .. rubric:: ``handleScroll``
 
@@ -4602,7 +4602,7 @@ src/features/chat/ChatPage 模块
 
 处理 ``Scroll`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2232``—``2261`` 行；所属函数 ``useEffect callback @ 2188``。
+**性质**：同步局部函数；源码第 ``2233``—``2262`` 行；所属函数 ``useEffect callback @ 2189``。
 
 **参数**
 
@@ -4614,17 +4614,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``Date.now``、``Math.abs``、``disableSpeechAutoFollowByUser``、``unlockAutoScrollByUser``、``getDistanceToBottom``、``isUserAutoScrollUnlocked``、``relockAutoScrollAtBottom``、``checkScrollPosition``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:95529:95827:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:95553:95851:FUNCTION
 
-.. rubric:: ``returned callback @ 2268``
+.. rubric:: ``returned callback @ 2269``
 
 .. code-block:: javascript
 
-   returned callback @ 2268()
+   returned callback @ 2269()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2268``—``2273`` 行；所属函数 ``useEffect callback @ 2188``。
+**性质**：同步局部函数；源码第 ``2269``—``2274`` 行；所属函数 ``useEffect callback @ 2189``。
 
 **参数**
 
@@ -4636,17 +4636,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``container.removeEventListener``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:96029:96494:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:96053:96518:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2282``
+.. rubric:: ``useEffect callback @ 2283``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2282()
+   useEffect callback @ 2283()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2282``—``2295`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``2283``—``2296`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -4660,17 +4660,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:96176:96476:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:96200:96500:FUNCTION
 
-.. rubric:: ``requestAnimationFrame callback @ 2284``
+.. rubric:: ``requestAnimationFrame callback @ 2285``
 
 .. code-block:: javascript
 
-   requestAnimationFrame callback @ 2284()
+   requestAnimationFrame callback @ 2285()
 
 实现 ``requestAnimationFrame`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2284``—``2293`` 行；所属函数 ``useEffect callback @ 2282``。
+**性质**：同步局部函数；源码第 ``2285``—``2294`` 行；所属函数 ``useEffect callback @ 2283``。
 
 **参数**
 
@@ -4682,17 +4682,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``isUserAutoScrollUnlocked``、``markProgrammaticScroll``、``executePendingScroll``、``requestScrollToBottom``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:96729:97185:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:96753:97209:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2305``
+.. rubric:: ``useEffect callback @ 2306``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2305()
+   useEffect callback @ 2306()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2305``—``2316`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``2306``—``2317`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -4704,17 +4704,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``setMessageSummaries``、``setActiveVisibleMessageId``、``setHistoryAutoLoadReady``、``setIsLoadingMoreHistory``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:97221:97359:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:97245:97383:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2318``
+.. rubric:: ``useEffect callback @ 2319``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2318()
+   useEffect callback @ 2319()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2318``—``2322`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``2319``—``2323`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -4726,17 +4726,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``loadMessageSummaries``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:97485:97728:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:97509:97752:FUNCTION
 
-.. rubric:: ``useCallback callback @ 2324``
+.. rubric:: ``useCallback callback @ 2325``
 
 .. code-block:: javascript
 
-   useCallback callback @ 2324()
+   useCallback callback @ 2325()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2324``—``2331`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``2325``—``2332`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -4748,17 +4748,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``openInspector``、``loadMessageSummaries``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:97874:97995:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:97898:98019:FUNCTION
 
-.. rubric:: ``useCallback callback @ 2334``
+.. rubric:: ``useCallback callback @ 2335``
 
 .. code-block:: javascript
 
-   useCallback callback @ 2334(tabId)
+   useCallback callback @ 2335(tabId)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2334``—``2336`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``2335``—``2337`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -4771,17 +4771,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``selectRuntimeInspectorTab``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:98120:98363:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:98144:98387:FUNCTION
 
-.. rubric:: ``useCallback callback @ 2340``
+.. rubric:: ``useCallback callback @ 2341``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 2340()
+   async useCallback callback @ 2341()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``2340``—``2345`` 行；所属函数 ``ChatPage``。
+**性质**：异步局部函数；源码第 ``2341``—``2346`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -4793,17 +4793,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``loadMessageSummaries``、``refreshRuntimeInspector``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:98551:99642:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:98575:99666:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2353``
+.. rubric:: ``useEffect callback @ 2354``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2353()
+   useEffect callback @ 2354()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2353``—``2380`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``2354``—``2381`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -4821,17 +4821,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：3。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:98858:98900:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:98882:98924:FUNCTION
 
-.. rubric:: ``messagesOrder.filter callback @ 2362``
+.. rubric:: ``messagesOrder.filter callback @ 2363``
 
 .. code-block:: javascript
 
-   messagesOrder.filter callback @ 2362(messageId)
+   messagesOrder.filter callback @ 2363(messageId)
 
 作为 ``messagesOrder.filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``2362``—``2362`` 行；所属函数 ``useEffect callback @ 2353``。
+**性质**：同步局部函数；源码第 ``2363``—``2363`` 行；所属函数 ``useEffect callback @ 2354``。
 
 **参数**
 
@@ -4842,17 +4842,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:99156:99525:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:99180:99549:FUNCTION
 
-.. rubric:: ``window.setTimeout callback @ 2367``
+.. rubric:: ``window.setTimeout callback @ 2368``
 
 .. code-block:: javascript
 
-   window.setTimeout callback @ 2367()
+   window.setTimeout callback @ 2368()
 
 实现 ``window.setTimeout`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2367``—``2375`` 行；所属函数 ``useEffect callback @ 2353``。
+**性质**：同步局部函数；源码第 ``2368``—``2376`` 行；所属函数 ``useEffect callback @ 2354``。
 
 **参数**
 
@@ -4866,17 +4866,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:99234:99513:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:99258:99537:FUNCTION
 
-.. rubric:: ``loadMessageSummaries({ silent: true, append: true }).then callback @ 2368``
+.. rubric:: ``loadMessageSummaries({ silent: true, append: true }).then callback @ 2369``
 
 .. code-block:: javascript
 
-   loadMessageSummaries({ silent: true, append: true }).then callback @ 2368(items)
+   loadMessageSummaries({ silent: true, append: true }).then callback @ 2369(items)
 
 处理 ``loadMessageSummaries({ silent: true, append: true }).then callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``2368``—``2374`` 行；所属函数 ``window.setTimeout callback @ 2367``。
+**性质**：同步局部函数；源码第 ``2369``—``2375`` 行；所属函数 ``window.setTimeout callback @ 2368``。
 
 **参数**
 
@@ -4889,17 +4889,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``loadMessageSummaries``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:99547:99635:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:99571:99659:FUNCTION
 
-.. rubric:: ``returned callback @ 2376``
+.. rubric:: ``returned callback @ 2377``
 
 .. code-block:: javascript
 
-   returned callback @ 2376()
+   returned callback @ 2377()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2376``—``2379`` 行；所属函数 ``useEffect callback @ 2353``。
+**性质**：同步局部函数；源码第 ``2377``—``2380`` 行；所属函数 ``useEffect callback @ 2354``。
 
 **参数**
 
@@ -4915,17 +4915,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``window.clearTimeout``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:99846:100354:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:99870:100378:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2389``
+.. rubric:: ``useEffect callback @ 2390``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2389()
+   useEffect callback @ 2390()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2389``—``2401`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``2390``—``2402`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -4944,7 +4944,7 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:99956:100013:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:99980:100037:FUNCTION
 
 .. rubric:: ``measure``
 
@@ -4954,7 +4954,7 @@ src/features/chat/ChatPage 模块
 
 实现 ``measure`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2392``—``2392`` 行；所属函数 ``useEffect callback @ 2389``。
+**性质**：同步局部函数；源码第 ``2393``—``2393`` 行；所属函数 ``useEffect callback @ 2390``。
 
 **参数**
 
@@ -4966,17 +4966,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``setIsMessageNavigatorWide``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:100234:100347:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:100258:100371:FUNCTION
 
-.. rubric:: ``returned callback @ 2397``
+.. rubric:: ``returned callback @ 2398``
 
 .. code-block:: javascript
 
-   returned callback @ 2397()
+   returned callback @ 2398()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2397``—``2400`` 行；所属函数 ``useEffect callback @ 2389``。
+**性质**：同步局部函数；源码第 ``2398``—``2401`` 行；所属函数 ``useEffect callback @ 2390``。
 
 **参数**
 
@@ -4992,17 +4992,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``observer?.disconnect``、``window.removeEventListener``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:100388:102448:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:100412:102472:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2403``
+.. rubric:: ``useEffect callback @ 2404``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2403()
+   useEffect callback @ 2404()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2403``—``2447`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``2404``—``2448`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -5021,7 +5021,7 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:100558:101945:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:100582:101969:FUNCTION
 
 .. rubric:: ``updateActiveMessage``
 
@@ -5031,7 +5031,7 @@ src/features/chat/ChatPage 模块
 
 更新与 ``Active Message`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2408``—``2436`` 行；所属函数 ``useEffect callback @ 2403``。
+**性质**：同步局部函数；源码第 ``2409``—``2437`` 行；所属函数 ``useEffect callback @ 2404``。
 
 **参数**
 
@@ -5049,17 +5049,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:100676:101933:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:100700:101957:FUNCTION
 
-.. rubric:: ``requestAnimationFrame callback @ 2410``
+.. rubric:: ``requestAnimationFrame callback @ 2411``
 
 .. code-block:: javascript
 
-   requestAnimationFrame callback @ 2410()
+   requestAnimationFrame callback @ 2411()
 
 实现 ``requestAnimationFrame`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2410``—``2435`` 行；所属函数 ``updateActiveMessage``。
+**性质**：同步局部函数；源码第 ``2411``—``2436`` 行；所属函数 ``updateActiveMessage``。
 
 **参数**
 
@@ -5077,17 +5077,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：3。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:101431:101482:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:101455:101506:FUNCTION
 
-.. rubric:: ``elements .map callback @ 2424``
+.. rubric:: ``elements .map callback @ 2425``
 
 .. code-block:: javascript
 
-   elements .map callback @ 2424(element)
+   elements .map callback @ 2425(element)
 
 作为 ``elements .map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``2424``—``2424`` 行；所属函数 ``requestAnimationFrame callback @ 2410``。
+**性质**：同步局部函数；源码第 ``2425``—``2425`` 行；所属函数 ``requestAnimationFrame callback @ 2411``。
 
 **参数**
 
@@ -5100,17 +5100,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``element.closest``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:101514:101565:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:101538:101589:FUNCTION
 
-.. rubric:: ``elements .map((element) => element.closest?.('[data-message-id]')) .find callback @ 2425``
+.. rubric:: ``elements .map((element) => element.closest?.('[data-message-id]')) .find callback @ 2426``
 
 .. code-block:: javascript
 
-   elements .map((element) => element.closest?.('[data-message-id]')) .find callback @ 2425(element)
+   elements .map((element) => element.closest?.('[data-message-id]')) .find callback @ 2426(element)
 
 作为 ``elements .map((element) => element.closest?.('[data-message-id]')) .find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``2425``—``2425`` 行；所属函数 ``requestAnimationFrame callback @ 2410``。
+**性质**：同步局部函数；源码第 ``2426``—``2426`` 行；所属函数 ``requestAnimationFrame callback @ 2411``。
 
 **参数**
 
@@ -5123,17 +5123,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``container.contains``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:101843:101899:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:101867:101923:FUNCTION
 
-.. rubric:: ``setActiveVisibleMessageId callback @ 2433``
+.. rubric:: ``setActiveVisibleMessageId callback @ 2434``
 
 .. code-block:: javascript
 
-   setActiveVisibleMessageId callback @ 2433(current)
+   setActiveVisibleMessageId callback @ 2434(current)
 
 设置与 ``Active Visible Message Id`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2433``—``2433`` 行；所属函数 ``requestAnimationFrame callback @ 2410``。
+**性质**：同步局部函数；源码第 ``2434``—``2434`` 行；所属函数 ``requestAnimationFrame callback @ 2411``。
 
 **参数**
 
@@ -5144,17 +5144,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:102242:102441:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:102266:102465:FUNCTION
 
-.. rubric:: ``returned callback @ 2442``
+.. rubric:: ``returned callback @ 2443``
 
 .. code-block:: javascript
 
-   returned callback @ 2442()
+   returned callback @ 2443()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2442``—``2446`` 行；所属函数 ``useEffect callback @ 2403``。
+**性质**：同步局部函数；源码第 ``2443``—``2447`` 行；所属函数 ``useEffect callback @ 2404``。
 
 **参数**
 
@@ -5166,17 +5166,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``cancelAnimationFrame``、``container.removeEventListener``、``resizeObserver?.disconnect``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:102483:137388:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:102507:138246:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2449``
+.. rubric:: ``useEffect callback @ 2450``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2449()
+   useEffect callback @ 2450()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2449``—``3115`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``2450``—``3128`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -5198,7 +5198,7 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：13。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:102570:102596:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:102594:102620:FUNCTION
 
 .. rubric:: ``getMessages``
 
@@ -5208,7 +5208,7 @@ src/features/chat/ChatPage 模块
 
 读取与 ``Messages`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2451``—``2451`` 行；所属函数 ``useEffect callback @ 2449``。
+**性质**：同步局部函数；源码第 ``2452``—``2452`` 行；所属函数 ``useEffect callback @ 2450``。
 
 **参数**
 
@@ -5218,7 +5218,7 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:102617:102981:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:102641:103005:FUNCTION
 
 .. rubric:: ``commit``
 
@@ -5228,7 +5228,7 @@ src/features/chat/ChatPage 模块
 
 实现 ``commit`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2452``—``2459`` 行；所属函数 ``useEffect callback @ 2449``。
+**性质**：同步局部函数；源码第 ``2453``—``2460`` 行；所属函数 ``useEffect callback @ 2450``。
 
 **参数**
 
@@ -5248,7 +5248,7 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``updateStreamingStatus``、``setMessages``、``ensureStreamMessagesVisible``、``scrollToBottomAfterRender``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:103153:103270:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:103177:103294:FUNCTION
 
 .. rubric:: ``appendIsCurrent``
 
@@ -5258,7 +5258,7 @@ src/features/chat/ChatPage 模块
 
 追加与 ``Is Current`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2464``—``2465`` 行；所属函数 ``useEffect callback @ 2449``。
+**性质**：同步局部函数；源码第 ``2465``—``2466`` 行；所属函数 ``useEffect callback @ 2450``。
 
 **参数**
 
@@ -5270,7 +5270,7 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``isCurrentConnection``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:103383:103778:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:103407:103802:FUNCTION
 
 .. rubric:: ``read``
 
@@ -5280,7 +5280,7 @@ src/features/chat/ChatPage 模块
 
 实现 ``read`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2468``—``2474`` 行；所属函数 ``useEffect callback @ 2449``。
+**性质**：同步局部函数；源码第 ``2469``—``2475`` 行；所属函数 ``useEffect callback @ 2450``。
 
 **参数**
 
@@ -5292,7 +5292,7 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``streamBatch.flush``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:103797:103990:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:103821:104014:FUNCTION
 
 .. rubric:: ``load``
 
@@ -5302,7 +5302,7 @@ src/features/chat/ChatPage 模块
 
 加载与 ``load`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2475``—``2477`` 行；所属函数 ``useEffect callback @ 2449``。
+**性质**：同步局部函数；源码第 ``2476``—``2478`` 行；所属函数 ``useEffect callback @ 2450``。
 
 **参数**
 
@@ -5319,7 +5319,7 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``apiClient.get``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:104010:104456:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:104034:104480:FUNCTION
 
 .. rubric:: ``apply``
 
@@ -5329,7 +5329,7 @@ src/features/chat/ChatPage 模块
 
 应用与 ``apply`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2478``—``2486`` 行；所属函数 ``useEffect callback @ 2449``。
+**性质**：同步局部函数；源码第 ``2479``—``2487`` 行；所属函数 ``useEffect callback @ 2450``。
 
 **参数**
 
@@ -5346,7 +5346,7 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``decorateMessages``、``setMessages``、``setMessagesOrder``、``scrollToBottomAfterRender``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:104479:104521:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:104503:104545:FUNCTION
 
 .. rubric:: ``complete``
 
@@ -5356,7 +5356,7 @@ src/features/chat/ChatPage 模块
 
 实现 ``complete`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2487``—``2487`` 行；所属函数 ``useEffect callback @ 2449``。
+**性质**：同步局部函数；源码第 ``2488``—``2488`` 行；所属函数 ``useEffect callback @ 2450``。
 
 **参数**
 
@@ -5368,7 +5368,7 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``emitMessagesLoaded``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:104544:104580:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:104568:104604:FUNCTION
 
 .. rubric:: ``mismatch``
 
@@ -5378,7 +5378,7 @@ src/features/chat/ChatPage 模块
 
 实现 ``mismatch`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2488``—``2488`` 行；所属函数 ``useEffect callback @ 2449``。
+**性质**：同步局部函数；源码第 ``2489``—``2489`` 行；所属函数 ``useEffect callback @ 2450``。
 
 **参数**
 
@@ -5390,7 +5390,7 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``setRandomMark``、``generateUUID``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:104600:104833:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:104624:104857:FUNCTION
 
 .. rubric:: ``error``
 
@@ -5400,7 +5400,7 @@ src/features/chat/ChatPage 模块
 
 实现 ``error`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2489``—``2493`` 行；所属函数 ``useEffect callback @ 2449``。
+**性质**：同步局部函数；源码第 ``2490``—``2494`` 行；所属函数 ``useEffect callback @ 2450``。
 
 **参数**
 
@@ -5418,7 +5418,7 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:104725:104816:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:104749:104840:FUNCTION
 
 .. rubric:: ``onClick``
 
@@ -5428,7 +5428,7 @@ src/features/chat/ChatPage 模块
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2490``—``2492`` 行；所属函数 ``error``。
+**性质**：同步局部函数；源码第 ``2491``—``2493`` 行；所属函数 ``error``。
 
 **参数**
 
@@ -5444,17 +5444,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``appendIsCurrent``、``appendSync.request``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:105980:136193:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:106004:137051:FUNCTION
 
-.. rubric:: ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2523``
+.. rubric:: ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2524``
 
 .. code-block:: javascript
 
-   onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2523({ event, payload, reply, eventRunId, eventTurnId })
+   onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2524({ event, payload, reply, eventRunId, eventTurnId })
 
 处理 ``Event({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload requ…`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2523``—``3085`` 行；所属函数 ``useEffect callback @ 2449``。
+**性质**：同步局部函数；源码第 ``2524``—``3098`` 行；所属函数 ``useEffect callback @ 2450``。
 
 **参数**
 
@@ -5474,19 +5474,19 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``['conversation.messages.reload_requested', 'conversation.messages.reconciled', 'conversation.deleted'].includes``、``appendSync.invalidate``、``MESSAGE_STREAM_EVENTS.has``、``markLiveStreamMessages``、``Object.keys``、``streamBatch.enqueue``、``streamBatch.flush``、``reply``、``['normal', 'generating', 'disabled'].includes``、``setTurnSubmission``、``handleSpeakMessageRequest``、``cancelActiveSpeech``。
 
-**内部回调数量**：17。这些回调也会在本页逐项说明。
+**内部回调数量**：19。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:109605:109636:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:109629:109660:FUNCTION
 
-.. rubric:: ``submitMessageDeletion(msgId).then callback @ 2596``
+.. rubric:: ``submitMessageDeletion(msgId).then callback @ 2597``
 
 .. code-block:: javascript
 
-   submitMessageDeletion(msgId).then callback @ 2596(success)
+   submitMessageDeletion(msgId).then callback @ 2597(success)
 
 处理 ``submitMessageDeletion(msgId).then callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``2596``—``2596`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2523``。
+**性质**：同步局部函数；源码第 ``2597``—``2597`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2524``。
 
 **参数**
 
@@ -5499,17 +5499,86 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``reply``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:113121:113267:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:110319:110363:FUNCTION
 
-.. rubric:: ``anonymous callback @ 2660``
+.. rubric:: ``messageSummariesRef.current.some callback @ 2611``
 
 .. code-block:: javascript
 
-   anonymous callback @ 2660(componentKey, componentRef)
+   messageSummariesRef.current.some callback @ 2611(item)
+
+作为 ``messageSummariesRef.current.some callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
+
+**性质**：同步局部函数；源码第 ``2611``—``2611`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2524``。
+
+**参数**
+
+``item``
+   调用方传入的 ``item`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:110412:110965:FUNCTION
+
+.. rubric:: ``setMessageSummaries callback @ 2612``
+
+.. code-block:: javascript
+
+   setMessageSummaries callback @ 2612(previous)
+
+设置与 ``Message Summaries`` 相关的数据或状态。
+
+**性质**：同步局部函数；源码第 ``2612``—``2620`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2524``。
+
+**参数**
+
+``previous``
+   调用方传入的 ``previous`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+
+**返回值**
+
+根据执行分支返回结果；代表性返回表达式为 ``next``。
+
+**主要协作调用**：``previous.map``。
+
+**内部回调数量**：1。这些回调也会在本页逐项说明。
+
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:110480:110832:FUNCTION
+
+.. rubric:: ``previous.map callback @ 2613``
+
+.. code-block:: javascript
+
+   previous.map callback @ 2613(item)
+
+作为 ``previous.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
+
+**性质**：同步局部函数；源码第 ``2613``—``2617`` 行；所属函数 ``setMessageSummaries callback @ 2612``。
+
+**参数**
+
+``item``
+   调用方传入的 ``item`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+**主要协作调用**：``mergeMessageContextState``、``mergeMessageConfig``。
+
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:113898:114044:FUNCTION
+
+.. rubric:: ``anonymous callback @ 2672``
+
+.. code-block:: javascript
+
+   anonymous callback @ 2672(componentKey, componentRef)
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2660``—``2662`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2523``。
+**性质**：同步局部函数；源码第 ``2672``—``2674`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2524``。
 
 **参数**
 
@@ -5523,17 +5592,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:113327:113451:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:114104:114228:FUNCTION
 
-.. rubric:: ``anonymous callback @ 2664``
+.. rubric:: ``anonymous callback @ 2676``
 
 .. code-block:: javascript
 
-   anonymous callback @ 2664(componentKey)
+   anonymous callback @ 2676(componentKey)
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2664``—``2666`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2523``。
+**性质**：同步局部函数；源码第 ``2676``—``2678`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2524``。
 
 **参数**
 
@@ -5544,17 +5613,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:113504:113628:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:114281:114405:FUNCTION
 
-.. rubric:: ``anonymous callback @ 2668``
+.. rubric:: ``anonymous callback @ 2680``
 
 .. code-block:: javascript
 
-   anonymous callback @ 2668(componentKey)
+   anonymous callback @ 2680(componentKey)
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2668``—``2670`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2523``。
+**性质**：同步局部函数；源码第 ``2680``—``2682`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2524``。
 
 **参数**
 
@@ -5565,17 +5634,17 @@ src/features/chat/ChatPage 模块
 
 根据执行分支返回结果；代表性返回表达式为 ``mountPoints[componentKey]``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:114851:115176:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:115628:115953:FUNCTION
 
-.. rubric:: ``produce callback @ 2696``
+.. rubric:: ``produce callback @ 2708``
 
 .. code-block:: javascript
 
-   produce callback @ 2696(draft)
+   produce callback @ 2708(draft)
 
 实现 ``produce`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2696``—``2701`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2523``。
+**性质**：同步局部函数；源码第 ``2708``—``2713`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2524``。
 
 **参数**
 
@@ -5588,17 +5657,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``Object.entries``、``Array.isArray``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:116497:116830:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:117274:117607:FUNCTION
 
-.. rubric:: ``produce callback @ 2724``
+.. rubric:: ``produce callback @ 2736``
 
 .. code-block:: javascript
 
-   produce callback @ 2724(draft)
+   produce callback @ 2736(draft)
 
 实现 ``produce`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2724``—``2730`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2523``。
+**性质**：同步局部函数；源码第 ``2736``—``2742`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2524``。
 
 **参数**
 
@@ -5611,17 +5680,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``Object.entries``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:117664:118024:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:118441:118801:FUNCTION
 
-.. rubric:: ``produce callback @ 2744``
+.. rubric:: ``produce callback @ 2756``
 
 .. code-block:: javascript
 
-   produce callback @ 2744(draft)
+   produce callback @ 2756(draft)
 
 实现 ``produce`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2744``—``2750`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2523``。
+**性质**：同步局部函数；源码第 ``2756``—``2762`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2524``。
 
 **参数**
 
@@ -5634,17 +5703,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``Object.entries``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:119091:119403:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:119868:120180:FUNCTION
 
-.. rubric:: ``produce callback @ 2770``
+.. rubric:: ``produce callback @ 2782``
 
 .. code-block:: javascript
 
-   produce callback @ 2770(draft)
+   produce callback @ 2782(draft)
 
 实现 ``produce`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2770``—``2775`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2523``。
+**性质**：同步局部函数；源码第 ``2782``—``2787`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2524``。
 
 **参数**
 
@@ -5655,17 +5724,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:119986:120689:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:120763:121466:FUNCTION
 
-.. rubric:: ``emitEvent({ event: 'message.switching.changed', payload: { value: payload.value, }, conversationId: conversationId, loc… callback @ 2786``
+.. rubric:: ``emitEvent({ event: 'message.switching.changed', payload: { value: payload.value, }, conversationId: conversationId, loc… callback @ 2798``
 
 .. code-block:: javascript
 
-   emitEvent({ event: 'message.switching.changed', payload: { value: payload.value, }, conversationId: conversationId, loc… callback @ 2786()
+   emitEvent({ event: 'message.switching.changed', payload: { value: payload.value, }, conversationId: conversationId, loc… callback @ 2798()
 
 发送事件与 ``Event({ event: 'message.switching.changed', payload: { value: payload.value, }, conversation Id: conversation Id, loc…`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2786``—``2798`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2523``。
+**性质**：同步局部函数；源码第 ``2798``—``2810`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2524``。
 
 **参数**
 
@@ -5683,17 +5752,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:120079:120657:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:120856:121434:FUNCTION
 
-.. rubric:: ``loadSwitchMessage(payload.msgId, payload.value).then callback @ 2787``
+.. rubric:: ``loadSwitchMessage(payload.msgId, payload.value).then callback @ 2799``
 
 .. code-block:: javascript
 
-   loadSwitchMessage(payload.msgId, payload.value).then callback @ 2787()
+   loadSwitchMessage(payload.msgId, payload.value).then callback @ 2799()
 
 处理 ``loadSwitchMessage(payload.msgId, payload.value).then callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``2787``—``2797`` 行；所属函数 ``emitEvent({ event: 'message.switching.changed', payload: { value: payload.value, }, conversationId: conversationId, loc… callback @ 2786``。
+**性质**：同步局部函数；源码第 ``2799``—``2809`` 行；所属函数 ``emitEvent({ event: 'message.switching.changed', payload: { value: payload.value, }, conversationId: conversationId, loc… callback @ 2798``。
 
 **参数**
 
@@ -5709,17 +5778,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``emitEvent``、``scrollToBottomAfterRender``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:121316:121844:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:122093:122621:FUNCTION
 
-.. rubric:: ``emitEvent({ event: 'message.switching.changed', payload: { value: payload.nextMessage, }, conversationId: conversationI… callback @ 2813``
+.. rubric:: ``emitEvent({ event: 'message.switching.changed', payload: { value: payload.nextMessage, }, conversationId: conversationI… callback @ 2825``
 
 .. code-block:: javascript
 
-   emitEvent({ event: 'message.switching.changed', payload: { value: payload.nextMessage, }, conversationId: conversationI… callback @ 2813()
+   emitEvent({ event: 'message.switching.changed', payload: { value: payload.nextMessage, }, conversationId: conversationI… callback @ 2825()
 
 发送事件与 ``Event({ event: 'message.switching.changed', payload: { value: payload.next Message, }, conversation Id: conversation I…`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2813``—``2824`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2523``。
+**性质**：同步局部函数；源码第 ``2825``—``2836`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2524``。
 
 **参数**
 
@@ -5737,17 +5806,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:121407:121820:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:122184:122597:FUNCTION
 
-.. rubric:: ``loadSwitchMessage(payload.msgId, payload.nextMessage).then callback @ 2814``
+.. rubric:: ``loadSwitchMessage(payload.msgId, payload.nextMessage).then callback @ 2826``
 
 .. code-block:: javascript
 
-   loadSwitchMessage(payload.msgId, payload.nextMessage).then callback @ 2814()
+   loadSwitchMessage(payload.msgId, payload.nextMessage).then callback @ 2826()
 
 处理 ``loadSwitchMessage(payload.msgId, payload.nextMessage).then callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``2814``—``2823`` 行；所属函数 ``emitEvent({ event: 'message.switching.changed', payload: { value: payload.nextMessage, }, conversationId: conversationI… callback @ 2813``。
+**性质**：同步局部函数；源码第 ``2826``—``2835`` 行；所属函数 ``emitEvent({ event: 'message.switching.changed', payload: { value: payload.nextMessage, }, conversationId: conversationI… callback @ 2825``。
 
 **参数**
 
@@ -5763,17 +5832,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``emitEvent``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:122788:123854:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:123565:124631:FUNCTION
 
-.. rubric:: ``produce callback @ 2841``
+.. rubric:: ``produce callback @ 2853``
 
 .. code-block:: javascript
 
-   produce callback @ 2841(draft)
+   produce callback @ 2853(draft)
 
 实现 ``produce`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2841``—``2858`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2523``。
+**性质**：同步局部函数；源码第 ``2853``—``2870`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2524``。
 
 **参数**
 
@@ -5786,17 +5855,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``JSON.stringify``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:124805:125162:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:125582:125971:FUNCTION
 
-.. rubric:: ``setMessageSummaries callback @ 2878``
+.. rubric:: ``setMessageSummaries callback @ 2890``
 
 .. code-block:: javascript
 
-   setMessageSummaries callback @ 2878(previous)
+   setMessageSummaries callback @ 2890(previous)
 
 设置与 ``Message Summaries`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2878``—``2884`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2523``。
+**性质**：同步局部函数；源码第 ``2890``—``2896`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2524``。
 
 **参数**
 
@@ -5811,17 +5880,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:124869:125041:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:125646:125850:FUNCTION
 
-.. rubric:: ``previous.map callback @ 2879``
+.. rubric:: ``previous.map callback @ 2891``
 
 .. code-block:: javascript
 
-   previous.map callback @ 2879(item)
+   previous.map callback @ 2891(item)
 
 作为 ``previous.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``2879``—``2881`` 行；所属函数 ``setMessageSummaries callback @ 2878``。
+**性质**：同步局部函数；源码第 ``2891``—``2893`` 行；所属函数 ``setMessageSummaries callback @ 2890``。
 
 **参数**
 
@@ -5832,19 +5901,19 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-**主要协作调用**：``Object.hasOwn``。
+**主要协作调用**：``Object.hasOwn``、``mergeMessageContextState``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:125234:126839:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:126043:127648:FUNCTION
 
-.. rubric:: ``produce callback @ 2886``
+.. rubric:: ``produce callback @ 2898``
 
 .. code-block:: javascript
 
-   produce callback @ 2886(draft)
+   produce callback @ 2898(draft)
 
 实现 ``produce`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2886``—``2908`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2523``。
+**性质**：同步局部函数；源码第 ``2898``—``2920`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2524``。
 
 **参数**
 
@@ -5857,17 +5926,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``Object.entries``、``mergeMessageContextState``、``preserveReplacementContextStatus``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:128604:128640:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:129462:129498:FUNCTION
 
-.. rubric:: ``window.setTimeout callback @ 2942``
+.. rubric:: ``window.setTimeout callback @ 2955``
 
 .. code-block:: javascript
 
-   window.setTimeout callback @ 2942()
+   window.setTimeout callback @ 2955()
 
 实现 ``window.setTimeout`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2942``—``2942`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2523``。
+**性质**：同步局部函数；源码第 ``2955``—``2955`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2524``。
 
 **参数**
 
@@ -5879,17 +5948,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``clearLiveStreamRun``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:131055:131641:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:131913:132499:FUNCTION
 
-.. rubric:: ``produce callback @ 2993``
+.. rubric:: ``produce callback @ 3006``
 
 .. code-block:: javascript
 
-   produce callback @ 2993(draft)
+   produce callback @ 3006(draft)
 
 实现 ``produce`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2993``—``3002`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2523``。
+**性质**：同步局部函数；源码第 ``3006``—``3015`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2524``。
 
 **参数**
 
@@ -5902,17 +5971,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``Object.entries``、``Array.isArray``、``mergeNetworkData``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:132371:132792:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:133229:133650:FUNCTION
 
-.. rubric:: ``produce callback @ 3015``
+.. rubric:: ``produce callback @ 3028``
 
 .. code-block:: javascript
 
-   produce callback @ 3015(draft)
+   produce callback @ 3028(draft)
 
 实现 ``produce`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``3015``—``3021`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2523``。
+**性质**：同步局部函数；源码第 ``3028``—``3034`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2524``。
 
 **参数**
 
@@ -5925,17 +5994,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``Object.entries``、``mergeNetworkData``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:133527:133949:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:134385:134807:FUNCTION
 
-.. rubric:: ``produce callback @ 3037``
+.. rubric:: ``produce callback @ 3050``
 
 .. code-block:: javascript
 
-   produce callback @ 3037(draft)
+   produce callback @ 3050(draft)
 
 实现 ``produce`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``3037``—``3043`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2523``。
+**性质**：同步局部函数；源码第 ``3050``—``3056`` 行；所属函数 ``onEvent({ event: [ 'message.*', 'conversation.tree.changed', 'conversation.deleted', 'conversation.messages.reload_requ… callback @ 2524``。
 
 **参数**
 
@@ -5948,17 +6017,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``Object.entries``、``removeNetworkData``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:136293:136628:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:137151:137486:FUNCTION
 
-.. rubric:: ``onEvent({ event: 'transport.connected', }).then callback @ 3088``
+.. rubric:: ``onEvent({ event: 'transport.connected', }).then callback @ 3101``
 
 .. code-block:: javascript
 
-   onEvent({ event: 'transport.connected', }).then callback @ 3088()
+   onEvent({ event: 'transport.connected', }).then callback @ 3101()
 
 处理 ``onEvent({ event: 'transport.connected', }).then callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``3088``—``3095`` 行；所属函数 ``useEffect callback @ 2449``。
+**性质**：同步局部函数；源码第 ``3101``—``3108`` 行；所属函数 ``useEffect callback @ 2450``。
 
 **参数**
 
@@ -5970,17 +6039,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``setTurnSubmission``、``emitMessagesLoaded``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:136780:136883:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:137638:137741:FUNCTION
 
-.. rubric:: ``onEvent({ event: 'speech.*', conversationId, direction: 'incoming', }).then callback @ 3100``
+.. rubric:: ``onEvent({ event: 'speech.*', conversationId, direction: 'incoming', }).then callback @ 3113``
 
 .. code-block:: javascript
 
-   onEvent({ event: 'speech.*', conversationId, direction: 'incoming', }).then callback @ 3100({ event, payload, reply })
+   onEvent({ event: 'speech.*', conversationId, direction: 'incoming', }).then callback @ 3113({ event, payload, reply })
 
 处理 ``onEvent({ event: 'speech.*', conversationId, direction: 'incoming', }).then callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``3100``—``3102`` 行；所属函数 ``useEffect callback @ 2449``。
+**性质**：同步局部函数；源码第 ``3113``—``3115`` 行；所属函数 ``useEffect callback @ 2450``。
 
 **参数**
 
@@ -5993,17 +6062,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``handleBackendSpeechEvent``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:137093:137381:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:137951:138239:FUNCTION
 
-.. rubric:: ``returned callback @ 3106``
+.. rubric:: ``returned callback @ 3119``
 
 .. code-block:: javascript
 
-   returned callback @ 3106()
+   returned callback @ 3119()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``3106``—``3114`` 行；所属函数 ``useEffect callback @ 2449``。
+**性质**：同步局部函数；源码第 ``3119``—``3127`` 行；所属函数 ``useEffect callback @ 2450``。
 
 **参数**
 
@@ -6019,17 +6088,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``appendSync.invalidate``、``streamBatch.flush``、``unsubscribe1``、``unsubscribe2``、``unsubscribe3``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:138221:138306:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:139079:139164:FUNCTION
 
-.. rubric:: ``useEffect callback @ 3145``
+.. rubric:: ``useEffect callback @ 3158``
 
 .. code-block:: javascript
 
-   useEffect callback @ 3145()
+   useEffect callback @ 3158()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``3145``—``3149`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``3158``—``3162`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -6041,17 +6110,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:138243:138299:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:139101:139157:FUNCTION
 
-.. rubric:: ``returned callback @ 3146``
+.. rubric:: ``returned callback @ 3159``
 
 .. code-block:: javascript
 
-   returned callback @ 3146()
+   returned callback @ 3159()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``3146``—``3148`` 行；所属函数 ``useEffect callback @ 3145``。
+**性质**：同步局部函数；源码第 ``3159``—``3161`` 行；所属函数 ``useEffect callback @ 3158``。
 
 **参数**
 
@@ -6063,17 +6132,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``cancelActiveSpeech``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:138346:138421:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:139204:139279:FUNCTION
 
-.. rubric:: ``useEffect callback @ 3151``
+.. rubric:: ``useEffect callback @ 3164``
 
 .. code-block:: javascript
 
-   useEffect callback @ 3151()
+   useEffect callback @ 3164()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``3151``—``3153`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``3164``—``3166`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -6083,17 +6152,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:138462:140973:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:139320:141831:FUNCTION
 
-.. rubric:: ``useEffect callback @ 3155``
+.. rubric:: ``useEffect callback @ 3168``
 
 .. code-block:: javascript
 
-   useEffect callback @ 3155()
+   useEffect callback @ 3168()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``3155``—``3207`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``3168``—``3220`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -6111,17 +6180,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:140850:140911:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:141708:141769:FUNCTION
 
-.. rubric:: ``errorToastsIds.current.forEach callback @ 3202``
+.. rubric:: ``errorToastsIds.current.forEach callback @ 3215``
 
 .. code-block:: javascript
 
-   errorToastsIds.current.forEach callback @ 3202(_, id)
+   errorToastsIds.current.forEach callback @ 3215(_, id)
 
 作为 ``errorToastsIds.current.forEach callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``3202``—``3204`` 行；所属函数 ``useEffect callback @ 3155``。
+**性质**：同步局部函数；源码第 ``3215``—``3217`` 行；所属函数 ``useEffect callback @ 3168``。
 
 **参数**
 
@@ -6137,17 +6206,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``toast.dismiss``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:141051:141650:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:141909:142508:FUNCTION
 
-.. rubric:: ``useEffect callback @ 3209``
+.. rubric:: ``useEffect callback @ 3222``
 
 .. code-block:: javascript
 
-   useEffect callback @ 3209()
+   useEffect callback @ 3222()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``3209``—``3224`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``3222``—``3237`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -6165,17 +6234,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：3。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:141276:141440:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:142134:142298:FUNCTION
 
-.. rubric:: ``apiClient .get(\x60${apiEndpoint.WORKSPACES_ENDPOINT}/transfers/${encodeURIComponent(conversationId)}\x60) .then callback @ 3214``
+.. rubric:: ``apiClient .get(\x60${apiEndpoint.WORKSPACES_ENDPOINT}/transfers/${encodeURIComponent(conversationId)}\x60) .then callback @ 3227``
 
 .. code-block:: javascript
 
-   apiClient .get(`${apiEndpoint.WORKSPACES_ENDPOINT}/transfers/${encodeURIComponent(conversationId)}`) .then callback @ 3214(items)
+   apiClient .get(`${apiEndpoint.WORKSPACES_ENDPOINT}/transfers/${encodeURIComponent(conversationId)}`) .then callback @ 3227(items)
 
 处理 ``apiClient .get(\x60${apiEndpoint.WORKSPACES_ENDPOINT}/transfers/${encodeURIComponent(conversationId)}\x60) .then callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``3214``—``3217`` 行；所属函数 ``useEffect callback @ 3209``。
+**性质**：同步局部函数；源码第 ``3227``—``3230`` 行；所属函数 ``useEffect callback @ 3222``。
 
 **参数**
 
@@ -6188,17 +6257,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``Array.isArray``、``items.slice().reverse().forEach``、``items.slice().reverse``、``items.slice``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:141461:141578:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:142319:142436:FUNCTION
 
-.. rubric:: ``apiClient .get(\x60${apiEndpoint.WORKSPACES_ENDPOINT}/transfers/${encodeURIComponent(conversationId)}\x60) .then((items) => {… callback @ 3218``
+.. rubric:: ``apiClient .get(\x60${apiEndpoint.WORKSPACES_ENDPOINT}/transfers/${encodeURIComponent(conversationId)}\x60) .then((items) => {… callback @ 3231``
 
 .. code-block:: javascript
 
-   apiClient .get(`${apiEndpoint.WORKSPACES_ENDPOINT}/transfers/${encodeURIComponent(conversationId)}`) .then((items) => {… callback @ 3218()
+   apiClient .get(`${apiEndpoint.WORKSPACES_ENDPOINT}/transfers/${encodeURIComponent(conversationId)}`) .then((items) => {… callback @ 3231()
 
 实现 ``apiClient .get(\x60${apiEndpoint.WORKSPACES_ENDPOINT}/transfers/${encodeURIComponent(conversationId)}\x60) .then((items) => {…`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``3218``—``3220`` 行；所属函数 ``useEffect callback @ 3209``。
+**性质**：同步局部函数；源码第 ``3231``—``3233`` 行；所属函数 ``useEffect callback @ 3222``。
 
 **参数**
 
@@ -6208,17 +6277,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:141595:141643:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:142453:142501:FUNCTION
 
-.. rubric:: ``returned callback @ 3221``
+.. rubric:: ``returned callback @ 3234``
 
 .. code-block:: javascript
 
-   returned callback @ 3221()
+   returned callback @ 3234()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``3221``—``3223`` 行；所属函数 ``useEffect callback @ 3209``。
+**性质**：同步局部函数；源码第 ``3234``—``3236`` 行；所属函数 ``useEffect callback @ 3222``。
 
 **参数**
 
@@ -6228,17 +6297,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:141716:143981:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:142574:144839:FUNCTION
 
-.. rubric:: ``useCallback callback @ 3227``
+.. rubric:: ``useCallback callback @ 3240``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 3227({ preserveSelection = false, timeoutMs = null, signal, isCurrent = () => true })
+   async useCallback callback @ 3240({ preserveSelection = false, timeoutMs = null, signal, isCurrent = () => true })
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``3227``—``3266`` 行；所属函数 ``ChatPage``。
+**性质**：异步局部函数；源码第 ``3240``—``3279`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -6257,17 +6326,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:141798:141809:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:142656:142667:FUNCTION
 
-.. rubric:: ``anonymous callback @ 3227``
+.. rubric:: ``anonymous callback @ 3240``
 
 .. code-block:: javascript
 
-   anonymous callback @ 3227()
+   anonymous callback @ 3240()
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``3227``—``3227`` 行；所属函数 ``useCallback callback @ 3227``。
+**性质**：同步局部函数；源码第 ``3240``—``3240`` 行；所属函数 ``useCallback callback @ 3240``。
 
 **参数**
 
@@ -6277,17 +6346,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:143358:143394:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:144216:144252:FUNCTION
 
-.. rubric:: ``normalizedModels.find callback @ 3253``
+.. rubric:: ``normalizedModels.find callback @ 3266``
 
 .. code-block:: javascript
 
-   normalizedModels.find callback @ 3253(item)
+   normalizedModels.find callback @ 3266(item)
 
 作为 ``normalizedModels.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``3253``—``3253`` 行；所属函数 ``useCallback callback @ 3227``。
+**性质**：同步局部函数；源码第 ``3266``—``3266`` 行；所属函数 ``useCallback callback @ 3240``。
 
 **参数**
 
@@ -6298,17 +6367,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:144034:144243:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:144892:145101:FUNCTION
 
-.. rubric:: ``useEffect callback @ 3270``
+.. rubric:: ``useEffect callback @ 3283``
 
 .. code-block:: javascript
 
-   useEffect callback @ 3270()
+   useEffect callback @ 3283()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``3270``—``3274`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``3283``—``3287`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -6320,17 +6389,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``loadAvailableModels``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:144639:144935:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:145497:145793:FUNCTION
 
-.. rubric:: ``useEffect callback @ 3280``
+.. rubric:: ``useEffect callback @ 3293``
 
 .. code-block:: javascript
 
-   useEffect callback @ 3280()
+   useEffect callback @ 3293()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``3280``—``3285`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``3293``—``3298`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -6342,17 +6411,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``loadAvailableModels``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:145037:153444:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:145895:154302:FUNCTION
 
-.. rubric:: ``useEffect callback @ 3287``
+.. rubric:: ``useEffect callback @ 3300``
 
 .. code-block:: javascript
 
-   useEffect callback @ 3287()
+   useEffect callback @ 3300()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``3287``—``3466`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``3300``—``3479`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -6371,7 +6440,7 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：6。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:145452:145539:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:146310:146397:FUNCTION
 
 .. rubric:: ``isCurrent``
 
@@ -6381,7 +6450,7 @@ src/features/chat/ChatPage 模块
 
 判断与 ``Current`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``3296``—``3296`` 行；所属函数 ``useEffect callback @ 3287``。
+**性质**：同步局部函数；源码第 ``3309``—``3309`` 行；所属函数 ``useEffect callback @ 3300``。
 
 **参数**
 
@@ -6391,7 +6460,7 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:145644:146922:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:146502:147780:FUNCTION
 
 .. rubric:: ``requestConversation``
 
@@ -6401,7 +6470,7 @@ src/features/chat/ChatPage 模块
 
 实现 ``requestConversation`` 对应的前端处理。
 
-**性质**：异步局部函数；源码第 ``3299``—``3325`` 行；所属函数 ``useEffect callback @ 3287``。
+**性质**：异步局部函数；源码第 ``3312``—``3338`` 行；所属函数 ``useEffect callback @ 3300``。
 
 **参数**
 
@@ -6420,17 +6489,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:146312:146344:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:147170:147202:FUNCTION
 
-.. rubric:: ``modelsData.find callback @ 3312``
+.. rubric:: ``modelsData.find callback @ 3325``
 
 .. code-block:: javascript
 
-   modelsData.find callback @ 3312(item)
+   modelsData.find callback @ 3325(item)
 
 作为 ``modelsData.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``3312``—``3312`` 行；所属函数 ``requestConversation``。
+**性质**：同步局部函数；源码第 ``3325``—``3325`` 行；所属函数 ``requestConversation``。
 
 **参数**
 
@@ -6441,7 +6510,7 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:146953:147698:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:147811:148556:FUNCTION
 
 .. rubric:: ``requestModels``
 
@@ -6451,7 +6520,7 @@ src/features/chat/ChatPage 模块
 
 实现 ``requestModels`` 对应的前端处理。
 
-**性质**：异步局部函数；源码第 ``3326``—``3341`` 行；所属函数 ``useEffect callback @ 3287``。
+**性质**：异步局部函数；源码第 ``3339``—``3354`` 行；所属函数 ``useEffect callback @ 3300``。
 
 **参数**
 
@@ -6465,17 +6534,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:147430:147476:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:148288:148334:FUNCTION
 
-.. rubric:: ``modelsData.find callback @ 3337``
+.. rubric:: ``modelsData.find callback @ 3350``
 
 .. code-block:: javascript
 
-   modelsData.find callback @ 3337(item)
+   modelsData.find callback @ 3350(item)
 
 作为 ``modelsData.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``3337``—``3337`` 行；所属函数 ``requestModels``。
+**性质**：同步局部函数；源码第 ``3350``—``3350`` 行；所属函数 ``requestModels``。
 
 **参数**
 
@@ -6486,7 +6555,7 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:147731:152372:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:148589:153230:FUNCTION
 
 .. rubric:: ``requestMessages``
 
@@ -6496,7 +6565,7 @@ src/features/chat/ChatPage 模块
 
 实现 ``requestMessages`` 对应的前端处理。
 
-**性质**：异步局部函数；源码第 ``3342``—``3436`` 行；所属函数 ``useEffect callback @ 3287``。
+**性质**：异步局部函数；源码第 ``3355``—``3449`` 行；所属函数 ``useEffect callback @ 3300``。
 
 **参数**
 
@@ -6515,17 +6584,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：3。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:149981:150887:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:150839:151745:FUNCTION
 
-.. rubric:: ``setTimeout callback @ 3384``
+.. rubric:: ``setTimeout callback @ 3397``
 
 .. code-block:: javascript
 
-   setTimeout callback @ 3384()
+   setTimeout callback @ 3397()
 
 设置与 ``Timeout`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``3384``—``3401`` 行；所属函数 ``requestMessages``。
+**性质**：同步局部函数；源码第 ``3397``—``3414`` 行；所属函数 ``requestMessages``。
 
 **参数**
 
@@ -6539,17 +6608,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:150066:150863:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:150924:151721:FUNCTION
 
-.. rubric:: ``setTimeout callback @ 3386``
+.. rubric:: ``setTimeout callback @ 3399``
 
 .. code-block:: javascript
 
-   setTimeout callback @ 3386()
+   setTimeout callback @ 3399()
 
 设置与 ``Timeout`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``3386``—``3400`` 行；所属函数 ``setTimeout callback @ 3384``。
+**性质**：同步局部函数；源码第 ``3399``—``3413`` 行；所属函数 ``setTimeout callback @ 3397``。
 
 **参数**
 
@@ -6561,7 +6630,7 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``isCurrent``、``markProgrammaticScroll``、``checkScrollPosition``、``executePendingScroll``、``setShowScrollToBottomButton``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:151280:151472:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:152138:152330:FUNCTION
 
 .. rubric:: ``onClick``
 
@@ -6571,7 +6640,7 @@ src/features/chat/ChatPage 模块
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``3409``—``3413`` 行；所属函数 ``requestMessages``。
+**性质**：同步局部函数；源码第 ``3422``—``3426`` 行；所属函数 ``requestMessages``。
 
 **参数**
 
@@ -6583,17 +6652,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``setIsLoading``、``setIsLoadingError``、``loadData``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:151749:152341:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:152607:153199:FUNCTION
 
-.. rubric:: ``setTimeout callback @ 3422``
+.. rubric:: ``setTimeout callback @ 3435``
 
 .. code-block:: javascript
 
-   setTimeout callback @ 3422()
+   setTimeout callback @ 3435()
 
 设置与 ``Timeout`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``3422``—``3434`` 行；所属函数 ``requestMessages``。
+**性质**：同步局部函数；源码第 ``3435``—``3447`` 行；所属函数 ``requestMessages``。
 
 **参数**
 
@@ -6605,7 +6674,7 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``isCurrent``、``markProgrammaticScroll``、``executePendingScroll``、``setHistoryAutoLoadReady``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:152398:153140:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:153256:153998:FUNCTION
 
 .. rubric:: ``loadData``
 
@@ -6615,7 +6684,7 @@ src/features/chat/ChatPage 模块
 
 加载与 ``Data`` 相关的数据或状态。
 
-**性质**：异步局部函数；源码第 ``3437``—``3455`` 行；所属函数 ``useEffect callback @ 3287``。
+**性质**：异步局部函数；源码第 ``3450``—``3468`` 行；所属函数 ``useEffect callback @ 3300``。
 
 **参数**
 
@@ -6627,17 +6696,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``isCurrent``、``setIsLoading``、``performance.now``、``Promise.all``、``requestModels``、``requestConversation``、``requestMessages``、``console.error``、``Math.round``、``setIsLoadingError``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:153412:153437:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:154270:154295:FUNCTION
 
-.. rubric:: ``returned callback @ 3465``
+.. rubric:: ``returned callback @ 3478``
 
 .. code-block:: javascript
 
-   returned callback @ 3465()
+   returned callback @ 3478()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``3465``—``3465`` 行；所属函数 ``useEffect callback @ 3287``。
+**性质**：同步局部函数；源码第 ``3478``—``3478`` 行；所属函数 ``useEffect callback @ 3300``。
 
 **参数**
 
@@ -6649,17 +6718,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``controller.abort``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:153750:153931:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:154608:154789:FUNCTION
 
-.. rubric:: ``useCallback callback @ 3479``
+.. rubric:: ``useCallback callback @ 3492``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 3479()
+   async useCallback callback @ 3492()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``3479``—``3482`` 行；所属函数 ``ChatPage``。
+**性质**：异步局部函数；源码第 ``3492``—``3495`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -6671,17 +6740,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``remoteSettingsPanelRef.current.canClose``、``setIsSidebarOpen``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:154001:154335:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:154859:155193:FUNCTION
 
-.. rubric:: ``useCallback callback @ 3483``
+.. rubric:: ``useCallback callback @ 3496``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 3483()
+   async useCallback callback @ 3496()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``3483``—``3491`` 行；所属函数 ``ChatPage``。
+**性质**：异步局部函数；源码第 ``3496``—``3504`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -6695,17 +6764,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:154312:154327:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:155170:155185:FUNCTION
 
-.. rubric:: ``setIsSidebarOpen callback @ 3490``
+.. rubric:: ``setIsSidebarOpen callback @ 3503``
 
 .. code-block:: javascript
 
-   setIsSidebarOpen callback @ 3490(prev)
+   setIsSidebarOpen callback @ 3503(prev)
 
 设置与 ``Is Sidebar Open`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``3490``—``3490`` 行；所属函数 ``useCallback callback @ 3483``。
+**性质**：同步局部函数；源码第 ``3503``—``3503`` 行；所属函数 ``useCallback callback @ 3496``。
 
 **参数**
 
@@ -6716,17 +6785,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:154423:154881:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:155281:155739:FUNCTION
 
-.. rubric:: ``useCallback callback @ 3492``
+.. rubric:: ``useCallback callback @ 3505``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 3492()
+   async useCallback callback @ 3505()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``3492``—``3504`` 行；所属函数 ``ChatPage``。
+**性质**：异步局部函数；源码第 ``3505``—``3517`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -6738,17 +6807,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``handleSidebarClose``、``setRemoteSettingsPanel``、``encodeURIComponent``、``setIsSidebarOpen``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:155006:155096:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:155864:155954:FUNCTION
 
-.. rubric:: ``useBrowserBackLayer callback @ 3508``
+.. rubric:: ``useBrowserBackLayer callback @ 3521``
 
 .. code-block:: javascript
 
-   useBrowserBackLayer callback @ 3508()
+   useBrowserBackLayer callback @ 3521()
 
 封装 ``BrowserBackLayer`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``3508``—``3511`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``3521``—``3524`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -6760,17 +6829,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``handleSidebarClose``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:155247:156369:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:156105:157227:FUNCTION
 
-.. rubric:: ``useEffect callback @ 3517``
+.. rubric:: ``useEffect callback @ 3530``
 
 .. code-block:: javascript
 
-   useEffect callback @ 3517()
+   useEffect callback @ 3530()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``3517``—``3537`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``3530``—``3550`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -6788,17 +6857,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:155653:156195:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:156511:157053:FUNCTION
 
-.. rubric:: ``anonymous callback @ 3524``
+.. rubric:: ``anonymous callback @ 3537``
 
 .. code-block:: javascript
 
-   async anonymous callback @ 3524()
+   async anonymous callback @ 3537()
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：异步局部函数；源码第 ``3524``—``3532`` 行；所属函数 ``useEffect callback @ 3517``。
+**性质**：异步局部函数；源码第 ``3537``—``3545`` 行；所属函数 ``useEffect callback @ 3530``。
 
 **参数**
 
@@ -6810,17 +6879,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``remoteSettingsPanelRef.current.canClose``、``encodeURIComponent``、``setRemoteSettingsPanel``、``setIsSidebarOpen``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:156214:156362:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:157072:157220:FUNCTION
 
-.. rubric:: ``returned callback @ 3533``
+.. rubric:: ``returned callback @ 3546``
 
 .. code-block:: javascript
 
-   returned callback @ 3533()
+   returned callback @ 3546()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``3533``—``3536`` 行；所属函数 ``useEffect callback @ 3517``。
+**性质**：同步局部函数；源码第 ``3546``—``3549`` 行；所属函数 ``useEffect callback @ 3530``。
 
 **参数**
 
@@ -6830,17 +6899,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:156445:156761:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:157303:157619:FUNCTION
 
-.. rubric:: ``useEffect callback @ 3538``
+.. rubric:: ``useEffect callback @ 3551``
 
 .. code-block:: javascript
 
-   useEffect callback @ 3538()
+   useEffect callback @ 3551()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``3538``—``3544`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``3551``—``3557`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -6857,17 +6926,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``new URLSearchParams(window.location.search).get``、``jumpToMessage``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:162763:162796:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:163621:163654:FUNCTION
 
-.. rubric:: ``onClose callback @ 3650``
+.. rubric:: ``onClose callback @ 3663``
 
 .. code-block:: javascript
 
-   onClose callback @ 3650()
+   onClose callback @ 3663()
 
 处理 ``Close`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``3650``—``3650`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``3663``—``3663`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -6879,17 +6948,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``setAvatarHistoryOpen``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:167128:167158:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:167986:168016:FUNCTION
 
-.. rubric:: ``onStop callback @ 3715``
+.. rubric:: ``onStop callback @ 3728``
 
 .. code-block:: javascript
 
-   onStop callback @ 3715()
+   onStop callback @ 3728()
 
 处理 ``Stop`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``3715``—``3715`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``3728``—``3728`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -6901,17 +6970,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``cancelActiveSpeech``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:167204:167231:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:168062:168089:FUNCTION
 
-.. rubric:: ``onPrevious callback @ 3716``
+.. rubric:: ``onPrevious callback @ 3729``
 
 .. code-block:: javascript
 
-   onPrevious callback @ 3716()
+   onPrevious callback @ 3729()
 
 处理 ``Previous`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``3716``—``3716`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``3729``—``3729`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -6923,17 +6992,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``seekSpeechSegment``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:167273:167299:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:168131:168157:FUNCTION
 
-.. rubric:: ``onNext callback @ 3717``
+.. rubric:: ``onNext callback @ 3730``
 
 .. code-block:: javascript
 
-   onNext callback @ 3717()
+   onNext callback @ 3730()
 
 处理 ``Next`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``3717``—``3717`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``3730``—``3730`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -6945,17 +7014,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``seekSpeechSegment``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:169823:170007:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:170681:170865:FUNCTION
 
-.. rubric:: ``onClick callback @ 3757``
+.. rubric:: ``onClick callback @ 3770``
 
 .. code-block:: javascript
 
-   onClick callback @ 3757()
+   onClick callback @ 3770()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``3757``—``3760`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``3770``—``3773`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -6967,17 +7036,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``closeAvatarScene``、``realtimeVoice.stop``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:174695:175289:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:175553:176147:FUNCTION
 
-.. rubric:: ``onWorkspaceChange callback @ 3830``
+.. rubric:: ``onWorkspaceChange callback @ 3843``
 
 .. code-block:: javascript
 
-   onWorkspaceChange callback @ 3830(workspaceIds)
+   onWorkspaceChange callback @ 3843(workspaceIds)
 
 处理 ``Workspace Change`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``3830``—``3838`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``3843``—``3851`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -6992,17 +7061,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:174889:175178:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:175747:176036:FUNCTION
 
-.. rubric:: ``setAdvancedSettingsValues callback @ 3832``
+.. rubric:: ``setAdvancedSettingsValues callback @ 3845``
 
 .. code-block:: javascript
 
-   setAdvancedSettingsValues callback @ 3832(current)
+   setAdvancedSettingsValues callback @ 3845(current)
 
 设置与 ``Advanced Settings Values`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``3832``—``3836`` 行；所属函数 ``onWorkspaceChange callback @ 3830``。
+**性质**：同步局部函数；源码第 ``3845``—``3849`` 行；所属函数 ``onWorkspaceChange callback @ 3843``。
 
 **参数**
 
@@ -7013,17 +7082,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:179165:179367:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:180023:180225:FUNCTION
 
-.. rubric:: ``anonymous callback @ 3910``
+.. rubric:: ``anonymous callback @ 3923``
 
 .. code-block:: javascript
 
-   anonymous callback @ 3910()
+   anonymous callback @ 3923()
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``3910``—``3913`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``3923``—``3926`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -7035,17 +7104,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``setAvatarHistoryOpen``、``openIndependentChat``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:179593:179737:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:180451:180595:FUNCTION
 
-.. rubric:: ``onToggleAvatarScene callback @ 3919``
+.. rubric:: ``onToggleAvatarScene callback @ 3932``
 
 .. code-block:: javascript
 
-   onToggleAvatarScene callback @ 3919()
+   onToggleAvatarScene callback @ 3932()
 
 处理 ``Toggle Avatar Scene`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``3919``—``3922`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``3932``—``3935`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -7057,17 +7126,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``toggleAvatarScene``、``realtimeVoice.setMinimized``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:179975:180111:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:180833:180969:FUNCTION
 
-.. rubric:: ``onEnd callback @ 3925``
+.. rubric:: ``onEnd callback @ 3938``
 
 .. code-block:: javascript
 
-   onEnd callback @ 3925()
+   onEnd callback @ 3938()
 
 处理 ``End`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``3925``—``3928`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``3938``—``3941`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -7079,17 +7148,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``closeAvatarScene``、``realtimeVoice.stop``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:180149:180187:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:181007:181045:FUNCTION
 
-.. rubric:: ``onMinimize callback @ 3929``
+.. rubric:: ``onMinimize callback @ 3942``
 
 .. code-block:: javascript
 
-   onMinimize callback @ 3929()
+   onMinimize callback @ 3942()
 
 处理 ``Minimize`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``3929``—``3929`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``3942``—``3942`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -7101,17 +7170,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``realtimeVoice.setMinimized``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:180224:180374:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:181082:181232:FUNCTION
 
-.. rubric:: ``onRestore callback @ 3930``
+.. rubric:: ``onRestore callback @ 3943``
 
 .. code-block:: javascript
 
-   onRestore callback @ 3930()
+   onRestore callback @ 3943()
 
 处理 ``Restore`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``3930``—``3933`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``3943``—``3946`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -7123,17 +7192,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``setAvatarExpanded``、``realtimeVoice.setMinimized``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:181418:184931:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:182276:185789:FUNCTION
 
-.. rubric:: ``onSettingChange callback @ 3949``
+.. rubric:: ``onSettingChange callback @ 3962``
 
 .. code-block:: javascript
 
-   onSettingChange callback @ 3949(values, change)
+   onSettingChange callback @ 3962(values, change)
 
 处理 ``Setting Change`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``3949``—``3997`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``3962``—``4010`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -7155,17 +7224,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：6。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:181664:181907:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:182522:182765:FUNCTION
 
-.. rubric:: ``Object.entries(values).filter callback @ 3953``
+.. rubric:: ``Object.entries(values).filter callback @ 3966``
 
 .. code-block:: javascript
 
-   Object.entries(values).filter callback @ 3953([key, value])
+   Object.entries(values).filter callback @ 3966([key, value])
 
 作为 ``Object.entries(values).filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``3953``—``3955`` 行；所属函数 ``onSettingChange callback @ 3949``。
+**性质**：同步局部函数；源码第 ``3966``—``3968`` 行；所属函数 ``onSettingChange callback @ 3962``。
 
 **参数**
 
@@ -7178,17 +7247,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``JSON.stringify``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:182389:182463:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:183247:183321:FUNCTION
 
-.. rubric:: ``Object.entries(patch).filter callback @ 3961``
+.. rubric:: ``Object.entries(patch).filter callback @ 3974``
 
 .. code-block:: javascript
 
-   Object.entries(patch).filter callback @ 3961([key])
+   Object.entries(patch).filter callback @ 3974([key])
 
 作为 ``Object.entries(patch).filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``3961``—``3961`` 行；所属函数 ``onSettingChange callback @ 3949``。
+**性质**：同步局部函数；源码第 ``3974``—``3974`` 行；所属函数 ``onSettingChange callback @ 3962``。
 
 **参数**
 
@@ -7201,17 +7270,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``['avatarModelId', 'workspaceId', 'workspaceIds'].includes``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:182640:182677:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:183498:183535:FUNCTION
 
-.. rubric:: ``Object.keys(allowed).some callback @ 3963``
+.. rubric:: ``Object.keys(allowed).some callback @ 3976``
 
 .. code-block:: javascript
 
-   Object.keys(allowed).some callback @ 3963(key)
+   Object.keys(allowed).some callback @ 3976(key)
 
 作为 ``Object.keys(allowed).some callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``3963``—``3963`` 行；所属函数 ``onSettingChange callback @ 3949``。
+**性质**：同步局部函数；源码第 ``3976``—``3976`` 行；所属函数 ``onSettingChange callback @ 3962``。
 
 **参数**
 
@@ -7224,17 +7293,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``key.startsWith``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:183325:183333:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:184183:184191:FUNCTION
 
-.. rubric:: ``avatarSelectionQueue.current .catch callback @ 3974``
+.. rubric:: ``avatarSelectionQueue.current .catch callback @ 3987``
 
 .. code-block:: javascript
 
-   avatarSelectionQueue.current .catch callback @ 3974()
+   avatarSelectionQueue.current .catch callback @ 3987()
 
 处理 ``avatarSelectionQueue.current .catch callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``3974``—``3974`` 行；所属函数 ``onSettingChange callback @ 3949``。
+**性质**：同步局部函数；源码第 ``3987``—``3987`` 行；所属函数 ``onSettingChange callback @ 3962``。
 
 **参数**
 
@@ -7244,17 +7313,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:183377:184089:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:184235:184947:FUNCTION
 
-.. rubric:: ``avatarSelectionQueue.current .catch(() => {}) .then callback @ 3975``
+.. rubric:: ``avatarSelectionQueue.current .catch(() => {}) .then callback @ 3988``
 
 .. code-block:: javascript
 
-   async avatarSelectionQueue.current .catch(() => {}) .then callback @ 3975()
+   async avatarSelectionQueue.current .catch(() => {}) .then callback @ 3988()
 
 处理 ``avatarSelectionQueue.current .catch(() => {}) .then callback`` 对应的事件或订阅结果。
 
-**性质**：异步局部函数；源码第 ``3975``—``3984`` 行；所属函数 ``onSettingChange callback @ 3949``。
+**性质**：异步局部函数；源码第 ``3988``—``3997`` 行；所属函数 ``onSettingChange callback @ 3962``。
 
 **参数**
 
@@ -7274,17 +7343,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:184023:184049:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:184881:184907:FUNCTION
 
-.. rubric:: ``setAvatarModelRevision callback @ 3983``
+.. rubric:: ``setAvatarModelRevision callback @ 3996``
 
 .. code-block:: javascript
 
-   setAvatarModelRevision callback @ 3983(revision)
+   setAvatarModelRevision callback @ 3996(revision)
 
 设置与 ``Avatar Model Revision`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``3983``—``3983`` 行；所属函数 ``avatarSelectionQueue.current .catch(() => {}) .then callback @ 3975``。
+**性质**：同步局部函数；源码第 ``3996``—``3996`` 行；所属函数 ``avatarSelectionQueue.current .catch(() => {}) .then callback @ 3988``。
 
 **参数**
 
@@ -7295,17 +7364,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:184134:184751:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:184992:185609:FUNCTION
 
-.. rubric:: ``avatarSelectionQueue.current .catch(() => {}) .then(async () => { const result = await emitEvent({ event: 'avatar.scene… callback @ 3985``
+.. rubric:: ``avatarSelectionQueue.current .catch(() => {}) .then(async () => { const result = await emitEvent({ event: 'avatar.scene… callback @ 3998``
 
 .. code-block:: javascript
 
-   avatarSelectionQueue.current .catch(() => {}) .then(async () => { const result = await emitEvent({ event: 'avatar.scene… callback @ 3985(error)
+   avatarSelectionQueue.current .catch(() => {}) .then(async () => { const result = await emitEvent({ event: 'avatar.scene… callback @ 3998(error)
 
 实现 ``avatarSelectionQueue.current .catch(() => {}) .then(async () => { const result = await emitEvent({ event: 'avatar.scene…`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``3985``—``3993`` 行；所属函数 ``onSettingChange callback @ 3949``。
+**性质**：同步局部函数；源码第 ``3998``—``4006`` 行；所属函数 ``onSettingChange callback @ 3962``。
 
 **参数**
 
@@ -7320,17 +7389,17 @@ src/features/chat/ChatPage 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:184397:184665:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:185255:185523:FUNCTION
 
-.. rubric:: ``setAdvancedSettingsValues callback @ 3988``
+.. rubric:: ``setAdvancedSettingsValues callback @ 4001``
 
 .. code-block:: javascript
 
-   setAdvancedSettingsValues callback @ 3988(current)
+   setAdvancedSettingsValues callback @ 4001(current)
 
 设置与 ``Advanced Settings Values`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``3988``—``3991`` 行；所属函数 ``avatarSelectionQueue.current .catch(() => {}) .then(async () => { const result = await emitEvent({ event: 'avatar.scene… callback @ 3985``。
+**性质**：同步局部函数；源码第 ``4001``—``4004`` 行；所属函数 ``avatarSelectionQueue.current .catch(() => {}) .then(async () => { const result = await emitEvent({ event: 'avatar.scene… callback @ 3998``。
 
 **参数**
 
@@ -7341,17 +7410,17 @@ src/features/chat/ChatPage 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:185867:185990:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:186725:186848:FUNCTION
 
-.. rubric:: ``onClose callback @ 4022``
+.. rubric:: ``onClose callback @ 4035``
 
 .. code-block:: javascript
 
-   onClose callback @ 4022()
+   onClose callback @ 4035()
 
 处理 ``Close`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``4022``—``4025`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``4035``—``4038`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -7363,17 +7432,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``stopStorySpeech``、``setStoryReaderOpen``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:186492:186762:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:187350:187620:FUNCTION
 
-.. rubric:: ``onOpenChange callback @ 4037``
+.. rubric:: ``onOpenChange callback @ 4050``
 
 .. code-block:: javascript
 
-   onOpenChange callback @ 4037(open)
+   onOpenChange callback @ 4050(open)
 
 处理 ``Open Change`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``4037``—``4044`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``4050``—``4057`` 行；所属函数 ``ChatPage``。
 
 **参数**
 
@@ -7386,17 +7455,17 @@ src/features/chat/ChatPage 模块
 
 **主要协作调用**：``setShowDeleteConfirm``、``setPendingDeleteMsgId``。
 
-.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:187058:187138:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ChatPage.jsx:187916:187996:FUNCTION
 
-.. rubric:: ``onConfirm callback @ 4050``
+.. rubric:: ``onConfirm callback @ 4063``
 
 .. code-block:: javascript
 
-   onConfirm callback @ 4050()
+   onConfirm callback @ 4063()
 
 处理 ``Confirm`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``4050``—``4050`` 行；所属函数 ``ChatPage``。
+**性质**：同步局部函数；源码第 ``4063``—``4063`` 行；所属函数 ``ChatPage``。
 
 **参数**
 

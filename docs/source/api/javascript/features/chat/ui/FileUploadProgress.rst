@@ -29,7 +29,7 @@ src/features/chat/ui/FileUploadProgress 模块
 
 这些函数没有稳定的模块级导出名称，但仍会影响组件生命周期、事件处理和状态更新，因此逐项记录。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/FileUploadProgress.jsx:331:2755:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/FileUploadProgress.jsx:331:2781:FUNCTION
 
 .. rubric:: ``memo callback @ 11``
 
@@ -76,7 +76,7 @@ src/features/chat/ui/FileUploadProgress 模块
 
 **主要协作调用**：``onRetry``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/FileUploadProgress.jsx:2091:2235:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/FileUploadProgress.jsx:2117:2261:FUNCTION
 
 .. rubric:: ``onClick callback @ 49``
 
@@ -99,7 +99,7 @@ src/features/chat/ui/FileUploadProgress 模块
 
 **主要协作调用**：``e.stopPropagation``、``onCancel``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/FileUploadProgress.jsx:2756:3191:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/FileUploadProgress.jsx:2782:3217:FUNCTION
 
 .. rubric:: ``memo callback @ 68``
 
@@ -123,7 +123,7 @@ src/features/chat/ui/FileUploadProgress 模块
 
 根据执行分支返回结果；代表性返回表达式为 ``( prevFile.id === nextFile.id && prevFile.progress === nextFile.progress && prevFile.error === nextFile.error && prevFile.name === nextFile.name && prevProps.onRetry === nextProps…``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/FileUploadProgress.jsx:3349:4969:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/FileUploadProgress.jsx:3375:4995:FUNCTION
 
 .. rubric:: ``memo callback @ 91``
 
@@ -148,7 +148,7 @@ src/features/chat/ui/FileUploadProgress 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/FileUploadProgress.jsx:3507:3854:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/FileUploadProgress.jsx:3533:3880:FUNCTION
 
 .. rubric:: ``useMemo callback @ 95``
 
@@ -172,7 +172,7 @@ src/features/chat/ui/FileUploadProgress 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/FileUploadProgress.jsx:3638:3846:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/FileUploadProgress.jsx:3664:3872:FUNCTION
 
 .. rubric:: ``uploadFiles.map callback @ 100``
 
@@ -196,7 +196,7 @@ src/features/chat/ui/FileUploadProgress 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/FileUploadProgress.jsx:3949:4156:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/FileUploadProgress.jsx:3975:4182:FUNCTION
 
 .. rubric:: ``useMemo callback @ 111``
 
@@ -216,7 +216,7 @@ src/features/chat/ui/FileUploadProgress 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/FileUploadProgress.jsx:4970:5828:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/FileUploadProgress.jsx:4996:5854:FUNCTION
 
 .. rubric:: ``memo callback @ 143``
 

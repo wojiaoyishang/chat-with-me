@@ -55,6 +55,7 @@ import {
 } from '@/features/chat/page/utils/liveMessageReconcile.js';
 import {
     applyMessageConfigUpdate,
+    mergeMessageConfig,
     mergeMessageContextState,
     preserveReplacementContextStatus,
 } from '@/features/chat/page/utils/messageConfigUpdates.js';
@@ -2607,6 +2608,17 @@ function ChatPage({
                     const next = applyMessageConfigUpdate(messagesRef.current, payload);
                     setMessages(next);
                     messagesRef.current = next;
+                    if (payload.messageConfig && messageSummariesRef.current.some(item => item.messageId === payload.messageId)) {
+                        setMessageSummaries(previous => {
+                            const next = previous.map(item => item.messageId === payload.messageId
+                                ? mergeMessageContextState({
+                                    ...item, messageConfig: mergeMessageConfig(item.messageConfig, payload.messageConfig),
+                                }, item.contextState || {}, payload.contextRevision)
+                                : item);
+                            messageSummariesRef.current = next;
+                            return next;
+                        });
+                    }
                     if (payload.reply) reply({success: true});
                     break;
                 }
@@ -2877,7 +2889,7 @@ function ChatPage({
 
                     setMessageSummaries(previous => {
                         const next = previous.map(item => Object.hasOwn(messageStates, item.messageId)
-                            ? {...item, contextState: messageStates[item.messageId]}
+                            ? mergeMessageContextState(item, messageStates[item.messageId], payload.contextRevision)
                             : item);
                         messageSummariesRef.current = next;
                         return next;
@@ -2909,6 +2921,7 @@ function ChatPage({
 
                     setMessages(newMessages);
                     messagesRef.current = newMessages;
+                    markRuntimeInspectorStale();
                     if (payload.reply) reply({ success: true });
                     break;
                 }

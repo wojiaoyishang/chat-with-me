@@ -5,17 +5,7 @@ import apiClient from '@/lib/apiClient.js';
 import {apiEndpoint} from '@/config.js';
 import {emitEvent} from '@/context/useEventStore.jsx';
 import {useConversationMutationGuard} from '../../../freeze/ConversationFreezeContext.jsx';
-
-const waitForPoll = signal => new Promise(resolve => {
-    const finish = () => {
-        clearTimeout(timer);
-        signal.removeEventListener('abort', finish);
-        resolve();
-    };
-    const timer = setTimeout(finish, 1500);
-    signal.addEventListener('abort', finish, {once: true});
-    if (signal.aborted) finish();
-});
+import {watchCompactionJob} from '../../../page/utils/compactionJob.js';
 
 export default function useMessageContextAction({conversationId, messageId, toolCallId}) {
     const {t} = useTranslation();
@@ -49,19 +39,14 @@ export default function useMessageContextAction({conversationId, messageId, tool
             }, {signal: controller.signal});
             if (!active()) return false;
             if (action === 'compress') {
-                const jobId = response?.jobId;
-                if (!jobId) throw new Error(t('messageConfig.invalidResponse'));
-                publish('context.compaction_state.changed', {value: {...response, automatic: false}});
-                while (['compressing', 'committing'].includes(response.status)) {
-                    await waitForPoll(controller.signal);
-                    if (!active()) return false;
-                    response = await apiClient.get(endpoint, {params: {conversationId, jobId}, signal: controller.signal});
-                    if (!active()) return false;
-                    if (response?.jobId !== jobId) throw new Error(t('messageConfig.invalidResponse'));
-                }
-                publish('context.compaction_state.changed', {value: {...response, automatic: false}});
-                if (response.status !== 'completed') throw new Error(response.error || t('messageContext.failed'));
-                response = response.result;
+                response = await watchCompactionJob({
+                    initialState: response,
+                    read: jobId => apiClient.get(endpoint, {params: {conversationId, jobId}, signal: controller.signal}),
+                    signal: controller.signal, active,
+                    onState: value => publish('context.compaction_state.changed', {value: {...value, automatic: false}}),
+                    invalidResponse: t('messageConfig.invalidResponse'), failed: t('messageContext.failed'),
+                });
+                if (!active()) return false;
             }
             if (!response || !Number.isInteger(response.contextRevision)) throw new Error(t('messageConfig.invalidResponse'));
             publish('context.state.changed', response);

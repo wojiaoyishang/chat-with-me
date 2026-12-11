@@ -46,7 +46,7 @@
    * - :doc:`src/features/chat/ChatPage </api/javascript/features/chat/ChatPage>`
      - 13
      - 0
-     - 297
+     - 300
      - ``src/features/chat/ChatPage.jsx``
    * - :doc:`src/features/chat/attachmentLibrary </api/javascript/features/chat/attachmentLibrary>`
      - 2
@@ -146,7 +146,7 @@
    * - :doc:`src/features/chat/page/components/InspectorMessageBrowser </api/javascript/features/chat/page/components/InspectorMessageBrowser>`
      - 1
      - 0
-     - 26
+     - 35
      - ``src/features/chat/page/components/InspectorMessageBrowser.jsx``
    * - :doc:`src/features/chat/page/components/LoadingScreens </api/javascript/features/chat/page/components/LoadingScreens>`
      - 2
@@ -263,6 +263,11 @@
      - 0
      - 3
      - ``src/features/chat/page/utils/bodyForwardingStatus.js``
+   * - :doc:`src/features/chat/page/utils/compactionJob </api/javascript/features/chat/page/utils/compactionJob>`
+     - 2
+     - 0
+     - 2
+     - ``src/features/chat/page/utils/compactionJob.js``
    * - :doc:`src/features/chat/page/utils/conversationOptions </api/javascript/features/chat/page/utils/conversationOptions>`
      - 0
      - 5
@@ -644,7 +649,7 @@
      - 9
      - ``src/features/chat/ui/message/hooks/useMessageConfigCatalog.js``
    * - :doc:`src/features/chat/ui/message/hooks/useMessageContextAction </api/javascript/features/chat/ui/message/hooks/useMessageContextAction>`
-     - 2
+     - 1
      - 0
      - 7
      - ``src/features/chat/ui/message/hooks/useMessageContextAction.js``
@@ -1643,6 +1648,7 @@
    /api/javascript/features/chat/page/openChatWindow
    /api/javascript/features/chat/page/utils/appendedHistory
    /api/javascript/features/chat/page/utils/bodyForwardingStatus
+   /api/javascript/features/chat/page/utils/compactionJob
    /api/javascript/features/chat/page/utils/conversationOptions
    /api/javascript/features/chat/page/utils/liveMessageReconcile
    /api/javascript/features/chat/page/utils/messageConfigUpdates

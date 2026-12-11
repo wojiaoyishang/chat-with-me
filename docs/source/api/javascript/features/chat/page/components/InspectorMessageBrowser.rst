@@ -17,23 +17,23 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 * **模块标识**：``src/features/chat/page/components/InspectorMessageBrowser``
 * **顶层函数/组件/Hook**：1
 * **类**：0
-* **局部函数与匿名回调**：26
+* **局部函数与匿名回调**：35
 
 主要依赖
 --------------------------------------------------------------------------------
 
-``react``、``lucide-react``、``react-virtuoso``、``sonner``、``@/components/ui/button``、``@/components/ui/checkbox``、``@/lib/apiClient.js``、``@/context/useEventStore.jsx``、``../../freeze/ConversationFreezeContext.jsx``、``./MessageSummaryItem.jsx``。
+``react``、``lucide-react``、``react-virtuoso``、``sonner``、``@/components/ui/button``、``@/components/ui/checkbox``、``@/lib/apiClient.js``、``@/context/useEventStore.jsx``、``../../freeze/ConversationFreezeContext.jsx``、``../../ui/message/components/MessageCompactionDialog.jsx``、``../utils/compactionJob.js``、``./MessageSummaryItem.jsx``。
 
 顶层函数、组件与 Hook
 --------------------------------------------------------------------------------
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:564:7378:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:770:10666:FUNCTION
 
 .. js:function:: InspectorMessageBrowser({section, activeMessageId, onJump})
 
    渲染 ``InspectorMessageBrowser`` React 组件，并协调该界面的状态、事件和子组件。
 
-   **性质**：同步函数；导出 API；源码第 ``14``—``126`` 行。
+   **性质**：同步函数；导出 API；源码第 ``17``—``180`` 行。
 
    **参数**
 
@@ -49,26 +49,26 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
    * 发起 HTTP 请求或访问外部服务。
    * 发送本地或远程 CWM 事件/媒体帧。
 
-   **主要协作调用**：``Array.isArray``、``useConversationMutationGuard``、``useState``、``useRef``、``useMemo``、``items.findIndex``、``useEffect``、``Boolean``。
+   **主要协作调用**：``Array.isArray``、``useConversationMutationGuard``、``useState``、``useRef``、``useMemo``、``compactionSelection.messageIds.some``、``Boolean``、``items.findIndex``、``useEffect``。
 
-   **内部回调数量**：15。这些回调会在本页“局部函数与匿名回调”中逐项列出。
+   **内部回调数量**：19。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
 局部函数与匿名回调
 --------------------------------------------------------------------------------
 
 这些函数没有稳定的模块级导出名称，但仍会影响组件生命周期、事件处理和状态更新，因此逐项记录。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:893:908:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:1155:1170:FUNCTION
 
-.. rubric:: ``useState callback @ 18``
+.. rubric:: ``useState callback @ 22``
 
 .. code-block:: javascript
 
-   useState callback @ 18()
+   useState callback @ 22()
 
 封装 ``State`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``18``—``18`` 行；所属函数 ``InspectorMessageBrowser``。
+**性质**：同步局部函数；源码第 ``22``—``22`` 行；所属函数 ``InspectorMessageBrowser``。
 
 **参数**
 
@@ -78,17 +78,17 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:1134:1246:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:1535:1647:FUNCTION
 
-.. rubric:: ``useMemo callback @ 24``
+.. rubric:: ``useMemo callback @ 30``
 
 .. code-block:: javascript
 
-   useMemo callback @ 24()
+   useMemo callback @ 30()
 
 封装 ``Memo`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``24``—``25`` 行；所属函数 ``InspectorMessageBrowser``。
+**性质**：同步局部函数；源码第 ``30``—``31`` 行；所属函数 ``InspectorMessageBrowser``。
 
 **参数**
 
@@ -102,17 +102,17 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:1161:1207:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:1562:1608:FUNCTION
 
-.. rubric:: ``items.filter callback @ 24``
+.. rubric:: ``items.filter callback @ 30``
 
 .. code-block:: javascript
 
-   items.filter callback @ 24(item)
+   items.filter callback @ 30(item)
 
 作为 ``items.filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``24``—``24`` 行；所属函数 ``useMemo callback @ 24``。
+**性质**：同步局部函数；源码第 ``30``—``30`` 行；所属函数 ``useMemo callback @ 30``。
 
 **参数**
 
@@ -123,17 +123,17 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:1222:1244:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:1623:1645:FUNCTION
 
-.. rubric:: ``items.filter(item => !item.readonly && item.role !== 'root') .map callback @ 25``
+.. rubric:: ``items.filter(item => !item.readonly && item.role !== 'root') .map callback @ 31``
 
 .. code-block:: javascript
 
-   items.filter(item => !item.readonly && item.role !== 'root') .map callback @ 25(item)
+   items.filter(item => !item.readonly && item.role !== 'root') .map callback @ 31(item)
 
 作为 ``items.filter(item => !item.readonly && item.role !== 'root') .map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``25``—``25`` 行；所属函数 ``useMemo callback @ 24``。
+**性质**：同步局部函数；源码第 ``31``—``31`` 行；所属函数 ``useMemo callback @ 30``。
 
 **参数**
 
@@ -144,17 +144,87 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:1298:1340:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:1696:2086:FUNCTION
 
-.. rubric:: ``items.findIndex callback @ 26``
+.. rubric:: ``useMemo callback @ 32``
 
 .. code-block:: javascript
 
-   items.findIndex callback @ 26(item)
+   useMemo callback @ 32()
+
+封装 ``Memo`` 的 React 状态、订阅与生命周期。
+
+**性质**：同步局部函数；源码第 ``32``—``39`` 行；所属函数 ``InspectorMessageBrowser``。
+
+**参数**
+
+无。
+
+**返回值**
+
+根据执行分支返回结果；代表性返回表达式为 ``\x60每次最多压缩 ${MAX_COMPACTION_SELECTION} 条消息。\x60``、``'请取消选择已忽略、已压缩或设为不可压缩的消息。'``、``''``。
+
+**主要协作调用**：``items.some``。
+
+**内部回调数量**：1。这些回调也会在本页逐项说明。
+
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:1831:2001:FUNCTION
+
+.. rubric:: ``items.some callback @ 34``
+
+.. code-block:: javascript
+
+   items.some callback @ 34(item)
+
+作为 ``items.some callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
+
+**性质**：同步局部函数；源码第 ``34``—``35`` 行；所属函数 ``useMemo callback @ 32``。
+
+**参数**
+
+``item``
+   调用方传入的 ``item`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+**主要协作调用**：``selected.has``。
+
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:2275:2319:FUNCTION
+
+.. rubric:: ``compactionSelection.messageIds.some callback @ 42``
+
+.. code-block:: javascript
+
+   compactionSelection.messageIds.some callback @ 42(id)
+
+作为 ``compactionSelection.messageIds.some callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
+
+**性质**：同步局部函数；源码第 ``42``—``42`` 行；所属函数 ``InspectorMessageBrowser``。
+
+**参数**
+
+``id``
+   调用方传入的 ``id`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+**主要协作调用**：``selected.has``、``eligible.has``。
+
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:2453:2495:FUNCTION
+
+.. rubric:: ``items.findIndex callback @ 45``
+
+.. code-block:: javascript
+
+   items.findIndex callback @ 45(item)
 
 实现 ``items.findIndex`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``26``—``26`` 行；所属函数 ``InspectorMessageBrowser``。
+**性质**：同步局部函数；源码第 ``45``—``45`` 行；所属函数 ``InspectorMessageBrowser``。
 
 **参数**
 
@@ -165,17 +235,17 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:1358:1583:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:2513:2738:FUNCTION
 
-.. rubric:: ``useEffect callback @ 28``
+.. rubric:: ``useEffect callback @ 47``
 
 .. code-block:: javascript
 
-   useEffect callback @ 28()
+   useEffect callback @ 47()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``28``—``32`` 行；所属函数 ``InspectorMessageBrowser``。
+**性质**：同步局部函数；源码第 ``47``—``51`` 行；所属函数 ``InspectorMessageBrowser``。
 
 **参数**
 
@@ -189,17 +259,17 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:1447:1525:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:2602:2680:FUNCTION
 
-.. rubric:: ``requestAnimationFrame callback @ 30``
+.. rubric:: ``requestAnimationFrame callback @ 49``
 
 .. code-block:: javascript
 
-   requestAnimationFrame callback @ 30()
+   requestAnimationFrame callback @ 49()
 
 实现 ``requestAnimationFrame`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``30``—``30`` 行；所属函数 ``useEffect callback @ 28``。
+**性质**：同步局部函数；源码第 ``49``—``49`` 行；所属函数 ``useEffect callback @ 47``。
 
 **参数**
 
@@ -211,17 +281,17 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 
 **主要协作调用**：``virtuoso.current?.scrollToIndex``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:1542:1576:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:2697:2731:FUNCTION
 
-.. rubric:: ``returned callback @ 31``
+.. rubric:: ``returned callback @ 50``
 
 .. code-block:: javascript
 
-   returned callback @ 31()
+   returned callback @ 50()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``31``—``31`` 行；所属函数 ``useEffect callback @ 28``。
+**性质**：同步局部函数；源码第 ``50``—``50`` 行；所属函数 ``useEffect callback @ 47``。
 
 **参数**
 
@@ -233,17 +303,17 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 
 **主要协作调用**：``cancelAnimationFrame``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:1615:1886:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:2770:3041:FUNCTION
 
-.. rubric:: ``useEffect callback @ 33``
+.. rubric:: ``useEffect callback @ 52``
 
 .. code-block:: javascript
 
-   useEffect callback @ 33()
+   useEffect callback @ 52()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``33``—``39`` 行；所属函数 ``InspectorMessageBrowser``。
+**性质**：同步局部函数；源码第 ``52``—``58`` 行；所属函数 ``InspectorMessageBrowser``。
 
 **参数**
 
@@ -257,17 +327,17 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:1643:1812:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:2798:2967:FUNCTION
 
-.. rubric:: ``setSelected callback @ 34``
+.. rubric:: ``setSelected callback @ 53``
 
 .. code-block:: javascript
 
-   setSelected callback @ 34(previous)
+   setSelected callback @ 53(previous)
 
 设置与 ``Selected`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``34``—``37`` 行；所属函数 ``useEffect callback @ 33``。
+**性质**：同步局部函数；源码第 ``53``—``56`` 行；所属函数 ``useEffect callback @ 52``。
 
 **参数**
 
@@ -282,17 +352,17 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:1711:1733:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:2866:2888:FUNCTION
 
-.. rubric:: ``[...previous].filter callback @ 35``
+.. rubric:: ``[...previous].filter callback @ 54``
 
 .. code-block:: javascript
 
-   [...previous].filter callback @ 35(id)
+   [...previous].filter callback @ 54(id)
 
 作为 ``[...previous].filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``35``—``35`` 行；所属函数 ``setSelected callback @ 34``。
+**性质**：同步局部函数；源码第 ``54``—``54`` 行；所属函数 ``setSelected callback @ 53``。
 
 **参数**
 
@@ -305,17 +375,17 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 
 **主要协作调用**：``eligible.has``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:1915:1951:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:3070:3106:FUNCTION
 
-.. rubric:: ``useEffect callback @ 40``
+.. rubric:: ``useEffect callback @ 59``
 
 .. code-block:: javascript
 
-   useEffect callback @ 40()
+   useEffect callback @ 59()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``40``—``40`` 行；所属函数 ``InspectorMessageBrowser``。
+**性质**：同步局部函数；源码第 ``59``—``59`` 行；所属函数 ``InspectorMessageBrowser``。
 
 **参数**
 
@@ -327,17 +397,17 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:1920:1951:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:3075:3106:FUNCTION
 
-.. rubric:: ``anonymous callback @ 40``
+.. rubric:: ``anonymous callback @ 59``
 
 .. code-block:: javascript
 
-   anonymous callback @ 40()
+   anonymous callback @ 59()
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``40``—``40`` 行；所属函数 ``useEffect callback @ 40``。
+**性质**：同步局部函数；源码第 ``59``—``59`` 行；所属函数 ``useEffect callback @ 59``。
 
 **参数**
 
@@ -349,7 +419,7 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 
 **主要协作调用**：``request.current?.abort``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:1977:2764:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:3132:3912:FUNCTION
 
 .. rubric:: ``select``
 
@@ -359,7 +429,7 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 
 实现 ``select`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``42``—``59`` 行；所属函数 ``InspectorMessageBrowser``。
+**性质**：同步局部函数；源码第 ``61``—``78`` 行；所属函数 ``InspectorMessageBrowser``。
 
 **参数**
 
@@ -377,17 +447,17 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:2156:2197:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:3304:3345:FUNCTION
 
-.. rubric:: ``items.findIndex callback @ 45``
+.. rubric:: ``items.findIndex callback @ 64``
 
 .. code-block:: javascript
 
-   items.findIndex callback @ 45(item)
+   items.findIndex callback @ 64(item)
 
 实现 ``items.findIndex`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``45``—``45`` 行；所属函数 ``select``。
+**性质**：同步局部函数；源码第 ``64``—``64`` 行；所属函数 ``select``。
 
 **参数**
 
@@ -398,17 +468,17 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:2220:2727:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:3368:3875:FUNCTION
 
-.. rubric:: ``setSelected callback @ 46``
+.. rubric:: ``setSelected callback @ 65``
 
 .. code-block:: javascript
 
-   setSelected callback @ 46(previous)
+   setSelected callback @ 65(previous)
 
 设置与 ``Selected`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``46``—``57`` 行；所属函数 ``select``。
+**性质**：同步局部函数；源码第 ``65``—``76`` 行；所属函数 ``select``。
 
 **参数**
 
@@ -421,22 +491,47 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 
 **主要协作调用**：``Math.min``、``Math.max``、``items.slice``、``eligible.has``、``next.add``、``next.has``、``next.delete``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:2782:4279:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:3941:4089:FUNCTION
+
+.. rubric:: ``openCompaction``
+
+.. code-block:: javascript
+
+   openCompaction()
+
+打开与 ``Compaction`` 相关的数据或状态。
+
+**性质**：同步局部函数；源码第 ``80``—``84`` 行；所属函数 ``InspectorMessageBrowser``。
+
+**参数**
+
+无。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+**主要协作调用**：``setError``、``setCompactionSelection``、``setCompactionOpen``。
+
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:4107:6748:FUNCTION
 
 .. rubric:: ``run``
 
 .. code-block:: javascript
 
-   async run(action)
+   async run(action, instruction)
 
 实现 ``run`` 对应的前端处理。
 
-**性质**：异步局部函数；源码第 ``61``—``90`` 行；所属函数 ``InspectorMessageBrowser``。
+**性质**：异步局部函数；源码第 ``86``—``136`` 行；所属函数 ``InspectorMessageBrowser``。
 
 **参数**
 
 ``action``
    调用方传入的 ``action`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+
+``instruction`` （默认值 ``''``）
+   调用方传入的 ``instruction`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
 
 **返回值**
 
@@ -449,19 +544,121 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 
 **显式抛出**：``new Error('上下文操作返回的状态无效。')``。
 
-**主要协作调用**：``freeze.canMutate``、``setPending``、``setError``、``apiClient.post``、``encodeURIComponent``、``Number.isInteger``、``emitEvent``、``toast.success``、``setSelected``、``toast.error``。
+**主要协作调用**：``freeze.canMutate``、``setPending``、``setError``、``encodeURIComponent``、``apiClient.post``、``active``、``watchCompactionJob``、``Number.isInteger``、``publish``、``toast.success``、``setCompactionOpen``、``setSelected``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:4897:4933:FUNCTION
+**内部回调数量**：4。这些回调也会在本页逐项说明。
 
-.. rubric:: ``onClick callback @ 97``
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:4565:4598:FUNCTION
+
+.. rubric:: ``active``
 
 .. code-block:: javascript
 
-   onClick callback @ 97()
+   active()
+
+实现 ``active`` 对应的前端处理。
+
+**性质**：同步局部函数；源码第 ``92``—``92`` 行；所属函数 ``run``。
+
+**参数**
+
+无。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:4623:4704:FUNCTION
+
+.. rubric:: ``publish``
+
+.. code-block:: javascript
+
+   publish(event, payload)
+
+实现 ``publish`` 对应的前端处理。
+
+**性质**：同步局部函数；源码第 ``93``—``93`` 行；所属函数 ``run``。
+
+**参数**
+
+``event``
+   语义事件名或 EventEnvelope。
+
+``payload``
+   事件或业务操作的结构化载荷。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+**副作用**
+
+* 发送本地或远程 CWM 事件/媒体帧。
+
+**主要协作调用**：``emitEvent``。
+
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:5404:5483:FUNCTION
+
+.. rubric:: ``read``
+
+.. code-block:: javascript
+
+   read(jobId)
+
+实现 ``read`` 对应的前端处理。
+
+**性质**：同步局部函数；源码第 ``108``—``108`` 行；所属函数 ``run``。
+
+**参数**
+
+``jobId``
+   目标对象的公共或运行时标识。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+**副作用**
+
+* 发起 HTTP 请求或访问外部服务。
+
+**主要协作调用**：``apiClient.get``。
+
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:5568:5660:FUNCTION
+
+.. rubric:: ``onState``
+
+.. code-block:: javascript
+
+   onState(value)
+
+处理 ``State`` 用户交互或运行时事件。
+
+**性质**：同步局部函数；源码第 ``110``—``110`` 行；所属函数 ``run``。
+
+**参数**
+
+``value``
+   待读取、转换或校验的值。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+**主要协作调用**：``publish``。
+
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:7350:7386:FUNCTION
+
+.. rubric:: ``onClick callback @ 143``
+
+.. code-block:: javascript
+
+   onClick callback @ 143()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``97``—``97`` 行；所属函数 ``InspectorMessageBrowser``。
+**性质**：同步局部函数；源码第 ``143``—``143`` 行；所属函数 ``InspectorMessageBrowser``。
 
 **参数**
 
@@ -473,17 +670,17 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 
 **主要协作调用**：``setSelected``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:5052:5106:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:7523:7577:FUNCTION
 
-.. rubric:: ``onClick callback @ 98``
+.. rubric:: ``onClick callback @ 144``
 
 .. code-block:: javascript
 
-   onClick callback @ 98()
+   onClick callback @ 144()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``98``—``98`` 行；所属函数 ``InspectorMessageBrowser``。
+**性质**：同步局部函数；源码第 ``144``—``144`` 行；所属函数 ``InspectorMessageBrowser``。
 
 **参数**
 
@@ -495,17 +692,17 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 
 **主要协作调用**：``setSelected``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:5247:5272:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:7702:7727:FUNCTION
 
-.. rubric:: ``onClick callback @ 99``
+.. rubric:: ``onClick callback @ 145``
 
 .. code-block:: javascript
 
-   onClick callback @ 99()
+   onClick callback @ 145()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``99``—``99`` 行；所属函数 ``InspectorMessageBrowser``。
+**性质**：同步局部函数；源码第 ``145``—``145`` 行；所属函数 ``InspectorMessageBrowser``。
 
 **参数**
 
@@ -517,17 +714,17 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 
 **主要协作调用**：``run``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:5551:5588:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:7990:8027:FUNCTION
 
-.. rubric:: ``onClick callback @ 102``
+.. rubric:: ``onClick callback @ 148``
 
 .. code-block:: javascript
 
-   onClick callback @ 102()
+   onClick callback @ 148()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``102``—``102`` 行；所属函数 ``InspectorMessageBrowser``。
+**性质**：同步局部函数；源码第 ``148``—``148`` 行；所属函数 ``InspectorMessageBrowser``。
 
 **参数**
 
@@ -539,17 +736,17 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 
 **主要协作调用**：``run``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:5865:5889:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:8597:8621:FUNCTION
 
-.. rubric:: ``onClick callback @ 105``
+.. rubric:: ``onClick callback @ 154``
 
 .. code-block:: javascript
 
-   onClick callback @ 105()
+   onClick callback @ 154()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``105``—``105`` 行；所属函数 ``InspectorMessageBrowser``。
+**性质**：同步局部函数；源码第 ``154``—``154`` 行；所属函数 ``InspectorMessageBrowser``。
 
 **参数**
 
@@ -561,17 +758,17 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 
 **主要协作调用**：``run``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:6561:6593:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:9433:9465:FUNCTION
 
-.. rubric:: ``computeItemKey callback @ 114``
+.. rubric:: ``computeItemKey callback @ 164``
 
 .. code-block:: javascript
 
-   computeItemKey callback @ 114(_index, item)
+   computeItemKey callback @ 164(_index, item)
 
 实现 ``computeItemKey`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``114``—``114`` 行；所属函数 ``InspectorMessageBrowser``。
+**性质**：同步局部函数；源码第 ``164``—``164`` 行；所属函数 ``InspectorMessageBrowser``。
 
 **参数**
 
@@ -585,17 +782,17 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:6620:7361:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:9492:10217:FUNCTION
 
-.. rubric:: ``itemContent callback @ 115``
+.. rubric:: ``itemContent callback @ 165``
 
 .. code-block:: javascript
 
-   itemContent callback @ 115(index, item)
+   itemContent callback @ 165(index, item)
 
 实现 ``itemContent`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``115``—``124`` 行；所属函数 ``InspectorMessageBrowser``。
+**性质**：同步局部函数；源码第 ``165``—``174`` 行；所属函数 ``InspectorMessageBrowser``。
 
 **参数**
 
@@ -609,21 +806,21 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-**主要协作调用**：``selected.has``、``eligible.has``、``Boolean``。
+**主要协作调用**：``selected.has``、``eligible.has``。
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:7012:7050:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:9868:9906:FUNCTION
 
-.. rubric:: ``onClick callback @ 119``
+.. rubric:: ``onClick callback @ 169``
 
 .. code-block:: javascript
 
-   onClick callback @ 119(event)
+   onClick callback @ 169(event)
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``119``—``119`` 行；所属函数 ``itemContent callback @ 115``。
+**性质**：同步局部函数；源码第 ``169``—``169`` 行；所属函数 ``itemContent callback @ 165``。
 
 **参数**
 
@@ -636,17 +833,17 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 
 **主要协作调用**：``select``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:7286:7316:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:10142:10172:FUNCTION
 
-.. rubric:: ``onClick callback @ 122``
+.. rubric:: ``onClick callback @ 172``
 
 .. code-block:: javascript
 
-   onClick callback @ 122()
+   onClick callback @ 172()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``122``—``122`` 行；所属函数 ``itemContent callback @ 115``。
+**性质**：同步局部函数；源码第 ``172``—``172`` 行；所属函数 ``itemContent callback @ 165``。
 
 **参数**
 
@@ -657,3 +854,26 @@ src/features/chat/page/components/InspectorMessageBrowser 模块
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
 **主要协作调用**：``onJump``。
+
+.. CWM-AST-FUNCTION src/features/chat/page/components/InspectorMessageBrowser.jsx:10331:10374:FUNCTION
+
+.. rubric:: ``onSubmit callback @ 176``
+
+.. code-block:: javascript
+
+   onSubmit callback @ 176(instruction)
+
+处理 ``Submit`` 用户交互或运行时事件。
+
+**性质**：同步局部函数；源码第 ``176``—``176`` 行；所属函数 ``InspectorMessageBrowser``。
+
+**参数**
+
+``instruction``
+   调用方传入的 ``instruction`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+**主要协作调用**：``run``。

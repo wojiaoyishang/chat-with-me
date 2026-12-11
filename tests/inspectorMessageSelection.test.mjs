@@ -7,6 +7,7 @@ import {build, transformSync} from 'esbuild';
 import {JSDOM} from 'jsdom';
 import React, {act} from 'react';
 import {createRoot} from 'react-dom/client';
+import {watchCompactionJob} from '../src/features/chat/page/utils/compactionJob.js';
 
 await build({
     stdin: {contents: `export {Checkbox} from './src/components/ui/checkbox.tsx';
@@ -17,17 +18,30 @@ await build({
 
 const source = fs.readFileSync(new URL('../src/features/chat/page/components/InspectorMessageBrowser.jsx', import.meta.url), 'utf8')
     .replace(/^import .+;\r?\n/gm, '').replace('export default function', 'function');
+const dialogSource = fs.readFileSync(new URL('../src/features/chat/ui/message/components/MessageCompactionDialog.jsx', import.meta.url), 'utf8')
+    .replace(/^import .+;\r?\n/gm, '').replace('export default function', 'function');
 const code = transformSync(`
 const React = require('react');
-const {useEffect, useMemo, useRef, useState} = React;
+const {useEffect, useId, useMemo, useRef, useState} = React;
 const Button = ({children, variant, size, ...props}) => <button {...props}>{children}</button>;
-const EyeOff = () => null, Loader2 = () => null, Undo2 = () => null, Maximize2 = () => null;
+const EyeOff = () => null, Loader2 = () => null, Undo2 = () => null, Maximize2 = () => null, Minimize2 = () => null;
+const Dialog = ({open, children}) => open ? <section role="dialog">{children}</section> : null;
+const DialogContent = ({children}) => <div>{children}</div>;
+const DialogHeader = ({children}) => <header>{children}</header>;
+const DialogFooter = ({children}) => <footer>{children}</footer>;
+const DialogTitle = ({children}) => <h2>{children}</h2>;
+const DialogDescription = ({children}) => <p>{children}</p>;
+const Textarea = ({onChange, ...props}) => <textarea {...props} onInput={onChange}/>;
 const Virtuoso = React.forwardRef(({data, itemContent}, _ref) => <div>{data.map((item, index) => <div key={item.messageId}>{itemContent(index, item)}</div>)}</div>);
 const {Checkbox, MessageSummaryItem} = require('../temp/inspector-selection-components.cjs');
 const useConversationMutationGuard = () => fixture.freeze;
-const apiClient = {post: (...args) => {fixture.calls.push(args); return fixture.post(...args)}};
+const apiClient = {
+    post: (...args) => {fixture.calls.push(args); return fixture.post(...args)},
+    get: (...args) => {fixture.reads.push(args); return fixture.get(...args)},
+};
 const emitEvent = value => fixture.events.push(value);
 const toast = {success: value => fixture.successes.push(value), error: value => fixture.errors.push(value)};
+${dialogSource}
 ${source}
 exports.Component = InspectorMessageBrowser;
 `, {loader: 'jsx', format: 'cjs', jsx: 'automatic'}).code;
@@ -38,11 +52,11 @@ async function setup(t) {
     const saved = new Map(keys.map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
     for (const key of keys) Object.defineProperty(globalThis, key, {configurable: true, value: key === 'IS_REACT_ACT_ENVIRONMENT'
         ? true : key.endsWith('AnimationFrame') || key === 'getComputedStyle' ? dom.window[key].bind(dom.window) : dom.window[key]});
-    const fixture = {calls: [], events: [], errors: [], successes: [], freeze: {blocked: false, canMutate: () => !fixture.freeze.blocked},
+    const fixture = {calls: [], reads: [], events: [], errors: [], successes: [], freeze: {blocked: false, canMutate: () => !fixture.freeze.blocked},
         post: async () => ({contextRevision: 3, messageStates: {}})};
     const context = {require: createRequire(import.meta.url), exports: {}, fixture,
         requestAnimationFrame: globalThis.requestAnimationFrame, cancelAnimationFrame: globalThis.cancelAnimationFrame,
-        AbortController};
+        AbortController, watchCompactionJob};
     vm.runInNewContext(code, context);
     const Component = context.exports.Component;
     const root = createRoot(document.getElementById('root'));
@@ -151,4 +165,71 @@ test('selected compactions have a dedicated action and each state has an identif
         action: 'restore_compactions', messageIds: ['a'], orderFingerprint: 'chain',
     });
     assert.equal(ui.fixture.successes[0], '已取消所选消息的压缩');
+});
+
+test('compression submits only chosen messages and their instruction; reports completion after worker poll', {timeout: 8000}, async t => {
+    const ui = await setup(t);
+    await ui.click(ui.checkbox('a'));
+    await ui.click(ui.checkbox('d'));
+    await ui.click(ui.button('压缩所选'));
+    assert.match(document.querySelector('[role="dialog"] h2').textContent, /压缩所选的 2 条消息/);
+    assert.equal(ui.fixture.calls.length, 0);
+    const editor = document.querySelector('textarea');
+    await act(async () => {
+        editor.value = ' 保留决定和时间 ';
+        editor.dispatchEvent(new Event('input', {bubbles: true}));
+    });
+    ui.fixture.post = async () => ({jobId: 'compress-1', status: 'compressing'});
+    let notifyPoll;
+    const polled = new Promise(resolve => {notifyPoll = resolve;});
+    ui.fixture.get = async () => {
+        notifyPoll();
+        return {jobId: 'compress-1', status: 'completed', result: {contextRevision: 5, messageStates: {
+            a: {compactions: [{artifactId: 'one'}]}, d: {compactions: [{artifactId: 'two'}]},
+        }}};
+    };
+    await ui.click(ui.button('开始压缩'));
+    assert.equal(ui.button('正在压缩…').disabled, true);
+    const [endpoint, payload] = ui.fixture.calls[0];
+    assert.equal(endpoint, '/chat/conversations/owned/context');
+    assert.deepEqual(JSON.parse(JSON.stringify(payload)), {
+        action: 'compress', messageIds: ['a', 'd'], orderFingerprint: 'chain', instruction: '保留决定和时间',
+    });
+    assert.equal(ui.fixture.events[0].payload.value.status, 'compressing');
+    await act(async () => {await polled;});
+    assert.equal(ui.fixture.reads[0][0], endpoint);
+    assert.equal(ui.fixture.reads[0][1].params.jobId, 'compress-1');
+    assert.deepEqual(ui.fixture.events.map(event => event.event), [
+        'context.compaction_state.changed', 'context.compaction_state.changed', 'context.state.changed',
+    ]);
+    assert.equal(ui.fixture.events[2].payload.contextRevision, 5);
+    assert.equal(ui.fixture.successes[0], '已压缩 2 条消息');
+    assert.equal(document.querySelector('[role="dialog"]'), null);
+    assert.equal(ui.checkbox('d').getAttribute('data-state'), 'unchecked');
+});
+
+test('compression refuses a stale selection and disallows protected messages', async t => {
+    const ui = await setup(t);
+    await ui.click(ui.checkbox('a'));
+    await ui.click(ui.checkbox('d'));
+    await ui.click(ui.button('压缩所选'));
+    await ui.render({section: {...ui.props.section, orderFingerprint: 'new-chain'}});
+    assert.equal(ui.button('开始压缩').disabled, true);
+    assert.match(document.querySelector('[role="dialog"] [role="alert"]').textContent, /消息链已变化/);
+    await ui.click(ui.button('取消'));
+
+    await ui.render({section: {...ui.props.section, items: ui.props.section.items.map(item =>
+        item.messageId === 'a' ? {...item, messageConfig: {compressible: false, revision: 3}} : item)}});
+    assert.ok(document.querySelector('svg[aria-label="不可压缩"]'));
+    assert.equal(ui.button('压缩所选').disabled, true);
+    assert.equal(ui.button('忽略所选').disabled, false);
+    assert.equal(ui.fixture.calls.length, 0);
+    await ui.click(ui.checkbox('a'));
+    assert.equal(ui.button('压缩所选').disabled, false);
+    await ui.click(ui.button('压缩所选'));
+    await ui.render({section: {...ui.props.section, conversationId: 'another-chat'}});
+    assert.equal(document.querySelector('[role="dialog"]'), null);
+    assert.match(document.body.textContent, /已选 0 条/);
+    assert.equal(ui.button('压缩所选').disabled, true);
+    assert.equal(ui.fixture.calls.length, 0);
 });

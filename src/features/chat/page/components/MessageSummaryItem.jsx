@@ -1,5 +1,5 @@
 import React, {memo} from 'react';
-import {Bot, Check, CircleUserRound, Cpu, EyeOff, Minimize2, Wrench} from 'lucide-react';
+import {Bot, Check, CircleUserRound, Cpu, EyeOff, Minimize2, ShieldCheck, Wrench} from 'lucide-react';
 import {Badge} from '@/components/ui/badge';
 import {Card} from '@/components/ui/card';
 
@@ -43,6 +43,9 @@ const MessageSummaryItem = memo(({
         </span>}
         {item?.contextState?.compactions?.length > 0 && <span title="已压缩，使用摘要参与模型上下文" className="inline-flex shrink-0 text-primary">
             <Minimize2 className="size-3.5" aria-label="已压缩"/>
+        </span>}
+        {item?.messageConfig?.compressible === false && <span title="这条消息设为不可压缩" className="inline-flex shrink-0 text-muted-foreground">
+            <ShieldCheck className="size-3.5" aria-label="不可压缩"/>
         </span>}
     </>;
 
