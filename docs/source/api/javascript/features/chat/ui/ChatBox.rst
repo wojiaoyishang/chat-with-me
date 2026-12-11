@@ -134,18 +134,18 @@ src/features/chat/ui/ChatBox 模块
 
    **内部回调数量**：1。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:7377:142373:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:7377:142610:FUNCTION
 
-.. js:function:: ChatBox({ onSendMessage, readOnly = false, FilePickerCallback, PicPickerCallback, conversationId, attachmen…)
+.. js:function:: ChatBox({ onSendMessage, readOnly = false, controlsLoading = false, FilePickerCallback, PicPickerCallback,…)
 
    渲染 ``ChatBox`` React 组件，并协调该界面的状态、事件和子组件。
 
-   **性质**：同步函数；模块内部入口；源码第 ``166``—``2944`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``166``—``2948`` 行。
 
    **参数**
 
-   ``{ onSendMessage, readOnly = false, FilePickerCallback, PicPickerCallback, conversationId, attachmen…``
-      调用方传入的 ``onSendMessage, readOnly = false, FilePickerCallback, PicPickerCallback, conversationId, attachmen…`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+   ``{ onSendMessage, readOnly = false, controlsLoading = false, FilePickerCallback, PicPickerCallback,…``
+      调用方传入的 ``onSendMessage, readOnly = false, controlsLoading = false, FilePickerCallback, PicPickerCallback,…`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
 
    **返回值**
 
@@ -294,17 +294,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``Object.assign``、``visit``、``Object.keys``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:8178:10349:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:8208:10379:FUNCTION
 
-.. rubric:: ``useMemo callback @ 197``
+.. rubric:: ``useMemo callback @ 198``
 
 .. code-block:: javascript
 
-   useMemo callback @ 197()
+   useMemo callback @ 198()
 
 封装 ``Memo`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``197``—``230`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``198``—``231`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -318,7 +318,7 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:8212:8260:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:8242:8290:FUNCTION
 
 .. rubric:: ``translate``
 
@@ -328,7 +328,7 @@ src/features/chat/ui/ChatBox 模块
 
 实现 ``translate`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``198``—``198`` 行；所属函数 ``useMemo callback @ 197``。
+**性质**：同步局部函数；源码第 ``199``—``199`` 行；所属函数 ``useMemo callback @ 198``。
 
 **参数**
 
@@ -344,17 +344,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``t``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:10553:10637:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:10583:10667:FUNCTION
 
-.. rubric:: ``useState callback @ 236``
+.. rubric:: ``useState callback @ 237``
 
 .. code-block:: javascript
 
-   useState callback @ 236()
+   useState callback @ 237()
 
 封装 ``State`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``236``—``236`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``237``—``237`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -366,17 +366,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``readComposerDraft``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:11357:11372:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:11387:11402:FUNCTION
 
-.. rubric:: ``useState callback @ 247``
+.. rubric:: ``useState callback @ 248``
 
 .. code-block:: javascript
 
-   useState callback @ 247()
+   useState callback @ 248()
 
 封装 ``State`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``247``—``247`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``248``—``248`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -386,17 +386,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:14553:14594:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:14602:14643:FUNCTION
 
-.. rubric:: ``useExecutionStore callback @ 311``
+.. rubric:: ``useExecutionStore callback @ 312``
 
 .. code-block:: javascript
 
-   useExecutionStore callback @ 311(state)
+   useExecutionStore callback @ 312(state)
 
 封装 ``ExecutionStore`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``311``—``311`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``312``—``312`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -407,17 +407,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:14634:14692:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:14683:14741:FUNCTION
 
-.. rubric:: ``useMemo callback @ 312``
+.. rubric:: ``useMemo callback @ 313``
 
 .. code-block:: javascript
 
-   useMemo callback @ 312()
+   useMemo callback @ 313()
 
 封装 ``Memo`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``312``—``312`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``313``—``313`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -429,17 +429,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``collectPendingGuidance``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:15102:15164:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:15151:15213:FUNCTION
 
-.. rubric:: ``useState callback @ 319``
+.. rubric:: ``useState callback @ 320``
 
 .. code-block:: javascript
 
-   useState callback @ 319()
+   useState callback @ 320()
 
 封装 ``State`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``319``—``320`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``320``—``321`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -451,17 +451,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``createSilentWaveformLevels``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:18320:18712:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:18369:18761:FUNCTION
 
-.. rubric:: ``useCallback callback @ 386``
+.. rubric:: ``useCallback callback @ 387``
 
 .. code-block:: javascript
 
-   useCallback callback @ 386()
+   useCallback callback @ 387()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``386``—``396`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``387``—``397`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -471,17 +471,17 @@ src/features/chat/ui/ChatBox 模块
 
 根据执行分支返回结果；代表性返回表达式为 ``{ conversationId: draftConversationIdRef.current, mode: editDraft.mode, messageId: editDraft.messageId, }``、``{ conversationId: draftConversationIdRef.current, mode: 'normal', messageId: null }``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:18765:20134:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:18814:20183:FUNCTION
 
-.. rubric:: ``useCallback callback @ 399``
+.. rubric:: ``useCallback callback @ 400``
 
 .. code-block:: javascript
 
-   useCallback callback @ 399(overrides)
+   useCallback callback @ 400(overrides)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``399``—``425`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``400``—``426`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -494,17 +494,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``getActiveDraftIdentity``、``saveComposerSnapshot``、``String``、``mountComposerDraft``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:20223:20604:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:20272:20653:FUNCTION
 
-.. rubric:: ``useCallback callback @ 429``
+.. rubric:: ``useCallback callback @ 430``
 
 .. code-block:: javascript
 
-   useCallback callback @ 429(roleName)
+   useCallback callback @ 430(roleName)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``429``—``437`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``430``—``438`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -519,17 +519,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:20369:20401:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:20418:20450:FUNCTION
 
-.. rubric:: ``availableRoles.find callback @ 432``
+.. rubric:: ``availableRoles.find callback @ 433``
 
 .. code-block:: javascript
 
-   availableRoles.find callback @ 432(item)
+   availableRoles.find callback @ 433(item)
 
 作为 ``availableRoles.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``432``—``432`` 行；所属函数 ``useCallback callback @ 429``。
+**性质**：同步局部函数；源码第 ``433``—``433`` 行；所属函数 ``useCallback callback @ 430``。
 
 **参数**
 
@@ -540,17 +540,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:20544:20566:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:20593:20615:FUNCTION
 
-.. rubric:: ``availableRoles.find callback @ 436``
+.. rubric:: ``availableRoles.find callback @ 437``
 
 .. code-block:: javascript
 
-   availableRoles.find callback @ 436(item)
+   availableRoles.find callback @ 437(item)
 
 作为 ``availableRoles.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``436``—``436`` 行；所属函数 ``useCallback callback @ 429``。
+**性质**：同步局部函数；源码第 ``437``—``437`` 行；所属函数 ``useCallback callback @ 430``。
 
 **参数**
 
@@ -561,17 +561,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:20659:21191:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:20708:21240:FUNCTION
 
-.. rubric:: ``useCallback callback @ 440``
+.. rubric:: ``useCallback callback @ 441``
 
 .. code-block:: javascript
 
-   useCallback callback @ 440(valueOrUpdater, { persist = true })
+   useCallback callback @ 441(valueOrUpdater, { persist = true })
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``440``—``450`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``441``—``451`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -587,17 +587,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``valueOrUpdater``、``String``、``setMessageContent``、``persistActiveDraft``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:21278:21991:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:21327:22040:FUNCTION
 
-.. rubric:: ``useCallback callback @ 454``
+.. rubric:: ``useCallback callback @ 455``
 
 .. code-block:: javascript
 
-   useCallback callback @ 454()
+   useCallback callback @ 455()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``454``—``471`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``455``—``472`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -609,17 +609,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``readComposerDraft``、``setIsEditMessage``、``setIsForkMode``、``setEditMessageId``、``setAttachments``、``resolveDraftRole``、``setCurrentRole``、``updateMessageContent``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:22107:23024:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:22156:23073:FUNCTION
 
-.. rubric:: ``useCallback callback @ 473``
+.. rubric:: ``useCallback callback @ 474``
 
 .. code-block:: javascript
 
-   useCallback callback @ 473(guidance, execution)
+   useCallback callback @ 474(guidance, execution)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``473``—``486`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``474``—``487`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -635,17 +635,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``readComposerDraft``、``mergePendingGuidanceDraft``、``saveComposerSnapshot``、``setAttachments``、``updateMessageContent``、``textareaRef.current?.focus``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:23122:24178:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:23171:24227:FUNCTION
 
-.. rubric:: ``useCallback callback @ 488``
+.. rubric:: ``useCallback callback @ 489``
 
 .. code-block:: javascript
 
-   useCallback callback @ 488(targetConversationId, submitted)
+   useCallback callback @ 489(targetConversationId, submitted)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``488``—``504`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``489``—``505`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -661,17 +661,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``readComposerDraft``、``clearAcceptedGuidanceDraft``、``remaining.content.trim``、``saveComposerSnapshot``、``clearComposerDraft``、``setAttachments``、``updateMessageContent``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:24262:24515:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:24311:24564:FUNCTION
 
-.. rubric:: ``useCallback callback @ 506``
+.. rubric:: ``useCallback callback @ 507``
 
 .. code-block:: javascript
 
-   useCallback callback @ 506()
+   useCallback callback @ 507()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``506``—``511`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``507``—``512`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -683,17 +683,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``persistActiveDraft``、``restoreNormalDraft``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:24861:26043:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:24910:26092:FUNCTION
 
-.. rubric:: ``useCallback callback @ 518``
+.. rubric:: ``useCallback callback @ 519``
 
 .. code-block:: javascript
 
-   useCallback callback @ 518()
+   useCallback callback @ 519()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``518``—``543`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``519``—``544`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -705,17 +705,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``saveComposerSnapshot``、``mountComposerDraft``、``clearComposerDraft``、``clearMountedComposerDraft``、``restoreNormalDraft``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:26225:26265:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:26274:26314:FUNCTION
 
-.. rubric:: ``useCallback callback @ 547``
+.. rubric:: ``useCallback callback @ 548``
 
 .. code-block:: javascript
 
-   useCallback callback @ 547()
+   useCallback callback @ 548()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``547``—``549`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``548``—``550`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -727,29 +727,7 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``leaveEditMode``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:26333:26359:FUNCTION
-
-.. rubric:: ``useCallback callback @ 551``
-
-.. code-block:: javascript
-
-   useCallback callback @ 551()
-
-封装 ``Callback`` 的 React 状态、订阅与生命周期。
-
-**性质**：同步局部函数；源码第 ``551``—``551`` 行；所属函数 ``ChatBox``。
-
-**参数**
-
-无。
-
-**返回值**
-
-无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
-
-**主要协作调用**：``setIsModalOpen``。
-
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:26413:26440:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:26382:26408:FUNCTION
 
 .. rubric:: ``useCallback callback @ 552``
 
@@ -771,17 +749,39 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``setIsModalOpen``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:26634:27077:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:26462:26489:FUNCTION
 
-.. rubric:: ``useCallback callback @ 557``
+.. rubric:: ``useCallback callback @ 553``
 
 .. code-block:: javascript
 
-   useCallback callback @ 557(attachment, enabled)
+   useCallback callback @ 553()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``557``—``567`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``553``—``553`` 行；所属函数 ``ChatBox``。
+
+**参数**
+
+无。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+**主要协作调用**：``setIsModalOpen``。
+
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:26683:27126:FUNCTION
+
+.. rubric:: ``useCallback callback @ 558``
+
+.. code-block:: javascript
+
+   useCallback callback @ 558(attachment, enabled)
+
+封装 ``Callback`` 的 React 状态、订阅与生命周期。
+
+**性质**：同步局部函数；源码第 ``558``—``568`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -799,17 +799,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:26804:27049:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:26853:27098:FUNCTION
 
-.. rubric:: ``setAttachments callback @ 561``
+.. rubric:: ``setAttachments callback @ 562``
 
 .. code-block:: javascript
 
-   setAttachments callback @ 561(current)
+   setAttachments callback @ 562(current)
 
 设置与 ``Attachments`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``561``—``565`` 行；所属函数 ``useCallback callback @ 557``。
+**性质**：同步局部函数；源码第 ``562``—``566`` 行；所属函数 ``useCallback callback @ 558``。
 
 **参数**
 
@@ -824,17 +824,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:26846:27048:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:26895:27097:FUNCTION
 
-.. rubric:: ``current.map callback @ 562``
+.. rubric:: ``current.map callback @ 563``
 
 .. code-block:: javascript
 
-   current.map callback @ 562(item)
+   current.map callback @ 563(item)
 
 作为 ``current.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``562``—``565`` 行；所属函数 ``setAttachments callback @ 561``。
+**性质**：同步局部函数；源码第 ``563``—``566`` 行；所属函数 ``setAttachments callback @ 562``。
 
 **参数**
 
@@ -847,17 +847,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``getAttachmentId``、``Boolean``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:27161:27297:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:27210:27346:FUNCTION
 
-.. rubric:: ``useMemo callback @ 571``
+.. rubric:: ``useMemo callback @ 572``
 
 .. code-block:: javascript
 
-   useMemo callback @ 571()
+   useMemo callback @ 572()
 
 封装 ``Memo`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``571``—``572`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``572``—``573`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -869,17 +869,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``Array.isArray``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:27399:27699:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:27448:27748:FUNCTION
 
-.. rubric:: ``useMemo callback @ 576``
+.. rubric:: ``useMemo callback @ 577``
 
 .. code-block:: javascript
 
-   useMemo callback @ 576()
+   useMemo callback @ 577()
 
 封装 ``Memo`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``576``—``582`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``577``—``583`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -893,17 +893,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:27459:27509:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:27508:27558:FUNCTION
 
-.. rubric:: ``tools .filter callback @ 578``
+.. rubric:: ``tools .filter callback @ 579``
 
 .. code-block:: javascript
 
-   tools .filter callback @ 578(tool)
+   tools .filter callback @ 579(tool)
 
 作为 ``tools .filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``578``—``578`` 行；所属函数 ``useMemo callback @ 576``。
+**性质**：同步局部函数；源码第 ``579``—``579`` 行；所属函数 ``useMemo callback @ 577``。
 
 **参数**
 
@@ -916,17 +916,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``availableBuiltinToolNames.has``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:27533:27698:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:27582:27747:FUNCTION
 
-.. rubric:: ``tools .filter((tool) => availableBuiltinToolNames.has(tool.name)) .map callback @ 579``
+.. rubric:: ``tools .filter((tool) => availableBuiltinToolNames.has(tool.name)) .map callback @ 580``
 
 .. code-block:: javascript
 
-   tools .filter((tool) => availableBuiltinToolNames.has(tool.name)) .map callback @ 579(tool)
+   tools .filter((tool) => availableBuiltinToolNames.has(tool.name)) .map callback @ 580(tool)
 
 作为 ``tools .filter((tool) => availableBuiltinToolNames.has(tool.name)) .map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``579``—``582`` 行；所属函数 ``useMemo callback @ 576``。
+**性质**：同步局部函数；源码第 ``580``—``583`` 行；所属函数 ``useMemo callback @ 577``。
 
 **参数**
 
@@ -941,17 +941,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:27636:27669:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:27685:27718:FUNCTION
 
-.. rubric:: ``selectedModel?.builtin_tools?.find callback @ 581``
+.. rubric:: ``selectedModel?.builtin_tools?.find callback @ 582``
 
 .. code-block:: javascript
 
-   selectedModel?.builtin_tools?.find callback @ 581(item)
+   selectedModel?.builtin_tools?.find callback @ 582(item)
 
 作为 ``selectedModel?.builtin_tools?.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``581``—``581`` 行；所属函数 ``tools .filter((tool) => availableBuiltinToolNames.has(tool.name)) .map callback @ 579``。
+**性质**：同步局部函数；源码第 ``582``—``582`` 行；所属函数 ``tools .filter((tool) => availableBuiltinToolNames.has(tool.name)) .map callback @ 580``。
 
 **参数**
 
@@ -962,17 +962,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:27829:28146:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:27878:28195:FUNCTION
 
-.. rubric:: ``useMemo callback @ 585``
+.. rubric:: ``useMemo callback @ 586``
 
 .. code-block:: javascript
 
-   useMemo callback @ 585()
+   useMemo callback @ 586()
 
 封装 ``Memo`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``585``—``592`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``586``—``593`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -986,17 +986,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:28007:28113:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:28056:28162:FUNCTION
 
-.. rubric:: ``visibleBuiltinTools.forEach callback @ 588``
+.. rubric:: ``visibleBuiltinTools.forEach callback @ 589``
 
 .. code-block:: javascript
 
-   visibleBuiltinTools.forEach callback @ 588(tool)
+   visibleBuiltinTools.forEach callback @ 589(tool)
 
 作为 ``visibleBuiltinTools.forEach callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``588``—``590`` 行；所属函数 ``useMemo callback @ 585``。
+**性质**：同步局部函数；源码第 ``589``—``591`` 行；所属函数 ``useMemo callback @ 586``。
 
 **参数**
 
@@ -1009,17 +1009,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``normalizeBuiltinToolValue``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:28255:28367:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:28304:28416:FUNCTION
 
-.. rubric:: ``useMemo callback @ 594``
+.. rubric:: ``useMemo callback @ 595``
 
 .. code-block:: javascript
 
-   useMemo callback @ 594()
+   useMemo callback @ 595()
 
 封装 ``Memo`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``594``—``597`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``595``—``598`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -1029,17 +1029,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:28477:29222:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:28526:29271:FUNCTION
 
-.. rubric:: ``useCallback callback @ 602``
+.. rubric:: ``useCallback callback @ 603``
 
 .. code-block:: javascript
 
-   useCallback callback @ 602(toolName, newIsActive)
+   useCallback callback @ 603(toolName, newIsActive)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``602``—``618`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``603``—``619`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -1057,17 +1057,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:28683:28715:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:28732:28764:FUNCTION
 
-.. rubric:: ``visibleBuiltinTools.find callback @ 605``
+.. rubric:: ``visibleBuiltinTools.find callback @ 606``
 
 .. code-block:: javascript
 
-   visibleBuiltinTools.find callback @ 605(tool)
+   visibleBuiltinTools.find callback @ 606(tool)
 
 作为 ``visibleBuiltinTools.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``605``—``605`` 行；所属函数 ``useCallback callback @ 602``。
+**性质**：同步局部函数；源码第 ``606``—``606`` 行；所属函数 ``useCallback callback @ 603``。
 
 **参数**
 
@@ -1078,17 +1078,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:29065:29209:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:29114:29258:FUNCTION
 
-.. rubric:: ``setToolsStatus callback @ 614``
+.. rubric:: ``setToolsStatus callback @ 615``
 
 .. code-block:: javascript
 
-   setToolsStatus callback @ 614(prev)
+   setToolsStatus callback @ 615(prev)
 
 设置与 ``Tools Status`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``614``—``617`` 行；所属函数 ``useCallback callback @ 602``。
+**性质**：同步局部函数；源码第 ``615``—``618`` 行；所属函数 ``useCallback callback @ 603``。
 
 **参数**
 
@@ -1099,17 +1099,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:29360:30592:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:29409:30641:FUNCTION
 
-.. rubric:: ``useCallback callback @ 622``
+.. rubric:: ``useCallback callback @ 623``
 
 .. code-block:: javascript
 
-   useCallback callback @ 622()
+   useCallback callback @ 623()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``622``—``643`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``623``—``644`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -1123,17 +1123,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:29439:29569:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:29488:29618:FUNCTION
 
-.. rubric:: ``visibleBuiltinTools.forEach callback @ 624``
+.. rubric:: ``visibleBuiltinTools.forEach callback @ 625``
 
 .. code-block:: javascript
 
-   visibleBuiltinTools.forEach callback @ 624(tool)
+   visibleBuiltinTools.forEach callback @ 625(tool)
 
 作为 ``visibleBuiltinTools.forEach callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``624``—``626`` 行；所属函数 ``useCallback callback @ 622``。
+**性质**：同步局部函数；源码第 ``625``—``627`` 行；所属函数 ``useCallback callback @ 623``。
 
 **参数**
 
@@ -1146,17 +1146,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``normalizeBuiltinToolValue``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:30744:32004:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:30793:32053:FUNCTION
 
-.. rubric:: ``useCallback callback @ 646``
+.. rubric:: ``useCallback callback @ 647``
 
 .. code-block:: javascript
 
-   useCallback callback @ 646(permissions, revision, { preservePending = true })
+   useCallback callback @ 647(permissions, revision, { preservePending = true })
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``646``—``666`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``647``—``667`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -1177,17 +1177,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:31143:31991:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:31192:32040:FUNCTION
 
-.. rubric:: ``setToolsStatus callback @ 651``
+.. rubric:: ``setToolsStatus callback @ 652``
 
 .. code-block:: javascript
 
-   setToolsStatus callback @ 651(prev)
+   setToolsStatus callback @ 652(prev)
 
 设置与 ``Tools Status`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``651``—``665`` 行；所属函数 ``useCallback callback @ 646``。
+**性质**：同步局部函数；源码第 ``652``—``666`` 行；所属函数 ``useCallback callback @ 647``。
 
 **参数**
 
@@ -1202,17 +1202,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:31499:31757:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:31548:31806:FUNCTION
 
-.. rubric:: ``toolPermissionPendingCountsRef.current.forEach callback @ 655``
+.. rubric:: ``toolPermissionPendingCountsRef.current.forEach callback @ 656``
 
 .. code-block:: javascript
 
-   toolPermissionPendingCountsRef.current.forEach callback @ 655(count, toolName)
+   toolPermissionPendingCountsRef.current.forEach callback @ 656(count, toolName)
 
 作为 ``toolPermissionPendingCountsRef.current.forEach callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``655``—``659`` 行；所属函数 ``setToolsStatus callback @ 651``。
+**性质**：同步局部函数；源码第 ``656``—``660`` 行；所属函数 ``setToolsStatus callback @ 652``。
 
 **参数**
 
@@ -1226,17 +1226,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:32089:32628:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:32138:32677:FUNCTION
 
-.. rubric:: ``useCallback callback @ 670``
+.. rubric:: ``useCallback callback @ 671``
 
 .. code-block:: javascript
 
-   useCallback callback @ 670(toolNames, pending)
+   useCallback callback @ 671(toolNames, pending)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``670``—``681`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``671``—``682`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -1258,17 +1258,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:32315:32555:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:32364:32604:FUNCTION
 
-.. rubric:: ``names.forEach callback @ 674``
+.. rubric:: ``names.forEach callback @ 675``
 
 .. code-block:: javascript
 
-   names.forEach callback @ 674(name)
+   names.forEach callback @ 675(name)
 
 作为 ``names.forEach callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``674``—``679`` 行；所属函数 ``useCallback callback @ 670``。
+**性质**：同步局部函数；源码第 ``675``—``680`` 行；所属函数 ``useCallback callback @ 671``。
 
 **参数**
 
@@ -1285,17 +1285,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``counts.get``、``Math.max``、``counts.set``、``counts.delete``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:32690:33408:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:32739:33457:FUNCTION
 
-.. rubric:: ``useCallback callback @ 684``
+.. rubric:: ``useCallback callback @ 685``
 
 .. code-block:: javascript
 
-   useCallback callback @ 684(toolNames, operation)
+   useCallback callback @ 685(toolNames, operation)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``684``—``699`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``685``—``700`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -1317,17 +1317,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：5。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:32898:32924:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:32947:32973:FUNCTION
 
-.. rubric:: ``setConversationToolSyncCount callback @ 687``
+.. rubric:: ``setConversationToolSyncCount callback @ 688``
 
 .. code-block:: javascript
 
-   setConversationToolSyncCount callback @ 687(previous)
+   setConversationToolSyncCount callback @ 688(previous)
 
 设置与 ``Conversation Tool Sync Count`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``687``—``687`` 行；所属函数 ``useCallback callback @ 684``。
+**性质**：同步局部函数；源码第 ``688``—``688`` 行；所属函数 ``useCallback callback @ 685``。
 
 **参数**
 
@@ -1338,17 +1338,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:33002:33017:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:33051:33066:FUNCTION
 
-.. rubric:: ``toolPermissionSyncQueueRef.current.catch callback @ 689``
+.. rubric:: ``toolPermissionSyncQueueRef.current.catch callback @ 690``
 
 .. code-block:: javascript
 
-   toolPermissionSyncQueueRef.current.catch callback @ 689()
+   toolPermissionSyncQueueRef.current.catch callback @ 690()
 
 处理 ``toolPermissionSyncQueueRef.current.catch callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``689``—``689`` 行；所属函数 ``useCallback callback @ 684``。
+**性质**：同步局部函数；源码第 ``690``—``690`` 行；所属函数 ``useCallback callback @ 685``。
 
 **参数**
 
@@ -1358,27 +1358,7 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:33102:33135:FUNCTION
-
-.. rubric:: ``runPromise.then callback @ 691``
-
-.. code-block:: javascript
-
-   runPromise.then callback @ 691()
-
-处理 ``runPromise.then callback`` 对应的事件或订阅结果。
-
-**性质**：同步局部函数；源码第 ``691``—``691`` 行；所属函数 ``useCallback callback @ 684``。
-
-**参数**
-
-无。
-
-**返回值**
-
-无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
-
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:33136:33169:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:33151:33184:FUNCTION
 
 .. rubric:: ``runPromise.then callback @ 692``
 
@@ -1388,7 +1368,7 @@ src/features/chat/ui/ChatBox 模块
 
 处理 ``runPromise.then callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``692``—``692`` 行；所属函数 ``useCallback callback @ 684``。
+**性质**：同步局部函数；源码第 ``692``—``692`` 行；所属函数 ``useCallback callback @ 685``。
 
 **参数**
 
@@ -1398,17 +1378,37 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:33228:33395:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:33185:33218:FUNCTION
 
-.. rubric:: ``runPromise.finally callback @ 695``
+.. rubric:: ``runPromise.then callback @ 693``
 
 .. code-block:: javascript
 
-   runPromise.finally callback @ 695()
+   runPromise.then callback @ 693()
+
+处理 ``runPromise.then callback`` 对应的事件或订阅结果。
+
+**性质**：同步局部函数；源码第 ``693``—``693`` 行；所属函数 ``useCallback callback @ 685``。
+
+**参数**
+
+无。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:33277:33444:FUNCTION
+
+.. rubric:: ``runPromise.finally callback @ 696``
+
+.. code-block:: javascript
+
+   runPromise.finally callback @ 696()
 
 处理 ``runPromise.finally callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``695``—``698`` 行；所属函数 ``useCallback callback @ 684``。
+**性质**：同步局部函数；源码第 ``696``—``699`` 行；所属函数 ``useCallback callback @ 685``。
 
 **参数**
 
@@ -1426,17 +1426,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:33339:33378:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:33388:33427:FUNCTION
 
-.. rubric:: ``setConversationToolSyncCount callback @ 697``
+.. rubric:: ``setConversationToolSyncCount callback @ 698``
 
 .. code-block:: javascript
 
-   setConversationToolSyncCount callback @ 697(previous)
+   setConversationToolSyncCount callback @ 698(previous)
 
 设置与 ``Conversation Tool Sync Count`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``697``—``697`` 行；所属函数 ``runPromise.finally callback @ 695``。
+**性质**：同步局部函数；源码第 ``698``—``698`` 行；所属函数 ``runPromise.finally callback @ 696``。
 
 **参数**
 
@@ -1449,17 +1449,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``Math.max``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:33510:33604:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:33559:33653:FUNCTION
 
-.. rubric:: ``useCallback callback @ 703``
+.. rubric:: ``useCallback callback @ 704``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 703()
+   async useCallback callback @ 704()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``703``—``705`` 行；所属函数 ``ChatBox``。
+**性质**：异步局部函数；源码第 ``704``—``706`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -1473,17 +1473,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:33580:33595:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:33629:33644:FUNCTION
 
-.. rubric:: ``toolPermissionSyncQueueRef.current.catch callback @ 704``
+.. rubric:: ``toolPermissionSyncQueueRef.current.catch callback @ 705``
 
 .. code-block:: javascript
 
-   toolPermissionSyncQueueRef.current.catch callback @ 704()
+   toolPermissionSyncQueueRef.current.catch callback @ 705()
 
 处理 ``toolPermissionSyncQueueRef.current.catch callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``704``—``704`` 行；所属函数 ``useCallback callback @ 703``。
+**性质**：同步局部函数；源码第 ``705``—``705`` 行；所属函数 ``useCallback callback @ 704``。
 
 **参数**
 
@@ -1493,17 +1493,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:33663:34498:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:33712:34547:FUNCTION
 
-.. rubric:: ``useCallback callback @ 707``
+.. rubric:: ``useCallback callback @ 708``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 707()
+   async useCallback callback @ 708()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``707``—``722`` 行；所属函数 ``ChatBox``。
+**性质**：异步局部函数；源码第 ``708``—``723`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -1517,17 +1517,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``apiEndpoint.CHATBOX_ENDPOINT.trim``、``chatboxResourceScope``、``t``、``toast.error``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:34579:34884:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:34628:34933:FUNCTION
 
-.. rubric:: ``useCallback callback @ 724``
+.. rubric:: ``useCallback callback @ 725``
 
 .. code-block:: javascript
 
-   useCallback callback @ 724(operation)
+   useCallback callback @ 725(operation)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``724``—``731`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``725``—``732`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -1542,17 +1542,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：4。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:34669:34684:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:34718:34733:FUNCTION
 
-.. rubric:: ``workspaceSelectionSyncQueueRef.current.catch callback @ 725``
+.. rubric:: ``workspaceSelectionSyncQueueRef.current.catch callback @ 726``
 
 .. code-block:: javascript
 
-   workspaceSelectionSyncQueueRef.current.catch callback @ 725()
+   workspaceSelectionSyncQueueRef.current.catch callback @ 726()
 
 处理 ``workspaceSelectionSyncQueueRef.current.catch callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``725``—``725`` 行；所属函数 ``useCallback callback @ 724``。
+**性质**：同步局部函数；源码第 ``726``—``726`` 行；所属函数 ``useCallback callback @ 725``。
 
 **参数**
 
@@ -1562,17 +1562,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:34691:34708:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:34740:34757:FUNCTION
 
-.. rubric:: ``workspaceSelectionSyncQueueRef.current.catch(() => undefined).then callback @ 725``
+.. rubric:: ``workspaceSelectionSyncQueueRef.current.catch(() => undefined).then callback @ 726``
 
 .. code-block:: javascript
 
-   workspaceSelectionSyncQueueRef.current.catch(() => undefined).then callback @ 725()
+   workspaceSelectionSyncQueueRef.current.catch(() => undefined).then callback @ 726()
 
 处理 ``workspaceSelectionSyncQueueRef.current.catch(() => undefined).then callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``725``—``725`` 行；所属函数 ``useCallback callback @ 724``。
+**性质**：同步局部函数；源码第 ``726``—``726`` 行；所属函数 ``useCallback callback @ 725``。
 
 **参数**
 
@@ -1584,27 +1584,7 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``operation``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:34777:34806:FUNCTION
-
-.. rubric:: ``runPromise.then callback @ 727``
-
-.. code-block:: javascript
-
-   runPromise.then callback @ 727()
-
-处理 ``runPromise.then callback`` 对应的事件或订阅结果。
-
-**性质**：同步局部函数；源码第 ``727``—``727`` 行；所属函数 ``useCallback callback @ 724``。
-
-**参数**
-
-无。
-
-**返回值**
-
-无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
-
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:34807:34836:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:34826:34855:FUNCTION
 
 .. rubric:: ``runPromise.then callback @ 728``
 
@@ -1614,7 +1594,7 @@ src/features/chat/ui/ChatBox 模块
 
 处理 ``runPromise.then callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``728``—``728`` 行；所属函数 ``useCallback callback @ 724``。
+**性质**：同步局部函数；源码第 ``728``—``728`` 行；所属函数 ``useCallback callback @ 725``。
 
 **参数**
 
@@ -1624,17 +1604,37 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:34948:35046:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:34856:34885:FUNCTION
 
-.. rubric:: ``useCallback callback @ 733``
+.. rubric:: ``runPromise.then callback @ 729``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 733()
+   runPromise.then callback @ 729()
+
+处理 ``runPromise.then callback`` 对应的事件或订阅结果。
+
+**性质**：同步局部函数；源码第 ``729``—``729`` 行；所属函数 ``useCallback callback @ 725``。
+
+**参数**
+
+无。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:34997:35095:FUNCTION
+
+.. rubric:: ``useCallback callback @ 734``
+
+.. code-block:: javascript
+
+   async useCallback callback @ 734()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``733``—``735`` 行；所属函数 ``ChatBox``。
+**性质**：异步局部函数；源码第 ``734``—``736`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -1648,17 +1648,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:35022:35037:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:35071:35086:FUNCTION
 
-.. rubric:: ``workspaceSelectionSyncQueueRef.current.catch callback @ 734``
+.. rubric:: ``workspaceSelectionSyncQueueRef.current.catch callback @ 735``
 
 .. code-block:: javascript
 
-   workspaceSelectionSyncQueueRef.current.catch callback @ 734()
+   workspaceSelectionSyncQueueRef.current.catch callback @ 735()
 
 处理 ``workspaceSelectionSyncQueueRef.current.catch callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``734``—``734`` 行；所属函数 ``useCallback callback @ 733``。
+**性质**：同步局部函数；源码第 ``735``—``735`` 行；所属函数 ``useCallback callback @ 734``。
 
 **参数**
 
@@ -1668,17 +1668,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:35122:35907:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:35171:35956:FUNCTION
 
-.. rubric:: ``useCallback callback @ 738``
+.. rubric:: ``useCallback callback @ 739``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 738(payload)
+   async useCallback callback @ 739(payload)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``738``—``750`` 行；所属函数 ``ChatBox``。
+**性质**：异步局部函数；源码第 ``739``—``751`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -1693,7 +1693,7 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:35180:35327:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:35229:35376:FUNCTION
 
 .. rubric:: ``isBusy``
 
@@ -1703,7 +1703,7 @@ src/features/chat/ui/ChatBox 模块
 
 判断与 ``Busy`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``739``—``739`` 行；所属函数 ``useCallback callback @ 738``。
+**性质**：同步局部函数；源码第 ``740``—``740`` 行；所属函数 ``useCallback callback @ 739``。
 
 **参数**
 
@@ -1715,17 +1715,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``Boolean``、``canMutateConversation``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:36122:36392:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:36171:36441:FUNCTION
 
-.. rubric:: ``useCallback callback @ 755``
+.. rubric:: ``useCallback callback @ 756``
 
 .. code-block:: javascript
 
-   useCallback callback @ 755({ preservePending = false })
+   useCallback callback @ 756({ preservePending = false })
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``755``—``761`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``756``—``762`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -1738,17 +1738,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``applyConversationToolPermissions``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:36493:38998:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:36542:39047:FUNCTION
 
-.. rubric:: ``useCallback callback @ 766``
+.. rubric:: ``useCallback callback @ 767``
 
 .. code-block:: javascript
 
-   useCallback callback @ 766(toolName, mode)
+   useCallback callback @ 767(toolName, mode)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``766``—``811`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``767``—``812`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -1771,17 +1771,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：4。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:36627:36647:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:36676:36696:FUNCTION
 
-.. rubric:: ``collectToolPermissionGroups(extraTools) .flatMap callback @ 768``
+.. rubric:: ``collectToolPermissionGroups(extraTools) .flatMap callback @ 769``
 
 .. code-block:: javascript
 
-   collectToolPermissionGroups(extraTools) .flatMap callback @ 768(group)
+   collectToolPermissionGroups(extraTools) .flatMap callback @ 769(group)
 
 实现 ``collectToolPermissionGroups(extraTools) .flatMap`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``768``—``768`` 行；所属函数 ``useCallback callback @ 766``。
+**性质**：同步局部函数；源码第 ``769``—``769`` 行；所属函数 ``useCallback callback @ 767``。
 
 **参数**
 
@@ -1792,17 +1792,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:36672:36719:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:36721:36768:FUNCTION
 
-.. rubric:: ``collectToolPermissionGroups(extraTools) .flatMap(group => group.tools) .find callback @ 769``
+.. rubric:: ``collectToolPermissionGroups(extraTools) .flatMap(group => group.tools) .find callback @ 770``
 
 .. code-block:: javascript
 
-   collectToolPermissionGroups(extraTools) .flatMap(group => group.tools) .find callback @ 769(tool)
+   collectToolPermissionGroups(extraTools) .flatMap(group => group.tools) .find callback @ 770(tool)
 
 作为 ``collectToolPermissionGroups(extraTools) .flatMap(group => group.tools) .find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``769``—``769`` 行；所属函数 ``useCallback callback @ 766``。
+**性质**：同步局部函数；源码第 ``770``—``770`` 行；所属函数 ``useCallback callback @ 767``。
 
 **参数**
 
@@ -1815,17 +1815,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``getToolPermissionKey``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:36851:37122:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:36900:37171:FUNCTION
 
-.. rubric:: ``setRuntimeToolPermissions callback @ 771``
+.. rubric:: ``setRuntimeToolPermissions callback @ 772``
 
 .. code-block:: javascript
 
-   setRuntimeToolPermissions callback @ 771(prev)
+   setRuntimeToolPermissions callback @ 772(prev)
 
 设置与 ``Runtime Tool Permissions`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``771``—``776`` 行；所属函数 ``useCallback callback @ 766``。
+**性质**：同步局部函数；源码第 ``772``—``777`` 行；所属函数 ``useCallback callback @ 767``。
 
 **参数**
 
@@ -1840,17 +1840,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:36902:36956:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:36951:37005:FUNCTION
 
-.. rubric:: ``runtimeKeys.some callback @ 772``
+.. rubric:: ``runtimeKeys.some callback @ 773``
 
 .. code-block:: javascript
 
-   runtimeKeys.some callback @ 772(key)
+   runtimeKeys.some callback @ 773(key)
 
 作为 ``runtimeKeys.some callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``772``—``772`` 行；所属函数 ``setRuntimeToolPermissions callback @ 771``。
+**性质**：同步局部函数；源码第 ``773``—``773`` 行；所属函数 ``setRuntimeToolPermissions callback @ 772``。
 
 **参数**
 
@@ -1863,17 +1863,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``Object.prototype.hasOwnProperty.call``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:37052:37075:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:37101:37124:FUNCTION
 
-.. rubric:: ``runtimeKeys.forEach callback @ 774``
+.. rubric:: ``runtimeKeys.forEach callback @ 775``
 
 .. code-block:: javascript
 
-   runtimeKeys.forEach callback @ 774(key)
+   runtimeKeys.forEach callback @ 775(key)
 
 作为 ``runtimeKeys.forEach callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``774``—``774`` 行；所属函数 ``setRuntimeToolPermissions callback @ 771``。
+**性质**：同步局部函数；源码第 ``775``—``775`` 行；所属函数 ``setRuntimeToolPermissions callback @ 772``。
 
 **参数**
 
@@ -1884,17 +1884,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:37309:38985:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:37358:39034:FUNCTION
 
-.. rubric:: ``enqueueConversationToolSync callback @ 780``
+.. rubric:: ``enqueueConversationToolSync callback @ 781``
 
 .. code-block:: javascript
 
-   async enqueueConversationToolSync callback @ 780()
+   async enqueueConversationToolSync callback @ 781()
 
 实现 ``enqueueConversationToolSync`` 对应的前端处理。
 
-**性质**：异步局部函数；源码第 ``780``—``810`` 行；所属函数 ``useCallback callback @ 766``。
+**性质**：异步局部函数；源码第 ``781``—``811`` 行；所属函数 ``useCallback callback @ 767``。
 
 **参数**
 
@@ -1913,17 +1913,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``emitEvent``、``t``、``applyConversationToolPermissions``、``console.error``、``toolPermissionPendingCountsRef.current.get``、``restoreAuthoritativeToolPermissions``、``toast.error``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:39287:42204:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:39336:42253:FUNCTION
 
-.. rubric:: ``useCallback callback @ 823``
+.. rubric:: ``useCallback callback @ 824``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 823(updates)
+   async useCallback callback @ 824(updates)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``823``—``876`` 行；所属函数 ``ChatBox``。
+**性质**：异步局部函数；源码第 ``824``—``877`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -1943,17 +1943,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:40252:42191:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:40301:42240:FUNCTION
 
-.. rubric:: ``enqueueConversationToolSync callback @ 841``
+.. rubric:: ``enqueueConversationToolSync callback @ 842``
 
 .. code-block:: javascript
 
-   async enqueueConversationToolSync callback @ 841()
+   async enqueueConversationToolSync callback @ 842()
 
 实现 ``enqueueConversationToolSync`` 对应的前端处理。
 
-**性质**：异步局部函数；源码第 ``841``—``875`` 行；所属函数 ``useCallback callback @ 823``。
+**性质**：异步局部函数；源码第 ``842``—``876`` 行；所属函数 ``useCallback callback @ 824``。
 
 **参数**
 
@@ -1974,17 +1974,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:41756:41855:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:41805:41904:FUNCTION
 
-.. rubric:: ``toolNames.some callback @ 868``
+.. rubric:: ``toolNames.some callback @ 869``
 
 .. code-block:: javascript
 
-   toolNames.some callback @ 868(name)
+   toolNames.some callback @ 869(name)
 
 作为 ``toolNames.some callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``868``—``868`` 行；所属函数 ``enqueueConversationToolSync callback @ 841``。
+**性质**：同步局部函数；源码第 ``869``—``869`` 行；所属函数 ``enqueueConversationToolSync callback @ 842``。
 
 **参数**
 
@@ -2001,17 +2001,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``toolPermissionPendingCountsRef.current.get``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:42542:42623:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:42591:42672:FUNCTION
 
-.. rubric:: ``useMemo callback @ 889``
+.. rubric:: ``useMemo callback @ 890``
 
 .. code-block:: javascript
 
-   useMemo callback @ 889()
+   useMemo callback @ 890()
 
 封装 ``Memo`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``889``—``889`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``890``—``890`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -2023,17 +2023,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``collectToolPermissions``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:42726:60692:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:42775:60741:FUNCTION
 
-.. rubric:: ``useCallback callback @ 893``
+.. rubric:: ``useCallback callback @ 894``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 893(options)
+   async useCallback callback @ 894(options)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``893``—``1197`` 行；所属函数 ``ChatBox``。
+**性质**：异步局部函数；源码第 ``894``—``1198`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -2055,17 +2055,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:51168:51188:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:51217:51237:FUNCTION
 
-.. rubric:: ``refreshGuidanceSubmission callback @ 1014``
+.. rubric:: ``refreshGuidanceSubmission callback @ 1015``
 
 .. code-block:: javascript
 
-   refreshGuidanceSubmission callback @ 1014(value)
+   refreshGuidanceSubmission callback @ 1015(value)
 
 实现 ``refreshGuidanceSubmission`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1014``—``1014`` 行；所属函数 ``useCallback callback @ 893``。
+**性质**：同步局部函数；源码第 ``1015``—``1015`` 行；所属函数 ``useCallback callback @ 894``。
 
 **参数**
 
@@ -2076,17 +2076,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:61178:62508:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:61227:62557:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1216``
+.. rubric:: ``useCallback callback @ 1217``
 
 .. code-block:: javascript
 
-   useCallback callback @ 1216(e)
+   useCallback callback @ 1217(e)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1216``—``1247`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``1217``—``1248`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -2099,17 +2099,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``chatboxSetup``、``setLocalSetting``、``e.preventDefault``、``String(keyboardExecution?.status || '').toLowerCase``、``String``、``Boolean``、``messageContentRef.current.trim``、``toast.warning``、``t``、``handleSendMessage``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:62658:62852:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:62707:62901:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1252``
+.. rubric:: ``useCallback callback @ 1253``
 
 .. code-block:: javascript
 
-   useCallback callback @ 1252(role)
+   useCallback callback @ 1253(role)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1252``—``1256`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``1253``—``1257`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -2122,17 +2122,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``setCurrentRole``、``persistActiveDraft``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:62938:63399:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:62987:63448:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1261``
+.. rubric:: ``useCallback callback @ 1262``
 
 .. code-block:: javascript
 
-   useCallback callback @ 1261(newValue)
+   useCallback callback @ 1262(newValue)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1261``—``1273`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``1262``—``1274`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -2147,17 +2147,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:63186:63225:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:63235:63274:FUNCTION
 
-.. rubric:: ``quickOptions.find callback @ 1268``
+.. rubric:: ``quickOptions.find callback @ 1269``
 
 .. code-block:: javascript
 
-   quickOptions.find callback @ 1268(opt)
+   quickOptions.find callback @ 1269(opt)
 
 作为 ``quickOptions.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1268``—``1268`` 行；所属函数 ``useCallback callback @ 1261``。
+**性质**：同步局部函数；源码第 ``1269``—``1269`` 行；所属函数 ``useCallback callback @ 1262``。
 
 **参数**
 
@@ -2168,17 +2168,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:63528:64209:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:63577:64258:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1278``
+.. rubric:: ``useCallback callback @ 1279``
 
 .. code-block:: javascript
 
-   useCallback callback @ 1278(e)
+   useCallback callback @ 1279(e)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1278``—``1293`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``1279``—``1294`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -2195,17 +2195,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``items[i].type.indexOf``、``items[i].getAsFile``、``e.preventDefault``、``onImagePaste``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:64324:64862:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:64373:64911:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1298``
+.. rubric:: ``useCallback callback @ 1299``
 
 .. code-block:: javascript
 
-   useCallback callback @ 1298(option)
+   useCallback callback @ 1299(option)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1298``—``1311`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``1299``—``1312`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -2218,17 +2218,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``updateMessageContent``、``setSelectedQuickOption``、``textareaRef.current?.focus``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:64980:65337:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:65029:65386:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1315``
+.. rubric:: ``useCallback callback @ 1316``
 
 .. code-block:: javascript
 
-   useCallback callback @ 1315(result)
+   useCallback callback @ 1316(result)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1315``—``1322`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``1316``—``1323`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -2243,17 +2243,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:65162:65229:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:65211:65278:FUNCTION
 
-.. rubric:: ``setVoicePermissionDialog callback @ 1318``
+.. rubric:: ``setVoicePermissionDialog callback @ 1319``
 
 .. code-block:: javascript
 
-   setVoicePermissionDialog callback @ 1318(prev)
+   setVoicePermissionDialog callback @ 1319(prev)
 
 设置与 ``Voice Permission Dialog`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1318``—``1318`` 行；所属函数 ``useCallback callback @ 1315``。
+**性质**：同步局部函数；源码第 ``1319``—``1319`` 行；所属函数 ``useCallback callback @ 1316``。
 
 **参数**
 
@@ -2264,17 +2264,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:65397:66169:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:65446:66218:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1325``
+.. rubric:: ``useCallback callback @ 1326``
 
 .. code-block:: javascript
 
-   useCallback callback @ 1325({ title = voiceText.input, description, confirmText = voiceText.permissionDeniedConfirm, cancelText…)
+   useCallback callback @ 1326({ title = voiceText.input, description, confirmText = voiceText.permissionDeniedConfirm, cancelText…)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1325``—``1345`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``1326``—``1346`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -2287,17 +2287,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:65672:66156:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:65721:66205:FUNCTION
 
-.. rubric:: ``anonymous callback @ 1332``
+.. rubric:: ``anonymous callback @ 1333``
 
 .. code-block:: javascript
 
-   anonymous callback @ 1332(resolve)
+   anonymous callback @ 1333(resolve)
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1332``—``1344`` 行；所属函数 ``useCallback callback @ 1325``。
+**性质**：同步局部函数；源码第 ``1333``—``1345`` 行；所属函数 ``useCallback callback @ 1326``。
 
 **参数**
 
@@ -2310,17 +2310,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``voicePermissionDialogResolverRef.current``、``setVoicePermissionDialog``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:66325:67408:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:66374:67457:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1350``
+.. rubric:: ``useCallback callback @ 1351``
 
 .. code-block:: javascript
 
-   useCallback callback @ 1350()
+   useCallback callback @ 1351()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1350``—``1371`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``1351``—``1372`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -2332,7 +2332,7 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:66588:66933:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:66637:66982:FUNCTION
 
 .. rubric:: ``onPermissionIntro``
 
@@ -2342,7 +2342,7 @@ src/features/chat/ui/ChatBox 模块
 
 处理 ``Permission Intro`` 用户交互或运行时事件。
 
-**性质**：异步局部函数；源码第 ``1354``—``1361`` 行；所属函数 ``useCallback callback @ 1350``。
+**性质**：异步局部函数；源码第 ``1355``—``1362`` 行；所属函数 ``useCallback callback @ 1351``。
 
 **参数**
 
@@ -2355,7 +2355,7 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``showVoicePermissionDialog``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:66967:67395:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:67016:67444:FUNCTION
 
 .. rubric:: ``onPermissionDenied``
 
@@ -2365,7 +2365,7 @@ src/features/chat/ui/ChatBox 模块
 
 处理 ``Permission Denied`` 用户交互或运行时事件。
 
-**性质**：异步局部函数；源码第 ``1362``—``1370`` 行；所属函数 ``useCallback callback @ 1350``。
+**性质**：异步局部函数；源码第 ``1363``—``1371`` 行；所属函数 ``useCallback callback @ 1351``。
 
 **参数**
 
@@ -2381,17 +2381,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``isVoicePermissionFlowCancelled``、``console.error``、``showVoicePermissionDialog``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:67516:67742:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:67565:67791:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1375``
+.. rubric:: ``useCallback callback @ 1376``
 
 .. code-block:: javascript
 
-   useCallback callback @ 1375()
+   useCallback callback @ 1376()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1375``—``1384`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``1376``—``1385`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -2405,17 +2405,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:67594:67733:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:67643:67782:FUNCTION
 
-.. rubric:: ``requestAnimationFrame callback @ 1378``
+.. rubric:: ``requestAnimationFrame callback @ 1379``
 
 .. code-block:: javascript
 
-   requestAnimationFrame callback @ 1378()
+   requestAnimationFrame callback @ 1379()
 
 实现 ``requestAnimationFrame`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1378``—``1383`` 行；所属函数 ``useCallback callback @ 1375``。
+**性质**：同步局部函数；源码第 ``1379``—``1384`` 行；所属函数 ``useCallback callback @ 1376``。
 
 **参数**
 
@@ -2427,17 +2427,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``textarea.blur``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:67816:68320:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:67865:68369:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1387``
+.. rubric:: ``useCallback callback @ 1388``
 
 .. code-block:: javascript
 
-   useCallback callback @ 1387(text)
+   useCallback callback @ 1388(text)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1387``—``1399`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``1388``—``1400`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -2452,17 +2452,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:67979:68184:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:68028:68233:FUNCTION
 
-.. rubric:: ``updateMessageContent callback @ 1391``
+.. rubric:: ``updateMessageContent callback @ 1392``
 
 .. code-block:: javascript
 
-   updateMessageContent callback @ 1391(previousValue)
+   updateMessageContent callback @ 1392(previousValue)
 
 更新与 ``Message Content`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1391``—``1394`` 行；所属函数 ``useCallback callback @ 1387``。
+**性质**：同步局部函数；源码第 ``1392``—``1395`` 行；所属函数 ``useCallback callback @ 1388``。
 
 **参数**
 
@@ -2475,17 +2475,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``/\s$/.test``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:68437:68627:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:68486:68676:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1403``
+.. rubric:: ``useCallback callback @ 1404``
 
 .. code-block:: javascript
 
-   useCallback callback @ 1403(result)
+   useCallback callback @ 1404(result)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1403``—``1407`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``1404``—``1408`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -2496,17 +2496,17 @@ src/features/chat/ui/ChatBox 模块
 
 根据执行分支返回结果；代表性返回表达式为 ``result``、``''``、``result.text || result.transcript || result.messageContent || ''``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:68754:69324:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:68803:69373:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1411``
+.. rubric:: ``useCallback callback @ 1412``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 1411(payload)
+   async useCallback callback @ 1412(payload)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``1411``—``1427`` 行；所属函数 ``ChatBox``。
+**性质**：异步局部函数；源码第 ``1412``—``1428`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -2519,17 +2519,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``onVoicePcmReady``、``appendVoiceRecognitionText``、``getVoiceRecognitionText``、``console.debug``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:69478:71593:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:69527:71642:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1431``
+.. rubric:: ``useCallback callback @ 1432``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 1431()
+   async useCallback callback @ 1432()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``1431``—``1481`` 行；所属函数 ``ChatBox``。
+**性质**：异步局部函数；源码第 ``1432``—``1482`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -2543,17 +2543,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:69961:69982:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:70010:70031:FUNCTION
 
-.. rubric:: ``stream.getTracks().forEach callback @ 1440``
+.. rubric:: ``stream.getTracks().forEach callback @ 1441``
 
 .. code-block:: javascript
 
-   stream.getTracks().forEach callback @ 1440(track)
+   stream.getTracks().forEach callback @ 1441(track)
 
 作为 ``stream.getTracks().forEach callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1440``—``1440`` 行；所属函数 ``useCallback callback @ 1431``。
+**性质**：同步局部函数；源码第 ``1441``—``1441`` 行；所属函数 ``useCallback callback @ 1432``。
 
 **参数**
 
@@ -2566,17 +2566,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``track.stop``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:71882:73193:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:71931:73242:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1493``
+.. rubric:: ``useCallback callback @ 1494``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 1493({ emitPcm = true })
+   async useCallback callback @ 1494({ emitPcm = true })
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``1493``—``1526`` 行；所属函数 ``ChatBox``。
+**性质**：异步局部函数；源码第 ``1494``—``1527`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -2589,17 +2589,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``setIsVoiceRecording``、``setVoiceWaveformLevels``、``createSilentWaveformLevels``、``setVoiceActionPending``、``setIsVoiceRecognizing``、``Boolean``、``recorder.cancel``、``onVoiceRecordingCancel``、``recorder.stop``、``handleVoicePcmReady``、``console.error``、``toast.error``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:73375:74615:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:73424:74664:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1530``
+.. rubric:: ``useCallback callback @ 1531``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 1530()
+   async useCallback callback @ 1531()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``1530``—``1564`` 行；所属函数 ``ChatBox``。
+**性质**：异步局部函数；源码第 ``1531``—``1565`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -2613,17 +2613,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:73775:73809:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:73824:73858:FUNCTION
 
-.. rubric:: ``requestAnimationFrame callback @ 1539``
+.. rubric:: ``requestAnimationFrame callback @ 1540``
 
 .. code-block:: javascript
 
-   requestAnimationFrame callback @ 1539()
+   requestAnimationFrame callback @ 1540()
 
 实现 ``requestAnimationFrame`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1539``—``1539`` 行；所属函数 ``useCallback callback @ 1530``。
+**性质**：同步局部函数；源码第 ``1540``—``1540`` 行；所属函数 ``useCallback callback @ 1531``。
 
 **参数**
 
@@ -2635,17 +2635,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``textareaRef.current?.focus``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:74939:75724:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:74988:75773:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1577``
+.. rubric:: ``useCallback callback @ 1578``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 1577(event)
+   async useCallback callback @ 1578(event)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``1577``—``1592`` 行；所属函数 ``ChatBox``。
+**性质**：异步局部函数；源码第 ``1578``—``1593`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -2658,17 +2658,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``event.preventDefault``、``event.currentTarget.setPointerCapture``、``startVoiceRecording``、``stopVoiceRecording``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:75908:76443:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:75957:76492:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1597``
+.. rubric:: ``useCallback callback @ 1598``
 
 .. code-block:: javascript
 
-   async useCallback callback @ 1597(event, emitPcm)
+   async useCallback callback @ 1598(event, emitPcm)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：异步局部函数；源码第 ``1597``—``1609`` 行；所属函数 ``ChatBox``。
+**性质**：异步局部函数；源码第 ``1598``—``1610`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -2684,17 +2684,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``event.preventDefault``、``event.currentTarget.releasePointerCapture``、``stopVoiceRecording``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:76572:78559:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:76621:78608:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1615``
+.. rubric:: ``useCallback callback @ 1616``
 
 .. code-block:: javascript
 
-   useCallback callback @ 1615(toolsConfig)
+   useCallback callback @ 1616(toolsConfig)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1615``—``1654`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``1616``—``1655`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -2709,7 +2709,7 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:76620:78508:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:76669:78557:FUNCTION
 
 .. rubric:: ``processItems``
 
@@ -2719,7 +2719,7 @@ src/features/chat/ui/ChatBox 模块
 
 处理与 ``Items`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1616``—``1652`` 行；所属函数 ``useCallback callback @ 1615``。
+**性质**：同步局部函数；源码第 ``1617``—``1653`` 行；所属函数 ``useCallback callback @ 1616``。
 
 **参数**
 
@@ -2734,17 +2734,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:76693:78467:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:76742:78516:FUNCTION
 
-.. rubric:: ``items.forEach callback @ 1618``
+.. rubric:: ``items.forEach callback @ 1619``
 
 .. code-block:: javascript
 
-   items.forEach callback @ 1618(item)
+   items.forEach callback @ 1619(item)
 
 作为 ``items.forEach callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1618``—``1650`` 行；所属函数 ``processItems``。
+**性质**：同步局部函数；源码第 ``1619``—``1651`` 行；所属函数 ``processItems``。
 
 **参数**
 
@@ -2759,17 +2759,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:77777:77815:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:77826:77864:FUNCTION
 
-.. rubric:: ``item.children.find callback @ 1638``
+.. rubric:: ``item.children.find callback @ 1639``
 
 .. code-block:: javascript
 
-   item.children.find callback @ 1638(child)
+   item.children.find callback @ 1639(child)
 
 作为 ``item.children.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1638``—``1638`` 行；所属函数 ``items.forEach callback @ 1618``。
+**性质**：同步局部函数；源码第 ``1639``—``1639`` 行；所属函数 ``items.forEach callback @ 1619``。
 
 **参数**
 
@@ -2780,17 +2780,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:78646:88226:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:78695:88275:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1659``
+.. rubric:: ``useCallback callback @ 1660``
 
 .. code-block:: javascript
 
-   useCallback callback @ 1659(data, { preserveLocalPermissions = false })
+   useCallback callback @ 1660(data, { preserveLocalPermissions = false })
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1659``—``1825`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``1660``—``1826`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -2813,7 +2813,7 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：6。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:81729:81783:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:81778:81832:FUNCTION
 
 .. rubric:: ``onClick``
 
@@ -2823,7 +2823,7 @@ src/features/chat/ui/ChatBox 模块
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``1691``—``1691`` 行；所属函数 ``useCallback callback @ 1659``。
+**性质**：同步局部函数；源码第 ``1692``—``1692`` 行；所属函数 ``useCallback callback @ 1660``。
 
 **参数**
 
@@ -2835,17 +2835,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``setAttachmentLibraryRequest``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:84821:84927:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:84870:84976:FUNCTION
 
-.. rubric:: ``data.builtin_tools.forEach callback @ 1750``
+.. rubric:: ``data.builtin_tools.forEach callback @ 1751``
 
 .. code-block:: javascript
 
-   data.builtin_tools.forEach callback @ 1750(tool)
+   data.builtin_tools.forEach callback @ 1751(tool)
 
 作为 ``data.builtin_tools.forEach callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1750``—``1752`` 行；所属函数 ``useCallback callback @ 1659``。
+**性质**：同步局部函数；源码第 ``1751``—``1753`` 行；所属函数 ``useCallback callback @ 1660``。
 
 **参数**
 
@@ -2856,17 +2856,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:85022:85936:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:85071:85985:FUNCTION
 
-.. rubric:: ``setToolsStatus callback @ 1756``
+.. rubric:: ``setToolsStatus callback @ 1757``
 
 .. code-block:: javascript
 
-   setToolsStatus callback @ 1756(prev)
+   setToolsStatus callback @ 1757(prev)
 
 设置与 ``Tools Status`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1756``—``1772`` 行；所属函数 ``useCallback callback @ 1659``。
+**性质**：同步局部函数；源码第 ``1757``—``1773`` 行；所属函数 ``useCallback callback @ 1660``。
 
 **参数**
 
@@ -2881,17 +2881,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:85433:85572:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:85482:85621:FUNCTION
 
-.. rubric:: ``toolPermissionPendingCountsRef.current.forEach callback @ 1762``
+.. rubric:: ``toolPermissionPendingCountsRef.current.forEach callback @ 1763``
 
 .. code-block:: javascript
 
-   toolPermissionPendingCountsRef.current.forEach callback @ 1762(count, name)
+   toolPermissionPendingCountsRef.current.forEach callback @ 1763(count, name)
 
 作为 ``toolPermissionPendingCountsRef.current.forEach callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1762``—``1764`` 行；所属函数 ``setToolsStatus callback @ 1756``。
+**性质**：同步局部函数；源码第 ``1763``—``1765`` 行；所属函数 ``setToolsStatus callback @ 1757``。
 
 **参数**
 
@@ -2905,17 +2905,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:86925:87267:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:86974:87316:FUNCTION
 
-.. rubric:: ``setTimeout callback @ 1796``
+.. rubric:: ``setTimeout callback @ 1797``
 
 .. code-block:: javascript
 
-   setTimeout callback @ 1796()
+   setTimeout callback @ 1797()
 
 设置与 ``Timeout`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1796``—``1802`` 行；所属函数 ``useCallback callback @ 1659``。
+**性质**：同步局部函数；源码第 ``1797``—``1803`` 行；所属函数 ``useCallback callback @ 1660``。
 
 **参数**
 
@@ -2929,17 +2929,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:87146:87176:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:87195:87225:FUNCTION
 
-.. rubric:: ``setTimeout callback @ 1800``
+.. rubric:: ``setTimeout callback @ 1801``
 
 .. code-block:: javascript
 
-   setTimeout callback @ 1800()
+   setTimeout callback @ 1801()
 
 设置与 ``Timeout`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1800``—``1800`` 行；所属函数 ``setTimeout callback @ 1796``。
+**性质**：同步局部函数；源码第 ``1801``—``1801`` 行；所属函数 ``setTimeout callback @ 1797``。
 
 **参数**
 
@@ -2951,17 +2951,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``setShowTipMessage``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:87868:87912:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:87917:87961:FUNCTION
 
-.. rubric:: ``data.roles.find callback @ 1818``
+.. rubric:: ``data.roles.find callback @ 1819``
 
 .. code-block:: javascript
 
-   data.roles.find callback @ 1818(role)
+   data.roles.find callback @ 1819(role)
 
 作为 ``data.roles.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1818``—``1818`` 行；所属函数 ``useCallback callback @ 1659``。
+**性质**：同步局部函数；源码第 ``1819``—``1819`` 行；所属函数 ``useCallback callback @ 1660``。
 
 **参数**
 
@@ -2972,17 +2972,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:87996:88018:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:88045:88067:FUNCTION
 
-.. rubric:: ``data.roles.find callback @ 1820``
+.. rubric:: ``data.roles.find callback @ 1821``
 
 .. code-block:: javascript
 
-   data.roles.find callback @ 1820(role)
+   data.roles.find callback @ 1821(role)
 
 作为 ``data.roles.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``1820``—``1820`` 行；所属函数 ``useCallback callback @ 1659``。
+**性质**：同步局部函数；源码第 ``1821``—``1821`` 行；所属函数 ``useCallback callback @ 1660``。
 
 **参数**
 
@@ -2993,17 +2993,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:88435:104370:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:88484:104419:FUNCTION
 
-.. rubric:: ``useCallback callback @ 1832``
+.. rubric:: ``useCallback callback @ 1833``
 
 .. code-block:: javascript
 
-   useCallback callback @ 1832({ event, payload, reply })
+   useCallback callback @ 1833({ event, payload, reply })
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``1832``—``2108`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``1833``—``2109`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -3022,17 +3022,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：3。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:91164:91303:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:91213:91352:FUNCTION
 
-.. rubric:: ``setTimeout callback @ 1882``
+.. rubric:: ``setTimeout callback @ 1883``
 
 .. code-block:: javascript
 
-   setTimeout callback @ 1882()
+   setTimeout callback @ 1883()
 
 设置与 ``Timeout`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``1882``—``1885`` 行；所属函数 ``useCallback callback @ 1832``。
+**性质**：同步局部函数；源码第 ``1883``—``1886`` 行；所属函数 ``useCallback callback @ 1833``。
 
 **参数**
 
@@ -3044,17 +3044,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``setQuickOptions``、``setIsTransitioning``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:96837:96894:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:96886:96943:FUNCTION
 
-.. rubric:: ``requestAnimationFrame callback @ 1975``
+.. rubric:: ``requestAnimationFrame callback @ 1976``
 
 .. code-block:: javascript
 
-   requestAnimationFrame callback @ 1975()
+   requestAnimationFrame callback @ 1976()
 
 实现 ``requestAnimationFrame`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``1975``—``1975`` 行；所属函数 ``useCallback callback @ 1832``。
+**性质**：同步局部函数；源码第 ``1976``—``1976`` 行；所属函数 ``useCallback callback @ 1833``。
 
 **参数**
 
@@ -3066,17 +3066,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``textareaRef.current?.focus``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:99203:104092:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:99252:104141:FUNCTION
 
-.. rubric:: ``emitEvent({ event: 'message.order.changed', payload: {}, conversationId: conversationId, localOnly: true, }).then callback @ 2020``
+.. rubric:: ``emitEvent({ event: 'message.order.changed', payload: {}, conversationId: conversationId, localOnly: true, }).then callback @ 2021``
 
 .. code-block:: javascript
 
-   emitEvent({ event: 'message.order.changed', payload: {}, conversationId: conversationId, localOnly: true, }).then callback @ 2020(messagesOrder)
+   emitEvent({ event: 'message.order.changed', payload: {}, conversationId: conversationId, localOnly: true, }).then callback @ 2021(messagesOrder)
 
 处理 ``emitEvent({ event: 'message.order.changed', payload: {}, conversationId: conversationId, localOnly: true, }).then callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``2020``—``2100`` 行；所属函数 ``useCallback callback @ 1832``。
+**性质**：同步局部函数；源码第 ``2021``—``2101`` 行；所属函数 ``useCallback callback @ 1833``。
 
 **参数**
 
@@ -3095,17 +3095,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:100614:104063:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:100663:104112:FUNCTION
 
-.. rubric:: ``emitEvent({ event: 'message.created', payload: { value: { [payload.msgId]: payload.value, }, isEdit: payload.isEdit, },… callback @ 2042``
+.. rubric:: ``emitEvent({ event: 'message.created', payload: { value: { [payload.msgId]: payload.value, }, isEdit: payload.isEdit, },… callback @ 2043``
 
 .. code-block:: javascript
 
-   emitEvent({ event: 'message.created', payload: { value: { [payload.msgId]: payload.value, }, isEdit: payload.isEdit, },… callback @ 2042(data)
+   emitEvent({ event: 'message.created', payload: { value: { [payload.msgId]: payload.value, }, isEdit: payload.isEdit, },… callback @ 2043(data)
 
 发送事件与 ``Event({ event: 'message.created', payload: { value: { [payload.msg Id]: payload.value, }, is Edit: payload.is Edit, },…`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2042``—``2099`` 行；所属函数 ``emitEvent({ event: 'message.order.changed', payload: {}, conversationId: conversationId, localOnly: true, }).then callback @ 2020``。
+**性质**：同步局部函数；源码第 ``2043``—``2100`` 行；所属函数 ``emitEvent({ event: 'message.order.changed', payload: {}, conversationId: conversationId, localOnly: true, }).then callback @ 2021``。
 
 **参数**
 
@@ -3124,17 +3124,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:102671:103995:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:102720:104044:FUNCTION
 
-.. rubric:: ``emitEvent({ event: 'message.order.changed', payload: { value: newMessagesOrder, }, conversationId: conversationId, loca… callback @ 2079``
+.. rubric:: ``emitEvent({ event: 'message.order.changed', payload: { value: newMessagesOrder, }, conversationId: conversationId, loca… callback @ 2080``
 
 .. code-block:: javascript
 
-   emitEvent({ event: 'message.order.changed', payload: { value: newMessagesOrder, }, conversationId: conversationId, loca… callback @ 2079()
+   emitEvent({ event: 'message.order.changed', payload: { value: newMessagesOrder, }, conversationId: conversationId, loca… callback @ 2080()
 
 发送事件与 ``Event({ event: 'message.order.changed', payload: { value: new Messages Order, }, conversation Id: conversation Id, loca…`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2079``—``2097`` 行；所属函数 ``emitEvent({ event: 'message.created', payload: { value: { [payload.msgId]: payload.value, }, isEdit: payload.isEdit, },… callback @ 2042``。
+**性质**：同步局部函数；源码第 ``2080``—``2098`` 行；所属函数 ``emitEvent({ event: 'message.created', payload: { value: { [payload.msgId]: payload.value, }, isEdit: payload.isEdit, },… callback @ 2043``。
 
 **参数**
 
@@ -3152,17 +3152,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:103371:103954:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:103420:104003:FUNCTION
 
-.. rubric:: ``emitEvent({ event: 'message.children.changed', payload: { msgId: payload.value.prevMessage, value: payload.msgId, switc… callback @ 2090``
+.. rubric:: ``emitEvent({ event: 'message.children.changed', payload: { msgId: payload.value.prevMessage, value: payload.msgId, switc… callback @ 2091``
 
 .. code-block:: javascript
 
-   emitEvent({ event: 'message.children.changed', payload: { msgId: payload.value.prevMessage, value: payload.msgId, switc… callback @ 2090()
+   emitEvent({ event: 'message.children.changed', payload: { msgId: payload.value.prevMessage, value: payload.msgId, switc… callback @ 2091()
 
 发送事件与 ``Event({ event: 'message.children.changed', payload: { msg Id: payload.value.prev Message, value: payload.msg Id, switc…`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2090``—``2096`` 行；所属函数 ``emitEvent({ event: 'message.order.changed', payload: { value: newMessagesOrder, }, conversationId: conversationId, loca… callback @ 2079``。
+**性质**：同步局部函数；源码第 ``2091``—``2097`` 行；所属函数 ``emitEvent({ event: 'message.order.changed', payload: { value: newMessagesOrder, }, conversationId: conversationId, loca… callback @ 2080``。
 
 **参数**
 
@@ -3174,17 +3174,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``reply``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:105247:105476:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:105296:105525:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2140``
+.. rubric:: ``useEffect callback @ 2141``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2140()
+   useEffect callback @ 2141()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2140``—``2145`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2141``—``2146`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -3196,17 +3196,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:105331:105468:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:105380:105517:FUNCTION
 
-.. rubric:: ``returned callback @ 2142``
+.. rubric:: ``returned callback @ 2143``
 
 .. code-block:: javascript
 
-   returned callback @ 2142()
+   returned callback @ 2143()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2142``—``2144`` 行；所属函数 ``useEffect callback @ 2140``。
+**性质**：同步局部函数；源码第 ``2143``—``2145`` 行；所属函数 ``useEffect callback @ 2141``。
 
 **参数**
 
@@ -3216,17 +3216,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:105514:106917:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:105563:106966:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2147``
+.. rubric:: ``useEffect callback @ 2148``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2147()
+   useEffect callback @ 2148()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2147``—``2172`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2148``—``2173`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -3244,17 +3244,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：4。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:105904:105924:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:105953:105973:FUNCTION
 
-.. rubric:: ``refreshGuidanceSubmission callback @ 2153``
+.. rubric:: ``refreshGuidanceSubmission callback @ 2154``
 
 .. code-block:: javascript
 
-   refreshGuidanceSubmission callback @ 2153(value)
+   refreshGuidanceSubmission callback @ 2154(value)
 
 实现 ``refreshGuidanceSubmission`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2153``—``2153`` 行；所属函数 ``useEffect callback @ 2147``。
+**性质**：同步局部函数；源码第 ``2154``—``2154`` 行；所属函数 ``useEffect callback @ 2148``。
 
 **参数**
 
@@ -3265,17 +3265,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:106128:106168:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:106177:106217:FUNCTION
 
-.. rubric:: ``knownExecution?.pendingGuidance?.some callback @ 2157``
+.. rubric:: ``knownExecution?.pendingGuidance?.some callback @ 2158``
 
 .. code-block:: javascript
 
-   knownExecution?.pendingGuidance?.some callback @ 2157(item)
+   knownExecution?.pendingGuidance?.some callback @ 2158(item)
 
 作为 ``knownExecution?.pendingGuidance?.some callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``2157``—``2157`` 行；所属函数 ``useEffect callback @ 2147``。
+**性质**：同步局部函数；源码第 ``2158``—``2158`` 行；所属函数 ``useEffect callback @ 2148``。
 
 **参数**
 
@@ -3286,17 +3286,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:106219:106287:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:106268:106336:FUNCTION
 
-.. rubric:: ``knownExecution?.activities?.some callback @ 2158``
+.. rubric:: ``knownExecution?.activities?.some callback @ 2159``
 
 .. code-block:: javascript
 
-   knownExecution?.activities?.some callback @ 2158(item)
+   knownExecution?.activities?.some callback @ 2159(item)
 
 作为 ``knownExecution?.activities?.some callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``2158``—``2158`` 行；所属函数 ``useEffect callback @ 2147``。
+**性质**：同步局部函数；源码第 ``2159``—``2159`` 行；所属函数 ``useEffect callback @ 2148``。
 
 **参数**
 
@@ -3307,17 +3307,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:106888:106908:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:106937:106957:FUNCTION
 
-.. rubric:: ``refreshGuidanceSubmission callback @ 2171``
+.. rubric:: ``refreshGuidanceSubmission callback @ 2172``
 
 .. code-block:: javascript
 
-   refreshGuidanceSubmission callback @ 2171(value)
+   refreshGuidanceSubmission callback @ 2172(value)
 
 实现 ``refreshGuidanceSubmission`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2171``—``2171`` 行；所属函数 ``useEffect callback @ 2147``。
+**性质**：同步局部函数；源码第 ``2172``—``2172`` 行；所属函数 ``useEffect callback @ 2148``。
 
 **参数**
 
@@ -3328,17 +3328,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:107002:108979:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:107051:109028:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2174``
+.. rubric:: ``useEffect callback @ 2175``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2174()
+   useEffect callback @ 2175()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2174``—``2211`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2175``—``2212`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -3354,17 +3354,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``Boolean``、``setIsTurnSubmitting``、``setIsMessageSaving``、``Promise.resolve``、``toolPermissionPendingCountsRef.current.clear``、``setPendingToolPermissionNames``、``setConversationToolSyncCount``、``Object.keys``、``setRuntimeToolPermissions``、``setConversationToolDefaults``、``setConversationToolsDialogOpen``、``setActiveExecution``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:109017:109390:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:109066:109439:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2213``
+.. rubric:: ``useEffect callback @ 2214``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2213()
+   useEffect callback @ 2214()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2213``—``2223`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2214``—``2224`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -3378,17 +3378,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:109136:109381:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:109185:109430:FUNCTION
 
-.. rubric:: ``setToolsStatus callback @ 2215``
+.. rubric:: ``setToolsStatus callback @ 2216``
 
 .. code-block:: javascript
 
-   setToolsStatus callback @ 2215(prev)
+   setToolsStatus callback @ 2216(prev)
 
 设置与 ``Tools Status`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2215``—``2222`` 行；所属函数 ``useEffect callback @ 2213``。
+**性质**：同步局部函数；源码第 ``2216``—``2223`` 行；所属函数 ``useEffect callback @ 2214``。
 
 **参数**
 
@@ -3401,17 +3401,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``applyToolPermissionsToStatus``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:109424:111058:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:109473:111107:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2226``
+.. rubric:: ``useEffect callback @ 2227``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2226()
+   useEffect callback @ 2227()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2226``—``2260`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2227``—``2261`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -3429,17 +3429,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:109568:111057:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:109617:111106:FUNCTION
 
-.. rubric:: ``onEvent({ event: 'tool.permission.changed', conversationId, }).then callback @ 2230``
+.. rubric:: ``onEvent({ event: 'tool.permission.changed', conversationId, }).then callback @ 2231``
 
 .. code-block:: javascript
 
-   onEvent({ event: 'tool.permission.changed', conversationId, }).then callback @ 2230({ payload, eventRunId })
+   onEvent({ event: 'tool.permission.changed', conversationId, }).then callback @ 2231({ payload, eventRunId })
 
 处理 ``onEvent({ event: 'tool.permission.changed', conversationId, }).then callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``2230``—``2260`` 行；所属函数 ``useEffect callback @ 2226``。
+**性质**：同步局部函数；源码第 ``2231``—``2261`` 行；所属函数 ``useEffect callback @ 2227``。
 
 **参数**
 
@@ -3452,17 +3452,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``applyConversationToolPermissions``、``Number``、``setRuntimeToolPermissions``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:111160:111404:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:111209:111453:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2265``
+.. rubric:: ``useEffect callback @ 2266``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2265()
+   useEffect callback @ 2266()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2265``—``2270`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2266``—``2271`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -3472,17 +3472,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:111548:111885:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:111597:111934:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2273``
+.. rubric:: ``useEffect callback @ 2274``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2273()
+   useEffect callback @ 2274()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2273``—``2281`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2274``—``2282`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -3494,17 +3494,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``Boolean``、``setIsSmallScreen``、``getLocalSetting``、``setTipMessage``、``setTipMessageIsForNewLine``、``setShowTipMessage``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:111986:112084:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:112035:112133:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2284``
+.. rubric:: ``useEffect callback @ 2285``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2284()
+   useEffect callback @ 2285()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2284``—``2288`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2285``—``2289`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -3516,17 +3516,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``setIsMobileVoiceMode``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:112147:112337:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:112196:112386:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2291``
+.. rubric:: ``useEffect callback @ 2292``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2291()
+   useEffect callback @ 2292()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2291``—``2297`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2292``—``2298`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -3538,17 +3538,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``setIsMobileVoiceMode``、``setIsVoiceRecognizing``、``stopVoiceRecording``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:112391:112608:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:112440:112657:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2299``
+.. rubric:: ``useEffect callback @ 2300``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2299()
+   useEffect callback @ 2300()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2299``—``2305`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2300``—``2306`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -3560,17 +3560,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:112414:112600:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:112463:112649:FUNCTION
 
-.. rubric:: ``returned callback @ 2300``
+.. rubric:: ``returned callback @ 2301``
 
 .. code-block:: javascript
 
-   returned callback @ 2300()
+   returned callback @ 2301()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2300``—``2304`` 行；所属函数 ``useEffect callback @ 2299``。
+**性质**：同步局部函数；源码第 ``2301``—``2305`` 行；所属函数 ``useEffect callback @ 2300``。
 
 **参数**
 
@@ -3582,17 +3582,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``voiceRecorderRef.current?.cancel``、``onVoiceRecordingCancelRef.current``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:112668:112828:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:112717:112877:FUNCTION
 
-.. rubric:: ``useCallback callback @ 2307``
+.. rubric:: ``useCallback callback @ 2308``
 
 .. code-block:: javascript
 
-   useCallback callback @ 2307()
+   useCallback callback @ 2308()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2307``—``2311`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2308``—``2312`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -3606,17 +3606,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:112799:112819:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:112848:112868:FUNCTION
 
-.. rubric:: ``setToolCatalogRevision callback @ 2310``
+.. rubric:: ``setToolCatalogRevision callback @ 2311``
 
 .. code-block:: javascript
 
-   setToolCatalogRevision callback @ 2310(value)
+   setToolCatalogRevision callback @ 2311(value)
 
 设置与 ``Tool Catalog Revision`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2310``—``2310`` 行；所属函数 ``useCallback callback @ 2307``。
+**性质**：同步局部函数；源码第 ``2311``—``2311`` 行；所属函数 ``useCallback callback @ 2308``。
 
 **参数**
 
@@ -3627,17 +3627,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:112852:113132:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:112901:113181:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2313``
+.. rubric:: ``useEffect callback @ 2314``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2313()
+   useEffect callback @ 2314()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2313``—``2318`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2314``—``2319`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -3651,17 +3651,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:113103:113123:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:113152:113172:FUNCTION
 
-.. rubric:: ``setToolCatalogRevision callback @ 2317``
+.. rubric:: ``setToolCatalogRevision callback @ 2318``
 
 .. code-block:: javascript
 
-   setToolCatalogRevision callback @ 2317(value)
+   setToolCatalogRevision callback @ 2318(value)
 
 设置与 ``Tool Catalog Revision`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2317``—``2317`` 行；所属函数 ``useEffect callback @ 2313``。
+**性质**：同步局部函数；源码第 ``2318``—``2318`` 行；所属函数 ``useEffect callback @ 2314``。
 
 **参数**
 
@@ -3672,17 +3672,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:113179:114107:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:113228:114156:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2320``
+.. rubric:: ``useEffect callback @ 2321``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2320()
+   useEffect callback @ 2321()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2320``—``2339`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2321``—``2340`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -3701,7 +3701,7 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：4。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:113246:113469:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:113295:113518:FUNCTION
 
 .. rubric:: ``scheduleRefresh``
 
@@ -3711,7 +3711,7 @@ src/features/chat/ui/ChatBox 模块
 
 实现 ``scheduleRefresh`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2322``—``2328`` 行；所属函数 ``useEffect callback @ 2320``。
+**性质**：同步局部函数；源码第 ``2323``—``2329`` 行；所属函数 ``useEffect callback @ 2321``。
 
 **参数**
 
@@ -3729,17 +3729,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:113335:113451:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:113384:113500:FUNCTION
 
-.. rubric:: ``window.setTimeout callback @ 2324``
+.. rubric:: ``window.setTimeout callback @ 2325``
 
 .. code-block:: javascript
 
-   window.setTimeout callback @ 2324()
+   window.setTimeout callback @ 2325()
 
 实现 ``window.setTimeout`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2324``—``2327`` 行；所属函数 ``scheduleRefresh``。
+**性质**：同步局部函数；源码第 ``2325``—``2328`` 行；所属函数 ``scheduleRefresh``。
 
 **参数**
 
@@ -3753,17 +3753,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:113414:113434:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:113463:113483:FUNCTION
 
-.. rubric:: ``setToolCatalogRevision callback @ 2326``
+.. rubric:: ``setToolCatalogRevision callback @ 2327``
 
 .. code-block:: javascript
 
-   setToolCatalogRevision callback @ 2326(value)
+   setToolCatalogRevision callback @ 2327(value)
 
 设置与 ``Tool Catalog Revision`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2326``—``2326`` 行；所属函数 ``window.setTimeout callback @ 2324``。
+**性质**：同步局部函数；源码第 ``2327``—``2327`` 行；所属函数 ``window.setTimeout callback @ 2325``。
 
 **参数**
 
@@ -3774,7 +3774,7 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:113495:113572:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:113544:113621:FUNCTION
 
 .. rubric:: ``changed``
 
@@ -3784,7 +3784,7 @@ src/features/chat/ui/ChatBox 模块
 
 实现 ``changed`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2329``—``2329`` 行；所属函数 ``useEffect callback @ 2320``。
+**性质**：同步局部函数；源码第 ``2330``—``2330`` 行；所属函数 ``useEffect callback @ 2321``。
 
 **参数**
 
@@ -3796,7 +3796,7 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``chatboxResources.invalidate``、``scheduleRefresh``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:113598:113813:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:113647:113862:FUNCTION
 
 .. rubric:: ``focused``
 
@@ -3806,7 +3806,7 @@ src/features/chat/ui/ChatBox 模块
 
 实现 ``focused`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2330``—``2335`` 行；所属函数 ``useEffect callback @ 2320``。
+**性质**：同步局部函数；源码第 ``2331``—``2336`` 行；所属函数 ``useEffect callback @ 2321``。
 
 **参数**
 
@@ -3822,17 +3822,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``chatboxResources.isFresh``、``chatboxResources.invalidate``、``scheduleRefresh``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:114007:114099:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:114056:114148:FUNCTION
 
-.. rubric:: ``returned callback @ 2338``
+.. rubric:: ``returned callback @ 2339``
 
 .. code-block:: javascript
 
-   returned callback @ 2338()
+   returned callback @ 2339()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2338``—``2338`` 行；所属函数 ``useEffect callback @ 2320``。
+**性质**：同步局部函数；源码第 ``2339``—``2339`` 行；所属函数 ``useEffect callback @ 2321``。
 
 **参数**
 
@@ -3849,17 +3849,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``unsubscribe``、``clearTimeout``、``window.removeEventListener``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:114237:117089:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:114286:117138:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2343``
+.. rubric:: ``useEffect callback @ 2344``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2343()
+   useEffect callback @ 2344()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2343``—``2390`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2344``—``2391`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -3877,17 +3877,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：4。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:114810:116566:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:114859:116615:FUNCTION
 
-.. rubric:: ``request.promise .then callback @ 2355``
+.. rubric:: ``request.promise .then callback @ 2356``
 
 .. code-block:: javascript
 
-   request.promise .then callback @ 2355(data)
+   request.promise .then callback @ 2356(data)
 
 处理 ``request.promise .then callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``2355``—``2377`` 行；所属函数 ``useEffect callback @ 2343``。
+**性质**：同步局部函数；源码第 ``2356``—``2378`` 行；所属函数 ``useEffect callback @ 2344``。
 
 **参数**
 
@@ -3908,17 +3908,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:115673:115863:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:115722:115912:FUNCTION
 
-.. rubric:: ``setConversationToolDefaults callback @ 2365``
+.. rubric:: ``setConversationToolDefaults callback @ 2366``
 
 .. code-block:: javascript
 
-   setConversationToolDefaults callback @ 2365(current)
+   setConversationToolDefaults callback @ 2366(current)
 
 设置与 ``Conversation Tool Defaults`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2365``—``2366`` 行；所属函数 ``request.promise .then callback @ 2355``。
+**性质**：同步局部函数；源码第 ``2366``—``2367`` 行；所属函数 ``request.promise .then callback @ 2356``。
 
 **参数**
 
@@ -3931,17 +3931,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``JSON.stringify``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:116588:116721:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:116637:116770:FUNCTION
 
-.. rubric:: ``request.promise .then((data) => { if (cancelled || conversationKey !== \x60${chatboxResourceScope()}:${conversationId || '… callback @ 2378``
+.. rubric:: ``request.promise .then((data) => { if (cancelled || conversationKey !== \x60${chatboxResourceScope()}:${conversationId || '… callback @ 2379``
 
 .. code-block:: javascript
 
-   request.promise .then((data) => { if (cancelled || conversationKey !== `${chatboxResourceScope()}:${conversationId || '… callback @ 2378(error)
+   request.promise .then((data) => { if (cancelled || conversationKey !== `${chatboxResourceScope()}:${conversationId || '… callback @ 2379(error)
 
 实现 ``request.promise .then((data) => { if (cancelled || conversationKey !== \x60${chatboxResourceScope()}:${conversationId || '…`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2378``—``2381`` 行；所属函数 ``useEffect callback @ 2343``。
+**性质**：同步局部函数；源码第 ``2379``—``2382`` 行；所属函数 ``useEffect callback @ 2344``。
 
 **参数**
 
@@ -3956,17 +3956,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``setToolsLoadedStatus``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:116964:116979:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:117013:117028:FUNCTION
 
-.. rubric:: ``configurationPromise.catch callback @ 2384``
+.. rubric:: ``configurationPromise.catch callback @ 2385``
 
 .. code-block:: javascript
 
-   configurationPromise.catch callback @ 2384()
+   configurationPromise.catch callback @ 2385()
 
 处理 ``configurationPromise.catch callback`` 对应的事件或订阅结果。
 
-**性质**：同步局部函数；源码第 ``2384``—``2384`` 行；所属函数 ``useEffect callback @ 2343``。
+**性质**：同步局部函数；源码第 ``2385``—``2385`` 行；所属函数 ``useEffect callback @ 2344``。
 
 **参数**
 
@@ -3976,17 +3976,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:116999:117081:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:117048:117130:FUNCTION
 
-.. rubric:: ``returned callback @ 2386``
+.. rubric:: ``returned callback @ 2387``
 
 .. code-block:: javascript
 
-   returned callback @ 2386()
+   returned callback @ 2387()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2386``—``2389`` 行；所属函数 ``useEffect callback @ 2343``。
+**性质**：同步局部函数；源码第 ``2387``—``2390`` 行；所属函数 ``useEffect callback @ 2344``。
 
 **参数**
 
@@ -3998,17 +3998,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``request.release``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:117211:117497:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:117260:117546:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2393``
+.. rubric:: ``useEffect callback @ 2394``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2393()
+   useEffect callback @ 2394()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2393``—``2400`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2394``—``2401`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -4026,17 +4026,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:117469:117489:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:117518:117538:FUNCTION
 
-.. rubric:: ``returned callback @ 2399``
+.. rubric:: ``returned callback @ 2400``
 
 .. code-block:: javascript
 
-   returned callback @ 2399()
+   returned callback @ 2400()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2399``—``2399`` 行；所属函数 ``useEffect callback @ 2393``。
+**性质**：同步局部函数；源码第 ``2400``—``2400`` 行；所属函数 ``useEffect callback @ 2394``。
 
 **参数**
 
@@ -4052,17 +4052,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``unsubscribe``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:117683:119148:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:117732:119197:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2404``
+.. rubric:: ``useEffect callback @ 2405``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2404()
+   useEffect callback @ 2405()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2404``—``2435`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2405``—``2436`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -4074,17 +4074,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``Boolean``、``persistActiveDraft``、``moveComposerConversationDrafts``、``setIsEditMessage``、``setIsForkMode``、``setEditMessageId``、``restoreNormalDraft``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:119449:119786:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:119498:119835:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2440``
+.. rubric:: ``useEffect callback @ 2441``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2440()
+   useEffect callback @ 2441()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2440``—``2448`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2441``—``2449`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -4096,17 +4096,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``persistActiveDraft``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:119845:119894:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:119894:119943:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2450``
+.. rubric:: ``useEffect callback @ 2451``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2450()
+   useEffect callback @ 2451()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2450``—``2452`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2451``—``2453`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -4116,17 +4116,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:119923:120112:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:119972:120161:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2454``
+.. rubric:: ``useEffect callback @ 2455``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2454()
+   useEffect callback @ 2455()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2454``—``2458`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2455``—``2459`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -4138,17 +4138,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``persistActiveDraft``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:120270:121090:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:120319:121139:FUNCTION
 
-.. rubric:: ``useLayoutEffect callback @ 2462``
+.. rubric:: ``useLayoutEffect callback @ 2463``
 
 .. code-block:: javascript
 
-   useLayoutEffect callback @ 2462()
+   useLayoutEffect callback @ 2463()
 
 作为 React 副作用回调，在依赖变化或组件挂载/卸载时同步外部状态并返回可选清理函数。
 
-**性质**：同步局部函数；源码第 ``2462``—``2484`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2463``—``2485`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -4167,7 +4167,7 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:120428:120642:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:120477:120691:FUNCTION
 
 .. rubric:: ``updateHeight``
 
@@ -4177,7 +4177,7 @@ src/features/chat/ui/ChatBox 模块
 
 更新与 ``Height`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2467``—``2472`` 行；所属函数 ``useLayoutEffect callback @ 2462``。
+**性质**：同步局部函数；源码第 ``2468``—``2473`` 行；所属函数 ``useLayoutEffect callback @ 2463``。
 
 **参数**
 
@@ -4195,17 +4195,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:120540:120629:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:120589:120678:FUNCTION
 
-.. rubric:: ``window.requestAnimationFrame callback @ 2469``
+.. rubric:: ``window.requestAnimationFrame callback @ 2470``
 
 .. code-block:: javascript
 
-   window.requestAnimationFrame callback @ 2469()
+   window.requestAnimationFrame callback @ 2470()
 
 实现 ``window.requestAnimationFrame`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2469``—``2471`` 行；所属函数 ``updateHeight``。
+**性质**：同步局部函数；源码第 ``2470``—``2472`` 行；所属函数 ``updateHeight``。
 
 **参数**
 
@@ -4217,17 +4217,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``setAttachmentHeight``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:120904:121082:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:120953:121131:FUNCTION
 
-.. rubric:: ``returned callback @ 2479``
+.. rubric:: ``returned callback @ 2480``
 
 .. code-block:: javascript
 
-   returned callback @ 2479()
+   returned callback @ 2480()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2479``—``2483`` 行；所属函数 ``useLayoutEffect callback @ 2462``。
+**性质**：同步局部函数；源码第 ``2480``—``2484`` 行；所属函数 ``useLayoutEffect callback @ 2463``。
 
 **参数**
 
@@ -4243,17 +4243,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``window.cancelAnimationFrame``、``window.removeEventListener``、``resizeObserver?.disconnect``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:121153:121528:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:121202:121577:FUNCTION
 
-.. rubric:: ``useLayoutEffect callback @ 2487``
+.. rubric:: ``useLayoutEffect callback @ 2488``
 
 .. code-block:: javascript
 
-   useLayoutEffect callback @ 2487()
+   useLayoutEffect callback @ 2488()
 
 作为 React 副作用回调，在依赖变化或组件挂载/卸载时同步外部状态并返回可选清理函数。
 
-**性质**：同步局部函数；源码第 ``2487``—``2499`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2488``—``2500`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -4267,17 +4267,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:121271:121365:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:121320:121414:FUNCTION
 
-.. rubric:: ``anonymous callback @ 2491``
+.. rubric:: ``anonymous callback @ 2492``
 
 .. code-block:: javascript
 
-   anonymous callback @ 2491(entries)
+   anonymous callback @ 2492(entries)
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2491``—``2493`` 行；所属函数 ``useLayoutEffect callback @ 2487``。
+**性质**：同步局部函数；源码第 ``2492``—``2494`` 行；所属函数 ``useLayoutEffect callback @ 2488``。
 
 **参数**
 
@@ -4290,17 +4290,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``setContainerWidth``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:121492:121520:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:121541:121569:FUNCTION
 
-.. rubric:: ``returned callback @ 2498``
+.. rubric:: ``returned callback @ 2499``
 
 .. code-block:: javascript
 
-   returned callback @ 2498()
+   returned callback @ 2499()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2498``—``2498`` 行；所属函数 ``useLayoutEffect callback @ 2487``。
+**性质**：同步局部函数；源码第 ``2499``—``2499`` 行；所属函数 ``useLayoutEffect callback @ 2488``。
 
 **参数**
 
@@ -4312,17 +4312,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``observer.disconnect``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:121574:122021:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:121623:122070:FUNCTION
 
-.. rubric:: ``useLayoutEffect callback @ 2502``
+.. rubric:: ``useLayoutEffect callback @ 2503``
 
 .. code-block:: javascript
 
-   useLayoutEffect callback @ 2502()
+   useLayoutEffect callback @ 2503()
 
 作为 React 副作用回调，在依赖变化或组件挂载/卸载时同步外部状态并返回可选清理函数。
 
-**性质**：同步局部函数；源码第 ``2502``—``2514`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2503``—``2515`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -4341,7 +4341,7 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:121610:121761:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:121659:121810:FUNCTION
 
 .. rubric:: ``updateWidth``
 
@@ -4351,7 +4351,7 @@ src/features/chat/ui/ChatBox 模块
 
 更新与 ``Width`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2503``—``2507`` 行；所属函数 ``useLayoutEffect callback @ 2502``。
+**性质**：同步局部函数；源码第 ``2504``—``2508`` 行；所属函数 ``useLayoutEffect callback @ 2503``。
 
 **参数**
 
@@ -4361,17 +4361,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:121892:122013:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:121941:122062:FUNCTION
 
-.. rubric:: ``returned callback @ 2510``
+.. rubric:: ``returned callback @ 2511``
 
 .. code-block:: javascript
 
-   returned callback @ 2510()
+   returned callback @ 2511()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2510``—``2513`` 行；所属函数 ``useLayoutEffect callback @ 2502``。
+**性质**：同步局部函数；源码第 ``2511``—``2514`` 行；所属函数 ``useLayoutEffect callback @ 2503``。
 
 **参数**
 
@@ -4387,17 +4387,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``clearTimeout``、``window.removeEventListener``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:122073:122664:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:122122:122713:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2517``
+.. rubric:: ``useEffect callback @ 2518``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2517()
+   useEffect callback @ 2518()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2517``—``2535`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2518``—``2536`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -4411,17 +4411,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:122132:122381:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:122181:122430:FUNCTION
 
-.. rubric:: ``anonymous callback @ 2518``
+.. rubric:: ``anonymous callback @ 2519``
 
 .. code-block:: javascript
 
-   anonymous callback @ 2518(entries)
+   anonymous callback @ 2519(entries)
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2518``—``2525`` 行；所属函数 ``useEffect callback @ 2517``。
+**性质**：同步局部函数；源码第 ``2519``—``2526`` 行；所属函数 ``useEffect callback @ 2518``。
 
 **参数**
 
@@ -4434,17 +4434,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``onHeightChange``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:122534:122656:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:122583:122705:FUNCTION
 
-.. rubric:: ``returned callback @ 2530``
+.. rubric:: ``returned callback @ 2531``
 
 .. code-block:: javascript
 
-   returned callback @ 2530()
+   returned callback @ 2531()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2530``—``2534`` 行；所属函数 ``useEffect callback @ 2517``。
+**性质**：同步局部函数；源码第 ``2531``—``2535`` 行；所属函数 ``useEffect callback @ 2518``。
 
 **参数**
 
@@ -4456,17 +4456,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``resizeObserver.unobserve``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:122702:122923:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:122751:122972:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2537``
+.. rubric:: ``useEffect callback @ 2538``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2537()
+   useEffect callback @ 2538()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2537``—``2544`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2538``—``2545`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -4478,17 +4478,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``rootRef.current?.getBoundingClientRect``、``onHeightChange``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:123130:123343:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:123179:123392:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2548``
+.. rubric:: ``useEffect callback @ 2549``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2548()
+   useEffect callback @ 2549()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2548``—``2554`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2549``—``2555`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -4500,17 +4500,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``collectToolPermissions``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:123440:123875:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:123489:123924:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2557``
+.. rubric:: ``useEffect callback @ 2558``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2557()
+   useEffect callback @ 2558()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2557``—``2567`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2558``—``2568`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -4526,17 +4526,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``extractLocalOnlyExtraToolStatus``、``localStorage.setItem``、``backendStorageKey``、``JSON.stringify``、``console.error``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:124036:124422:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:124085:124584:FUNCTION
 
-.. rubric:: ``useMemo callback @ 2572``
+.. rubric:: ``useMemo callback @ 2573``
 
 .. code-block:: javascript
 
-   useMemo callback @ 2572()
+   useMemo callback @ 2573()
 
 封装 ``Memo`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2572``—``2584`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2573``—``2586`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -4546,17 +4546,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:124754:125327:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:124991:125564:FUNCTION
 
-.. rubric:: ``useMemo callback @ 2599``
+.. rubric:: ``useMemo callback @ 2603``
 
 .. code-block:: javascript
 
-   useMemo callback @ 2599()
+   useMemo callback @ 2603()
 
 封装 ``Memo`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2599``—``2613`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2603``—``2617`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -4566,17 +4566,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:125693:126770:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:125930:127007:FUNCTION
 
-.. rubric:: ``useMemo callback @ 2628``
+.. rubric:: ``useMemo callback @ 2632``
 
 .. code-block:: javascript
 
-   useMemo callback @ 2628()
+   useMemo callback @ 2632()
 
 封装 ``Memo`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2628``—``2650`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2632``—``2654`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -4594,17 +4594,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：3。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:125906:125947:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:126143:126184:FUNCTION
 
-.. rubric:: ``visibleBuiltinTools.filter callback @ 2632``
+.. rubric:: ``visibleBuiltinTools.filter callback @ 2636``
 
 .. code-block:: javascript
 
-   visibleBuiltinTools.filter callback @ 2632(tool)
+   visibleBuiltinTools.filter callback @ 2636(tool)
 
 作为 ``visibleBuiltinTools.filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``2632``—``2632`` 行；所属函数 ``useMemo callback @ 2628``。
+**性质**：同步局部函数；源码第 ``2636``—``2636`` 行；所属函数 ``useMemo callback @ 2632``。
 
 **参数**
 
@@ -4615,7 +4615,7 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:126464:126507:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:126701:126744:FUNCTION
 
 .. rubric:: ``onManageConversationTools``
 
@@ -4625,7 +4625,7 @@ src/features/chat/ui/ChatBox 模块
 
 处理 ``Manage Conversation Tools`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2645``—``2645`` 行；所属函数 ``useMemo callback @ 2628``。
+**性质**：同步局部函数；源码第 ``2649``—``2649`` 行；所属函数 ``useMemo callback @ 2632``。
 
 **参数**
 
@@ -4641,7 +4641,7 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``setConversationToolsDialogOpen``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:126662:126705:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:126899:126942:FUNCTION
 
 .. rubric:: ``onManageWorkspace``
 
@@ -4651,7 +4651,7 @@ src/features/chat/ui/ChatBox 模块
 
 处理 ``Manage Workspace`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2648``—``2648`` 行；所属函数 ``useMemo callback @ 2628``。
+**性质**：同步局部函数；源码第 ``2652``—``2652`` 行；所属函数 ``useMemo callback @ 2632``。
 
 **参数**
 
@@ -4663,7 +4663,7 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``setWorkspaceSettingsDialogOpen``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:127651:127896:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:127888:128133:FUNCTION
 
 .. rubric:: ``handleLibraryAttachmentsSelected``
 
@@ -4673,7 +4673,7 @@ src/features/chat/ui/ChatBox 模块
 
 处理 ``Library Attachments Selected`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2679``—``2684`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2683``—``2688`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -4688,17 +4688,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:127777:127832:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:128014:128069:FUNCTION
 
-.. rubric:: ``setAttachments callback @ 2681``
+.. rubric:: ``setAttachments callback @ 2685``
 
 .. code-block:: javascript
 
-   setAttachments callback @ 2681(current)
+   setAttachments callback @ 2685(current)
 
 设置与 ``Attachments`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``2681``—``2681`` 行；所属函数 ``handleLibraryAttachmentsSelected``。
+**性质**：同步局部函数；源码第 ``2685``—``2685`` 行；所属函数 ``handleLibraryAttachmentsSelected``。
 
 **参数**
 
@@ -4711,17 +4711,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``appendLibraryAttachments``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:127915:127973:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:128152:128210:FUNCTION
 
-.. rubric:: ``useEffect callback @ 2686``
+.. rubric:: ``useEffect callback @ 2690``
 
 .. code-block:: javascript
 
-   useEffect callback @ 2686()
+   useEffect callback @ 2690()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``2686``—``2688`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2690``—``2692`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -4733,17 +4733,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``setAttachmentLibraryRequest``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:128193:128232:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:128430:128469:FUNCTION
 
-.. rubric:: ``onClose callback @ 2695``
+.. rubric:: ``onClose callback @ 2699``
 
 .. code-block:: javascript
 
-   onClose callback @ 2695()
+   onClose callback @ 2699()
 
 处理 ``Close`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2695``—``2695`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2699``—``2699`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -4755,17 +4755,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``setAttachmentLibraryRequest``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:129343:129659:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:129580:129896:FUNCTION
 
-.. rubric:: ``onDropFiles callback @ 2720``
+.. rubric:: ``onDropFiles callback @ 2724``
 
 .. code-block:: javascript
 
-   onDropFiles callback @ 2720(files, items)
+   onDropFiles callback @ 2724(files, items)
 
 处理 ``Drop Files`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2720``—``2727`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2724``—``2731`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -4781,17 +4781,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``canMutateConversation``、``toast.error``、``t``、``onDropFiles``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:130873:130921:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:131110:131158:FUNCTION
 
-.. rubric:: ``onRetry callback @ 2748``
+.. rubric:: ``onRetry callback @ 2752``
 
 .. code-block:: javascript
 
-   onRetry callback @ 2748()
+   onRetry callback @ 2752()
 
 处理 ``Retry`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2748``—``2748`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2752``—``2752`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -4803,17 +4803,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``handleSendMessage``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:134864:134912:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:135101:135149:FUNCTION
 
-.. rubric:: ``onPointerUp callback @ 2817``
+.. rubric:: ``onPointerUp callback @ 2821``
 
 .. code-block:: javascript
 
-   onPointerUp callback @ 2817(event)
+   onPointerUp callback @ 2821(event)
 
 处理 ``Pointer Up`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2817``—``2817`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2821``—``2821`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -4826,17 +4826,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``finishMobileVoicePointer``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:134964:135013:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:135201:135250:FUNCTION
 
-.. rubric:: ``onPointerCancel callback @ 2818``
+.. rubric:: ``onPointerCancel callback @ 2822``
 
 .. code-block:: javascript
 
-   onPointerCancel callback @ 2818(event)
+   onPointerCancel callback @ 2822(event)
 
 处理 ``Pointer Cancel`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2818``—``2818`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2822``—``2822`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -4849,17 +4849,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``finishMobileVoicePointer``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:135063:135096:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:135300:135333:FUNCTION
 
-.. rubric:: ``onContextMenu callback @ 2819``
+.. rubric:: ``onContextMenu callback @ 2823``
 
 .. code-block:: javascript
 
-   onContextMenu callback @ 2819(event)
+   onContextMenu callback @ 2823(event)
 
 处理 ``Context Menu`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2819``—``2819`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2823``—``2823`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -4872,17 +4872,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``event.preventDefault``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:135943:135984:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:136180:136221:FUNCTION
 
-.. rubric:: ``visibleBuiltinTools .filter callback @ 2834``
+.. rubric:: ``visibleBuiltinTools .filter callback @ 2838``
 
 .. code-block:: javascript
 
-   visibleBuiltinTools .filter callback @ 2834(tool)
+   visibleBuiltinTools .filter callback @ 2838(tool)
 
 作为 ``visibleBuiltinTools .filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``2834``—``2834`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2838``—``2838`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -4893,17 +4893,17 @@ src/features/chat/ui/ChatBox 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:136024:136660:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:136261:136897:FUNCTION
 
-.. rubric:: ``visibleBuiltinTools .filter((tool) => tool.name === 'enable_thinking') .map callback @ 2835``
+.. rubric:: ``visibleBuiltinTools .filter((tool) => tool.name === 'enable_thinking') .map callback @ 2839``
 
 .. code-block:: javascript
 
-   visibleBuiltinTools .filter((tool) => tool.name === 'enable_thinking') .map callback @ 2835(tool)
+   visibleBuiltinTools .filter((tool) => tool.name === 'enable_thinking') .map callback @ 2839(tool)
 
 作为 ``visibleBuiltinTools .filter((tool) => tool.name === 'enable_thinking') .map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``2835``—``2844`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2839``—``2848`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -4916,17 +4916,17 @@ src/features/chat/ui/ChatBox 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:136359:136419:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:136596:136656:FUNCTION
 
-.. rubric:: ``onToggle callback @ 2840``
+.. rubric:: ``onToggle callback @ 2844``
 
 .. code-block:: javascript
 
-   onToggle callback @ 2840(_event, value)
+   onToggle callback @ 2844(_event, value)
 
 处理 ``Toggle`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2840``—``2840`` 行；所属函数 ``visibleBuiltinTools .filter((tool) => tool.name === 'enable_thinking') .map callback @ 2835``。
+**性质**：同步局部函数；源码第 ``2844``—``2844`` 行；所属函数 ``visibleBuiltinTools .filter((tool) => tool.name === 'enable_thinking') .map callback @ 2839``。
 
 **参数**
 
@@ -4942,17 +4942,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``handleBuiltinToolToggle``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:142226:142264:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:142463:142501:FUNCTION
 
-.. rubric:: ``onConfirm callback @ 2939``
+.. rubric:: ``onConfirm callback @ 2943``
 
 .. code-block:: javascript
 
-   onConfirm callback @ 2939()
+   onConfirm callback @ 2943()
 
 处理 ``Confirm`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2939``—``2939`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2943``—``2943`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -4964,17 +4964,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``closeVoicePermissionDialog``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:142293:142332:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:142530:142569:FUNCTION
 
-.. rubric:: ``onCancel callback @ 2940``
+.. rubric:: ``onCancel callback @ 2944``
 
 .. code-block:: javascript
 
-   onCancel callback @ 2940()
+   onCancel callback @ 2944()
 
 处理 ``Cancel`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``2940``—``2940`` 行；所属函数 ``ChatBox``。
+**性质**：同步局部函数；源码第 ``2944``—``2944`` 行；所属函数 ``ChatBox``。
 
 **参数**
 
@@ -4986,17 +4986,17 @@ src/features/chat/ui/ChatBox 模块
 
 **主要协作调用**：``closeVoicePermissionDialog``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:142440:145367:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBox.jsx:142677:145672:FUNCTION
 
-.. rubric:: ``memo callback @ 2947``
+.. rubric:: ``memo callback @ 2951``
 
 .. code-block:: javascript
 
-   memo callback @ 2947(prevProps, nextProps)
+   memo callback @ 2951(prevProps, nextProps)
 
 实现 ``memo`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``2947``—``3002`` 行。
+**性质**：同步局部函数；源码第 ``2951``—``3007`` 行。
 
 **参数**
 
@@ -5008,6 +5008,6 @@ src/features/chat/ui/ChatBox 模块
 
 **返回值**
 
-根据执行分支返回结果；代表性返回表达式为 ``false``、``( prevProps.readOnly === nextProps.readOnly && prevProps.settingsRefreshRevision === nextProps.settingsRefreshRevision && prevProps.conversationId === nextProps.conversationId &&…``。
+根据执行分支返回结果；代表性返回表达式为 ``false``、``( prevProps.readOnly === nextProps.readOnly && prevProps.controlsLoading === nextProps.controlsLoading && prevProps.settingsRefreshRevision === nextProps.settingsRefreshRevision &…``。
 
 **主要协作调用**：``getAttachmentId``、``JSON.stringify``。

@@ -98,7 +98,7 @@ export const WebSocketProvider = ({ children, router = null }) => {
             // Tickets are single use. Every retry prepares a fresh one; failures
             // here must follow the same recovery path as a failed WS handshake.
             const preparedUrl = await authenticatedSocketUrl();
-            const url = preparedUrl + (preparedUrl.includes('?') ? '&' : '?') + 'subscriptions=1';
+            const url = preparedUrl + (preparedUrl.includes('?') ? '&' : '?') + 'subscriptions=1&executionTimeline=1';
             if (!isActive()) throw new Error('Backend changed or realtime provider disposed');
             const transport = new WebSocketTransport(url, {
                 onOpen: () => {

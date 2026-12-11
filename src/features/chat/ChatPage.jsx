@@ -1,6 +1,6 @@
 import { createMessageStreamBatch, MESSAGE_STREAM_EVENTS } from './page/utils/messageStreamBatch.js';
 import {MarkdownRenderBudgetContext} from '@/components/markdown/markdownRenderBudget.js';
-import { createAppendSynchronizer } from './page/utils/appendedHistory.js';
+import { createAppendSynchronizer, reconcileAppendedHistory, reconcileBranchWindow } from './page/utils/appendedHistory.js';
 import { projectMessageDeletion } from './page/utils/messageDeletion.js';
 import { ConversationOptionsWriter } from './page/utils/conversationOptions.js';
 import { getBackendConnection, isCurrentConnection } from '@/runtime/backend/connection.js';
@@ -86,7 +86,8 @@ const VOICE_RECOGNITION_LANGUAGE_SETTING_KEY = 'VoiceRecognitionLanguage';
 const MESSAGE_SUMMARY_PAGE_SIZE = 500;
 const HISTORY_PAGE_SIZE = 20;
 const HISTORY_AUTO_LOAD_ROOT_MARGIN = '260px 0px 0px 0px';
-const CHAT_BOOTSTRAP_TIMEOUT_MS = 30000;
+const isCancelledChatRead = error => error?.code === 'ERR_CANCELED' || error?.name === 'AbortError'
+    || error?.isAuthRedirect;
 
 const normalizeVoiceRecognitionEngine = (value) => {
     return String(value || 'remote').toLowerCase() === 'local' ? 'local' : 'remote';
@@ -201,8 +202,7 @@ function ChatPage({
     const messagesLoadedIdempotencyKeyRef = useRef(generateUUID());
     const [isLoading, setIsLoading] = useState(false);
     const [isLoadingError, setIsLoadingError] = useState(false);
-    const [loadingStage, setLoadingStage] = useState('messages');
-    const loadingStageRef = useRef('messages');
+    const retryMessagesRef = useRef(null);
     const [isModelPopoverOpen, setIsModelPopoverOpen] = useState(false);
     const [randomMark, setRandomMark] = useState(null);
     const errorToastsIds = useRef(new Map());
@@ -254,6 +254,9 @@ function ChatPage({
     const historyNavigationLockedRef = useRef(false);
     const restoreLatestMessagesRef = useRef(null);
     const historyLoadInFlightRef = useRef(null);
+    const historyWindowReadRef = useRef(null);
+    const [hasLaterHistory, setHasLaterHistory] = useState(false);
+    const [isLoadingLaterHistory, setIsLoadingLaterHistory] = useState(false);
     const [isLoadingMoreHistory, setIsLoadingMoreHistory] = useState(false);
     const [historyAutoLoadReady, setHistoryAutoLoadReady] = useState(false);
 
@@ -267,6 +270,10 @@ function ChatPage({
     const [isFirstMessageSend, setIsFirstMessageSend] = useState(false);
 
     const [models, setModels] = useState([]);
+    const [loadedConversationControls, setLoadedConversationControls] = useState(null);
+    const conversationControlsReady = isNewConversationIdRef.current ||
+        (loadedConversationControls?.conversationId === conversationId
+            && isCurrentConnection(loadedConversationControls?.connection));
     const [selectedModel, setSelectedModel] = useState({ name: t('no_models') });
     const selectedModelRef = useRef(selectedModel);
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -512,9 +519,9 @@ function ChatPage({
     }, []);
 
     const decorateMessages = useCallback(
-        (sourceMessages = {}) =>
+        (sourceMessages = {}, messageIds = Object.keys(sourceMessages)) =>
             produce(sourceMessages, (draft) => {
-                Object.keys(draft || {}).forEach((key) => {
+                messageIds.forEach((key) => {
                     const msgDraft = draft[key];
                     if (!msgDraft || typeof msgDraft !== 'object') return;
                     if (typeof msgDraft.registerComponent === 'function') return;
@@ -1418,6 +1425,9 @@ function ChatPage({
             idempotencyKey = '',
         }) => {
             if (!canMutateConversation()) return Promise.resolve({success: false, value: t('conversationFreeze.frozen')});
+            if (!conversationControlsReady && sendButtonStatus !== 'generating') {
+                return Promise.resolve({success: false, value: t('loading_conversation')});
+            }
             if (uploadFiles.length !== 0) {
                 toast.error(t('file_upload_not_complete'));
                 return;
@@ -1570,13 +1580,14 @@ function ChatPage({
             onNewConversationId,
             persistPendingWorkspaceSelection,
             canMutateConversation,
+            conversationControlsReady,
             getOptionWriter,
         ],
     );
 
     const handleRealtimeVoiceStart = useCallback(
         async ({ toolsStatus = {}, composerStatus = 'normal' } = {}) => {
-            if (!canMutateConversation()) return;
+            if (!canMutateConversation() || !conversationControlsReady) return;
             // conversation.create happens before the Voice Surface becomes active for a
             // conversationless chat.  Prevent a rapid double-click from starting two
             // independent create/start pipelines during that short window.
@@ -1660,11 +1671,63 @@ function ChatPage({
             t,
             uploadFiles.length,
             canMutateConversation,
+            conversationControlsReady,
         ],
     );
 
+    const cancelHistoryWindowRead = useCallback(() => {
+        historyWindowReadRef.current?.controller.abort();
+        historyWindowReadRef.current = null;
+    }, []);
+
+    const beginHistoryWindowRead = useCallback((key) => {
+        cancelHistoryWindowRead();
+        const controller = new AbortController();
+        const connection = getBackendConnection();
+        const operation = {controller, key};
+        historyWindowReadRef.current = operation;
+        return {
+            operation,
+            signal: controller.signal,
+            isCurrent: () => !controller.signal.aborted && historyWindowReadRef.current === operation
+                && activeConversationIdRef.current === conversationId && isCurrentConnection(connection),
+            isSameView: () => !controller.signal.aborted && activeConversationIdRef.current === conversationId
+                && isCurrentConnection(connection),
+        };
+    }, [cancelHistoryWindowRead, conversationId]);
+
+    const emitMessagesLoaded = useCallback((isCurrent = () => true) => {
+        const connection = getBackendConnection();
+        const active = () => isCurrent() && isCurrentConnection(connection)
+            && activeConversationIdRef.current === conversationId;
+        setTimeout(() => {
+            if (!active()) return;
+            isMessageLoadedRef.current = true;
+            emitEvent({
+                event: 'conversation.messages.loaded',
+                payload: {
+                    idempotencyKey: messagesLoadedIdempotencyKeyRef.current,
+                    messagesOrder: messagesOrderRef.current[0] === '<PREV_MORE>'
+                        ? messagesOrderRef.current.slice(1) : messagesOrderRef.current,
+                    executionTimeline: 1,
+                },
+                conversationId,
+                onTimeout: () => {
+                    if (active()) toast.warning(t('cannot_load_execution'));
+                },
+            }).then((payload) => {
+                if (!active()) return;
+                if (payload.success) {
+                    messagesLoadedIdempotencyKeyRef.current = generateUUID();
+                } else {
+                    console.error('Cannot load the execution,', payload.value);
+                }
+            }).catch(() => {});
+        }, 0);
+    }, [conversationId, t]);
+
     const loadMoreHistory = useCallback(async () => {
-        if (historyLoadInFlightRef.current) return historyLoadInFlightRef.current;
+        if (historyLoadInFlightRef.current) return historyLoadInFlightRef.current.promise;
 
         const currentOrder = messagesOrderRef.current;
         const firstLoadedMessageId = currentOrder[0] === '<PREV_MORE>' ? currentOrder[1] : null;
@@ -1673,20 +1736,28 @@ function ChatPage({
         const container = messagesContainerRef.current;
         const previousScrollHeight = container?.scrollHeight ?? 0;
         const previousScrollTop = container?.scrollTop ?? 0;
+        const controller = new AbortController();
+        const connection = getBackendConnection();
+        const operation = {controller};
+        historyLoadInFlightRef.current = operation;
+        const isCurrent = () => !controller.signal.aborted && historyLoadInFlightRef.current === operation
+            && activeConversationIdRef.current === conversationId && isCurrentConnection(connection);
 
         isAutoScrollEnabledRef.current = false;
         pendingScrollRef.current = false;
         setIsLoadingMoreHistory(true);
 
-        const request = (async () => {
+        operation.promise = (async () => {
             const data = await apiClient.get(apiEndpoint.CHAT_MESSAGES_ENDPOINT, {
                 params: {
                     conversationId: conversationId,
                     prevId: firstLoadedMessageId,
                     limit: HISTORY_PAGE_SIZE,
+                    executionTimeline: 1,
                 },
+                signal: controller.signal,
             });
-            if (activeConversationIdRef.current !== conversationId) return false;
+            if (!isCurrent()) return false;
 
             streamBatchRef.current?.flush();
             const latestOrder = messagesOrderRef.current;
@@ -1711,7 +1782,7 @@ function ChatPage({
                 requestAnimationFrame(() => requestAnimationFrame(resolve));
             });
 
-            if (container && messagesContainerRef.current === container) {
+            if (isCurrent() && container && messagesContainerRef.current === container) {
                 const addedHeight = Math.max(0, container.scrollHeight - previousScrollHeight);
                 markProgrammaticScroll(350);
                 container.scrollTop = previousScrollTop + addedHeight;
@@ -1719,17 +1790,17 @@ function ChatPage({
                 checkScrollPosition(true);
             }
             return true;
-        })().finally(() => {
-            if (historyLoadInFlightRef.current === request) {
+        })().catch(error => {
+            if (isCurrent() && !isCancelledChatRead(error)) throw error;
+            return false;
+        }).finally(() => {
+            if (historyLoadInFlightRef.current === operation) {
                 historyLoadInFlightRef.current = null;
-            }
-            if (activeConversationIdRef.current === conversationId) {
-                setIsLoadingMoreHistory(false);
+                if (activeConversationIdRef.current === conversationId) setIsLoadingMoreHistory(false);
             }
         });
 
-        historyLoadInFlightRef.current = request;
-        return request;
+        return operation.promise;
     }, [
         conversationId,
         checkScrollPosition,
@@ -1774,11 +1845,15 @@ function ChatPage({
 
     const restoreLatestMessages = useCallback(async () => {
         if (!conversationId) return false;
+        if (historyWindowReadRef.current?.key === 'latest') return false;
+        const {operation, signal, isCurrent, isSameView} = beginHistoryWindowRead('latest');
+        setIsLoadingLaterHistory(false);
         try {
             const data = await apiClient.get(apiEndpoint.CHAT_MESSAGES_ENDPOINT, {
-                params: { conversationId: conversationId, limit: HISTORY_PAGE_SIZE },
+                params: {conversationId, limit: HISTORY_PAGE_SIZE, executionTimeline: 1},
+                signal,
             });
-            if (activeConversationIdRef.current !== conversationId) return false;
+            if (!isCurrent()) return false;
             streamBatchRef.current?.flush();
             const decorated = decorateMessages(data.messages || {});
             const snapshotOrder = data.haveMore
@@ -1798,6 +1873,7 @@ function ChatPage({
             setMessagesOrder(reconciled.order);
             lastHydratedConversationIdRef.current = conversationId;
             historyNavigationLockedRef.current = false;
+            setHasLaterHistory(false);
             userAutoScrollUnlockUntilRef.current = 0;
             isAutoScrollEnabledRef.current = true;
             pendingScrollRef.current = true;
@@ -1805,21 +1881,29 @@ function ChatPage({
 
             requestAnimationFrame(() => {
                 requestAnimationFrame(() => {
+                    if (!isSameView() || messagesOrderRef.current !== reconciled.order) return;
                     markProgrammaticScroll(700);
                     executePendingScroll();
                     checkScrollPosition(true);
                     setHistoryAutoLoadReady(true);
                 });
             });
+            emitMessagesLoaded();
             return true;
         } catch (error) {
-            toast.error(t('load_messages_error', { message: error?.message || t('unknown_error') }));
+            if (isCurrent() && !isCancelledChatRead(error)) {
+                toast.error(t('load_messages_error', { message: error?.message || t('unknown_error') }));
+            }
             return false;
+        } finally {
+            if (historyWindowReadRef.current === operation) historyWindowReadRef.current = null;
         }
     }, [
+        beginHistoryWindowRead,
         conversationId,
         checkScrollPosition,
         decorateMessages,
+        emitMessagesLoaded,
         executePendingScroll,
         isAutoScrollEnabledRef,
         markProgrammaticScroll,
@@ -1838,6 +1922,9 @@ function ChatPage({
     }, [restoreLatestMessages]);
 
     const applyNavigationWindow = useCallback(data => {
+        cancelHistoryWindowRead();
+        setHasLaterHistory(false);
+        setIsLoadingLaterHistory(false);
         streamBatchRef.current?.flush();
         const decorated = decorateMessages(data.messages || {});
         const nextMessages = {...messagesRef.current};
@@ -1856,7 +1943,7 @@ function ChatPage({
         setMessagesOrder(nextOrder);
         setHistoryAutoLoadReady(true);
         setShowScrollToBottomButton(true);
-    }, [decorateMessages, isAutoScrollEnabledRef, pendingScrollRef, setMessages, setShowScrollToBottomButton]);
+    }, [cancelHistoryWindowRead, decorateMessages, isAutoScrollEnabledRef, pendingScrollRef, setMessages, setShowScrollToBottomButton]);
     const {jumpToMessage, pendingMessageId: navigationMessageId, cancelJump} = useMessageNavigation({
         conversationId, scrollToMessage: scrollToRenderedMessage, applyWindow: applyNavigationWindow,
     });
@@ -1893,107 +1980,111 @@ function ChatPage({
     }, [conversationId, jumpToMessage, messagesOrder.length, routeLocation.pathname, routeLocation.search]);
 
     const loadSwitchMessage = useCallback(
-        async (msgId, newMsgId) => {
+        (msgId, newMsgId) => {
+            const key = `branch:${msgId}:${newMsgId}`;
+            if (historyWindowReadRef.current?.key === key) return historyWindowReadRef.current.promise;
             cancelJump();
             streamBatchRef.current?.flush();
-            if (!(msgId in messagesRef.current)) return false;
-            let newOrders = [];
-            let loadStartId = newMsgId;
-            let needsLoad = !(newMsgId in messagesRef.current);
+            if (!conversationId || !messagesOrderRef.current.includes(msgId)) return Promise.resolve(false);
+            const {operation, signal, isCurrent} = beginHistoryWindowRead(key);
+            setIsLoadingLaterHistory(false);
 
-            if (!needsLoad) {
-                let cursor = messagesRef.current[newMsgId];
-                newOrders.push(newMsgId);
-                while (cursor.nextMessage) {
-                    const nextId = cursor.nextMessage;
-                    if (nextId in messagesRef.current) {
-                        newOrders.push(nextId);
-                        cursor = messagesRef.current[nextId];
-                    } else {
-                        needsLoad = true;
-                        loadStartId = nextId;
-                        break;
-                    }
-                }
-            }
-            let finalMessagesMap = messagesRef.current;
-
-            if (needsLoad) {
+            operation.promise = (async () => {
                 try {
                     const data = await apiClient.get(apiEndpoint.CHAT_MESSAGES_ENDPOINT, {
-                        params: { conversationId: conversationId, nextId: loadStartId },
+                        params: {conversationId, nextId: newMsgId, bounded: true, limit: HISTORY_PAGE_SIZE, executionTimeline: 1},
+                        signal,
                     });
-                    if (activeConversationIdRef.current !== conversationId) return false;
+                    if (!isCurrent()) return false;
                     streamBatchRef.current?.flush();
-                    finalMessagesMap = {
-                        ...messagesRef.current,
-                        ...decorateMessages(data.messages || {}),
-                    };
-                    const insertPoint = messagesOrderRef.current.indexOf(msgId) + 1;
-                    const newOrder = [
-                        ...messagesOrderRef.current.slice(0, insertPoint),
-                        ...newOrders,
-                        ...data.messagesOrder,
-                    ];
-                    messagesOrderRef.current = newOrder;
-                    setMessagesOrder(newOrder);
-                } catch (error) {
-                    toast.error(t('load_more_error', { message: error?.message || t('unknown_error') }));
-                    return false;
-                }
-            } else {
-                const insertPoint = messagesOrderRef.current.indexOf(msgId) + 1;
-                const newOrder = [...messagesOrderRef.current.slice(0, insertPoint), ...newOrders];
-                messagesOrderRef.current = newOrder;
-                setMessagesOrder(newOrder);
-            }
-
-            const nextMessagesState = produce(finalMessagesMap, (draft) => {
-                // 原有逻辑：设置 nextMessage
-                if (draft[msgId]) {
-                    draft[msgId].nextMessage = newMsgId;
-                }
-
-                // 确保新消息也有挂载点功能（安全版本）
-                if (newMsgId && draft[newMsgId]) {
-                    const msgDraft = draft[newMsgId];
-
-                    // 幂等保护：如果已经注入过，就不再重复注入
-                    if (typeof msgDraft.registerComponent === 'function') {
-                        return;
+                    const next = reconcileBranchWindow({
+                        snapshot: data, parentId: msgId, childId: newMsgId,
+                        currentMessages: messagesRef.current, currentOrder: messagesOrderRef.current,
+                        liveMessageIds: liveStreamMessageIdsRef.current,
+                    });
+                    if (!next) {
+                        setRandomMark(generateUUID());
+                        return false;
                     }
-
-                    // === 使用闭包存储 mountPoints，不依赖 draft ===
-                    const mountPoints = {};
-
-                    // 添加注册函数
-                    msgDraft.registerComponent = (componentKey, componentRef) => {
-                        mountPoints[componentKey] = componentRef;
-                    };
-
-                    // 添加注销函数
-                    msgDraft.unregisterComponent = (componentKey) => {
-                        delete mountPoints[componentKey];
-                    };
-
-                    // 添加获取函数
-                    msgDraft.getComponent = (componentKey) => {
-                        return mountPoints[componentKey];
-                    };
+                    const decorated = decorateMessages(next.messages, data.messagesOrder);
+                    messagesRef.current = decorated;
+                    messagesOrderRef.current = next.order;
+                    setMessages(decorated);
+                    setMessagesOrder(next.order);
+                    const hasMore = Boolean(data.haveMoreAfter);
+                    historyNavigationLockedRef.current = hasMore;
+                    setHasLaterHistory(hasMore);
+                    if (hasMore) {
+                        isAutoScrollEnabledRef.current = false;
+                        pendingScrollRef.current = false;
+                        setShowScrollToBottomButton(true);
+                    }
+                    emitMessagesLoaded();
+                    return true;
+                } catch (error) {
+                    if (isCurrent() && !isCancelledChatRead(error)) {
+                        toast.error(t('load_more_error', {message: error?.message || t('unknown_error')}));
+                    }
+                    return false;
+                } finally {
+                    if (historyWindowReadRef.current === operation) historyWindowReadRef.current = null;
                 }
-            });
-
-            messagesRef.current = nextMessagesState;
-            setMessages(nextMessagesState);
-            return true;
+            })();
+            return operation.promise;
         },
-        [cancelJump, conversationId, decorateMessages, t, setMessages],
+        [beginHistoryWindowRead, cancelJump, conversationId, decorateMessages, emitMessagesLoaded,
+            isAutoScrollEnabledRef, pendingScrollRef, setShowScrollToBottomButton, t, setMessages],
     );
+
+    const loadLaterHistory = useCallback(async () => {
+        if (!hasLaterHistory || !conversationId || historyWindowReadRef.current) return;
+        const afterId = messagesOrderRef.current.at(-1);
+        if (!afterId || afterId === '<PREV_MORE>') return;
+        const {operation, signal, isCurrent} = beginHistoryWindowRead(`forward:${afterId}`);
+        setIsLoadingLaterHistory(true);
+        try {
+            const data = await apiClient.get(apiEndpoint.CHAT_MESSAGES_ENDPOINT, {
+                params: {conversationId, afterId, limit: HISTORY_PAGE_SIZE, executionTimeline: 1},
+                signal,
+            });
+            if (!isCurrent()) return;
+            streamBatchRef.current?.flush();
+            const next = reconcileAppendedHistory({
+                snapshot: data, currentMessages: messagesRef.current, currentOrder: messagesOrderRef.current,
+                liveMessageIds: liveStreamMessageIdsRef.current,
+            });
+            if (!next) {
+                setRandomMark(generateUUID());
+                return;
+            }
+            if (data.haveMoreAfter && next.order.at(-1) === afterId) throw new Error(t('load_messages_error'));
+            const decorated = decorateMessages(next.messages, data.messagesOrder);
+            messagesRef.current = decorated;
+            messagesOrderRef.current = next.order;
+            setMessages(decorated);
+            setMessagesOrder(next.order);
+            setHasLaterHistory(Boolean(data.haveMoreAfter));
+            historyNavigationLockedRef.current = Boolean(data.haveMoreAfter);
+            if (!data.haveMoreAfter) emitMessagesLoaded();
+        } catch (error) {
+            if (isCurrent() && !isCancelledChatRead(error)) {
+                toast.error(t('load_more_error', {message: error?.message || t('unknown_error')}));
+            }
+        } finally {
+            if (historyWindowReadRef.current === operation) {
+                historyWindowReadRef.current = null;
+                if (activeConversationIdRef.current === conversationId) setIsLoadingLaterHistory(false);
+            }
+        }
+    }, [beginHistoryWindowRead, conversationId, decorateMessages, emitMessagesLoaded, hasLaterHistory, setMessages, t]);
 
     // ========= Committed message deletion =========
     const deleteMessageLocally = useCallback(
         async (msgId, result) => {
             if (activeConversationIdRef.current !== conversationId) return false;
+            cancelHistoryWindowRead();
+            setHasLaterHistory(false);
+            setIsLoadingLaterHistory(false);
             streamBatchRef.current?.flush();
             const projection = projectMessageDeletion(messagesRef.current || {}, messagesOrderRef.current || [], msgId, result);
             if (!projection) {
@@ -2006,13 +2097,18 @@ function ChatPage({
             messagesOrderRef.current = projection.prefix;
             if (projection.childId) {
                 const loaded = await loadSwitchMessage(projection.parentId, projection.childId);
-                if (!loaded && activeConversationIdRef.current === conversationId) setRandomMark(generateUUID());
+                if (!loaded && activeConversationIdRef.current === conversationId && !historyWindowReadRef.current) {
+                    setRandomMark(generateUUID());
+                }
+            } else {
+                historyNavigationLockedRef.current = false;
             }
             if (activeConversationIdRef.current !== conversationId) return false;
             scrollToBottomAfterRender(isAutoScrollEnabledRef.current, { delay: 50 });
             return true;
         },
-        [conversationId, loadSwitchMessage, setMessages, setMessagesOrder, isAutoScrollEnabledRef, scrollToBottomAfterRender],
+        [cancelHistoryWindowRead, conversationId, loadSwitchMessage, setMessages, setMessagesOrder,
+            isAutoScrollEnabledRef, scrollToBottomAfterRender],
     );
 
     const submitMessageDeletion = useCallback(
@@ -2085,34 +2181,6 @@ function ChatPage({
         },
         [conversationId, loadMessageSummaries, loadSwitchMessage, t, canMutateConversation],
     );
-
-    const emitMessagesLoaded = (isCurrent = () => true) => {
-        setTimeout(() => {
-            if (!isCurrent()) return;
-            isMessageLoadedRef.current = true;
-            emitEvent({
-                event: 'conversation.messages.loaded',
-                payload: {
-                    idempotencyKey: messagesLoadedIdempotencyKeyRef.current,
-                    messagesOrder:
-                        messagesOrderRef.current[0] === '<PREV_MORE>'
-                            ? messagesOrderRef.current.slice(1)
-                            : messagesOrderRef.current,
-                },
-                conversationId: conversationId,
-                onTimeout: () => {
-                    if (isCurrent()) toast.warning(t('cannot_load_execution'));
-                },
-            }).then((payload) => {
-                if (!isCurrent()) return;
-                if (payload.success) {
-                    messagesLoadedIdempotencyKeyRef.current = generateUUID();
-                } else {
-                    console.error('Cannot load the execution,', payload.value);
-                }
-            });
-        }, 0);
-    };
 
     useEffect(() => {
         const container = messagesContainerRef.current;
@@ -2311,10 +2379,19 @@ function ChatPage({
         setActiveVisibleMessageId(null);
         setHistoryAutoLoadReady(false);
         setIsLoadingMoreHistory(false);
+        historyLoadInFlightRef.current?.controller.abort();
         historyLoadInFlightRef.current = null;
+        cancelHistoryWindowRead();
+        setHasLaterHistory(false);
+        setIsLoadingLaterHistory(false);
         historyNavigationLockedRef.current = false;
         summaryRequestVersionRef.current += 1;
-    }, [conversationId]);
+        return () => {
+            cancelHistoryWindowRead();
+            historyLoadInFlightRef.current?.controller.abort();
+            historyLoadInFlightRef.current = null;
+        };
+    }, [cancelHistoryWindowRead, conversationId]);
 
     useEffect(() => {
         if (conversationId && showQuickUserMessageNavigator) {
@@ -2471,14 +2548,15 @@ function ChatPage({
                 return {messages: messagesRef.current, order: messagesOrderRef.current,
                     liveMessageIds: liveStreamMessageIdsRef.current,
                     ready: isMessageLoadedRef.current && lastHydratedConversationIdRef.current === conversationId
-                        && !historyNavigationLockedRef.current};
+                        && !historyNavigationLockedRef.current
+                        && !historyWindowReadRef.current?.key.startsWith('branch:')};
             },
-            load: (afterId) => apiClient.get(apiEndpoint.CHAT_MESSAGES_ENDPOINT, {
-                params: {conversationId, afterId, limit: HISTORY_PAGE_SIZE}, timeout: CHAT_BOOTSTRAP_TIMEOUT_MS,
+            load: (afterId, {signal}) => apiClient.get(apiEndpoint.CHAT_MESSAGES_ENDPOINT, {
+                params: {conversationId, afterId, limit: HISTORY_PAGE_SIZE, executionTimeline: 1}, signal,
             }),
-            apply: ({messages: nextMessages, order}) => {
+            apply: ({messages: nextMessages, order}, pageIds) => {
                 const wasAutoScroll = isAutoScrollEnabledRef.current;
-                const decorated = decorateMessages(nextMessages);
+                const decorated = decorateMessages(nextMessages, pageIds);
                 messagesRef.current = decorated;
                 messagesOrderRef.current = order;
                 setMessages(decorated);
@@ -2973,6 +3051,8 @@ function ChatPage({
                         appendSync.request();
                     } else {
                         cancelJump();
+                        cancelHistoryWindowRead();
+                        setIsLoadingLaterHistory(false);
                         appendSync.invalidate();
                         setRandomMark(generateUUID());
                     }
@@ -2994,6 +3074,8 @@ function ChatPage({
                     window.location.assign('/chat');
                     break;
                 case 'conversation.messages.reload_requested':
+                    cancelHistoryWindowRead();
+                    setIsLoadingLaterHistory(false);
                     setRandomMark(generateUUID());
                     break;
                 case 'conversation.messages.reconciled':
@@ -3133,6 +3215,8 @@ function ChatPage({
         smoothScrollToBottom,
         updateStreamingStatus,
         setMessages,
+        emitMessagesLoaded,
+        cancelHistoryWindowRead,
         loadSwitchMessage,
         cancelJump,
         submitMessageDeletion,
@@ -3237,15 +3321,17 @@ function ChatPage({
     }, [conversationId]);
 
     const loadAvailableModels = useCallback(
-        async ({ preserveSelection = false, timeoutMs = null, signal, isCurrent = () => true } = {}) => {
-            if (!isCurrent() || activeConversationIdRef.current !== conversationId) return [];
+        async ({preserveSelection = false, signal, isCurrent = () => true, onError} = {}) => {
+            const connection = getBackendConnection();
+            const active = () => isCurrent() && isCurrentConnection(connection)
+                && activeConversationIdRef.current === conversationId;
+            if (!active()) return null;
             try {
                 const modelsData = await apiClient.get(apiEndpoint.CHAT_MODELS_ENDPOINT, {
                     params: { conversationId: conversationId },
-                    ...(Number.isFinite(timeoutMs) ? { timeout: timeoutMs } : {}),
                     ...(signal ? { signal } : {}),
                 });
-                if (!isCurrent() || activeConversationIdRef.current !== conversationId) return [];
+                if (!active()) return null;
                 // Bind model capabilities to the remotely fetched model objects.
                 // ChatBox receives selectedModel directly from this list, so keeping
                 // support_vision here makes the eye toggle react to model refreshes
@@ -3271,10 +3357,11 @@ function ChatPage({
                 setAdvancedSettings(Array.isArray(nextModel?.options) ? nextModel.options : []);
                 return normalizedModels;
             } catch (error) {
-                if (isCurrent() && activeConversationIdRef.current === conversationId) {
-                    toast.error(t('load_models_error', { message: error?.message || t('unknown_error') }));
+                if (active() && !isCancelledChatRead(error)) {
+                    if (onError) onError(error);
+                    else toast.error(t('load_models_error', { message: error?.message || t('unknown_error') }));
                 }
-                return [];
+                return null;
             }
         },
         [conversationId, t],
@@ -3298,6 +3385,85 @@ function ChatPage({
     }, [loadAvailableModels, modelSettingsRefreshRevision, runtimeOptionsRefreshRevision]);
 
     useEffect(() => {
+        const connection = getBackendConnection();
+        if (isNewConversationIdRef.current) {
+            setLoadedConversationControls({conversationId, connection});
+            return;
+        }
+        const controller = new AbortController();
+        const isCurrent = () => !controller.signal.aborted && activeConversationIdRef.current === conversationId
+            && isCurrentConnection(connection);
+        let modelsData = null;
+        let loadedConversation = null;
+        let conversationPending = false;
+        let modelsPending = false;
+        const toastId = kind => `chat-controls-${kind}-${conversationId || 'new'}`;
+        const showRetry = (kind, error, retry) => toast.error(
+            t(`load_${kind}_error`, {message: error?.message || t('unknown_error')}),
+            {
+                id: toastId(kind), action: {label: t('retry'), onClick: retry},
+                closeButton: true, duration: Infinity,
+            },
+        );
+        const applyControls = () => {
+            if (!modelsData || (conversationId && !loadedConversation)) return;
+            if (loadedConversation) {
+                const selected = modelsData.find(item => item.id === loadedConversation.model);
+                if (selected) {
+                    selectedModelRef.current = selected;
+                    setSelectedModel(selected);
+                }
+                if (loadedConversation.options) setAdvancedSettings(loadedConversation.options);
+            }
+            setLoadedConversationControls({conversationId, connection});
+        };
+        const requestConversation = async () => {
+            if (!isCurrent() || conversationPending) return;
+            conversationPending = true;
+            try {
+                const data = await apiClient.get(apiEndpoint.CHAT_CONVERSATIONS_ENDPOINT + '/' + conversationId, {
+                    signal: controller.signal,
+                });
+                if (!isCurrent()) return;
+                setConversationMeta(data);
+                loadedConversation = data;
+                applyContextCompactionState(data?.contextCompactionState || {});
+                if (data.defaultOptions) {
+                    getOptionWriter(conversationId).apply({options: data.defaultOptions, revision: data.optionsRevision});
+                }
+                toast.dismiss(toastId('conversation'));
+                applyControls();
+            } catch (error) {
+                if (isCurrent() && !isCancelledChatRead(error)) showRetry('conversation', error, requestConversation);
+            } finally {
+                conversationPending = false;
+            }
+        };
+        const requestModels = async () => {
+            if (!isCurrent() || modelsPending) return;
+            modelsPending = true;
+            try {
+                modelsData = await loadAvailableModels({
+                    signal: controller.signal, isCurrent, onError: error => showRetry('models', error, requestModels),
+                });
+                if (!isCurrent() || !modelsData) return;
+                toast.dismiss(toastId('models'));
+                applyControls();
+            } finally {
+                modelsPending = false;
+            }
+        };
+        setLoadedConversationControls(null);
+        if (conversationId) void requestConversation();
+        void requestModels();
+        return () => {
+            controller.abort();
+            toast.dismiss(toastId('models'));
+            toast.dismiss(toastId('conversation'));
+        };
+    }, [applyContextCompactionState, conversationId, getOptionWriter, loadAvailableModels, t]);
+
+    useEffect(() => {
         if (isNewConversationIdRef.current) {
             // The first message already carries the pending settings. Avoid a
             // racing GET that can replace them with defaults before persistence.
@@ -3306,64 +3472,31 @@ function ChatPage({
             return;
         }
         const controller = new AbortController();
-        const isCurrent = () => !controller.signal.aborted && activeConversationIdRef.current === conversationId;
-        let modelsData = [];
-        let loadedConversation = null;
-        const requestConversation = async () => {
-            if (!isCurrent()) return;
-            loadingStageRef.current = 'conversation';
-            setLoadingStage('conversation');
-            try {
-                const data = await apiClient.get(apiEndpoint.CHAT_CONVERSATIONS_ENDPOINT + '/' + conversationId, {
-                    timeout: CHAT_BOOTSTRAP_TIMEOUT_MS,
-                    signal: controller.signal,
-                });
-                if (!isCurrent()) return;
-                setConversationMeta(data);
-                loadedConversation = data;
-                applyContextCompactionState(data?.contextCompactionState || {});
-                const foundModel = modelsData.find((item) => item.id === data.model);
-                if (foundModel) setSelectedModel(foundModel);
-                if (data.options) {
-                    setAdvancedSettings(data.options);
-                }
-                if (data.defaultOptions) {
-                    getOptionWriter(conversationId).apply({options: data.defaultOptions, revision: data.optionsRevision});
-                }
-            } catch (error) {
-                if (isCurrent()) {
-                    toast.error(t('load_conversation_error', { message: error?.message || t('unknown_error') }));
-                }
-            }
-        };
-        const requestModels = async () => {
-            if (!isCurrent()) return;
-            loadingStageRef.current = 'models';
-            setLoadingStage('models');
-            modelsData = await loadAvailableModels({
-                preserveSelection: false,
-                timeoutMs: CHAT_BOOTSTRAP_TIMEOUT_MS,
-                signal: controller.signal,
-                isCurrent,
-            });
-            if (isCurrent() && loadedConversation) {
-                const selected = modelsData.find((item) => item.id === loadedConversation.model);
-                if (selected) { selectedModelRef.current = selected; setSelectedModel(selected); }
-                if (loadedConversation.options) setAdvancedSettings(loadedConversation.options);
-            }
-        };
+        const connection = getBackendConnection();
+        const isCurrent = () => !controller.signal.aborted && activeConversationIdRef.current === conversationId
+            && isCurrentConnection(connection);
+        let pending = false;
+        let errorToastId;
+        const ownedToasts = errorToastsIds.current;
         const requestMessages = async () => {
-            if (!isCurrent()) return;
-            loadingStageRef.current = 'messages';
-            setLoadingStage('messages');
+            if (!isCurrent() || pending) return;
+            pending = true;
+            const needsFirstPaint = lastHydratedConversationIdRef.current !== conversationId;
+            setIsLoading(needsFirstPaint);
+            setIsLoadingError(false);
+            if (errorToastId !== undefined) {
+                toast.dismiss(errorToastId);
+                ownedToasts.delete(errorToastId);
+                errorToastId = undefined;
+            }
             try {
-                setHistoryAutoLoadReady(false);
+                if (needsFirstPaint) setHistoryAutoLoadReady(false);
                 const messagesData = await apiClient.get(apiEndpoint.CHAT_MESSAGES_ENDPOINT, {
-                    params: { conversationId: conversationId, limit: HISTORY_PAGE_SIZE },
-                    timeout: CHAT_BOOTSTRAP_TIMEOUT_MS,
+                    params: {conversationId, limit: HISTORY_PAGE_SIZE, executionTimeline: 1},
                     signal: controller.signal,
                 });
-                if (!isCurrent()) return;
+                if (!isCurrent() || historyWindowReadRef.current) return;
+                if (!Array.isArray(messagesData?.messagesOrder)) throw new Error(t('unknown_error'));
 
                 // A durable snapshot may already include the queued deltas.
                 // Flush first so the existing monotonic reconciliation sees them
@@ -3393,11 +3526,12 @@ function ChatPage({
                 messagesOrderRef.current = reconciled.order;
                 lastHydratedConversationIdRef.current = conversationId;
                 historyNavigationLockedRef.current = false;
+                setHasLaterHistory(false);
 
                 setTimeout(() => {
                     if (!isCurrent()) return;
                     setTimeout(() => {
-                        if (!isCurrent()) return;
+                        if (!isCurrent() || historyNavigationLockedRef.current) return;
                         userAutoScrollUnlockUntilRef.current = 0;
                         isAutoScrollEnabledRef.current = true;
                         pendingScrollRef.current = true;
@@ -3410,82 +3544,52 @@ function ChatPage({
                             const shouldShowButton = scrollHeight > clientHeight + 100;
                             setShowScrollToBottomButton(shouldShowButton);
                         }
+                        setHistoryAutoLoadReady(true);
                     }, 50);
                 }, 100);
                 emitMessagesLoaded(isCurrent);
             } catch (error) {
-                if (!isCurrent()) return;
-                errorToastsIds.current.set(
-                    toast(t('load_messages_error', { message: error?.message || t('unknown_error') }), {
-                        action: {
-                            label: t('retry'),
-                            onClick: () => {
-                                setIsLoading(true);
-                                setIsLoadingError(false);
-                                loadData();
-                            },
-                        },
-                        closeButton: true,
-                        duration: Infinity,
-                    }),
-                    true,
-                );
-                setIsLoadingError(true);
-            } finally {
-                setTimeout(() => {
-                    if (!isCurrent()) return;
-                    if (messagesContainerRef.current) {
-                        userAutoScrollUnlockUntilRef.current = 0;
-                        isAutoScrollEnabledRef.current = true;
-                        pendingScrollRef.current = true;
-                        markProgrammaticScroll(1400);
-                        executePendingScroll();
-                    }
-                    if (activeConversationIdRef.current === conversationId) {
-                        setHistoryAutoLoadReady(true);
-                    }
-                }, 200);
-            }
-        };
-        const loadData = async () => {
-            if (!isCurrent()) return;
-            setIsLoading(true);
-            const startedAt = performance.now();
-            try {
-                await Promise.all([requestModels(), requestConversation(), requestMessages()]);
-            } catch (error) {
-                if (!isCurrent()) return;
-                console.error('[Chat bootstrap] unexpected failure', {
-                    conversationId,
-                    stage: loadingStageRef.current,
-                    elapsedMs: Math.round(performance.now() - startedAt),
-                    error,
+                if (!isCurrent() || isCancelledChatRead(error)) return;
+                errorToastId = toast.error(t('load_messages_error', {message: error?.message || t('unknown_error')}), {
+                    action: {label: t('retry'), onClick: requestMessages},
+                    closeButton: true,
+                    duration: Infinity,
                 });
-                setIsLoadingError(true);
+                ownedToasts.set(errorToastId, true);
+                setIsLoadingError(needsFirstPaint);
             } finally {
+                pending = false;
                 if (isCurrent()) setIsLoading(false);
             }
         };
         if (conversationId) {
-            setIsLoading(true);
-            void loadData();
+            retryMessagesRef.current = requestMessages;
+            void requestMessages();
         } else {
             setIsLoading(false);
-            void requestModels();
+            setIsLoadingError(false);
         }
-        setIsLoadingError(false);
         setIsFirstMessageSend(true);
-        return () => controller.abort();
+        return () => {
+            controller.abort();
+            if (retryMessagesRef.current === requestMessages) retryMessagesRef.current = null;
+            if (errorToastId !== undefined) {
+                toast.dismiss(errorToastId);
+                ownedToasts.delete(errorToastId);
+            }
+        };
     }, [
+        checkScrollPosition,
         conversationId,
+        decorateMessages,
+        emitMessagesLoaded,
         executePendingScroll,
         isAutoScrollEnabledRef,
-        loadAvailableModels,
-        getOptionWriter,
         markProgrammaticScroll,
         pendingScrollRef,
         randomMark,
         setMessages,
+        setShowScrollToBottomButton,
         t,
     ]);
 
@@ -3622,6 +3726,7 @@ function ChatPage({
                         <ChatHeader
                             models={models}
                             selectedModel={selectedModel}
+                            controlsLoading={!conversationControlsReady}
                             isModelPopoverOpen={isModelPopoverOpen}
                             previewModel={previewModel}
                             isMobile={isMobile}
@@ -3685,6 +3790,17 @@ function ChatPage({
                                         highlightedMessageId={highlightedMessageId}
                                     />
                                     </MarkdownRenderBudgetContext.Provider>
+                                    {hasLaterHistory && (
+                                        <div className="flex justify-center py-4">
+                                            <Button type="button" variant="outline" size="sm"
+                                                onClick={loadLaterHistory} disabled={isLoadingLaterHistory}
+                                                aria-busy={isLoadingLaterHistory}
+                                                className="motion-safe:animate-in motion-safe:fade-in">
+                                                {isLoadingLaterHistory && <Loader2 className="size-4 animate-spin"/>}
+                                                {t('load_later_messages')}
+                                            </Button>
+                                        </div>
+                                    )}
                                 </div>
                             </ChatHistoryViewport>
 
@@ -3708,8 +3824,8 @@ function ChatPage({
                                 <button type="button" aria-label="取消消息跳转" className="rounded-full p-1 text-muted-foreground hover:bg-muted" onClick={cancelJump}><X className="size-3.5"/></button>
                             </div>}
 
-                            {isLoading && <LoadingScreen t={t} stage={loadingStage} />}
-                            {isLoadingError && <LoadingFailedScreen t={t} />}
+                            {isLoading && <LoadingScreen t={t} />}
+                            {isLoadingError && <LoadingFailedScreen t={t} onRetry={() => retryMessagesRef.current?.()}/>}
                         </div>
 
                         <div className="absolute z-10 inset-x-0 bottom-10 pointer-events-none">
@@ -3809,6 +3925,7 @@ function ChatPage({
                                 />
                                 <ChatBox
                                     immersive={avatarImmersive}
+                                    controlsLoading={!conversationControlsReady}
                                     settingsRefreshRevision={`${modelSettingsRefreshRevision}:${runtimeOptionsRefreshRevision}`}
                                     onSendMessage={handleSendMessage}
                                     turnSubmissionPhase={turnSubmission?.phase || ''}

@@ -91,9 +91,10 @@ const ChatBoxHeader = memo(({
                                 quickOptionsRef,
                                 selectedOption,
                                 isTransitioning,
+                                controlsLoading = false,
                             }) => {
     const { t } = useTranslation();
-    const hasVisibleContent = quickOptions.length > 0 || showTipMessage || isReadOnly;
+    const hasVisibleContent = quickOptions.length > 0 || showTipMessage || isReadOnly || controlsLoading;
 
     // 使用useMemo缓存小屏幕布局的快捷选项按钮
     const mobileQuickOptionButtons = useMemo(() => {
@@ -131,12 +132,12 @@ const ChatBoxHeader = memo(({
 
     const readOnlyBadge = useMemo(() => (
         <StatusBadge
-            show={isReadOnly}
+            show={isReadOnly || controlsLoading}
             className="bg-blue-100 text-blue-800"
         >
-            {t('read_only')}
+            {t(controlsLoading ? 'loading_conversation' : 'read_only')}
         </StatusBadge>
-    ), [isReadOnly, t]);
+    ), [controlsLoading, isReadOnly, t]);
 
     // 小屏幕布局
     const mobileLayout = useMemo(() => (
@@ -168,7 +169,7 @@ const ChatBoxHeader = memo(({
                 </div>
                 {/* 提示信息和只读状态 */}
                 <Transition
-                    show={showTipMessage || isReadOnly}
+                    show={showTipMessage || isReadOnly || controlsLoading}
                     as={Fragment}
                     enter="transition-opacity duration-500"
                     enterFrom="opacity-0"
@@ -188,7 +189,7 @@ const ChatBoxHeader = memo(({
                 </Transition>
             </div>
         </Transition>
-    ), [isTransitioning, quickOptionsRef, mobileQuickOptionButtons, showTipMessage, isReadOnly, tipMessageBadge, readOnlyBadge]);
+    ), [isTransitioning, quickOptionsRef, mobileQuickOptionButtons, showTipMessage, isReadOnly, controlsLoading, tipMessageBadge, readOnlyBadge]);
 
     // 大屏幕布局
     const desktopLayout = useMemo(() => (
@@ -252,6 +253,7 @@ const ChatBoxHeader = memo(({
         prevProps.showTipMessage === nextProps.showTipMessage &&
         prevProps.tipMessage === nextProps.tipMessage &&
         prevProps.isReadOnly === nextProps.isReadOnly &&
+        prevProps.controlsLoading === nextProps.controlsLoading &&
         prevProps.onOptionClick === nextProps.onOptionClick &&
         prevProps.currentPageIndex === nextProps.currentPageIndex &&
         prevProps.setCurrentPageIndex === nextProps.setCurrentPageIndex &&

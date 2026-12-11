@@ -47,6 +47,7 @@
     "tool_load_failed": "Failed to load tools",
     "upload_files_disable": "Currently, the input box does not support file upload.",
     "load_more": "Load More",
+    "load_later_messages": "Load later messages",
     "load_more_auto_hint": "Keep scrolling up to load earlier messages",
     "loading_more_messages": "Loading earlier messages…",
     "load_more_error": "Failed to fetch more: {{message}}",

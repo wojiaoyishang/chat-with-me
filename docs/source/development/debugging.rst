@@ -80,18 +80,18 @@
 
 
 聊天页一直显示“正在加载”
-   Chat 初始化按 ``models → conversation → messages`` 三个阶段执行。界面现在会显示当前阶段，并且这些
-   Bootstrap 请求各自设置 30 秒超时，因此数据库或后端依赖异常不会再无限保持 Loading。
+   聊天页并行读取最新消息页、会话元数据和模型列表。消息返回即可展示；发送与相关设置等依赖会话或模型的
+   控件会继续显示加载状态，并等待所需数据。会话初始化和历史消息读取不设固定的 30 秒客户端截止时间；
+   离开会话或切换后端会取消在途读取，并忽略旧响应。
 
-   排查时先观察 Loading 文案：
+   排查时在 Network 中按请求区分：
 
-   * “正在加载模型”通常检查模型配置与 ``/chat/models``；
-   * “正在加载会话”检查 Conversation 查询、数据库连接与上下文元数据；
-   * “正在加载对话”检查 Message 查询、消息分表与活动分支。
+   * 最新消息未显示时，检查 ``/chat/messages``、消息分表与活动分支；
+   * 只有会话设置或发送区尚未就绪时，检查 ``/chat/conversations/{conversationId}`` 与 ``/chat/models``；
+   * 只有某条执行的时间线未加载时，检查该执行的分页请求和响应，不重读整个会话。
 
-   .. note::
-
-      30 秒超时只用于 Chat Bootstrap，不是 ``apiClient`` 全局超时，不会截断上传、Worker 或其他长任务。
+   请求实际失败时，界面提供对应请求的重试入口，已经显示的消息仍可查看。WebSocket 握手和实时语音
+   拥有各自的截止时间；反向代理设定的上游超时也仍然有效。分页与重连规则见 :doc:`../modules/chat_surface`。
 
 主 WebSocket 已连接，但 Realtime Voice 提示缺少控制连接 ID
    检查 ``WebSocketContext`` 是否复用了已有 ``globalTransport``。Transport 会缓存服务端

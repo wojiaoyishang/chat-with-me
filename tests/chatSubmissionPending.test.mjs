@@ -79,6 +79,7 @@ function pageHarness(overrides = {}) {
     let sequence = 0;
     const scope = {
         canMutateConversation: () => true,
+        conversationControlsReady: true,
         uploadFiles: [],
         toast: { error: (value) => state.errors.push(value) },
         t,
@@ -133,6 +134,7 @@ function composerHarness(overrides = {}) {
         setIsMessageSaving: (value) => { state.saving = value; },
         attachmentsMeta: attachments,
         attachmentsMetaRef: { current: attachments },
+        waitForToolConfiguration: async () => {},
         waitForConversationToolSync: async () => {},
         waitForWorkspaceSelectionSync: async () => {},
         runtimeToolPermissionRevisionRef: { current: 0 },
@@ -145,7 +147,7 @@ function composerHarness(overrides = {}) {
         pendingEditClearRef: { current: false },
         buildOutboundToolsStatus: () => ({}),
         editMessageId: null,
-        currentRole: { name: 'user' },
+        currentRoleRef: { current: overrides.currentRole || { name: 'user' } },
         isForkMode: false,
         leaveEditMode() {},
         conversationId: 'conversation',
@@ -398,6 +400,8 @@ test('voice rechecks the current admission/status and conversation after workspa
             turnSubmissionPhaseRef: { current: '' },
             sendButtonStatusRef: { current: 'normal' },
             draftConversationIdRef: { current: 'conversation' },
+            waitForToolConfiguration: async () => {},
+            waitForConversationToolSync: async () => {},
             waitForWorkspaceSelectionSync: () => workspace.promise,
             onRealtimeVoiceStart: (payload) => calls.push(payload),
         };

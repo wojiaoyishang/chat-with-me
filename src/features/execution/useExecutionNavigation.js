@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { getExpandedKey, setExpandedValue } from '@/components/markdown/card-block/expandedStore.js';
+import { findExecutionTimelineItem } from './executionTimelineModel.js';
 
 const NAVIGATION_DURATION = 220;
 
@@ -26,14 +27,7 @@ export default function useExecutionNavigation({ request, open, execution, timel
     // Keep the selected anchor after acknowledging the store request. Docking can
     // replace the portal, and width transitions/media can move the result later.
     const activeRequest = navigation?.executionId === executionId ? navigation.request : null;
-    const toolId = activeRequest && (activeRequest.toolCallId || Object.values(execution.toolStatusNodes || {})
-        .find((node) => node.statusId === activeRequest.statusId)?.toolCallId
-        || execution.activities?.find((activity) => activity.id === activeRequest.activityId && activity.kind === 'tool')?.toolCallId);
-    const item = activeRequest && timelineItems.find((entry) => entry.type === 'tool_card'
-        ? toolId && entry.card.toolCallId === toolId
-        : activeRequest.activityId ? entry.activity.id === activeRequest.activityId
-            : toolId ? entry.activity.kind === 'tool' && entry.activity.toolCallId === toolId
-                : entry.activity.statusId === activeRequest.statusId);
+    const item = findExecutionTimelineItem(execution, timelineItems, activeRequest);
     const itemKey = item?.key;
     const cardToolId = item?.type === 'tool_card' ? item.card.toolCallId : null;
     const activityId = item?.type === 'activity' ? item.activity.id : null;
@@ -78,10 +72,10 @@ export default function useExecutionNavigation({ request, open, execution, timel
                 // the selected result before measuring its nested replacement.
                 row.style.contentVisibility = 'visible';
             }
-            return activeRequest.replacementId
-                ? Array.from(row.querySelectorAll('[data-card-block-id]'))
-                    .find((node) => node.getAttribute('data-card-block-id') === activeRequest.replacementId)
-                : row;
+            if (!activeRequest.replacementId) return row;
+            const nested = Array.from(row.querySelectorAll('[data-card-block-id]'))
+                .find((node) => node.getAttribute('data-card-block-id') === activeRequest.replacementId);
+            return nested || (row.querySelector('[data-execution-detail-ready="true"]') ? row : null);
         };
         const schedule = () => {
             if (!disposed && frame === null) frame = view.requestAnimationFrame(tick);

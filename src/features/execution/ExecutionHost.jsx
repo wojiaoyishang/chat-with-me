@@ -8,6 +8,7 @@ const ExecutionHost = memo(({conversationId, messageOrder = [], messages = {}}) 
     const normalized = String(conversationId || '').trim();
     const session = useExecutionStore((state) => normalized ? state.sessions[normalized] || null : null);
     const execution = session?.activeExecutionId ? session.executions[session.activeExecutionId] || null : null;
+    const ownerMessageId = String(execution?.messageId || execution?.assistantMessageId || '').trim();
     const [dockTarget, setDockTarget] = useState(null);
     const [dockMount, setDockMount] = useState(null);
     const previousConversationIdRef = useRef('');
@@ -18,6 +19,7 @@ const ExecutionHost = memo(({conversationId, messageOrder = [], messages = {}}) 
     ), [messageOrder]);
     const visibleMessageIdSet = useMemo(() => new Set(visibleMessageIds), [visibleMessageIds]);
     const handleNavigation = useCallback((requestId) => consumeExecutionNavigation(normalized, requestId), [normalized]);
+    const handleOpenChange = useCallback((open) => { if (!open) closeExecution(normalized); }, [normalized]);
 
 
     useEffect(() => {
@@ -38,18 +40,14 @@ const ExecutionHost = memo(({conversationId, messageOrder = [], messages = {}}) 
     }, [normalized]);
 
     useEffect(() => {
-        if (!normalized || !session?.isOpen || !execution || visibleMessageIds.length === 0) return;
-        const ownerMessageId = String(execution.messageId || execution.assistantMessageId || '').trim();
-        if (!ownerMessageId) return;
+        if (!normalized || !session?.isOpen || !ownerMessageId || visibleMessageIds.length === 0) return;
         if (!visibleMessageIdSet.has(ownerMessageId)) {
             closeExecution(normalized);
         }
     }, [
         normalized,
         session?.isOpen,
-        execution?.executionId,
-        execution?.messageId,
-        execution?.assistantMessageId,
+        ownerMessageId,
         visibleMessageIds.length,
         visibleMessageIdSet,
     ]);
@@ -79,16 +77,15 @@ const ExecutionHost = memo(({conversationId, messageOrder = [], messages = {}}) 
     if (!execution || !session?.isOpen) return null;
     return (
         <ExecutionWindow
+            key={JSON.stringify([normalized, execution.executionId, ownerMessageId])}
             execution={execution}
             open
             dockTarget={dockTarget}
             dockMount={dockMount}
-            messages={messages}
+            ownerMessage={messages[ownerMessageId] || null}
             navigationRequest={session.navigationRequest}
             onNavigationHandled={handleNavigation}
-            onOpenChange={(open) => {
-                if (!open) closeExecution(normalized);
-            }}
+            onOpenChange={handleOpenChange}
         />
     );
 });

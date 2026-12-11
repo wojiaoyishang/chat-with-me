@@ -8,10 +8,12 @@ export const LoadingScreen = ({t}) => (
     />
 );
 
-export const LoadingFailedScreen = ({t}) => (
+export const LoadingFailedScreen = ({t, onRetry}) => (
     <UnifiedErrorScreen
         title={t('load_error')}
         subtitle={t('retry_after_network')}
         zIndex="z-20"
+        onRetry={onRetry}
+        retryText={t('retry')}
     />
 );

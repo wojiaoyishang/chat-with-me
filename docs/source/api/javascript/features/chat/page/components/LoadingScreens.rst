@@ -46,18 +46,18 @@ src/features/chat/page/components/LoadingScreens 模块
 
    **主要协作调用**：``t``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/LoadingScreens.jsx:272:414:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/LoadingScreens.jsx:272:480:FUNCTION
 
-.. js:function:: LoadingFailedScreen({t})
+.. js:function:: LoadingFailedScreen({t, onRetry})
 
    渲染 ``LoadingFailedScreen`` React 组件，并协调该界面的状态、事件和子组件。
 
-   **性质**：同步函数；导出 API；源码第 ``11``—``17`` 行。
+   **性质**：同步函数；导出 API；源码第 ``11``—``19`` 行。
 
    **参数**
 
-   ``{t}``
-      调用方传入的 ``t`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+   ``{t, onRetry}``
+      调用方传入的 ``t, onRetry`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
 
    **返回值**
 

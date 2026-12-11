@@ -11,6 +11,7 @@ import {
     Minus,
     PanelRight,
     NotebookPen,
+    Loader2,
 } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover.tsx';
 import { Button } from '@/components/ui/button.tsx';
@@ -24,6 +25,7 @@ const ChatHeader = memo(
     ({
         models,
         selectedModel,
+        controlsLoading = false,
         isModelPopoverOpen,
         previewModel,
         isMobile,
@@ -113,18 +115,19 @@ const ChatHeader = memo(
                 className="relative w-full min-w-0 bg-white flex items-center justify-between gap-2 px-2 py-4 sm:px-4 h-14"
             >
                 <Popover
-                    open={isAgentSession ? false : isModelPopoverOpen}
-                    onOpenChange={isAgentSession ? undefined : handlePopoverOpenChange}
+                    open={!isAgentSession && !controlsLoading && isModelPopoverOpen}
+                    onOpenChange={isAgentSession || controlsLoading ? undefined : handlePopoverOpenChange}
                 >
                     <PopoverTrigger asChild>
                         <Button
                             variant="ghost"
-                            disabled={isAgentSession}
+                            disabled={isAgentSession || controlsLoading}
                             className={`min-w-0 flex-1 overflow-hidden justify-start px-0 text-left hover:bg-transparent text-lg sm:flex-initial sm:max-w-80 ${
                                 isAgentSession ? 'cursor-default disabled:opacity-100' : 'cursor-pointer'
                             }`}
                         >
                             <span className="flex min-w-0 flex-1 items-center gap-2">
+                                {controlsLoading && <Loader2 className="size-4 shrink-0 animate-spin"/>}
                                 <span
                                     className="min-w-0 flex-1"
                                     title={isAgentSession ? agentSessionName : selectedModel?.name}
@@ -132,11 +135,11 @@ const ChatHeader = memo(
                                     <span className="block truncate">
                                         {isAgentSession
                                             ? agentSessionName || '复杂子智能体'
-                                            : selectedModel?.name || t('no_models')}
+                                            : controlsLoading ? t('loading_conversation') : selectedModel?.name || t('no_models')}
                                     </span>
                                     {isAgentSession && (
                                         <span className="block truncate text-left text-[11px] font-normal text-gray-400">
-                                            {selectedModel?.name || t('no_models')} · 第 {agentSessionDepth} 层 ·{' '}
+                                            {controlsLoading ? t('loading_models') : selectedModel?.name || t('no_models')} · 第 {agentSessionDepth} 层 ·{' '}
                                             {nestedAllowed ? '可创建下级' : '叶子会话'}
                                         </span>
                                     )}

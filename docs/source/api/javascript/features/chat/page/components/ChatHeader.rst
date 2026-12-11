@@ -29,42 +29,42 @@ src/features/chat/page/components/ChatHeader 模块
 
 这些函数没有稳定的模块级导出名称，但仍会影响组件生命周期、事件处理和状态更新，因此逐项记录。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/ChatHeader.jsx:910:16785:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/ChatHeader.jsx:924:17077:FUNCTION
 
-.. rubric:: ``memo callback @ 24``
+.. rubric:: ``memo callback @ 25``
 
 .. code-block:: javascript
 
-   memo callback @ 24({ models, selectedModel, isModelPopoverOpen, previewModel, isMobile, t, handlePopoverOpenChange, ha…)
+   memo callback @ 25({ models, selectedModel, controlsLoading = false, isModelPopoverOpen, previewModel, isMobile, t, ha…)
 
 实现 ``memo`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``24``—``327`` 行。
+**性质**：同步局部函数；源码第 ``25``—``330`` 行。
 
 **参数**
 
-``{ models, selectedModel, isModelPopoverOpen, previewModel, isMobile, t, handlePopoverOpenChange, ha…``
-   调用方传入的 ``models, selectedModel, isModelPopoverOpen, previewModel, isMobile, t, handlePopoverOpenChange, ha…`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+``{ models, selectedModel, controlsLoading = false, isModelPopoverOpen, previewModel, isMobile, t, ha…``
+   调用方传入的 ``models, selectedModel, controlsLoading = false, isModelPopoverOpen, previewModel, isMobile, t, ha…`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
 
 **返回值**
 
-根据执行分支返回结果；代表性返回表达式为 ``( <header ref={headerRef} className="relative w-full min-w-0 bg-white flex items-center justify-between gap-2 px-2 py-4 sm:px-4 h-14" > <Popover open={isAgentSession ? false : isM…``。
+根据执行分支返回结果；代表性返回表达式为 ``( <header ref={headerRef} className="relative w-full min-w-0 bg-white flex items-center justify-between gap-2 px-2 py-4 sm:px-4 h-14" > <Popover open={!isAgentSession && !controls…``。
 
 **主要协作调用**：``useRef``、``useState``、``useEffect``、``Number``、``String(contextCompactionState?.status || '').toLowerCase``、``String``、``['planning', 'compressing', 'committing'].includes``、``useMemo``、``t``。
 
 **内部回调数量**：4。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/ChatHeader.jsx:2124:2426:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/ChatHeader.jsx:2172:2474:FUNCTION
 
-.. rubric:: ``useEffect callback @ 64``
+.. rubric:: ``useEffect callback @ 66``
 
 .. code-block:: javascript
 
-   useEffect callback @ 64()
+   useEffect callback @ 66()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``64``—``70`` 行；所属函数 ``memo callback @ 24``。
+**性质**：同步局部函数；源码第 ``66``—``72`` 行；所属函数 ``memo callback @ 25``。
 
 **参数**
 
@@ -78,17 +78,17 @@ src/features/chat/page/components/ChatHeader 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/ChatHeader.jsx:2264:2324:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/ChatHeader.jsx:2312:2372:FUNCTION
 
-.. rubric:: ``anonymous callback @ 67``
+.. rubric:: ``anonymous callback @ 69``
 
 .. code-block:: javascript
 
-   anonymous callback @ 67([entry])
+   anonymous callback @ 69([entry])
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``67``—``67`` 行；所属函数 ``useEffect callback @ 64``。
+**性质**：同步局部函数；源码第 ``69``—``69`` 行；所属函数 ``useEffect callback @ 66``。
 
 **参数**
 
@@ -101,17 +101,17 @@ src/features/chat/page/components/ChatHeader 模块
 
 **主要协作调用**：``setCompactHeader``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/ChatHeader.jsx:2386:2414:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/ChatHeader.jsx:2434:2462:FUNCTION
 
-.. rubric:: ``returned callback @ 69``
+.. rubric:: ``returned callback @ 71``
 
 .. code-block:: javascript
 
-   returned callback @ 69()
+   returned callback @ 71()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``69``—``69`` 行；所属函数 ``useEffect callback @ 64``。
+**性质**：同步局部函数；源码第 ``71``—``71`` 行；所属函数 ``useEffect callback @ 66``。
 
 **参数**
 
@@ -123,17 +123,17 @@ src/features/chat/page/components/ChatHeader 模块
 
 **主要协作调用**：``observer.disconnect``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/ChatHeader.jsx:3068:3193:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/ChatHeader.jsx:3116:3241:FUNCTION
 
-.. rubric:: ``useEffect callback @ 80``
+.. rubric:: ``useEffect callback @ 82``
 
 .. code-block:: javascript
 
-   useEffect callback @ 80()
+   useEffect callback @ 82()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``80``—``84`` 行；所属函数 ``memo callback @ 24``。
+**性质**：同步局部函数；源码第 ``82``—``86`` 行；所属函数 ``memo callback @ 25``。
 
 **参数**
 
@@ -145,17 +145,17 @@ src/features/chat/page/components/ChatHeader 模块
 
 **主要协作调用**：``scrollToSelectedItem``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/ChatHeader.jsx:3286:4198:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/ChatHeader.jsx:3334:4246:FUNCTION
 
-.. rubric:: ``useMemo callback @ 86``
+.. rubric:: ``useMemo callback @ 88``
 
 .. code-block:: javascript
 
-   useMemo callback @ 86()
+   useMemo callback @ 88()
 
 封装 ``Memo`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``86``—``108`` 行；所属函数 ``memo callback @ 24``。
+**性质**：同步局部函数；源码第 ``88``—``110`` 行；所属函数 ``memo callback @ 25``。
 
 **参数**
 
@@ -169,17 +169,17 @@ src/features/chat/page/components/ChatHeader 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/ChatHeader.jsx:3485:4185:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/ChatHeader.jsx:3533:4233:FUNCTION
 
-.. rubric:: ``models.map callback @ 91``
+.. rubric:: ``models.map callback @ 93``
 
 .. code-block:: javascript
 
-   models.map callback @ 91(model)
+   models.map callback @ 93(model)
 
 作为 ``models.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``91``—``107`` 行；所属函数 ``useMemo callback @ 86``。
+**性质**：同步局部函数；源码第 ``93``—``109`` 行；所属函数 ``useMemo callback @ 88``。
 
 **参数**
 
@@ -192,7 +192,7 @@ src/features/chat/page/components/ChatHeader 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/ChatHeader.jsx:3602:3636:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/ChatHeader.jsx:3650:3684:FUNCTION
 
 .. rubric:: ``handleClick``
 
@@ -202,7 +202,7 @@ src/features/chat/page/components/ChatHeader 模块
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``93``—``93`` 行；所属函数 ``models.map callback @ 91``。
+**性质**：同步局部函数；源码第 ``95``—``95`` 行；所属函数 ``models.map callback @ 93``。
 
 **参数**
 
@@ -214,7 +214,7 @@ src/features/chat/page/components/ChatHeader 模块
 
 **主要协作调用**：``handleModelItemClick``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/ChatHeader.jsx:3679:3718:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/ChatHeader.jsx:3727:3766:FUNCTION
 
 .. rubric:: ``handleMouseEnter``
 
@@ -224,7 +224,7 @@ src/features/chat/page/components/ChatHeader 模块
 
 处理 ``Mouse Enter`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``94``—``94`` 行；所属函数 ``models.map callback @ 91``。
+**性质**：同步局部函数；源码第 ``96``—``96`` 行；所属函数 ``models.map callback @ 93``。
 
 **参数**
 
@@ -236,17 +236,17 @@ src/features/chat/page/components/ChatHeader 模块
 
 **主要协作调用**：``handleModelItemMouseEnter``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/ChatHeader.jsx:11264:11324:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/ChatHeader.jsx:11556:11616:FUNCTION
 
-.. rubric:: ``onClick callback @ 227``
+.. rubric:: ``onClick callback @ 230``
 
 .. code-block:: javascript
 
-   onClick callback @ 227()
+   onClick callback @ 230()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``227``—``227`` 行；所属函数 ``memo callback @ 24``。
+**性质**：同步局部函数；源码第 ``230``—``230`` 行；所属函数 ``memo callback @ 25``。
 
 **参数**
 

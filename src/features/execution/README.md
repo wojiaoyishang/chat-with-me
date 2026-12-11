@@ -48,6 +48,18 @@ to its text field; provider reasoning/signatures are never rebuilt from UI group
   It shows execution objective/plan and one chronological execution timeline where full
   Execution Tool Calling cards, Runtime/model activities and user-guidance logs are
   interleaved by their server timestamps, plus stop/resume controls.
+- `timelineVersion: 1` enables the paged execution timeline. The window reads the latest
+  24 records from `/chat/executions/{executionId}/timeline`, or reads one slice around
+  the selected activity/tool/status when opened from an older inline record. Earlier
+  records load on request without moving the current viewport. Realtime revisions and
+  reconnections replay changes after the last sync cursor; history reads do not advance
+  this cursor, and an expired cursor reloads only that execution's latest page. Rows
+  merge by stable ID and revision. Pending guidance, controls, and still-running cards
+  use the live execution snapshot.
+- A task-specific request to `/chat/executions/{executionId}/tool-detail` loads the
+  selected tool's replacement tree when its details open. If the live tree is already
+  available, render it directly without a second request. A closed task/branch
+  cancels its reads. States without `timelineVersion` keep using the legacy full view.
 - While Execution Mode is active, every non-hidden Tool Call is projected into the Execution Window,
   including ordinary non-promoted helper tools. V62 renders the tool's **outer canonical
   replacement host**, not only its nested `toolCalling` replacement, so command preview, live

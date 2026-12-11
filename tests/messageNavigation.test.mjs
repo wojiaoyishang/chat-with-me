@@ -13,6 +13,8 @@ await build({
         builder.onLoad({filter: /.*/, namespace: 'fixture'}, ({path}) => ({contents:
             path === 'sonner' ? 'export const toast={error:value=>globalThis.__messageNavigation.errors.push(value)}'
                 : path === '@/config.js' ? 'export const apiEndpoint={CHAT_MESSAGES_BATCH_ENDPOINT:"/chat/messages/batch"}'
+                    : path === '@/runtime/backend/connection.js'
+                        ? 'export const getBackendConnection=()=>globalThis.__messageNavigation.backend; export const isCurrentConnection=scope=>scope===globalThis.__messageNavigation.backend'
                     : 'export default {post:(...args)=>globalThis.__messageNavigation.post(...args)}',
         }));
     }}],
@@ -31,7 +33,7 @@ async function setup(t) {
     const saved = new Map(keys.map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
     for (const key of keys) Object.defineProperty(globalThis, key, {configurable: true, value: key === 'IS_REACT_ACT_ENVIRONMENT'
         ? true : key.endsWith('AnimationFrame') ? dom.window[key].bind(dom.window) : dom.window[key]});
-    const fixture = {requests: [], errors: [], applied: [], rendered: new Set(), scrolled: []};
+    const fixture = {requests: [], errors: [], applied: [], rendered: new Set(), scrolled: [], backend: {epoch: 1}};
     fixture.post = (...args) => {
         const pending = deferred();
         fixture.requests.push({args, ...pending});
@@ -80,8 +82,9 @@ test('unloaded navigation immediately reports progress and loads one bounded tar
     assert.equal(ui.fixture.requests.length, 1);
     const request = ui.fixture.requests[0];
     assert.deepEqual(request.args.slice(0, 2), ['/chat/messages/batch', {
-        conversationId: 'chat-one', aroundMessageId: 'old-message', before: 3, after: 6,
+        conversationId: 'chat-one', aroundMessageId: 'old-message', before: 3, after: 6, executionTimeline: 1,
     }]);
+    assert.equal(request.args[2].timeout, undefined);
     const duplicate = await ui.jump('old-message');
     assert.equal(first.promise, duplicate.promise);
     assert.equal(ui.fixture.requests.length, 1);
@@ -89,6 +92,16 @@ test('unloaded navigation immediately reports progress and loads one bounded tar
     assert.equal(await first.promise, true);
     assert.equal(document.querySelector('[role="status"]').textContent, '');
     assert.deepEqual(ui.fixture.scrolled, [{id: 'old-message', behavior: 'auto'}]);
+});
+
+test('an old backend result cannot open a navigation window', async t => {
+    const ui = await setup(t);
+    const old = await ui.jump('old-backend');
+    ui.fixture.backend = {epoch: 2};
+    await ui.resolve(ui.fixture.requests[0], windowFor('old-backend'));
+    assert.equal(await old.promise, false);
+    assert.deepEqual(ui.fixture.applied, []);
+    assert.deepEqual(ui.fixture.errors, []);
 });
 
 test('rapid jumps abort the previous request and late responses cannot replace the new target', async t => {

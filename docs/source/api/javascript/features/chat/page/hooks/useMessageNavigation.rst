@@ -22,18 +22,18 @@ src/features/chat/page/hooks/useMessageNavigation 模块
 主要依赖
 --------------------------------------------------------------------------------
 
-``react``、``sonner``、``@/lib/apiClient.js``、``@/config.js``。
+``react``、``sonner``、``@/lib/apiClient.js``、``@/config.js``、``@/runtime/backend/connection.js``。
 
 顶层函数、组件与 Hook
 --------------------------------------------------------------------------------
 
-.. CWM-AST-FUNCTION src/features/chat/page/hooks/useMessageNavigation.js:202:854:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/hooks/useMessageNavigation.js:293:945:FUNCTION
 
 .. js:function:: waitForMessage(messageId, scrollToMessage, signal)
 
    实现 ``waitForMessage`` 对应的前端处理。
 
-   **性质**：同步函数；模块内部入口；源码第 ``6``—``23`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``7``—``24`` 行。
 
    **参数**
 
@@ -56,13 +56,13 @@ src/features/chat/page/hooks/useMessageNavigation 模块
 
    **内部回调数量**：1。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/features/chat/page/hooks/useMessageNavigation.js:855:3460:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/hooks/useMessageNavigation.js:946:3755:FUNCTION
 
 .. js:function:: useMessageNavigation({conversationId, scrollToMessage, applyWindow})
 
    封装 ``useMessageNavigation`` Hook，向调用组件提供相关状态、动作与生命周期清理。
 
-   **性质**：同步函数；导出 API；源码第 ``25``—``83`` 行。
+   **性质**：同步函数；导出 API；源码第 ``26``—``88`` 行。
 
    **参数**
 
@@ -86,17 +86,17 @@ src/features/chat/page/hooks/useMessageNavigation 模块
 
 这些函数没有稳定的模块级导出名称，但仍会影响组件生命周期、事件处理和状态更新，因此逐项记录。
 
-.. CWM-AST-FUNCTION src/features/chat/page/hooks/useMessageNavigation.js:255:853:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/hooks/useMessageNavigation.js:346:944:FUNCTION
 
-.. rubric:: ``anonymous callback @ 6``
+.. rubric:: ``anonymous callback @ 7``
 
 .. code-block:: javascript
 
-   anonymous callback @ 6(resolve)
+   anonymous callback @ 7(resolve)
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``6``—``23`` 行；所属函数 ``waitForMessage``。
+**性质**：同步局部函数；源码第 ``7``—``24`` 行；所属函数 ``waitForMessage``。
 
 **参数**
 
@@ -115,7 +115,7 @@ src/features/chat/page/hooks/useMessageNavigation 模块
 
 **内部回调数量**：3。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/page/hooks/useMessageNavigation.js:323:457:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/hooks/useMessageNavigation.js:414:548:FUNCTION
 
 .. rubric:: ``finish``
 
@@ -125,7 +125,7 @@ src/features/chat/page/hooks/useMessageNavigation 模块
 
 实现 ``finish`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``9``—``13`` 行；所属函数 ``anonymous callback @ 6``。
+**性质**：同步局部函数；源码第 ``10``—``14`` 行；所属函数 ``anonymous callback @ 7``。
 
 **参数**
 
@@ -138,7 +138,7 @@ src/features/chat/page/hooks/useMessageNavigation 模块
 
 **主要协作调用**：``cancelAnimationFrame``、``signal.removeEventListener``、``resolve``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/hooks/useMessageNavigation.js:476:496:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/hooks/useMessageNavigation.js:567:587:FUNCTION
 
 .. rubric:: ``abort``
 
@@ -148,7 +148,7 @@ src/features/chat/page/hooks/useMessageNavigation 模块
 
 实现 ``abort`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``14``—``14`` 行；所属函数 ``anonymous callback @ 6``。
+**性质**：同步局部函数；源码第 ``15``—``15`` 行；所属函数 ``anonymous callback @ 7``。
 
 **参数**
 
@@ -160,7 +160,7 @@ src/features/chat/page/hooks/useMessageNavigation 模块
 
 **主要协作调用**：``finish``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/hooks/useMessageNavigation.js:516:748:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/hooks/useMessageNavigation.js:607:839:FUNCTION
 
 .. rubric:: ``locate``
 
@@ -170,7 +170,7 @@ src/features/chat/page/hooks/useMessageNavigation 模块
 
 实现 ``locate`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``15``—``20`` 行；所属函数 ``anonymous callback @ 6``。
+**性质**：同步局部函数；源码第 ``16``—``21`` 行；所属函数 ``anonymous callback @ 7``。
 
 **参数**
 
@@ -182,17 +182,17 @@ src/features/chat/page/hooks/useMessageNavigation 模块
 
 **主要协作调用**：``finish``、``scrollToMessage``、``requestAnimationFrame``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/hooks/useMessageNavigation.js:1192:1315:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/hooks/useMessageNavigation.js:1283:1406:FUNCTION
 
-.. rubric:: ``useCallback callback @ 31``
+.. rubric:: ``useCallback callback @ 32``
 
 .. code-block:: javascript
 
-   useCallback callback @ 31()
+   useCallback callback @ 32()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``31``—``35`` 行；所属函数 ``useMessageNavigation``。
+**性质**：同步局部函数；源码第 ``32``—``36`` 行；所属函数 ``useMessageNavigation``。
 
 **参数**
 
@@ -204,17 +204,17 @@ src/features/chat/page/hooks/useMessageNavigation 模块
 
 **主要协作调用**：``request.current?.controller.abort``、``setPendingMessageId``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/hooks/useMessageNavigation.js:1336:1501:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/hooks/useMessageNavigation.js:1427:1592:FUNCTION
 
-.. rubric:: ``useEffect callback @ 36``
+.. rubric:: ``useEffect callback @ 37``
 
 .. code-block:: javascript
 
-   useEffect callback @ 36()
+   useEffect callback @ 37()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``36``—``42`` 行；所属函数 ``useMessageNavigation``。
+**性质**：同步局部函数；源码第 ``37``—``43`` 行；所属函数 ``useMessageNavigation``。
 
 **参数**
 
@@ -228,17 +228,17 @@ src/features/chat/page/hooks/useMessageNavigation 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/page/hooks/useMessageNavigation.js:1391:1494:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/hooks/useMessageNavigation.js:1482:1585:FUNCTION
 
-.. rubric:: ``returned callback @ 38``
+.. rubric:: ``returned callback @ 39``
 
 .. code-block:: javascript
 
-   returned callback @ 38()
+   returned callback @ 39()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``38``—``41`` 行；所属函数 ``useEffect callback @ 36``。
+**性质**：同步局部函数；源码第 ``39``—``42`` 行；所属函数 ``useEffect callback @ 37``。
 
 **参数**
 
@@ -250,17 +250,17 @@ src/features/chat/page/hooks/useMessageNavigation 模块
 
 **主要协作调用**：``request.current?.controller.abort``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/hooks/useMessageNavigation.js:1561:3337:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/hooks/useMessageNavigation.js:1652:3632:FUNCTION
 
-.. rubric:: ``useCallback callback @ 44``
+.. rubric:: ``useCallback callback @ 45``
 
 .. code-block:: javascript
 
-   useCallback callback @ 44(messageId)
+   useCallback callback @ 45(messageId)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``44``—``80`` 行；所属函数 ``useMessageNavigation``。
+**性质**：同步局部函数；源码第 ``45``—``85`` 行；所属函数 ``useMessageNavigation``。
 
 **参数**
 
@@ -275,11 +275,11 @@ src/features/chat/page/hooks/useMessageNavigation 模块
 
 * 发起 HTTP 请求或访问外部服务。
 
-**主要协作调用**：``Promise.resolve``、``cancelJump``、``scrollToMessage``、``setPendingMessageId``、``(async () => { try { const data = await apiClient.post(apiEndpoint.CHAT_MESSAGES_BATCH_ENDPOINT, { conversationId, arou…``。
+**主要协作调用**：``Promise.resolve``、``cancelJump``、``scrollToMessage``、``getBackendConnection``、``setPendingMessageId``、``(async () => { try { const data = await apiClient.post(apiEndpoint.CHAT_MESSAGES_BATCH_ENDPOINT, { conversationId, arou…``。
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/page/hooks/useMessageNavigation.js:2029:2111:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/hooks/useMessageNavigation.js:2171:2300:FUNCTION
 
 .. rubric:: ``active``
 
@@ -289,7 +289,7 @@ src/features/chat/page/hooks/useMessageNavigation 模块
 
 实现 ``active`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``54``—``54`` 行；所属函数 ``useCallback callback @ 44``。
+**性质**：同步局部函数；源码第 ``56``—``57`` 行；所属函数 ``useCallback callback @ 45``。
 
 **参数**
 
@@ -299,17 +299,19 @@ src/features/chat/page/hooks/useMessageNavigation 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/page/hooks/useMessageNavigation.js:2142:3293:FUNCTION
+**主要协作调用**：``isCurrentConnection``。
 
-.. rubric:: ``anonymous callback @ 55``
+.. CWM-AST-FUNCTION src/features/chat/page/hooks/useMessageNavigation.js:2331:3588:FUNCTION
+
+.. rubric:: ``anonymous callback @ 58``
 
 .. code-block:: javascript
 
-   async anonymous callback @ 55()
+   async anonymous callback @ 58()
 
 实现 ``anonymous`` 对应的前端处理。
 
-**性质**：异步局部函数；源码第 ``55``—``78`` 行；所属函数 ``useCallback callback @ 44``。
+**性质**：异步局部函数；源码第 ``58``—``83`` 行；所属函数 ``useCallback callback @ 45``。
 
 **参数**
 

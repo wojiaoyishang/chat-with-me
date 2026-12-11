@@ -166,6 +166,7 @@ const extractLocalOnlyExtraToolStatus = (toolsConfig = [], status = {}) => {
 function ChatBox({
     onSendMessage,
     readOnly = false,
+    controlsLoading = false,
     FilePickerCallback,
     PicPickerCallback,
     conversationId,
@@ -260,7 +261,7 @@ function ChatBox({
     const [serverReadOnly, setIsReadOnly] = useState(readOnly);
     const conversationFreeze = useConversationMutationGuard(conversationId);
     const canMutateConversation = conversationFreeze.canMutate;
-    const isReadOnly = serverReadOnly || conversationFreeze.blocked;
+    const isReadOnly = serverReadOnly || conversationFreeze.blocked || controlsLoading;
 
     // 提示相关
     const [showTipMessage, setShowTipMessage] = useState(true);
@@ -2570,11 +2571,12 @@ function ChatBox({
 
     const chatBoxHeaderProps = useMemo(
         () => ({
-            quickOptions,
+            quickOptions: controlsLoading ? [] : quickOptions,
             isSmallScreen,
             showTipMessage,
             tipMessage,
-            isReadOnly,
+            isReadOnly: serverReadOnly || conversationFreeze.blocked,
+            controlsLoading,
             onOptionClick: handleOptionClick,
             currentPageIndex,
             setCurrentPageIndex,
@@ -2587,7 +2589,9 @@ function ChatBox({
             isSmallScreen,
             showTipMessage,
             tipMessage,
-            isReadOnly,
+            serverReadOnly,
+            conversationFreeze.blocked,
+            controlsLoading,
             handleOptionClick,
             currentPageIndex,
             selectedQuickOption,
@@ -2974,6 +2978,7 @@ export default memo(ChatBox, (prevProps, nextProps) => {
     // 检查其他 props
     return (
         prevProps.readOnly === nextProps.readOnly &&
+        prevProps.controlsLoading === nextProps.controlsLoading &&
         prevProps.settingsRefreshRevision === nextProps.settingsRefreshRevision &&
         prevProps.conversationId === nextProps.conversationId &&
         prevProps.turnSubmissionPhase === nextProps.turnSubmissionPhase &&

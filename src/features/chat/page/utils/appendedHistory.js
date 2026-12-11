@@ -5,6 +5,28 @@ const ids = (order) => (order || []).filter((id) => id !== SENTINEL);
 const same = (left, right) => Array.isArray(left) && Array.isArray(right)
     ? left.length === right.length && left.every((item, index) => item === right[index]) : left === right;
 
+/** Replace the suffix of the visible window only with a linked page of the selected branch. */
+export function reconcileBranchWindow({snapshot, parentId, childId, currentMessages, currentOrder, liveMessageIds}) {
+    const parentIndex = currentOrder.indexOf(parentId);
+    const page = snapshot?.messagesOrder;
+    if (parentIndex < 0 || !currentMessages[parentId] || snapshot?.requiresReload
+        || !Array.isArray(page) || page[0] !== childId) return null;
+    const prefix = currentOrder.slice(0, parentIndex + 1);
+    const seen = new Set(prefix);
+    const messages = {...currentMessages, [parentId]: {...currentMessages[parentId], nextMessage: childId}};
+    let previous = parentId;
+    for (const id of page) {
+        const message = snapshot.messages?.[id];
+        if (seen.has(id) || !message || message.prevMessage !== previous) return null;
+        messages[id] = mergeLiveMessageWithSnapshot(message, currentMessages[id], {
+            preserveStream: liveMessageIds.has(id),
+        });
+        seen.add(id);
+        previous = id;
+    }
+    return {messages, order: [...prefix, ...page]};
+}
+
 /** Extend only an unchanged active history window; never resurrect a deleted branch.
  * Old bodies and component registries keep their identity, including playing media.
  * The included anchor updates child pointers without downloading older bodies.
@@ -60,9 +82,14 @@ export function reconcileAppendedHistory({snapshot, currentMessages, currentOrde
  */
 export function createAppendSynchronizer({read, load, apply, complete, mismatch, error, isCurrent = () => true}) {
     let running = null;
+    let activeLoad = null;
     let dirty = false;
     let revision = 0;
-    const invalidate = () => { revision += 1; dirty = false; };
+    const invalidate = () => {
+        revision += 1;
+        dirty = false;
+        activeLoad?.abort();
+    };
     const request = () => {
         dirty = true;
         if (running) return running;
@@ -74,8 +101,10 @@ export function createAppendSynchronizer({read, load, apply, complete, mismatch,
                 const anchor = ids(before?.order).at(-1);
                 if (!anchor || !before.ready) break;
                 const currentRevision = revision;
+                const controller = new AbortController();
+                activeLoad = controller;
                 try {
-                    const snapshot = await load(anchor);
+                    const snapshot = await load(anchor, {signal: controller.signal});
                     if (!isCurrent()) break;
                     if (currentRevision !== revision) continue;
                     const current = read();
@@ -83,15 +112,18 @@ export function createAppendSynchronizer({read, load, apply, complete, mismatch,
                     const next = reconcileAppendedHistory({snapshot, currentMessages: current.messages,
                         currentOrder: current.order, liveMessageIds: current.liveMessageIds});
                     if (!next) { invalidate(); mismatch(); break; }
-                    apply(next);
+                    apply(next, snapshot.messagesOrder);
                     appliedRevision = currentRevision;
                     if (snapshot.haveMoreAfter) {
                         if (ids(next.order).at(-1) === anchor) throw new Error('消息增量未能向后推进');
                         dirty = true;
                     }
                 } catch (cause) {
-                    if (isCurrent() && currentRevision === revision) error(cause);
+                    if (currentRevision !== revision) continue;
+                    if (isCurrent() && !controller.signal.aborted && cause?.code !== 'ERR_CANCELED') error(cause);
                     break;
+                } finally {
+                    if (activeLoad === controller) activeLoad = null;
                 }
             }
             if (appliedRevision === revision && isCurrent()) complete();

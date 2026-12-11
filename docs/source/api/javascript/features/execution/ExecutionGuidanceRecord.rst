@@ -22,18 +22,18 @@ src/features/execution/ExecutionGuidanceRecord 模块
 主要依赖
 --------------------------------------------------------------------------------
 
-``react``、``lucide-react``、``./ExecutionGuidanceAction.jsx``、``./useExecutionStore.js``、``./ExecutionGuidanceAttachments.jsx``、``./executionStatusModel.js``、``../../components/message/MessageOrigin.jsx``。
+``react``、``lucide-react``、``./ExecutionGuidanceAction.jsx``、``./useExecutionStore.js``、``./ExecutionGuidanceAttachments.jsx``、``./executionStatusModel.js``、``./executionTimelineModel.js``、``../../components/message/MessageOrigin.jsx``。
 
 顶层函数、组件与 Hook
 --------------------------------------------------------------------------------
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceRecord.jsx:450:3338:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceRecord.jsx:521:3449:FUNCTION
 
 .. js:function:: ExecutionGuidanceRecord({activity, execution, highlighted = false})
 
    渲染 ``ExecutionGuidanceRecord`` React 组件，并协调该界面的状态、事件和子组件。
 
-   **性质**：同步函数；导出 API；源码第 ``9``—``44`` 行。
+   **性质**：同步函数；导出 API；源码第 ``10``—``45`` 行。
 
    **参数**
 
@@ -53,7 +53,7 @@ src/features/execution/ExecutionGuidanceRecord 模块
 
 这些函数没有稳定的模块级导出名称，但仍会影响组件生命周期、事件处理和状态更新，因此逐项记录。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceRecord.jsx:789:852:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceRecord.jsx:860:963:FUNCTION
 
 .. rubric:: ``hasRecord``
 
@@ -63,7 +63,7 @@ src/features/execution/ExecutionGuidanceRecord 模块
 
 实现 ``hasRecord`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``13``—``13`` 行；所属函数 ``ExecutionGuidanceRecord``。
+**性质**：同步局部函数；源码第 ``14``—``14`` 行；所属函数 ``ExecutionGuidanceRecord``。
 
 **参数**
 
@@ -74,21 +74,21 @@ src/features/execution/ExecutionGuidanceRecord 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-**主要协作调用**：``execution.activities?.some``。
+**主要协作调用**：``hasPagedExecutionTimeline``、``execution.activities?.some``。
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceRecord.jsx:825:851:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceRecord.jsx:936:962:FUNCTION
 
-.. rubric:: ``execution.activities?.some callback @ 13``
+.. rubric:: ``execution.activities?.some callback @ 14``
 
 .. code-block:: javascript
 
-   execution.activities?.some callback @ 13(entry)
+   execution.activities?.some callback @ 14(entry)
 
 作为 ``execution.activities?.some callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``13``—``13`` 行；所属函数 ``hasRecord``。
+**性质**：同步局部函数；源码第 ``14``—``14`` 行；所属函数 ``hasRecord``。
 
 **参数**
 
@@ -99,29 +99,7 @@ src/features/execution/ExecutionGuidanceRecord 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceRecord.jsx:925:958:FUNCTION
-
-.. rubric:: ``useEffect callback @ 15``
-
-.. code-block:: javascript
-
-   useEffect callback @ 15()
-
-封装 ``Effect`` 的 React 状态、订阅与生命周期。
-
-**性质**：同步局部函数；源码第 ``15``—``15`` 行；所属函数 ``ExecutionGuidanceRecord``。
-
-**参数**
-
-无。
-
-**返回值**
-
-无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
-
-**主要协作调用**：``setExpanded``。
-
-.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceRecord.jsx:987:1032:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceRecord.jsx:1036:1069:FUNCTION
 
 .. rubric:: ``useEffect callback @ 16``
 
@@ -143,17 +121,39 @@ src/features/execution/ExecutionGuidanceRecord 模块
 
 **主要协作调用**：``setExpanded``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceRecord.jsx:1584:1620:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceRecord.jsx:1098:1143:FUNCTION
 
-.. rubric:: ``onClick callback @ 23``
+.. rubric:: ``useEffect callback @ 17``
 
 .. code-block:: javascript
 
-   onClick callback @ 23()
+   useEffect callback @ 17()
+
+封装 ``Effect`` 的 React 状态、订阅与生命周期。
+
+**性质**：同步局部函数；源码第 ``17``—``17`` 行；所属函数 ``ExecutionGuidanceRecord``。
+
+**参数**
+
+无。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+**主要协作调用**：``setExpanded``。
+
+.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceRecord.jsx:1695:1731:FUNCTION
+
+.. rubric:: ``onClick callback @ 24``
+
+.. code-block:: javascript
+
+   onClick callback @ 24()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``23``—``23`` 行；所属函数 ``ExecutionGuidanceRecord``。
+**性质**：同步局部函数；源码第 ``24``—``24`` 行；所属函数 ``ExecutionGuidanceRecord``。
 
 **参数**
 
@@ -167,17 +167,17 @@ src/features/execution/ExecutionGuidanceRecord 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceRecord.jsx:1602:1619:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceRecord.jsx:1713:1730:FUNCTION
 
-.. rubric:: ``setExpanded callback @ 23``
+.. rubric:: ``setExpanded callback @ 24``
 
 .. code-block:: javascript
 
-   setExpanded callback @ 23(value)
+   setExpanded callback @ 24(value)
 
 设置与 ``Expanded`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``23``—``23`` 行；所属函数 ``onClick callback @ 23``。
+**性质**：同步局部函数；源码第 ``24``—``24`` 行；所属函数 ``onClick callback @ 24``。
 
 **参数**
 
@@ -188,17 +188,17 @@ src/features/execution/ExecutionGuidanceRecord 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceRecord.jsx:2474:2547:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceRecord.jsx:2585:2658:FUNCTION
 
-.. rubric:: ``onClick callback @ 34``
+.. rubric:: ``onClick callback @ 35``
 
 .. code-block:: javascript
 
-   onClick callback @ 34()
+   onClick callback @ 35()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``34``—``34`` 行；所属函数 ``ExecutionGuidanceRecord``。
+**性质**：同步局部函数；源码第 ``35``—``35`` 行；所属函数 ``ExecutionGuidanceRecord``。
 
 **参数**
 
@@ -210,17 +210,17 @@ src/features/execution/ExecutionGuidanceRecord 模块
 
 **主要协作调用**：``openExecution``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceRecord.jsx:2865:2940:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceRecord.jsx:2976:3051:FUNCTION
 
-.. rubric:: ``onClick callback @ 38``
+.. rubric:: ``onClick callback @ 39``
 
 .. code-block:: javascript
 
-   onClick callback @ 38()
+   onClick callback @ 39()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``38``—``38`` 行；所属函数 ``ExecutionGuidanceRecord``。
+**性质**：同步局部函数；源码第 ``39``—``39`` 行；所属函数 ``ExecutionGuidanceRecord``。
 
 **参数**
 

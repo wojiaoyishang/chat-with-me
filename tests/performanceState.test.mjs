@@ -74,15 +74,3 @@ test('hundreds of mobile consumers own only one browser listener', () => {
         assert.equal(added,1);for(const stop of stops)stop();assert.equal(removed,1);
     } finally { if(before)globalThis.window=before;else delete globalThis.window; }
 });
-
-test('chat bootstrap starts all independent reads before waiting for the first result', async () => {
-    const source=fs.readFileSync('src/features/chat/ChatPage.jsx','utf8');
-    const body=source.slice(source.indexOf('const loadData = async () => {'),source.indexOf('        if (conversationId) {',source.indexOf('const loadData = async () => {')));
-    const started=[];let finish;
-    const pending=new Promise(resolve=>{finish=resolve;});
-    const context={exports:{},performance,console,isCurrent:()=>true,setIsLoading:()=>{},setIsLoadingError:()=>{},
-        requestModels:()=>{started.push('models');return pending;},requestConversation:()=>{started.push('conversation');return pending;},
-        requestMessages:()=>{started.push('messages');return pending;}};
-    vm.runInNewContext(body+'\nexports.load=loadData;',context);
-    const work=context.exports.load();assert.deepEqual(started,['models','conversation','messages']);finish();await work;
-});

@@ -3,7 +3,7 @@ import WidgetResponseDetails from './WidgetResponseDetails.jsx';
 import ExecutionPauseControl from './ExecutionPauseControl.jsx';
 import ExecutionThinkingControl from './ExecutionThinkingControl.jsx';
 import ExecutionGuidanceAction from './ExecutionGuidanceAction.jsx';
-import { memo, useMemo, useState } from 'react';
+import { memo, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
     ArrowDownToLine,
     CheckCircle2,
@@ -25,12 +25,18 @@ import { upsertExecution } from './useExecutionStore.js';
 import WorkspaceTransferCard from '@/features/workspace/components/WorkspaceTransferCard.jsx';
 import useExecutionNavigation from './useExecutionNavigation.js';
 import useExecutionAutoFollow from './useExecutionAutoFollow.js';
+import useExecutionTimeline from './useExecutionTimeline.js';
+import ExecutionTimelineToolDetail from './ExecutionTimelineToolDetail.jsx';
 import ExecutionGuidanceEditor from './ExecutionGuidanceEditor.jsx';
 import ExecutionOperations from './ExecutionOperations.jsx';
 import ExecutionErrorMessage from './ExecutionErrorMessage.jsx';
 import ExecutionGuidanceRecord from './ExecutionGuidanceRecord.jsx';
 import AgentMessageRecord from './AgentMessageRecord.jsx';
 import {isQueuedExecutionGuidance, isWidgetExecutionGuidance} from './executionStatusModel.js';
+import {findExecutionTimelineItem} from './executionTimelineModel.js';
+
+const EMPTY_REPLACEMENTS = {};
+const TERMINAL_TOOL_STATES = new Set(['completed', 'failed', 'cancelled', 'canceled']);
 
 const realtimeActionErrorMessage = (response, fallback = '操作失败') =>
     response?.value || response?.message || (response?.code ? String(response.code) : '') || fallback;
@@ -93,12 +99,14 @@ const timelineTimestamp = (item) => {
 };
 
 const ExecutionWindow = memo(
-    ({ execution, open, onOpenChange, dockTarget = null, dockMount = null, messages = {}, navigationRequest = null,
+    ({ execution, open, onOpenChange, dockTarget = null, dockMount = null, ownerMessage = null, navigationRequest = null,
         onNavigationHandled }) => {
         const freeze = useConversationMutationGuard(execution?.conversationId);
         const [actionPending, setActionPending] = useState(false);
-        const { autoFollow, setAutoFollow, toggleAutoFollow, scrollNode, contentNode, attachScroll, attachContent } =
+        const { autoFollow, setAutoFollow, toggleAutoFollow, scrollNode, scrollRef, contentNode, attachScroll, attachContent } =
             useExecutionAutoFollow({ open, executionId: execution?.executionId, navigationRequest });
+        const { enabled: paged, timeline, loading, windowError, syncError, loadOlder, loadLatest, retry } =
+            useExecutionTimeline({ execution, open, navigationRequest });
         const status = String(execution?.status || '');
         const active = Boolean(execution?.active);
         const stopping = status === 'cancelling';
@@ -113,13 +121,13 @@ const ExecutionWindow = memo(
             [execution?.toolCards],
         );
         const ownerMessageId = String(execution?.messageId || execution?.assistantMessageId || '').trim();
-        const ownerMessage = ownerMessageId ? messages?.[ownerMessageId] || null : null;
         const ownerReplacement =
             ownerMessage?.extraInfo?.replace && typeof ownerMessage.extraInfo.replace === 'object'
                 ? ownerMessage.extraInfo.replace
-                : {};
+                : EMPTY_REPLACEMENTS;
 
-        const timelineItems = useMemo(() => {
+        const legacyTimelineItems = useMemo(() => {
+            if (paged) return [];
             const items = [];
             const cardToolIds = new Set();
             toolCards.forEach((card, index) => {
@@ -154,9 +162,70 @@ const ExecutionWindow = memo(
                 return left.ordinal - right.ordinal;
             });
             return items;
-        }, [activities, toolCards]);
+        }, [activities, toolCards, paged]);
+        const timelineItems = useMemo(() => {
+            if (!paged) return legacyTimelineItems;
+            const records = [];
+            const currentGuidance = new Map(activities.filter((activity) => activity.kind === 'guidance')
+                .map((activity) => [activity.id, activity]));
+            const settledCards = new Set();
+            for (const row of timeline.rows) {
+                if (row.type === 'tool_card') settledCards.add(row.card.toolCallId);
+                const guidance = row.activity?.kind === 'guidance'
+                    ? (currentGuidance.get(row.activity.id) || row.activity) : null;
+                if (guidance && guidance.source !== 'agent_message' && isQueuedExecutionGuidance(guidance)) continue;
+                records.push(guidance && guidance !== row.activity ? {...row, activity: guidance} : row);
+            }
+            if (timeline.isLatest) {
+                // The lightweight live state can announce a tool before the
+                // history endpoint returns its first row. Use the same identity
+                // so the visible replacement and approval controls stay mounted.
+                for (const card of toolCards) {
+                    const key = `tool-card:${card.toolCallId}`;
+                    if (!card.toolCallId || settledCards.has(card.toolCallId) || timeline.known.has(key)
+                        || TERMINAL_TOOL_STATES.has(String(card.state || '').toLowerCase())) continue;
+                    records.push({type: 'tool_card', card, key, revision: 0});
+                }
+            }
+            return records;
+        }, [paged, legacyTimelineItems, timeline, activities, toolCards]);
+        const navigationItem = paged ? findExecutionTimelineItem(execution, timelineItems, navigationRequest) : null;
         const highlightedKey = useExecutionNavigation({ request: navigationRequest, open, execution, timelineItems,
             ownerMessageId, scrollNode, contentNode, autoFollow, setAutoFollow, onHandled: onNavigationHandled });
+
+        const prependRef = useRef(null);
+        const prependHistory = () => {
+            setAutoFollow(false);
+            loadOlder(() => {
+                const node = scrollRef.current;
+                if (!node) return;
+                const viewport = node.getBoundingClientRect();
+                const firstVisible = Array.from(node.querySelectorAll('[data-execution-timeline-id]')).find((item) => {
+                    const bounds = item.getBoundingClientRect();
+                    return bounds.bottom > viewport.top && bounds.top < viewport.bottom;
+                });
+                prependRef.current = {node, id: firstVisible?.dataset.executionTimelineId,
+                    offset: (firstVisible?.getBoundingClientRect().top || 0) - viewport.top,
+                    height: node.scrollHeight, top: node.scrollTop};
+            });
+        };
+        useLayoutEffect(() => {
+            const anchor = prependRef.current;
+            if (!anchor) return;
+            prependRef.current = null;
+            const node = scrollRef.current;
+            if (node !== anchor.node) return;
+            const row = anchor.id && Array.from(node.querySelectorAll('[data-execution-timeline-id]'))
+                .find((item) => item.dataset.executionTimelineId === anchor.id);
+            node.scrollTop = row ? node.scrollTop + row.getBoundingClientRect().top
+                - node.getBoundingClientRect().top - anchor.offset : anchor.top + node.scrollHeight - anchor.height;
+        }, [timeline.rows, scrollRef]);
+
+        const returnToLatest = () => {
+            if (navigationRequest) onNavigationHandled?.(navigationRequest.requestId);
+            setAutoFollow(true);
+            loadLatest();
+        };
 
         const requestAction = async (event) => {
             if (!freeze.canMutate()) return;
@@ -324,14 +393,42 @@ const ExecutionWindow = memo(
                         <ExecutionOperations operations={execution?.operations} />
 
                         <section>
-                            <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-400">
-                                执行时间线
-                            </h3>
-                            {timelineItems.length === 0 ? (
-                                <div className="rounded-xl border border-dashed border-gray-200 px-4 py-7 text-center text-sm text-gray-400">
-                                    等待第一条执行活动…
+                            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                                <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                                    执行时间线
+                                </h3>
+                                {paged && (!timeline.isLatest || loading === 'around' || windowError?.mode === 'around') && (
+                                    <Button type="button" variant="ghost" size="sm" className="h-7 text-xs"
+                                        disabled={loading === 'latest'} onClick={returnToLatest}>回到最新</Button>
+                                )}
+                            </div>
+                            {paged && (timeline.previousCursor || loading === 'older') && (
+                                <Button type="button" variant="outline" size="sm" className="mb-3 w-full gap-2 text-xs"
+                                    disabled={Boolean(loading)} onClick={prependHistory}>
+                                    {loading === 'older' && <Loader2 className="h-3.5 w-3.5 motion-safe:animate-spin" aria-hidden="true" />}
+                                    {loading === 'older' ? '正在加载更早记录…' : '加载更早记录'}
+                                </Button>
+                            )}
+                            {paged && loading && loading !== 'older' && (
+                                <div className="mb-3 flex items-center gap-2 rounded-lg bg-gray-50 px-3 py-2 text-xs text-gray-500" role="status">
+                                    <Loader2 className="h-3.5 w-3.5 motion-safe:animate-spin" aria-hidden="true" />
+                                    {loading === 'around' ? '正在定位执行记录…' : '正在加载执行记录…'}
                                 </div>
-                            ) : (
+                            )}
+                            {paged && (windowError || syncError) && (
+                                <div className="mb-3 flex flex-wrap items-center gap-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800" role="status">
+                                    <div className="min-w-0 flex-1 break-words">
+                                        <ExecutionErrorMessage error={windowError?.message || syncError} />
+                                    </div>
+                                    <Button type="button" variant="ghost" size="sm" className="h-6 px-2"
+                                        disabled={Boolean(loading)} onClick={retry}>重试</Button>
+                                </div>
+                            )}
+                            {timelineItems.length === 0 && !(paged && (loading || windowError)) ? (
+                                <div className="rounded-xl border border-dashed border-gray-200 px-4 py-7 text-center text-sm text-gray-400">
+                                    {active ? '等待第一条执行活动…' : '暂无执行活动'}
+                                </div>
+                            ) : timelineItems.length > 0 && (
                                 <div className="space-y-2">
                                     {timelineItems.map((item, index) => {
                                         if (item.type === 'tool_card') {
@@ -341,14 +438,15 @@ const ExecutionWindow = memo(
                                                 replacementId &&
                                                 Object.prototype.hasOwnProperty.call(ownerReplacement, replacementId);
                                             const workspaceTransferDirection = workspaceTransferDirectionForCard(card);
-                                            const action = String(execution?.toolStatusNodes?.[card.toolCallId]?.action || '').trim();
+                                            const action = String(execution?.toolStatusNodes?.[card.toolCallId]?.action || card.action || '').trim();
                                             return (
                                                 <div
                                                     key={item.key}
                                                     className={`rounded-xl border border-gray-100 bg-white px-3 py-2 shadow-sm transition-shadow ${highlightedKey === item.key ? 'ring-2 ring-blue-200' : ''}`}
-                                                    style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 240px' }}
+                                                    style={{ contentVisibility: 'auto', containIntrinsicSize: paged ? 'auto 68px' : 'auto 240px' }}
                                                     data-execution-navigation-active={highlightedKey === item.key || undefined}
                                                     data-execution-timeline-kind="tool_card"
+                                                    data-execution-timeline-id={item.key}
                                                     data-execution-tool-call-id={card.toolCallId || undefined}
                                                     data-execution-tool-surface={card.surface || undefined}
                                                 >
@@ -373,7 +471,20 @@ const ExecutionWindow = memo(
                                                             {action.replace(/^正在\s*/, '')}
                                                         </div>
                                                     )}
-                                                    {exists ? (
+                                                    {paged ? (
+                                                        <ExecutionTimelineToolDetail
+                                                            executionId={execution.executionId}
+                                                            conversationId={execution.conversationId}
+                                                            messageId={ownerMessageId}
+                                                            card={card}
+                                                            revision={item.revision}
+                                                            liveReplacements={ownerReplacement}
+                                                            isStreaming={ownerMessage?.readonly === true}
+                                                            messageIsLatest={ownerMessage?.nextMessage == null}
+                                                            messageContextState={ownerMessage?.contextState}
+                                                            navigationId={navigationItem?.key === item.key ? navigationRequest?.requestId : null}
+                                                        />
+                                                    ) : exists ? (
                                                         <MarkdownRenderer
                                                             contextId={ownerMessageId}
                                                             conversationId={execution.conversationId}
@@ -430,6 +541,7 @@ const ExecutionWindow = memo(
                                         const activity = item.activity || {};
                                         if (activity.source === 'agent_message') return (
                                             <div key={item.key} data-execution-timeline-kind="activity" data-execution-activity-source="agent_message"
+                                                data-execution-timeline-id={item.key}
                                                 data-execution-activity-id={activity.id} className="flex gap-3 rounded-lg border border-slate-200/60 bg-slate-50/40 px-3 py-2.5">
                                                 <span className="w-[62px] shrink-0 pt-0.5 text-xs tabular-nums text-muted-foreground">{fmtTime(activity.time)}</span>
                                                 <AgentMessageRecord activity={activity} />
@@ -440,6 +552,7 @@ const ExecutionWindow = memo(
                                             String(activity?.source || '').toLowerCase() === 'user_guidance';
                                         if (userGuidance && !isWidgetExecutionGuidance(activity)) return (
                                             <div key={item.key} data-execution-timeline-kind="activity"
+                                                data-execution-timeline-id={item.key}
                                                 data-execution-activity-id={activity.id || undefined}
                                                 data-execution-navigation-active={highlightedKey === item.key || undefined}
                                                 className={`flex gap-3 rounded-lg border border-gray-100 bg-gray-50/50 px-3 py-2 ${highlightedKey === item.key ? 'ring-2 ring-blue-200' : ''}`}>
@@ -452,6 +565,7 @@ const ExecutionWindow = memo(
                                                 key={item.key || `${activity.time}-${index}`}
                                                 className={`flex gap-3 rounded-lg px-2 py-2 transition hover:bg-gray-50 ${highlightedKey === item.key ? 'ring-2 ring-blue-200' : ''} ${activity.state === 'withdrawn' ? 'border border-gray-200 bg-gray-100/60' : userGuidance ? 'border border-blue-100 bg-blue-50/50' : ''}`}
                                                 data-execution-timeline-kind="activity"
+                                                data-execution-timeline-id={item.key}
                                                 data-execution-activity-id={activity.id || undefined}
                                                 data-execution-navigation-active={highlightedKey === item.key || undefined}
                                                 data-execution-activity-kind={activity?.kind || undefined}

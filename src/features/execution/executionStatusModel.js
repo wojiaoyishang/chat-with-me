@@ -1,4 +1,5 @@
 import {messageOriginSummary} from '../../components/message/messageOriginModel.js';
+import {hasPagedExecutionTimeline} from './executionTimelineModel.js';
 
 export const parseExecutionStatus = (content, conversationId = null) => {
     const raw = String(content ?? '').trim();
@@ -90,10 +91,22 @@ export const getExecutionGuidance = (execution, live = null) => {
     const hasLiveMap = live && Object.prototype.hasOwnProperty.call(live, 'guidancePrompts');
     const prompt = hasLiveMap ? live.guidancePrompts?.[statusId] || null
         : execution?.guidancePrompt || execution?.guidancePrompts?.[statusId] || null;
-    const activities = (live?.activities || execution?.activities || []).filter((activity) =>
+    const isAtAnchor = (activity) =>
         String(activity?.kind || '').toLowerCase() === 'guidance'
-        && String(activity?.anchorStatusId || '').trim() === statusId && isVisibleExecutionGuidance(activity));
-    return {prompt, activities};
+        && String(activity?.anchorStatusId || '').trim() === statusId;
+    if (!hasPagedExecutionTimeline(live)) return {prompt,
+        activities: (live?.activities || execution?.activities || []).filter((activity) => isAtAnchor(activity)
+            && isVisibleExecutionGuidance(activity))};
+
+    // Slim snapshots only retain recent guidance for live controls. Preserve
+    // this inline anchor's own older record unless an authoritative update for
+    // the same ID has since changed or withdrawn it.
+    const records = new Map((execution?.activities || []).filter(isAtAnchor).map((activity) => [activity.id, activity]));
+    for (const activity of live.activities || []) {
+        if (isAtAnchor(activity)) records.set(activity.id, activity);
+        else records.delete(activity.id);
+    }
+    return {prompt, activities: [...records.values()].filter(isVisibleExecutionGuidance)};
 };
 
 /** Accepted visible guidance ends a process segment, even without intervening prose. */

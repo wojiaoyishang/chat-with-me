@@ -17,23 +17,23 @@ src/features/execution/ExecutionGuidanceAction 模块
 * **模块标识**：``src/features/execution/ExecutionGuidanceAction``
 * **顶层函数/组件/Hook**：1
 * **类**：0
-* **局部函数与匿名回调**：11
+* **局部函数与匿名回调**：12
 
 主要依赖
 --------------------------------------------------------------------------------
 
-``@/features/chat/freeze/ConversationFreezeContext.jsx``、``react``、``lucide-react``、``sonner``、``@/components/ui/button``、``@/context/useEventStore.jsx``、``./useExecutionStore.js``、``./executionStatusModel.js``。
+``@/features/chat/freeze/ConversationFreezeContext.jsx``、``react``、``lucide-react``、``sonner``、``@/components/ui/button``、``@/context/useEventStore.jsx``、``./useExecutionStore.js``、``./executionStatusModel.js``、``./executionTimelineModel.js``。
 
 顶层函数、组件与 Hook
 --------------------------------------------------------------------------------
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceAction.jsx:555:6207:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceAction.jsx:629:6473:FUNCTION
 
 .. js:function:: ExecutionGuidanceAction({ activity, execution, surface = 'conversation' })
 
    渲染 ``ExecutionGuidanceAction`` React 组件，并协调该界面的状态、事件和子组件。
 
-   **性质**：同步函数；导出 API；源码第 ``10``—``111`` 行。
+   **性质**：同步函数；导出 API；源码第 ``11``—``114`` 行。
 
    **参数**
 
@@ -57,17 +57,17 @@ src/features/execution/ExecutionGuidanceAction 模块
 
 这些函数没有稳定的模块级导出名称，但仍会影响组件生命周期、事件处理和状态更新，因此逐项记录。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceAction.jsx:1085:1190:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceAction.jsx:1159:1264:FUNCTION
 
-.. rubric:: ``useEffect callback @ 18``
+.. rubric:: ``useEffect callback @ 19``
 
 .. code-block:: javascript
 
-   useEffect callback @ 18()
+   useEffect callback @ 19()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``18``—``21`` 行；所属函数 ``ExecutionGuidanceAction``。
+**性质**：同步局部函数；源码第 ``19``—``22`` 行；所属函数 ``ExecutionGuidanceAction``。
 
 **参数**
 
@@ -79,17 +79,17 @@ src/features/execution/ExecutionGuidanceAction 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceAction.jsx:1144:1182:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceAction.jsx:1218:1256:FUNCTION
 
-.. rubric:: ``returned callback @ 20``
+.. rubric:: ``returned callback @ 21``
 
 .. code-block:: javascript
 
-   returned callback @ 20()
+   returned callback @ 21()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``20``—``20`` 行；所属函数 ``useEffect callback @ 18``。
+**性质**：同步局部函数；源码第 ``21``—``21`` 行；所属函数 ``useEffect callback @ 19``。
 
 **参数**
 
@@ -99,7 +99,7 @@ src/features/execution/ExecutionGuidanceAction 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceAction.jsx:1865:2202:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceAction.jsx:1939:2468:FUNCTION
 
 .. rubric:: ``openEditor``
 
@@ -109,7 +109,7 @@ src/features/execution/ExecutionGuidanceAction 模块
 
 打开与 ``Editor`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``32``—``40`` 行；所属函数 ``ExecutionGuidanceAction``。
+**性质**：同步局部函数；源码第 ``33``—``43`` 行；所属函数 ``ExecutionGuidanceAction``。
 
 **参数**
 
@@ -125,9 +125,32 @@ src/features/execution/ExecutionGuidanceAction 模块
 
 **显式抛出**：``new Error('无法打开这条补充的编辑区，请确认执行和补充消息仍然有效。')``。
 
-**主要协作调用**：``freeze.canMutate``、``openGuidanceEditor``、``toast.error``。
+**主要协作调用**：``freeze.canMutate``、``hasPagedExecutionTimeline``、``target.activities?.some``、``openGuidanceEditor``、``toast.error``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceAction.jsx:2223:4516:FUNCTION
+**内部回调数量**：1。这些回调也会在本页逐项说明。
+
+.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceAction.jsx:2108:2141:FUNCTION
+
+.. rubric:: ``target.activities?.some callback @ 36``
+
+.. code-block:: javascript
+
+   target.activities?.some callback @ 36(item)
+
+作为 ``target.activities?.some callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
+
+**性质**：同步局部函数；源码第 ``36``—``36`` 行；所属函数 ``openEditor``。
+
+**参数**
+
+``item``
+   调用方传入的 ``item`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceAction.jsx:2489:4782:FUNCTION
 
 .. rubric:: ``change``
 
@@ -137,7 +160,7 @@ src/features/execution/ExecutionGuidanceAction 模块
 
 实现 ``change`` 对应的前端处理。
 
-**性质**：异步局部函数；源码第 ``41``—``80`` 行；所属函数 ``ExecutionGuidanceAction``。
+**性质**：异步局部函数；源码第 ``44``—``83`` 行；所属函数 ``ExecutionGuidanceAction``。
 
 **参数**
 
@@ -158,17 +181,17 @@ src/features/execution/ExecutionGuidanceAction 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceAction.jsx:3929:3962:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceAction.jsx:4195:4228:FUNCTION
 
-.. rubric:: ``snapshot.activities?.find callback @ 67``
+.. rubric:: ``snapshot.activities?.find callback @ 70``
 
 .. code-block:: javascript
 
-   snapshot.activities?.find callback @ 67(item)
+   snapshot.activities?.find callback @ 70(item)
 
 作为 ``snapshot.activities?.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``67``—``67`` 行；所属函数 ``change``。
+**性质**：同步局部函数；源码第 ``70``—``70`` 行；所属函数 ``change``。
 
 **参数**
 
@@ -179,51 +202,7 @@ src/features/execution/ExecutionGuidanceAction 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceAction.jsx:4632:4671:FUNCTION
-
-.. rubric:: ``onClick``
-
-.. code-block:: javascript
-
-   onClick()
-
-处理 ``Click`` 用户交互或运行时事件。
-
-**性质**：同步局部函数；源码第 ``82``—``82`` 行；所属函数 ``ExecutionGuidanceAction``。
-
-**参数**
-
-无。
-
-**返回值**
-
-无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
-
-**主要协作调用**：``openEditor``。
-
-.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceAction.jsx:4782:4806:FUNCTION
-
-.. rubric:: ``onClick``
-
-.. code-block:: javascript
-
-   onClick()
-
-处理 ``Click`` 用户交互或运行时事件。
-
-**性质**：同步局部函数；源码第 ``83``—``83`` 行；所属函数 ``ExecutionGuidanceAction``。
-
-**参数**
-
-无。
-
-**返回值**
-
-无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
-
-**主要协作调用**：``change``。
-
-.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceAction.jsx:4918:4943:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceAction.jsx:4898:4937:FUNCTION
 
 .. rubric:: ``onClick``
 
@@ -243,9 +222,9 @@ src/features/execution/ExecutionGuidanceAction 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-**主要协作调用**：``change``。
+**主要协作调用**：``openEditor``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceAction.jsx:5010:5034:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceAction.jsx:5048:5072:FUNCTION
 
 .. rubric:: ``onClick``
 
@@ -267,7 +246,7 @@ src/features/execution/ExecutionGuidanceAction 模块
 
 **主要协作调用**：``change``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceAction.jsx:5201:5243:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceAction.jsx:5184:5209:FUNCTION
 
 .. rubric:: ``onClick``
 
@@ -287,19 +266,63 @@ src/features/execution/ExecutionGuidanceAction 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-**主要协作调用**：``openEditor``。
+**主要协作调用**：``change``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceAction.jsx:5446:6177:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceAction.jsx:5276:5300:FUNCTION
 
-.. rubric:: ``actions.map callback @ 93``
+.. rubric:: ``onClick``
 
 .. code-block:: javascript
 
-   actions.map callback @ 93(action)
+   onClick()
+
+处理 ``Click`` 用户交互或运行时事件。
+
+**性质**：同步局部函数；源码第 ``89``—``89`` 行；所属函数 ``ExecutionGuidanceAction``。
+
+**参数**
+
+无。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+**主要协作调用**：``change``。
+
+.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceAction.jsx:5467:5509:FUNCTION
+
+.. rubric:: ``onClick``
+
+.. code-block:: javascript
+
+   onClick()
+
+处理 ``Click`` 用户交互或运行时事件。
+
+**性质**：同步局部函数；源码第 ``91``—``91`` 行；所属函数 ``ExecutionGuidanceAction``。
+
+**参数**
+
+无。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+**主要协作调用**：``openEditor``。
+
+.. CWM-AST-FUNCTION src/features/execution/ExecutionGuidanceAction.jsx:5712:6443:FUNCTION
+
+.. rubric:: ``actions.map callback @ 96``
+
+.. code-block:: javascript
+
+   actions.map callback @ 96(action)
 
 作为 ``actions.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``93``—``108`` 行；所属函数 ``ExecutionGuidanceAction``。
+**性质**：同步局部函数；源码第 ``96``—``111`` 行；所属函数 ``ExecutionGuidanceAction``。
 
 **参数**
 

@@ -15,25 +15,25 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 * **源码文件**：``src/features/execution/useExecutionStore.js``
 * **模块标识**：``src/features/execution/useExecutionStore``
-* **顶层函数/组件/Hook**：17
+* **顶层函数/组件/Hook**：18
 * **类**：0
 * **局部函数与匿名回调**：34
 
 主要依赖
 --------------------------------------------------------------------------------
 
-``zustand``、``../../lib/structuralShare.js``、``./executionStatusModel.js``。
+``zustand``、``../../lib/structuralShare.js``、``./executionStatusModel.js``、``./executionTimelineModel.js``。
 
 顶层函数、组件与 Hook
 --------------------------------------------------------------------------------
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:187:225:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:316:354:FUNCTION
 
 .. js:function:: normalizeId(value)
 
    规范化与 ``Id`` 相关的数据或状态。
 
-   **性质**：同步函数；模块内部入口；源码第 ``5``—``5`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``6``—``6`` 行。
 
    **参数**
 
@@ -46,13 +46,13 @@ Active execution ownership overrides a stale persisted message editability flag.
 
    **主要协作调用**：``String(value || '').trim``、``String``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:358:832:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:487:961:FUNCTION
 
 .. js:function:: isMessageExecutionActive(state, conversationIdValue, messageIdValue)
 
    判断与 ``Message Execution Active`` 相关的数据或状态。
 
-   **性质**：同步函数；导出 API；源码第 ``8``—``15`` 行。
+   **性质**：同步函数；导出 API；源码第 ``9``—``16`` 行。
 
    **参数**
 
@@ -73,13 +73,13 @@ Active execution ownership overrides a stale persisted message editability flag.
 
    **内部回调数量**：1。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:857:1021:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:986:1150:FUNCTION
 
 .. js:function:: emptySession()
 
    实现 ``emptySession`` 对应的前端处理。
 
-   **性质**：同步函数；模块内部入口；源码第 ``17``—``24`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``18``—``25`` 行。
 
    **参数**
 
@@ -89,13 +89,13 @@ Active execution ownership overrides a stale persisted message editability flag.
 
    无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:1047:1541:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:1176:1670:FUNCTION
 
 .. js:function:: mergeActivity(activities, incoming)
 
    合并与 ``Activity`` 相关的数据或状态。
 
-   **性质**：同步函数；模块内部入口；源码第 ``26``—``35`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``27``—``36`` 行。
 
    **参数**
 
@@ -113,13 +113,13 @@ Active execution ownership overrides a stale persisted message editability flag.
 
    **内部回调数量**：1。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:1588:1970:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:1717:2099:FUNCTION
 
 .. js:function:: shouldIgnoreExecutionUpdate(previous, incoming)
 
    实现 ``shouldIgnoreExecutionUpdate`` 对应的前端处理。
 
-   **性质**：同步函数；导出 API；源码第 ``37``—``42`` 行。
+   **性质**：同步函数；导出 API；源码第 ``38``—``43`` 行。
 
    **参数**
 
@@ -135,13 +135,13 @@ Active execution ownership overrides a stale persisted message editability flag.
 
    **主要协作调用**：``Number``、``terminal.includes``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:1997:2344:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:2126:3145:FUNCTION
 
 .. js:function:: mergeExecution(previous, incoming)
 
    合并与 ``Execution`` 相关的数据或状态。
 
-   **性质**：同步函数；模块内部入口；源码第 ``44``—``51`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``45``—``64`` 行。
 
    **参数**
 
@@ -153,17 +153,39 @@ Active execution ownership overrides a stale persisted message editability flag.
 
    **返回值**
 
+   根据执行分支返回结果；代表性返回表达式为 ``previous``、``shareJsonData(previous, { ...previous, ...(!ignore && { ...incoming, thinking: Number(previous.thinking?.revision || 0) > Number(incoming.thinking?.revision || 0) ? previous.think…``。
+
+   **主要协作调用**：``shouldIgnoreExecutionUpdate``、``Math.max``、``executionTimelineRevision``、``shareJsonData``、``Number``。
+
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:3171:3284:FUNCTION
+
+.. js:function:: optionalArray(source, key)
+
+   实现 ``optionalArray`` 对应的前端处理。
+
+   **性质**：同步函数；模块内部入口；源码第 ``66``—``67`` 行。
+
+   **参数**
+
+   ``source``
+      调用方传入的 ``source`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+
+   ``key``
+      调用方传入的 ``key`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+
+   **返回值**
+
    无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-   **主要协作调用**：``shouldIgnoreExecutionUpdate``、``shareJsonData``、``Number``。
+   **主要协作调用**：``Object.hasOwn``、``Array.isArray``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:2375:3425:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:3315:4213:FUNCTION
 
 .. js:function:: normalizeExecution(incoming)
 
    规范化与 ``Execution`` 相关的数据或状态。
 
-   **性质**：同步函数；模块内部入口；源码第 ``53``—``71`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``69``—``87`` 行。
 
    **参数**
 
@@ -172,17 +194,17 @@ Active execution ownership overrides a stale persisted message editability flag.
 
    **返回值**
 
-   根据执行分支返回结果；代表性返回表达式为 ``null``、``{ ...incoming, executionId, conversationId, plan: Array.isArray(incoming.plan) ? incoming.plan : [], activities: Array.isArray(incoming.activities) ? incoming.activities : [], too…``。
+   根据执行分支返回结果；代表性返回表达式为 ``null``、``{ ...incoming, executionId, conversationId, // Inline/history nodes are partial projections. Only an explicit server // value can replace an existing queue, action list or other c…``。
 
-   **主要协作调用**：``normalizeId``、``Array.isArray``、``Object.prototype.hasOwnProperty.call``。
+   **主要协作调用**：``normalizeId``、``optionalArray``、``Object.hasOwn``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:3458:4711:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:4246:5499:FUNCTION
 
 .. js:function:: sessionWithExecution(session, incoming)
 
    实现 ``sessionWithExecution`` 对应的前端处理。
 
-   **性质**：同步函数；模块内部入口；源码第 ``73``—``91`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``89``—``107`` 行。
 
    **参数**
 
@@ -200,13 +222,13 @@ Active execution ownership overrides a stale persisted message editability flag.
 
    **内部回调数量**：2。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:15610:15681:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:16541:16612:FUNCTION
 
 .. js:function:: upsertExecution(execution)
 
    实现 ``upsertExecution`` 对应的前端处理。
 
-   **性质**：同步函数；导出 API；源码第 ``310``—``310`` 行。
+   **性质**：同步函数；导出 API；源码第 ``327``—``327`` 行。
 
    **参数**
 
@@ -219,13 +241,13 @@ Active execution ownership overrides a stale persisted message editability flag.
 
    **主要协作调用**：``useExecutionStore.getState().upsertExecution``、``useExecutionStore.getState``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:15712:15797:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:16643:16728:FUNCTION
 
 .. js:function:: openExecution(execution, target)
 
    打开与 ``Execution`` 相关的数据或状态。
 
-   **性质**：同步函数；导出 API；源码第 ``311``—``311`` 行。
+   **性质**：同步函数；导出 API；源码第 ``328``—``328`` 行。
 
    **参数**
 
@@ -241,13 +263,13 @@ Active execution ownership overrides a stale persisted message editability flag.
 
    **主要协作调用**：``useExecutionStore.getState().openExecution``、``useExecutionStore.getState``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:15840:15949:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:16771:16880:FUNCTION
 
 .. js:function:: consumeExecutionNavigation(conversationId, requestId)
 
    实现 ``consumeExecutionNavigation`` 对应的前端处理。
 
-   **性质**：同步函数；导出 API；源码第 ``312``—``313`` 行。
+   **性质**：同步函数；导出 API；源码第 ``329``—``330`` 行。
 
    **参数**
 
@@ -263,13 +285,13 @@ Active execution ownership overrides a stale persisted message editability flag.
 
    **主要协作调用**：``useExecutionStore.getState().consumeNavigation``、``useExecutionStore.getState``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:15983:16088:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:16914:17019:FUNCTION
 
 .. js:function:: openExecutionById(conversationId, executionId)
 
    打开与 ``Execution By Id`` 相关的数据或状态。
 
-   **性质**：同步函数；导出 API；源码第 ``314``—``315`` 行。
+   **性质**：同步函数；导出 API；源码第 ``331``—``332`` 行。
 
    **参数**
 
@@ -285,13 +307,13 @@ Active execution ownership overrides a stale persisted message editability flag.
 
    **主要协作调用**：``useExecutionStore.getState().openById``、``useExecutionStore.getState``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:16129:16224:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:17060:17155:FUNCTION
 
 .. js:function:: upsertExecutionActivity(execution, activity)
 
    实现 ``upsertExecutionActivity`` 对应的前端处理。
 
-   **性质**：同步函数；导出 API；源码第 ``316``—``317`` 行。
+   **性质**：同步函数；导出 API；源码第 ``333``—``334`` 行。
 
    **参数**
 
@@ -307,13 +329,13 @@ Active execution ownership overrides a stale persisted message editability flag.
 
    **主要协作调用**：``useExecutionStore.getState().upsertActivity``、``useExecutionStore.getState``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:16264:16412:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:17195:17343:FUNCTION
 
 .. js:function:: patchExecutionActivity(conversationId, executionId, activityId, patch)
 
    实现 ``patchExecutionActivity`` 对应的前端处理。
 
-   **性质**：同步函数；导出 API；源码第 ``318``—``319`` 行。
+   **性质**：同步函数；导出 API；源码第 ``335``—``336`` 行。
 
    **参数**
 
@@ -335,13 +357,13 @@ Active execution ownership overrides a stale persisted message editability flag.
 
    **主要协作调用**：``useExecutionStore.getState().patchActivity``、``useExecutionStore.getState``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:16444:16515:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:17375:17446:FUNCTION
 
 .. js:function:: closeExecution(conversationId)
 
    关闭与 ``Execution`` 相关的数据或状态。
 
-   **性质**：同步函数；导出 API；源码第 ``320``—``320`` 行。
+   **性质**：同步函数；导出 API；源码第 ``337``—``337`` 行。
 
    **参数**
 
@@ -354,13 +376,13 @@ Active execution ownership overrides a stale persisted message editability flag.
 
    **主要协作调用**：``useExecutionStore.getState().close``、``useExecutionStore.getState``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:16559:16647:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:17490:17578:FUNCTION
 
 .. js:function:: clearExecutionConversation(conversationId)
 
    清空与 ``Execution Conversation`` 相关的数据或状态。
 
-   **性质**：同步函数；导出 API；源码第 ``321``—``322`` 行。
+   **性质**：同步函数；导出 API；源码第 ``338``—``339`` 行。
 
    **参数**
 
@@ -373,13 +395,13 @@ Active execution ownership overrides a stale persisted message editability flag.
 
    **主要协作调用**：``useExecutionStore.getState().clearConversation``、``useExecutionStore.getState``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:16683:16773:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:17614:17704:FUNCTION
 
 .. js:function:: openGuidanceEditor(execution, target)
 
    打开与 ``Guidance Editor`` 相关的数据或状态。
 
-   **性质**：同步函数；导出 API；源码第 ``323``—``323`` 行。
+   **性质**：同步函数；导出 API；源码第 ``340``—``340`` 行。
 
    **参数**
 
@@ -400,17 +422,17 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 这些函数没有稳定的模块级导出名称，但仍会影响组件生命周期、事件处理和状态更新，因此逐项记录。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:696:827:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:825:956:FUNCTION
 
-.. rubric:: ``Object.values(executions).some callback @ 13``
+.. rubric:: ``Object.values(executions).some callback @ 14``
 
 .. code-block:: javascript
 
-   Object.values(executions).some callback @ 13(execution)
+   Object.values(executions).some callback @ 14(execution)
 
 作为 ``Object.values(executions).some callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``13``—``14`` 行；所属函数 ``isMessageExecutionActive``。
+**性质**：同步局部函数；源码第 ``14``—``15`` 行；所属函数 ``isMessageExecutionActive``。
 
 **参数**
 
@@ -423,17 +445,17 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 **主要协作调用**：``normalizeId``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:1312:1358:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:1441:1487:FUNCTION
 
-.. rubric:: ``source.findIndex callback @ 30``
+.. rubric:: ``source.findIndex callback @ 31``
 
 .. code-block:: javascript
 
-   source.findIndex callback @ 30(item)
+   source.findIndex callback @ 31(item)
 
 实现 ``source.findIndex`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``30``—``30`` 行；所属函数 ``mergeActivity``。
+**性质**：同步局部函数；源码第 ``31``—``31`` 行；所属函数 ``mergeActivity``。
 
 **参数**
 
@@ -446,17 +468,17 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 **主要协作调用**：``normalizeId``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:3953:3993:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:4741:4781:FUNCTION
 
-.. rubric:: ``execution.pendingGuidance?.find callback @ 80``
+.. rubric:: ``execution.pendingGuidance?.find callback @ 96``
 
 .. code-block:: javascript
 
-   execution.pendingGuidance?.find callback @ 80(item)
+   execution.pendingGuidance?.find callback @ 96(item)
 
 作为 ``execution.pendingGuidance?.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``80``—``80`` 行；所属函数 ``sessionWithExecution``。
+**性质**：同步局部函数；源码第 ``96``—``96`` 行；所属函数 ``sessionWithExecution``。
 
 **参数**
 
@@ -467,17 +489,17 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:4038:4170:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:4826:4958:FUNCTION
 
-.. rubric:: ``execution.activities?.find callback @ 81``
+.. rubric:: ``execution.activities?.find callback @ 97``
 
 .. code-block:: javascript
 
-   execution.activities?.find callback @ 81(activity)
+   execution.activities?.find callback @ 97(activity)
 
 作为 ``execution.activities?.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``81``—``82`` 行；所属函数 ``sessionWithExecution``。
+**性质**：同步局部函数；源码第 ``97``—``98`` 行；所属函数 ``sessionWithExecution``。
 
 **参数**
 
@@ -488,17 +510,17 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:4756:15574:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:5544:16505:FUNCTION
 
-.. rubric:: ``create callback @ 93``
+.. rubric:: ``create callback @ 109``
 
 .. code-block:: javascript
 
-   create callback @ 93(set)
+   create callback @ 109(set)
 
 创建与 ``create`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``93``—``308`` 行。
+**性质**：同步局部函数；源码第 ``109``—``325`` 行。
 
 **参数**
 
@@ -515,7 +537,7 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 **内部回调数量**：13。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:4810:5514:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:5598:6302:FUNCTION
 
 .. rubric:: ``upsertExecution``
 
@@ -525,7 +547,7 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 实现 ``upsertExecution`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``96``—``112`` 行；所属函数 ``create callback @ 93``。
+**性质**：同步局部函数；源码第 ``112``—``128`` 行；所属函数 ``create callback @ 109``。
 
 **参数**
 
@@ -544,17 +566,17 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:4838:5513:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:5626:6301:FUNCTION
 
-.. rubric:: ``set callback @ 97``
+.. rubric:: ``set callback @ 113``
 
 .. code-block:: javascript
 
-   set callback @ 97(state)
+   set callback @ 113(state)
 
 设置与 ``set`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``97``—``112`` 行；所属函数 ``upsertExecution``。
+**性质**：同步局部函数；源码第 ``113``—``128`` 行；所属函数 ``upsertExecution``。
 
 **参数**
 
@@ -567,7 +589,7 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 **主要协作调用**：``normalizeExecution``、``emptySession``、``sessionWithExecution``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:5537:6465:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:6325:7253:FUNCTION
 
 .. rubric:: ``openExecution``
 
@@ -577,7 +599,7 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 打开与 ``Execution`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``114``—``132`` 行；所属函数 ``create callback @ 93``。
+**性质**：同步局部函数；源码第 ``130``—``148`` 行；所属函数 ``create callback @ 109``。
 
 **参数**
 
@@ -599,17 +621,17 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:5579:6464:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:6367:7252:FUNCTION
 
-.. rubric:: ``set callback @ 115``
+.. rubric:: ``set callback @ 131``
 
 .. code-block:: javascript
 
-   set callback @ 115(state)
+   set callback @ 131(state)
 
 设置与 ``set`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``115``—``132`` 行；所属函数 ``openExecution``。
+**性质**：同步局部函数；源码第 ``131``—``148`` 行；所属函数 ``openExecution``。
 
 **参数**
 
@@ -622,7 +644,7 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 **主要协作调用**：``normalizeExecution``、``emptySession``、``sessionWithExecution``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:6483:7235:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:7271:8023:FUNCTION
 
 .. rubric:: ``openById``
 
@@ -632,7 +654,7 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 打开与 ``By Id`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``134``—``151`` 行；所属函数 ``create callback @ 93``。
+**性质**：同步局部函数；源码第 ``150``—``167`` 行；所属函数 ``create callback @ 109``。
 
 **参数**
 
@@ -654,17 +676,17 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:6540:7234:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:7328:8022:FUNCTION
 
-.. rubric:: ``set callback @ 135``
+.. rubric:: ``set callback @ 151``
 
 .. code-block:: javascript
 
-   set callback @ 135(state)
+   set callback @ 151(state)
 
 设置与 ``set`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``135``—``151`` 行；所属函数 ``openById``。
+**性质**：同步局部函数；源码第 ``151``—``167`` 行；所属函数 ``openById``。
 
 **参数**
 
@@ -677,7 +699,7 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 **主要协作调用**：``normalizeId``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:7262:7661:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:8050:8449:FUNCTION
 
 .. rubric:: ``consumeNavigation``
 
@@ -687,7 +709,7 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 实现 ``consumeNavigation`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``153``—``159`` 行；所属函数 ``create callback @ 93``。
+**性质**：同步局部函数；源码第 ``169``—``175`` 行；所属函数 ``create callback @ 109``。
 
 **参数**
 
@@ -709,17 +731,17 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:7311:7660:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:8099:8448:FUNCTION
 
-.. rubric:: ``set callback @ 154``
+.. rubric:: ``set callback @ 170``
 
 .. code-block:: javascript
 
-   set callback @ 154(state)
+   set callback @ 170(state)
 
 设置与 ``set`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``154``—``159`` 行；所属函数 ``consumeNavigation``。
+**性质**：同步局部函数；源码第 ``170``—``175`` 行；所属函数 ``consumeNavigation``。
 
 **参数**
 
@@ -732,7 +754,7 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 **主要协作调用**：``normalizeId``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:7683:8743:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:8471:9531:FUNCTION
 
 .. rubric:: ``upsertActivity``
 
@@ -742,7 +764,7 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 实现 ``upsertActivity`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``161``—``182`` 行；所属函数 ``create callback @ 93``。
+**性质**：同步局部函数；源码第 ``177``—``198`` 行；所属函数 ``create callback @ 109``。
 
 **参数**
 
@@ -764,17 +786,17 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:7734:8742:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:8522:9530:FUNCTION
 
-.. rubric:: ``set callback @ 162``
+.. rubric:: ``set callback @ 178``
 
 .. code-block:: javascript
 
-   set callback @ 162(state)
+   set callback @ 178(state)
 
 设置与 ``set`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``162``—``182`` 行；所属函数 ``upsertActivity``。
+**性质**：同步局部函数；源码第 ``178``—``198`` 行；所属函数 ``upsertActivity``。
 
 **参数**
 
@@ -787,7 +809,7 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 **主要协作调用**：``normalizeId``、``emptySession``、``normalizeExecution``、``mergeExecution``、``mergeActivity``、``sessionWithExecution``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:8766:10261:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:9554:11049:FUNCTION
 
 .. rubric:: ``patchActivity``
 
@@ -797,7 +819,7 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 实现 ``patchActivity`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``184``—``212`` 行；所属函数 ``create callback @ 93``。
+**性质**：同步局部函数；源码第 ``200``—``228`` 行；所属函数 ``create callback @ 109``。
 
 **参数**
 
@@ -825,17 +847,17 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:8852:10260:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:9640:11048:FUNCTION
 
-.. rubric:: ``set callback @ 185``
+.. rubric:: ``set callback @ 201``
 
 .. code-block:: javascript
 
-   set callback @ 185(state)
+   set callback @ 201(state)
 
 设置与 ``set`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``185``—``212`` 行；所属函数 ``patchActivity``。
+**性质**：同步局部函数；源码第 ``201``—``228`` 行；所属函数 ``patchActivity``。
 
 **参数**
 
@@ -850,17 +872,17 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:9347:9825:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:10135:10613:FUNCTION
 
-.. rubric:: ``(execution.activities || []).map callback @ 192``
+.. rubric:: ``(execution.activities || []).map callback @ 208``
 
 .. code-block:: javascript
 
-   (execution.activities || []).map callback @ 192(item)
+   (execution.activities || []).map callback @ 208(item)
 
 作为 ``(execution.activities || []).map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``192``—``199`` 行；所属函数 ``set callback @ 185``。
+**性质**：同步局部函数；源码第 ``208``—``215`` 行；所属函数 ``set callback @ 201``。
 
 **参数**
 
@@ -873,7 +895,7 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 **主要协作调用**：``normalizeId``、``['pending', 'failed'].includes``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:10276:10740:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:11064:11528:FUNCTION
 
 .. rubric:: ``close``
 
@@ -883,7 +905,7 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 关闭与 ``close`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``214``—``225`` 行；所属函数 ``create callback @ 93``。
+**性质**：同步局部函数；源码第 ``230``—``241`` 行；所属函数 ``create callback @ 109``。
 
 **参数**
 
@@ -902,17 +924,17 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:10315:10739:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:11103:11527:FUNCTION
 
-.. rubric:: ``set callback @ 215``
+.. rubric:: ``set callback @ 231``
 
 .. code-block:: javascript
 
-   set callback @ 215(state)
+   set callback @ 231(state)
 
 设置与 ``set`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``215``—``225`` 行；所属函数 ``close``。
+**性质**：同步局部函数；源码第 ``231``—``241`` 行；所属函数 ``close``。
 
 **参数**
 
@@ -925,7 +947,7 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 **主要协作调用**：``normalizeId``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:10767:11116:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:11555:11904:FUNCTION
 
 .. rubric:: ``clearConversation``
 
@@ -935,7 +957,7 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 清空与 ``Conversation`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``227``—``234`` 行；所属函数 ``create callback @ 93``。
+**性质**：同步局部函数；源码第 ``243``—``250`` 行；所属函数 ``create callback @ 109``。
 
 **参数**
 
@@ -954,17 +976,17 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:10806:11115:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:11594:11903:FUNCTION
 
-.. rubric:: ``set callback @ 228``
+.. rubric:: ``set callback @ 244``
 
 .. code-block:: javascript
 
-   set callback @ 228(state)
+   set callback @ 244(state)
 
 设置与 ``set`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``228``—``234`` 行；所属函数 ``clearConversation``。
+**性质**：同步局部函数；源码第 ``244``—``250`` 行；所属函数 ``clearConversation``。
 
 **参数**
 
@@ -977,25 +999,25 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 **主要协作调用**：``normalizeId``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:11144:13383:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:11932:14314:FUNCTION
 
 .. rubric:: ``openGuidanceEditor``
 
 .. code-block:: javascript
 
-   openGuidanceEditor(incoming, {guidanceId, mode = 'rewrite'})
+   openGuidanceEditor(incoming, {guidanceId, mode = 'rewrite', timelineActivity = null})
 
 打开与 ``Guidance Editor`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``236``—``269`` 行；所属函数 ``create callback @ 93``。
+**性质**：同步局部函数；源码第 ``252``—``286`` 行；所属函数 ``create callback @ 109``。
 
 **参数**
 
 ``incoming``
    调用方传入的 ``incoming`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
 
-``{guidanceId, mode = 'rewrite'}`` （默认值 ``{}``）
-   调用方传入的 ``guidanceId, mode = 'rewrite'`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+``{guidanceId, mode = 'rewrite', timelineActivity = null}`` （默认值 ``{}``）
+   调用方传入的 ``guidanceId, mode = 'rewrite', timelineActivity = null`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
 
 **返回值**
 
@@ -1009,17 +1031,17 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:11240:13350:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:12053:14281:FUNCTION
 
-.. rubric:: ``set callback @ 238``
+.. rubric:: ``set callback @ 254``
 
 .. code-block:: javascript
 
-   set callback @ 238(state)
+   set callback @ 254(state)
 
 设置与 ``set`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``238``—``267`` 行；所属函数 ``openGuidanceEditor``。
+**性质**：同步局部函数；源码第 ``254``—``284`` 行；所属函数 ``openGuidanceEditor``。
 
 **参数**
 
@@ -1030,21 +1052,21 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 根据执行分支返回结果；代表性返回表达式为 ``state``、``{sessions: {...state.sessions, [cid]: {...session, isOpen: true, activeExecutionId: execution.executionId, guidanceDrafts: {...session.guidanceDrafts, [draftKey]: draft}, guidance…``。
 
-**主要协作调用**：``normalizeExecution``、``emptySession``、``sessionWithExecution``、``current.activities?.find``、``isUserExecutionGuidance``、``['rewrite', 'correction'].includes``、``Array.isArray``、``source.attachments.map``。
+**主要协作调用**：``normalizeExecution``、``emptySession``、``sessionWithExecution``、``current.activities?.find``、``hasPagedExecutionTimeline``、``isUserExecutionGuidance``、``['rewrite', 'correction'].includes``、``Array.isArray``、``source.attachments.map``。
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:11662:11702:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:12475:12515:FUNCTION
 
-.. rubric:: ``current.activities?.find callback @ 245``
+.. rubric:: ``current.activities?.find callback @ 261``
 
 .. code-block:: javascript
 
-   current.activities?.find callback @ 245(activity)
+   current.activities?.find callback @ 261(activity)
 
 作为 ``current.activities?.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``245``—``245`` 行；所属函数 ``set callback @ 238``。
+**性质**：同步局部函数；源码第 ``261``—``261`` 行；所属函数 ``set callback @ 254``。
 
 **参数**
 
@@ -1055,17 +1077,17 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:12569:12590:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:13500:13521:FUNCTION
 
-.. rubric:: ``source.attachments.map callback @ 255``
+.. rubric:: ``source.attachments.map callback @ 272``
 
 .. code-block:: javascript
 
-   source.attachments.map callback @ 255(item)
+   source.attachments.map callback @ 272(item)
 
 作为 ``source.attachments.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``255``—``255`` 行；所属函数 ``set callback @ 238``。
+**性质**：同步局部函数；源码第 ``272``—``272`` 行；所属函数 ``set callback @ 254``。
 
 **参数**
 
@@ -1076,7 +1098,7 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:13412:13930:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:14343:14861:FUNCTION
 
 .. rubric:: ``updateGuidanceDraft``
 
@@ -1086,7 +1108,7 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 更新与 ``Guidance Draft`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``271``—``279`` 行；所属函数 ``create callback @ 93``。
+**性质**：同步局部函数；源码第 ``288``—``296`` 行；所属函数 ``create callback @ 109``。
 
 **参数**
 
@@ -1111,17 +1133,17 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:13445:13929:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:14376:14860:FUNCTION
 
-.. rubric:: ``set callback @ 271``
+.. rubric:: ``set callback @ 288``
 
 .. code-block:: javascript
 
-   set callback @ 271(state)
+   set callback @ 288(state)
 
 设置与 ``set`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``271``—``279`` 行；所属函数 ``updateGuidanceDraft``。
+**性质**：同步局部函数；源码第 ``288``—``296`` 行；所属函数 ``updateGuidanceDraft``。
 
 **参数**
 
@@ -1134,7 +1156,7 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 **主要协作调用**：``['submitting', 'uncertain', 'sent'].includes``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:13958:14627:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:14889:15558:FUNCTION
 
 .. rubric:: ``patchGuidanceDraft``
 
@@ -1144,7 +1166,7 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 实现 ``patchGuidanceDraft`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``281``—``290`` 行；所属函数 ``create callback @ 93``。
+**性质**：同步局部函数；源码第 ``298``—``307`` 行；所属函数 ``create callback @ 109``。
 
 **参数**
 
@@ -1172,17 +1194,17 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:14018:14626:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:14949:15557:FUNCTION
 
-.. rubric:: ``set callback @ 281``
+.. rubric:: ``set callback @ 298``
 
 .. code-block:: javascript
 
-   set callback @ 281(state)
+   set callback @ 298(state)
 
 设置与 ``set`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``281``—``290`` 行；所属函数 ``patchGuidanceDraft``。
+**性质**：同步局部函数；源码第 ``298``—``307`` 行；所属函数 ``patchGuidanceDraft``。
 
 **参数**
 
@@ -1193,7 +1215,7 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 根据执行分支返回结果；代表性返回表达式为 ``state``、``{sessions: {...state.sessions, [cid]: {...session, guidanceDrafts: { ...session.guidanceDrafts, [draftKey]: {...draft, ...patch}, }, guidanceEditor: patch.state === 'sent' && sess…``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:14656:14922:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:15587:15853:FUNCTION
 
 .. rubric:: ``closeGuidanceEditor``
 
@@ -1203,7 +1225,7 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 关闭与 ``Guidance Editor`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``292``—``296`` 行；所属函数 ``create callback @ 93``。
+**性质**：同步局部函数；源码第 ``309``—``313`` 行；所属函数 ``create callback @ 109``。
 
 **参数**
 
@@ -1225,17 +1247,17 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:14683:14921:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:15614:15852:FUNCTION
 
-.. rubric:: ``set callback @ 292``
+.. rubric:: ``set callback @ 309``
 
 .. code-block:: javascript
 
-   set callback @ 292(state)
+   set callback @ 309(state)
 
 设置与 ``set`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``292``—``296`` 行；所属函数 ``closeGuidanceEditor``。
+**性质**：同步局部函数；源码第 ``309``—``313`` 行；所属函数 ``closeGuidanceEditor``。
 
 **参数**
 
@@ -1246,7 +1268,7 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 根据执行分支返回结果；代表性返回表达式为 ``state``、``{sessions: {...state.sessions, [cid]: {...session, guidanceEditor: null}}}``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:14951:15569:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:15882:16500:FUNCTION
 
 .. rubric:: ``reopenGuidanceDraft``
 
@@ -1256,7 +1278,7 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 实现 ``reopenGuidanceDraft`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``298``—``307`` 行；所属函数 ``create callback @ 93``。
+**性质**：同步局部函数；源码第 ``315``—``324`` 行；所属函数 ``create callback @ 109``。
 
 **参数**
 
@@ -1281,17 +1303,17 @@ Active execution ownership overrides a stale persisted message editability flag.
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:14988:15568:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionStore.js:15919:16499:FUNCTION
 
-.. rubric:: ``set callback @ 298``
+.. rubric:: ``set callback @ 315``
 
 .. code-block:: javascript
 
-   set callback @ 298(state)
+   set callback @ 315(state)
 
 设置与 ``set`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``298``—``307`` 行；所属函数 ``reopenGuidanceDraft``。
+**性质**：同步局部函数；源码第 ``315``—``324`` 行；所属函数 ``reopenGuidanceDraft``。
 
 **参数**
 

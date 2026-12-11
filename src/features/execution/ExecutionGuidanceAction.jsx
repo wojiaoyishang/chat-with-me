@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { emitEvent } from '@/context/useEventStore.jsx';
 import { openGuidanceEditor, upsertExecution } from './useExecutionStore.js';
 import { isQueuedExecutionGuidance, isUserExecutionGuidance } from './executionStatusModel.js';
+import { hasPagedExecutionTimeline } from './executionTimelineModel.js';
 
 export default function ExecutionGuidanceAction({ activity, execution, surface = 'conversation' }) {
     const freeze = useConversationMutationGuard(execution?.conversationId);
@@ -32,7 +33,9 @@ export default function ExecutionGuidanceAction({ activity, execution, surface =
     const openEditor = (target, mode) => {
         if (!freeze.canMutate()) return;
         try {
-            if (openGuidanceEditor(target, {guidanceId: activity.id, mode}) === false)
+            const details = hasPagedExecutionTimeline(target) && !target.activities?.some((item) => item.id === activity.id)
+                ? {timelineActivity: activity} : {};
+            if (openGuidanceEditor(target, {guidanceId: activity.id, mode, ...details}) === false)
                 throw new Error('无法打开这条补充的编辑区，请确认执行和补充消息仍然有效。');
         } catch (error) {
             toast.error(error.message || '无法打开补充编辑区，请重试。');

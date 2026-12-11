@@ -29,7 +29,7 @@ src/features/execution/ExecutionHost 模块
 
 这些函数没有稳定的模块级导出名称，但仍会影响组件生命周期、事件处理和状态更新，因此逐项记录。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:337:4104:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:337:4144:FUNCTION
 
 .. rubric:: ``memo callback @ 7``
 
@@ -39,7 +39,7 @@ src/features/execution/ExecutionHost 模块
 
 实现 ``memo`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``7``—``94`` 行。
+**性质**：同步局部函数；源码第 ``7``—``91`` 行。
 
 **参数**
 
@@ -48,14 +48,14 @@ src/features/execution/ExecutionHost 模块
 
 **返回值**
 
-根据执行分支返回结果；代表性返回表达式为 ``null``、``( <ExecutionWindow execution={execution} open dockTarget={dockTarget} dockMount={dockMount} messages={messages} navigationRequest={session.navigationRequest} onNavigationHandled={…``。
+根据执行分支返回结果；代表性返回表达式为 ``null``、``( <ExecutionWindow key={JSON.stringify([normalized, execution.executionId, ownerMessageId])} execution={execution} open dockTarget={dockTarget} dockMount={dockMount} ownerMessage=…``。
 
 **副作用**
 
 * 注册事件、DOM 或运行时订阅。
 * 读取或修改浏览器全局对象、页面或历史状态。
 
-**主要协作调用**：``String(conversationId || '').trim``、``String``、``useExecutionStore``、``useState``、``useRef``、``useMemo``、``useCallback``、``useEffect``。
+**主要协作调用**：``String(conversationId || '').trim``、``String``、``useExecutionStore``、``String(execution?.messageId || execution?.assistantMessageId || '').trim``、``useState``、``useRef``、``useMemo``、``useCallback``、``useEffect``、``JSON.stringify``。
 
 **内部回调数量**：9。这些回调也会在本页逐项说明。
 
@@ -80,17 +80,17 @@ src/features/execution/ExecutionHost 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:879:1052:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:982:1155:FUNCTION
 
-.. rubric:: ``useMemo callback @ 14``
+.. rubric:: ``useMemo callback @ 15``
 
 .. code-block:: javascript
 
-   useMemo callback @ 14()
+   useMemo callback @ 15()
 
 封装 ``Memo`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``14``—``18`` 行；所属函数 ``memo callback @ 7``。
+**性质**：同步局部函数；源码第 ``15``—``19`` 行；所属函数 ``memo callback @ 7``。
 
 **参数**
 
@@ -104,17 +104,17 @@ src/features/execution/ExecutionHost 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:959:1014:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:1062:1117:FUNCTION
 
-.. rubric:: ``messageOrder.filter callback @ 16``
+.. rubric:: ``messageOrder.filter callback @ 17``
 
 .. code-block:: javascript
 
-   messageOrder.filter callback @ 16(messageId)
+   messageOrder.filter callback @ 17(messageId)
 
 作为 ``messageOrder.filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``16``—``16`` 行；所属函数 ``useMemo callback @ 14``。
+**性质**：同步局部函数；源码第 ``17``—``17`` 行；所属函数 ``useMemo callback @ 15``。
 
 **参数**
 
@@ -125,17 +125,17 @@ src/features/execution/ExecutionHost 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:1112:1144:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:1215:1247:FUNCTION
 
-.. rubric:: ``useMemo callback @ 19``
+.. rubric:: ``useMemo callback @ 20``
 
 .. code-block:: javascript
 
-   useMemo callback @ 19()
+   useMemo callback @ 20()
 
 封装 ``Memo`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``19``—``19`` 行；所属函数 ``memo callback @ 7``。
+**性质**：同步局部函数；源码第 ``20``—``20`` 行；所属函数 ``memo callback @ 7``。
 
 **参数**
 
@@ -145,17 +145,17 @@ src/features/execution/ExecutionHost 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:1209:1273:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:1312:1376:FUNCTION
 
-.. rubric:: ``useCallback callback @ 20``
+.. rubric:: ``useCallback callback @ 21``
 
 .. code-block:: javascript
 
-   useCallback callback @ 20(requestId)
+   useCallback callback @ 21(requestId)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``20``—``20`` 行；所属函数 ``memo callback @ 7``。
+**性质**：同步局部函数；源码第 ``21``—``21`` 行；所属函数 ``memo callback @ 7``。
 
 **参数**
 
@@ -168,17 +168,40 @@ src/features/execution/ExecutionHost 模块
 
 **主要协作调用**：``consumeExecutionNavigation``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:1308:2113:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:1434:1486:FUNCTION
 
-.. rubric:: ``useEffect callback @ 23``
+.. rubric:: ``useCallback callback @ 22``
 
 .. code-block:: javascript
 
-   useEffect callback @ 23()
+   useCallback callback @ 22(open)
+
+封装 ``Callback`` 的 React 状态、订阅与生命周期。
+
+**性质**：同步局部函数；源码第 ``22``—``22`` 行；所属函数 ``memo callback @ 7``。
+
+**参数**
+
+``open``
+   调用方传入的 ``open`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+**主要协作调用**：``closeExecution``。
+
+.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:1521:2326:FUNCTION
+
+.. rubric:: ``useEffect callback @ 25``
+
+.. code-block:: javascript
+
+   useEffect callback @ 25()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``23``—``38`` 行；所属函数 ``memo callback @ 7``。
+**性质**：同步局部函数；源码第 ``25``—``40`` 行；所属函数 ``memo callback @ 7``。
 
 **参数**
 
@@ -196,7 +219,7 @@ src/features/execution/ExecutionHost 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:1512:1979:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:1725:2192:FUNCTION
 
 .. rubric:: ``resolve``
 
@@ -206,7 +229,7 @@ src/features/execution/ExecutionHost 模块
 
 解析并确定与 ``resolve`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``29``—``34`` 行；所属函数 ``useEffect callback @ 23``。
+**性质**：同步局部函数；源码第 ``31``—``36`` 行；所属函数 ``useEffect callback @ 25``。
 
 **参数**
 
@@ -224,17 +247,17 @@ src/features/execution/ExecutionHost 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:1767:1837:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:1980:2050:FUNCTION
 
-.. rubric:: ``targets.find callback @ 32``
+.. rubric:: ``targets.find callback @ 34``
 
 .. code-block:: javascript
 
-   targets.find callback @ 32(node)
+   targets.find callback @ 34(node)
 
 作为 ``targets.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``32``—``32`` 行；所属函数 ``resolve``。
+**性质**：同步局部函数；源码第 ``34``—``34`` 行；所属函数 ``resolve``。
 
 **参数**
 
@@ -247,17 +270,17 @@ src/features/execution/ExecutionHost 模块
 
 **主要协作调用**：``String``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:1887:1957:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:2100:2170:FUNCTION
 
-.. rubric:: ``mounts.find callback @ 33``
+.. rubric:: ``mounts.find callback @ 35``
 
 .. code-block:: javascript
 
-   mounts.find callback @ 33(node)
+   mounts.find callback @ 35(node)
 
 作为 ``mounts.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``33``—``33`` 行；所属函数 ``resolve``。
+**性质**：同步局部函数；源码第 ``35``—``35`` 行；所属函数 ``resolve``。
 
 **参数**
 
@@ -270,17 +293,17 @@ src/features/execution/ExecutionHost 模块
 
 **主要协作调用**：``String``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:2071:2105:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:2284:2318:FUNCTION
 
-.. rubric:: ``returned callback @ 37``
+.. rubric:: ``returned callback @ 39``
 
 .. code-block:: javascript
 
-   returned callback @ 37()
+   returned callback @ 39()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``37``—``37`` 行；所属函数 ``useEffect callback @ 23``。
+**性质**：同步局部函数；源码第 ``39``—``39`` 行；所属函数 ``useEffect callback @ 25``。
 
 **参数**
 
@@ -292,17 +315,17 @@ src/features/execution/ExecutionHost 模块
 
 **主要协作调用**：``cancelAnimationFrame``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:2147:2516:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:2360:2589:FUNCTION
 
-.. rubric:: ``useEffect callback @ 40``
+.. rubric:: ``useEffect callback @ 42``
 
 .. code-block:: javascript
 
-   useEffect callback @ 40()
+   useEffect callback @ 42()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``40``—``47`` 行；所属函数 ``memo callback @ 7``。
+**性质**：同步局部函数；源码第 ``42``—``47`` 行；所属函数 ``memo callback @ 7``。
 
 **参数**
 
@@ -312,19 +335,19 @@ src/features/execution/ExecutionHost 模块
 
 根据执行分支返回结果；代表性返回表达式为 ``undefined``。
 
-**主要协作调用**：``String(execution.messageId || execution.assistantMessageId || '').trim``、``String``、``visibleMessageIdSet.has``、``closeExecution``。
+**主要协作调用**：``visibleMessageIdSet.has``、``closeExecution``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:2762:3052:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:2755:3045:FUNCTION
 
-.. rubric:: ``useEffect callback @ 57``
+.. rubric:: ``useEffect callback @ 55``
 
 .. code-block:: javascript
 
-   useEffect callback @ 57()
+   useEffect callback @ 55()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``57``—``63`` 行；所属函数 ``memo callback @ 7``。
+**性质**：同步局部函数；源码第 ``55``—``61`` 行；所属函数 ``memo callback @ 7``。
 
 **参数**
 
@@ -336,17 +359,17 @@ src/features/execution/ExecutionHost 模块
 
 **主要协作调用**：``closeExecution``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:3086:3592:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:3079:3585:FUNCTION
 
-.. rubric:: ``useEffect callback @ 65``
+.. rubric:: ``useEffect callback @ 63``
 
 .. code-block:: javascript
 
-   useEffect callback @ 65()
+   useEffect callback @ 63()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``65``—``77`` 行；所属函数 ``memo callback @ 7``。
+**性质**：同步局部函数；源码第 ``63``—``75`` 行；所属函数 ``memo callback @ 7``。
 
 **参数**
 
@@ -364,17 +387,17 @@ src/features/execution/ExecutionHost 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:3352:3546:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:3345:3539:FUNCTION
 
-.. rubric:: ``onEvent({ event: 'execution.state.changed', conversationId: normalized, direction: 'incoming', includeGlobal: true, }).… callback @ 72``
+.. rubric:: ``onEvent({ event: 'execution.state.changed', conversationId: normalized, direction: 'incoming', includeGlobal: true, }).… callback @ 70``
 
 .. code-block:: javascript
 
-   onEvent({ event: 'execution.state.changed', conversationId: normalized, direction: 'incoming', includeGlobal: true, }).… callback @ 72({payload})
+   onEvent({ event: 'execution.state.changed', conversationId: normalized, direction: 'incoming', includeGlobal: true, }).… callback @ 70({payload})
 
 处理 ``Event({ event: 'execution.state.changed', conversation Id: normalized, direction: 'incoming', include Global: true, }).…`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``72``—``75`` 行；所属函数 ``useEffect callback @ 65``。
+**性质**：同步局部函数；源码第 ``70``—``73`` 行；所属函数 ``useEffect callback @ 63``。
 
 **参数**
 
@@ -387,17 +410,17 @@ src/features/execution/ExecutionHost 模块
 
 **主要协作调用**：``upsertExecution``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:3564:3584:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:3557:3577:FUNCTION
 
-.. rubric:: ``returned callback @ 76``
+.. rubric:: ``returned callback @ 74``
 
 .. code-block:: javascript
 
-   returned callback @ 76()
+   returned callback @ 74()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``76``—``76`` 行；所属函数 ``useEffect callback @ 65``。
+**性质**：同步局部函数；源码第 ``74``—``74`` 行；所属函数 ``useEffect callback @ 63``。
 
 **参数**
 
@@ -412,26 +435,3 @@ src/features/execution/ExecutionHost 模块
 * 注册事件、DOM 或运行时订阅。
 
 **主要协作调用**：``unsubscribe``。
-
-.. CWM-AST-FUNCTION src/features/execution/ExecutionHost.jsx:3998:4080:FUNCTION
-
-.. rubric:: ``onOpenChange callback @ 89``
-
-.. code-block:: javascript
-
-   onOpenChange callback @ 89(open)
-
-处理 ``Open Change`` 用户交互或运行时事件。
-
-**性质**：同步局部函数；源码第 ``89``—``91`` 行；所属函数 ``memo callback @ 7``。
-
-**参数**
-
-``open``
-   调用方传入的 ``open`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
-
-**返回值**
-
-无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
-
-**主要协作调用**：``closeExecution``。

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createAppendSynchronizer, reconcileAppendedHistory} from '../src/features/chat/page/utils/appendedHistory.js';
+import {createAppendSynchronizer, reconcileAppendedHistory, reconcileBranchWindow} from '../src/features/chat/page/utils/appendedHistory.js';
 import {pendingBodyForwarding, bodyForwardingDetails} from '../src/features/chat/page/utils/bodyForwardingStatus.js';
 
 test('forwarding retry attempts remain visible without counting them as extra messages', () => {
@@ -25,6 +25,33 @@ test('bot appends preserve mounted media/registry and update only the anchor chi
     assert.equal(result.messages.a, video);
     assert.equal(result.messages.b.content, anchor.content);
     assert.deepEqual(result.messages.b.messages, ['c']);
+});
+
+test('a bounded branch page replaces only the linked suffix and can extend in a separate request', () => {
+    const original = {a: message('a'), b: message('b', 'a'), old: message('old', 'b')};
+    const input = {
+        parentId: 'b', childId: 'c', currentMessages: original,
+        currentOrder: ['<PREV_MORE>', 'a', 'b', 'old'], liveMessageIds: new Set(),
+        snapshot: {
+            messagesOrder: ['c', 'd'], messages: {c: message('c', 'b'), d: message('d', 'c')},
+            haveMoreAfter: true,
+        },
+    };
+    const current = reconcileBranchWindow(input);
+    assert.deepEqual(current.order, ['<PREV_MORE>', 'a', 'b', 'c', 'd']);
+    assert.equal(current.messages.a, original.a);
+    assert.equal(current.messages.b.nextMessage, 'c');
+    assert.equal(reconcileBranchWindow({...input, snapshot: {
+        ...input.snapshot, messages: {...input.snapshot.messages, d: message('d', 'old')},
+    }}), null);
+    const next = reconcileAppendedHistory({
+        currentMessages: current.messages, currentOrder: current.order,
+        snapshot: snapshot(['earlier', 'a', 'b', 'c', 'd', 'e'], ['d', 'e'], {
+            d: message('d', 'c'), e: message('e', 'd'),
+        }),
+    });
+    assert.deepEqual(next.order, ['<PREV_MORE>', 'a', 'b', 'c', 'd', 'e']);
+    assert.equal(next.messages.c, current.messages.c);
 });
 
 test('slower HTTP cannot erase live body, cards, or newer forwarding acknowledgements', () => {
@@ -121,6 +148,22 @@ test('invalidating an in-flight append prevents stale content and stale loaded h
     assert.equal(f.events.applied, 0);
     assert.equal(f.events.completed, 0);
     assert.deepEqual(f.state.order, ['a']);
+});
+
+test('retiring a network request aborts it and lets a newer append use the same synchronizer', async () => {
+    let firstSignal;
+    const f = synchronizer((_anchor, {signal}) => {
+        if (firstSignal) return Promise.resolve(snapshot(['a', 'c'], ['a', 'c']));
+        firstSignal = signal;
+        return new Promise((_, reject) => signal.addEventListener('abort', () => reject(signal.reason)));
+    });
+    const retired = f.sync.request();
+    f.sync.invalidate();
+    assert.equal(firstSignal.aborted, true);
+    assert.equal(f.sync.request(), retired);
+    await retired;
+    assert.deepEqual(f.state.order, ['a', 'c']);
+    assert.deepEqual(f.events, {applied: 1, completed: 1, mismatch: 0, errors: 0});
 });
 
 test('a mutation during the second page does not acknowledge the obsolete first-page chain', async () => {

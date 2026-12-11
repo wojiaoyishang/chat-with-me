@@ -67,15 +67,37 @@ Execution Window 展示：
 
 * Execution Mode 标题与目标；
 * Execution Plan；
-* 单一“执行时间线”，按后端时间戳混排 Execution Mode 期间所有非 hidden Tool 的完整 ``Tool Calling`` Card、
-  Runtime/Model 状态和 ``source=user_guidance`` 用户补充；
+* 单一“执行时间线”，按后端顺序混排 Execution Mode 期间的可见 Tool 调用、Runtime/Model 状态
+  和 ``source=user_guidance`` 用户补充；工具行可展开查看完整 ``Tool Calling`` Card；
 * Stop / Continue Execution。
 
 窗口本身没有第二个 guidance 输入框；追加要求仍从正常 ChatBox 发送。
 
-时间线不会把 Tool Calling 和“执行日志”拆成两个独立组件。Tool Card 使用 ``startedAt``，普通 activity 使用
-``time``，前端只负责按时间合并；当某个 ``toolCallId`` 已拥有完整 Execution Window Tool Card 时，不额外重复显示同一
-Tool 的泛化日志行。用户补充仍使用独立 ``source=user_guidance`` 标记。
+同一个 ``toolCallId`` 已拥有专用工具行时，不额外显示该工具的泛化日志行。用户补充仍以
+``source=user_guidance`` 区分，并保留其接收状态。
+
+执行时间线的增量读取
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+客户端通过主 WebSocket 的查询参数 ``executionTimeline=1``、消息 HTTP 请求以及
+``conversation.messages.loaded`` 的 ``executionTimeline`` 字段选择轻量投影。服务端继续提供计划、
+执行状态和正文锚点所需数据；可分页的快照以 ``timelineVersion: 1`` 标识，``timelineRevision``
+用于通知已打开的时间线补取变化。未声明版本的快照沿用原有内嵌活动和工具卡，旧客户端不改变读取方式。
+
+``GET /chat/executions/{executionId}/timeline`` 还需要传 ``conversationId`` 和 ``messageId``；
+读取限定在当前用户有权访问的执行及其宿主消息。打开窗口时最多读取最新 24 条；关闭窗口或离开宿主消息
+时取消在途读取。以下位置参数互斥：
+
+* ``before=previousCursor``：点击“加载更早记录”时向前分页，保留滚动位置；
+* ``after=syncCursor``：执行版本变化或 WebSocket 重连后补取新增、更新和删除记录；
+  ``hasMoreChanges`` 为真时继续使用返回的新游标；
+* ``aroundActivityId``、``aroundToolCallId`` 或 ``aroundStatusId``：从正文跳转到历史过程时直接
+  读取目标附近的窗口，无需逐页读到目标。可用“回到最新”恢复尾部视图。
+
+游标是服务端返回的值，前端按执行作用域原样回传；行按稳定 ID 和版本合并。游标失效时只读该执行的
+最新页，失败后可就地重试，已载的聊天正文不受影响。展开历史工具行时，使用同一执行作用域的
+``GET /chat/executions/{executionId}/tool-detail`` 加 ``toolCallId`` 读取该卡片的公开展示内容；
+若已有对应的实时 replacement，则直接复用。旧执行记录也能由服务端从已有消息历史投影为分页结果。
 
 协作消息
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -113,8 +135,8 @@ Window，不会先在正文完整展示后再搬移。
    Execution 控制工具等内部 Tool 始终保持隐藏，不因为 Execution Mode active 而暴露。
 
 这个规则只改变展示位置：普通工具不会因为进入 Execution Window 就变成 Execution admission/evidence Tool。
-前端不会复制 Tool command/log/result 数据，Execution Window 只是 owner message 同一份
-``extraInfo.replace[replacementId]`` 的另一处渲染 surface；正文保留轻量执行运行/完成状态。
+实时卡片复用 owner message 的 ``extraInfo.replace[replacementId]``，历史工具卡按需读取同一份
+公开内容。正文保留轻量执行运行/完成状态。
 
 Composer steering
 --------------------------------------------------------------------------------

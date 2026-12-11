@@ -44,9 +44,9 @@
      - 8
      - ``src/features/avatar-scene/useImmersiveComposer.js``
    * - :doc:`src/features/chat/ChatPage </api/javascript/features/chat/ChatPage>`
-     - 13
+     - 14
      - 0
-     - 300
+     - 312
      - ``src/features/chat/ChatPage.jsx``
    * - :doc:`src/features/chat/attachmentLibrary </api/javascript/features/chat/attachmentLibrary>`
      - 2
@@ -254,7 +254,7 @@
      - 3
      - ``src/features/chat/page/openChatWindow.js``
    * - :doc:`src/features/chat/page/utils/appendedHistory </api/javascript/features/chat/page/utils/appendedHistory>`
-     - 4
+     - 5
      - 0
      - 10
      - ``src/features/chat/page/utils/appendedHistory.js``
@@ -876,7 +876,7 @@
    * - :doc:`src/features/execution/ExecutionGuidanceAction </api/javascript/features/execution/ExecutionGuidanceAction>`
      - 1
      - 0
-     - 11
+     - 12
      - ``src/features/execution/ExecutionGuidanceAction.jsx``
    * - :doc:`src/features/execution/ExecutionGuidanceAttachments </api/javascript/features/execution/ExecutionGuidanceAttachments>`
      - 1
@@ -928,10 +928,15 @@
      - 0
      - 4
      - ``src/features/execution/ExecutionThinkingControl.jsx``
+   * - :doc:`src/features/execution/ExecutionTimelineToolDetail </api/javascript/features/execution/ExecutionTimelineToolDetail>`
+     - 1
+     - 0
+     - 10
+     - ``src/features/execution/ExecutionTimelineToolDetail.jsx``
    * - :doc:`src/features/execution/ExecutionWindow </api/javascript/features/execution/ExecutionWindow>`
      - 7
      - 0
-     - 15
+     - 24
      - ``src/features/execution/ExecutionWindow.jsx``
    * - :doc:`src/features/execution/SubAgentPanel </api/javascript/features/execution/SubAgentPanel>`
      - 1
@@ -956,8 +961,18 @@
    * - :doc:`src/features/execution/executionStatusModel </api/javascript/features/execution/executionStatusModel>`
      - 13
      - 0
-     - 10
+     - 12
      - ``src/features/execution/executionStatusModel.js``
+   * - :doc:`src/features/execution/executionTimelineModel </api/javascript/features/execution/executionTimelineModel>`
+     - 10
+     - 0
+     - 9
+     - ``src/features/execution/executionTimelineModel.js``
+   * - :doc:`src/features/execution/executionTimelineReader </api/javascript/features/execution/executionTimelineReader>`
+     - 2
+     - 0
+     - 14
+     - ``src/features/execution/executionTimelineReader.js``
    * - :doc:`src/features/execution/guidanceEditorSubmission </api/javascript/features/execution/guidanceEditorSubmission>`
      - 1
      - 0
@@ -976,13 +991,18 @@
    * - :doc:`src/features/execution/useExecutionNavigation </api/javascript/features/execution/useExecutionNavigation>`
      - 1
      - 0
-     - 23
+     - 20
      - ``src/features/execution/useExecutionNavigation.js``
    * - :doc:`src/features/execution/useExecutionStore </api/javascript/features/execution/useExecutionStore>`
-     - 17
+     - 18
      - 0
      - 34
      - ``src/features/execution/useExecutionStore.js``
+   * - :doc:`src/features/execution/useExecutionTimeline </api/javascript/features/execution/useExecutionTimeline>`
+     - 1
+     - 0
+     - 9
+     - ``src/features/execution/useExecutionTimeline.js``
    * - :doc:`src/features/execution/workProcessModel </api/javascript/features/execution/workProcessModel>`
      - 5
      - 0
@@ -1781,17 +1801,21 @@
    /api/javascript/features/execution/ExecutionStatus
    /api/javascript/features/execution/ExecutionStatusGroup
    /api/javascript/features/execution/ExecutionThinkingControl
+   /api/javascript/features/execution/ExecutionTimelineToolDetail
    /api/javascript/features/execution/ExecutionWindow
    /api/javascript/features/execution/SubAgentPanel
    /api/javascript/features/execution/WidgetResponseDetails
    /api/javascript/features/execution/WorkProcessGroup
    /api/javascript/features/execution/executionErrorPresentation
    /api/javascript/features/execution/executionStatusModel
+   /api/javascript/features/execution/executionTimelineModel
+   /api/javascript/features/execution/executionTimelineReader
    /api/javascript/features/execution/guidanceEditorSubmission
    /api/javascript/features/execution/index
    /api/javascript/features/execution/useExecutionAutoFollow
    /api/javascript/features/execution/useExecutionNavigation
    /api/javascript/features/execution/useExecutionStore
+   /api/javascript/features/execution/useExecutionTimeline
    /api/javascript/features/execution/workProcessModel
    /api/javascript/features/images/ImageGallery
    /api/javascript/features/images/ImageViewer

@@ -17,23 +17,23 @@ src/features/execution/useExecutionNavigation 模块
 * **模块标识**：``src/features/execution/useExecutionNavigation``
 * **顶层函数/组件/Hook**：1
 * **类**：0
-* **局部函数与匿名回调**：23
+* **局部函数与匿名回调**：20
 
 主要依赖
 --------------------------------------------------------------------------------
 
-``react``、``@/components/markdown/card-block/expandedStore.js``。
+``react``、``@/components/markdown/card-block/expandedStore.js``、``./executionTimelineModel.js``。
 
 顶层函数、组件与 Hook
 --------------------------------------------------------------------------------
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:205:9636:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:278:9172:FUNCTION
 
 .. js:function:: useExecutionNavigation({ request, open, execution, timelineItems, ownerMessageId, scrollNode, contentNode, autoFollow, set…)
 
    封装 ``useExecutionNavigation`` Hook，向调用组件提供相关状态、动作与生命周期清理。
 
-   **性质**：同步函数；导出 API；源码第 ``6``—``172`` 行。
+   **性质**：同步函数；导出 API；源码第 ``7``—``166`` 行。
 
    **参数**
 
@@ -48,26 +48,26 @@ src/features/execution/useExecutionNavigation 模块
 
    * 注册事件、DOM 或运行时订阅。
 
-   **主要协作调用**：``useState``、``useRef``、``useLayoutEffect``、``Object.values(execution.toolStatusNodes || {}) .find``、``Object.values``、``execution.activities?.find``、``timelineItems.find``、``useEffect``。
+   **主要协作调用**：``useState``、``useRef``、``useLayoutEffect``、``findExecutionTimelineItem``、``useEffect``。
 
-   **内部回调数量**：6。这些回调会在本页“局部函数与匿名回调”中逐项列出。
+   **内部回调数量**：3。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
 局部函数与匿名回调
 --------------------------------------------------------------------------------
 
 这些函数没有稳定的模块级导出名称，但仍会影响组件生命周期、事件处理和状态更新，因此逐项记录。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:606:1058:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:679:1131:FUNCTION
 
-.. rubric:: ``useLayoutEffect callback @ 13``
+.. rubric:: ``useLayoutEffect callback @ 14``
 
 .. code-block:: javascript
 
-   useLayoutEffect callback @ 13()
+   useLayoutEffect callback @ 14()
 
 作为 React 副作用回调，在依赖变化或组件挂载/卸载时同步外部状态并返回可选清理函数。
 
-**性质**：同步局部函数；源码第 ``13``—``24`` 行；所属函数 ``useExecutionNavigation``。
+**性质**：同步局部函数；源码第 ``14``—``25`` 行；所属函数 ``useExecutionNavigation``。
 
 **参数**
 
@@ -81,17 +81,17 @@ src/features/execution/useExecutionNavigation 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:791:1050:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:864:1123:FUNCTION
 
-.. rubric:: ``setNavigation callback @ 19``
+.. rubric:: ``setNavigation callback @ 20``
 
 .. code-block:: javascript
 
-   setNavigation callback @ 19(previous)
+   setNavigation callback @ 20(previous)
 
 设置与 ``Navigation`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``19``—``23`` 行；所属函数 ``useLayoutEffect callback @ 13``。
+**性质**：同步局部函数；源码第 ``20``—``24`` 行；所属函数 ``useLayoutEffect callback @ 14``。
 
 **参数**
 
@@ -102,80 +102,17 @@ src/features/execution/useExecutionNavigation 模块
 
 根据执行分支返回结果；代表性返回表达式为 ``previous?.executionId === executionId ? previous : null``、``previous?.request === request && previous.executionId === executionId ? previous : { request, executionId }``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:1505:1555:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:1841:8821:FUNCTION
 
-.. rubric:: ``Object.values(execution.toolStatusNodes || {}) .find callback @ 30``
-
-.. code-block:: javascript
-
-   Object.values(execution.toolStatusNodes || {}) .find callback @ 30(node)
-
-作为 ``Object.values(execution.toolStatusNodes || {}) .find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
-
-**性质**：同步局部函数；源码第 ``30``—``30`` 行；所属函数 ``useExecutionNavigation``。
-
-**参数**
-
-``node``
-   调用方传入的 ``node`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
-
-**返回值**
-
-无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
-
-.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:1607:1689:FUNCTION
-
-.. rubric:: ``execution.activities?.find callback @ 31``
+.. rubric:: ``useEffect callback @ 36``
 
 .. code-block:: javascript
 
-   execution.activities?.find callback @ 31(activity)
-
-作为 ``execution.activities?.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
-
-**性质**：同步局部函数；源码第 ``31``—``31`` 行；所属函数 ``useExecutionNavigation``。
-
-**参数**
-
-``activity``
-   调用方传入的 ``activity`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
-
-**返回值**
-
-无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
-
-.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:1758:2095:FUNCTION
-
-.. rubric:: ``timelineItems.find callback @ 32``
-
-.. code-block:: javascript
-
-   timelineItems.find callback @ 32(entry)
-
-作为 ``timelineItems.find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
-
-**性质**：同步局部函数；源码第 ``32``—``36`` 行；所属函数 ``useExecutionNavigation``。
-
-**参数**
-
-``entry``
-   调用方传入的 ``entry`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
-
-**返回值**
-
-无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
-
-.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:2402:9285:FUNCTION
-
-.. rubric:: ``useEffect callback @ 42``
-
-.. code-block:: javascript
-
-   useEffect callback @ 42()
+   useEffect callback @ 36()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``42``—``163`` 行；所属函数 ``useExecutionNavigation``。
+**性质**：同步局部函数；源码第 ``36``—``157`` 行；所属函数 ``useExecutionNavigation``。
 
 **参数**
 
@@ -193,7 +130,7 @@ src/features/execution/useExecutionNavigation 模块
 
 **内部回调数量**：10。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:3145:3337:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:2584:2776:FUNCTION
 
 .. rubric:: ``acknowledge``
 
@@ -203,7 +140,7 @@ src/features/execution/useExecutionNavigation 模块
 
 实现 ``acknowledge`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``58``—``62`` 行；所属函数 ``useEffect callback @ 42``。
+**性质**：同步局部函数；源码第 ``52``—``56`` 行；所属函数 ``useEffect callback @ 36``。
 
 **参数**
 
@@ -215,7 +152,7 @@ src/features/execution/useExecutionNavigation 模块
 
 **主要协作调用**：``onHandled``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:3365:3502:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:2804:2941:FUNCTION
 
 .. rubric:: ``releaseRow``
 
@@ -225,7 +162,7 @@ src/features/execution/useExecutionNavigation 模块
 
 实现 ``releaseRow`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``63``—``66`` 行；所属函数 ``useEffect callback @ 42``。
+**性质**：同步局部函数；源码第 ``57``—``60`` 行；所属函数 ``useEffect callback @ 36``。
 
 **参数**
 
@@ -235,7 +172,7 @@ src/features/execution/useExecutionNavigation 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:3533:4645:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:2972:4181:FUNCTION
 
 .. rubric:: ``resolveTarget``
 
@@ -245,7 +182,7 @@ src/features/execution/useExecutionNavigation 模块
 
 解析并确定与 ``Target`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``67``—``85`` 行；所属函数 ``useEffect callback @ 42``。
+**性质**：同步局部函数；源码第 ``61``—``79`` 行；所属函数 ``useEffect callback @ 36``。
 
 **参数**
 
@@ -253,23 +190,23 @@ src/features/execution/useExecutionNavigation 模块
 
 **返回值**
 
-根据执行分支返回结果；代表性返回表达式为 ``contentNode.querySelector('[data-execution-guidance-editor]')``、``null``、``activeRequest.replacementId ? Array.from(row.querySelectorAll('[data-card-block-id]')) .find((node) => node.getAttribute('data-card-block-id') === activeRequest.replacementId) : r…``。
+根据执行分支返回结果；代表性返回表达式为 ``contentNode.querySelector('[data-execution-guidance-editor]')``、``null``、``row``、``nested || (row.querySelector('[data-execution-detail-ready="true"]') ? row : null)``。
 
-**主要协作调用**：``contentNode.querySelector``、``Array.from(contentNode.querySelectorAll(\x60[${attribute}]\x60)) .find``、``Array.from``、``contentNode.querySelectorAll``、``releaseRow``、``Array.from(row.querySelectorAll('[data-card-block-id]')) .find``、``row.querySelectorAll``。
+**主要协作调用**：``contentNode.querySelector``、``Array.from(contentNode.querySelectorAll(\x60[${attribute}]\x60)) .find``、``Array.from``、``contentNode.querySelectorAll``、``releaseRow``、``Array.from(row.querySelectorAll('[data-card-block-id]')) .find``、``row.querySelectorAll``、``row.querySelector``。
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:3868:3937:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:3307:3376:FUNCTION
 
-.. rubric:: ``Array.from(contentNode.querySelectorAll(\x60[${attribute}]\x60)) .find callback @ 71``
+.. rubric:: ``Array.from(contentNode.querySelectorAll(\x60[${attribute}]\x60)) .find callback @ 65``
 
 .. code-block:: javascript
 
-   Array.from(contentNode.querySelectorAll(`[${attribute}]`)) .find callback @ 71(node)
+   Array.from(contentNode.querySelectorAll(`[${attribute}]`)) .find callback @ 65(node)
 
 作为 ``Array.from(contentNode.querySelectorAll(\x60[${attribute}]\x60)) .find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``71``—``71`` 行；所属函数 ``resolveTarget``。
+**性质**：同步局部函数；源码第 ``65``—``65`` 行；所属函数 ``resolveTarget``。
 
 **参数**
 
@@ -282,17 +219,17 @@ src/features/execution/useExecutionNavigation 模块
 
 **主要协作调用**：``node.getAttribute``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:4530:4611:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:3985:4066:FUNCTION
 
-.. rubric:: ``Array.from(row.querySelectorAll('[data-card-block-id]')) .find callback @ 83``
+.. rubric:: ``Array.from(row.querySelectorAll('[data-card-block-id]')) .find callback @ 77``
 
 .. code-block:: javascript
 
-   Array.from(row.querySelectorAll('[data-card-block-id]')) .find callback @ 83(node)
+   Array.from(row.querySelectorAll('[data-card-block-id]')) .find callback @ 77(node)
 
 作为 ``Array.from(row.querySelectorAll('[data-card-block-id]')) .find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``83``—``83`` 行；所属函数 ``resolveTarget``。
+**性质**：同步局部函数；源码第 ``77``—``77`` 行；所属函数 ``resolveTarget``。
 
 **参数**
 
@@ -305,7 +242,7 @@ src/features/execution/useExecutionNavigation 模块
 
 **主要协作调用**：``node.getAttribute``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:4671:4776:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:4207:4312:FUNCTION
 
 .. rubric:: ``schedule``
 
@@ -315,7 +252,7 @@ src/features/execution/useExecutionNavigation 模块
 
 实现 ``schedule`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``86``—``88`` 行；所属函数 ``useEffect callback @ 42``。
+**性质**：同步局部函数；源码第 ``80``—``82`` 行；所属函数 ``useEffect callback @ 36``。
 
 **参数**
 
@@ -327,7 +264,7 @@ src/features/execution/useExecutionNavigation 模块
 
 **主要协作调用**：``view.requestAnimationFrame``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:4798:6760:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:4334:6296:FUNCTION
 
 .. rubric:: ``tick``
 
@@ -337,7 +274,7 @@ src/features/execution/useExecutionNavigation 模块
 
 实现 ``tick`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``89``—``120`` 行；所属函数 ``useEffect callback @ 42``。
+**性质**：同步局部函数；源码第 ``83``—``114`` 行；所属函数 ``useEffect callback @ 36``。
 
 **参数**
 
@@ -352,17 +289,17 @@ src/features/execution/useExecutionNavigation 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:5543:5608:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:5079:5144:FUNCTION
 
-.. rubric:: ``geometry.some callback @ 100``
+.. rubric:: ``geometry.some callback @ 94``
 
 .. code-block:: javascript
 
-   geometry.some callback @ 100(value, index)
+   geometry.some callback @ 94(value, index)
 
 作为 ``geometry.some callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``100``—``100`` 行；所属函数 ``tick``。
+**性质**：同步局部函数；源码第 ``94``—``94`` 行；所属函数 ``tick``。
 
 **参数**
 
@@ -378,7 +315,7 @@ src/features/execution/useExecutionNavigation 模块
 
 **主要协作调用**：``Math.abs``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:6784:7043:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:6320:6579:FUNCTION
 
 .. rubric:: ``cancel``
 
@@ -388,7 +325,7 @@ src/features/execution/useExecutionNavigation 模块
 
 取消与 ``cancel`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``121``—``127`` 行；所属函数 ``useEffect callback @ 42``。
+**性质**：同步局部函数；源码第 ``115``—``121`` 行；所属函数 ``useEffect callback @ 36``。
 
 **参数**
 
@@ -402,17 +339,17 @@ src/features/execution/useExecutionNavigation 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:6967:7031:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:6503:6567:FUNCTION
 
-.. rubric:: ``setNavigation callback @ 126``
+.. rubric:: ``setNavigation callback @ 120``
 
 .. code-block:: javascript
 
-   setNavigation callback @ 126(current)
+   setNavigation callback @ 120(current)
 
 设置与 ``Navigation`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``126``—``126`` 行；所属函数 ``cancel``。
+**性质**：同步局部函数；源码第 ``120``—``120`` 行；所属函数 ``cancel``。
 
 **参数**
 
@@ -423,7 +360,7 @@ src/features/execution/useExecutionNavigation 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:7068:7138:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:6604:6674:FUNCTION
 
 .. rubric:: ``onWheel``
 
@@ -433,7 +370,7 @@ src/features/execution/useExecutionNavigation 模块
 
 处理 ``Wheel`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``128``—``128`` 行；所属函数 ``useEffect callback @ 42``。
+**性质**：同步局部函数；源码第 ``122``—``122`` 行；所属函数 ``useEffect callback @ 36``。
 
 **参数**
 
@@ -446,7 +383,7 @@ src/features/execution/useExecutionNavigation 模块
 
 **主要协作调用**：``cancel``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:7165:7443:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:6701:6979:FUNCTION
 
 .. rubric:: ``onKeyDown``
 
@@ -456,7 +393,7 @@ src/features/execution/useExecutionNavigation 模块
 
 处理 ``Key Down`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``129``—``132`` 行；所属函数 ``useEffect callback @ 42``。
+**性质**：同步局部函数；源码第 ``123``—``126`` 行；所属函数 ``useEffect callback @ 36``。
 
 **参数**
 
@@ -469,7 +406,7 @@ src/features/execution/useExecutionNavigation 模块
 
 **主要协作调用**：``['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes``、``event.target.closest``、``cancel``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:7474:7554:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:7010:7090:FUNCTION
 
 .. rubric:: ``onPointerDown``
 
@@ -479,7 +416,7 @@ src/features/execution/useExecutionNavigation 模块
 
 处理 ``Pointer Down`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``133``—``133`` 行；所属函数 ``useEffect callback @ 42``。
+**性质**：同步局部函数；源码第 ``127``—``127`` 行；所属函数 ``useEffect callback @ 36``。
 
 **参数**
 
@@ -492,17 +429,17 @@ src/features/execution/useExecutionNavigation 模块
 
 **主要协作调用**：``cancel``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:8562:9278:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:8098:8814:FUNCTION
 
-.. rubric:: ``returned callback @ 149``
+.. rubric:: ``returned callback @ 143``
 
 .. code-block:: javascript
 
-   returned callback @ 149()
+   returned callback @ 143()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``149``—``162`` 行；所属函数 ``useEffect callback @ 42``。
+**性质**：同步局部函数；源码第 ``143``—``156`` 行；所属函数 ``useEffect callback @ 36``。
 
 **参数**
 
@@ -514,17 +451,17 @@ src/features/execution/useExecutionNavigation 模块
 
 **主要协作调用**：``view.cancelAnimationFrame``、``resizeObserver?.disconnect``、``mutationObserver?.disconnect``、``contentNode.removeEventListener``、``scrollNode.removeEventListener``、``view.removeEventListener``、``releaseRow``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:9420:9583:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:8956:9119:FUNCTION
 
-.. rubric:: ``useEffect callback @ 165``
+.. rubric:: ``useEffect callback @ 159``
 
 .. code-block:: javascript
 
-   useEffect callback @ 165()
+   useEffect callback @ 159()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``165``—``169`` 行；所属函数 ``useExecutionNavigation``。
+**性质**：同步局部函数；源码第 ``159``—``163`` 行；所属函数 ``useExecutionNavigation``。
 
 **参数**
 
@@ -538,17 +475,17 @@ src/features/execution/useExecutionNavigation 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:9503:9527:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:9039:9063:FUNCTION
 
-.. rubric:: ``setTimeout callback @ 167``
+.. rubric:: ``setTimeout callback @ 161``
 
 .. code-block:: javascript
 
-   setTimeout callback @ 167()
+   setTimeout callback @ 161()
 
 设置与 ``Timeout`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``167``—``167`` 行；所属函数 ``useEffect callback @ 165``。
+**性质**：同步局部函数；源码第 ``161``—``161`` 行；所属函数 ``useEffect callback @ 159``。
 
 **参数**
 
@@ -560,17 +497,17 @@ src/features/execution/useExecutionNavigation 模块
 
 **主要协作调用**：``setHighlight``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:9550:9576:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionNavigation.js:9086:9112:FUNCTION
 
-.. rubric:: ``returned callback @ 168``
+.. rubric:: ``returned callback @ 162``
 
 .. code-block:: javascript
 
-   returned callback @ 168()
+   returned callback @ 162()
 
 实现 ``returned`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``168``—``168`` 行；所属函数 ``useEffect callback @ 165``。
+**性质**：同步局部函数；源码第 ``162``—``162`` 行；所属函数 ``useEffect callback @ 159``。
 
 **参数**
 

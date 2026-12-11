@@ -29,7 +29,11 @@ const resetEffect = effectSource(
 );
 const bootstrapEffect = effectSource(
   "    useEffect(() => {\n        if (isNewConversationIdRef.current) {",
-  "\n    const handleSidebarToggle",
+  "\n    const handleSidebarClose",
+);
+const controlsEffect = effectSource(
+  "    useEffect(() => {\n        const connection = getBackendConnection();\n        if (isNewConversationIdRef.current)",
+  bootstrapEffect.slice(0, bootstrapEffect.indexOf("// The first message")),
 );
 
 test("switching an existing conversation clears its visible messages while adopting a new chat ID preserves its first turn", () => {
@@ -101,70 +105,76 @@ test("switching an existing conversation clears its visible messages while adopt
   assert.equal(adopted.state.initialSettings, null);
 });
 
-test("rapid first → second → third navigation loads the latest conversation despite out-of-order responses", async () => {
-  const pendingConversations = new Map();
-  const pendingMessages = new Map();
+const deferred = () => {
+  let resolve;
+  let reject;
+  const promise = new Promise((yes, no) => { resolve = yes; reject = no; });
+  return { promise, resolve, reject };
+};
+const flush = async () => {
+  for (let index = 0; index < 8; index += 1) await Promise.resolve();
+};
+const messageData = (id) => ({
+  messages: { [id]: { content: id } },
+  messagesOrder: [id],
+});
+
+function bootstrapFixture() {
   const calls = [];
-  const state = {
-    messages: {},
-    order: [],
-    meta: null,
-    loading: false,
-    stage: null,
+  const toasts = new Map();
+  const activeConversationIdRef = { current: null };
+  let backend = { epoch: 1 };
+  const state = { messages: {}, order: [], meta: null, controls: null, loading: false, failed: false };
+  const launch = (type, options) => {
+    const request = deferred();
+    calls.push({ type, options, ...request });
+    return request.promise;
   };
-  const activeConversationIdRef = { current: "first" };
   const scope = {
-    conversationId: "first",
     isNewConversationIdRef: { current: false },
     setIsNewConversationId() {},
     activeConversationIdRef,
-    loadingStageRef: { current: "messages" },
-    setLoadingStage(value) {
-      state.stage = value;
-    },
+    getBackendConnection: () => backend,
+    isCurrentConnection: (connection) => connection === backend,
+    isCancelledChatRead: (error) => error?.name === 'AbortError',
     apiClient: {
       get(url, options) {
-        calls.push({ url, options });
-        if (url.startsWith("/conversations/")) {
-          return new Promise((resolve) =>
-            pendingConversations.set(url.split("/").at(-1), resolve),
-          );
-        }
-        if (url === "/messages") {
-          const id = options.params.conversationId;
-          if (id === "first") {
-            return new Promise((resolve) => pendingMessages.set(id, resolve));
-          }
-          return Promise.resolve({
-            messages: { [id]: { content: id } },
-            messagesOrder: [id],
-            haveMore: false,
-          });
-        }
-        throw new Error(`Unexpected request: ${url}`);
+        if (url.startsWith("/conversations/")) return launch('settings', options);
+        if (url === "/messages") return launch('messages', options);
+        throw new Error(`Unexpected URL: ${url}`);
       },
     },
     apiEndpoint: {
       CHAT_CONVERSATIONS_ENDPOINT: "/conversations",
       CHAT_MESSAGES_ENDPOINT: "/messages",
     },
-    CHAT_BOOTSTRAP_TIMEOUT_MS: 30000,
     HISTORY_PAGE_SIZE: 20,
     setConversationMeta(value) {
       state.meta = value;
     },
     applyContextCompactionState() {},
-    setSelectedModel() {},
-    setAdvancedSettings() {},
-    setAdvancedSettingsValues() {},
-    setInitialSettingValues() {},
-    toast: Object.assign(() => "toast-id", { error() {} }),
+    selectedModelRef: {current: null},
+    setSelectedModel(value) { state.model = value; },
+    setAdvancedSettings(value) { state.settings = value; },
+    setLoadedConversationControls(value) { state.controls = value; },
+    getOptionWriter() { return {apply() {}}; },
+    toast: {
+      error(_message, options) {
+        const id = options?.id || `toast-${toasts.size}`;
+        toasts.set(id, options);
+        return id;
+      },
+      dismiss(id) { toasts.delete(id); },
+    },
     t: (key) => key,
-    loadAvailableModels: async ({ isCurrent }) => (isCurrent() ? [] : []),
+    loadAvailableModels: (options) => launch('models', options),
     setHistoryAutoLoadReady() {},
     decorateMessages: (value) => value,
     lastHydratedConversationIdRef: { current: null },
     historyNavigationLockedRef: { current: false },
+    historyWindowReadRef: { current: null },
+    retryMessagesRef: { current: null },
+    setHasLaterHistory() {},
     liveStreamMessageIdsRef: { current: new Set() },
     reconcileHistorySnapshotWithLiveState() {
       throw new Error("No live stream expected");
@@ -192,15 +202,12 @@ test("rapid first → second → third navigation loads the latest conversation 
     setIsLoading(value) {
       state.loading = value;
     },
-    setIsLoadingError() {},
+    setIsLoadingError(value) { state.failed = value; },
     setIsFirstMessageSend() {},
     randomMark: null,
     setTimeout() {
       return 0;
     },
-  };
-  const flush = async () => {
-    for (let index = 0; index < 8; index += 1) await Promise.resolve();
   };
   const navigate = (id) => {
     activeConversationIdRef.current = id;
@@ -209,60 +216,93 @@ test("rapid first → second → third navigation loads the latest conversation 
     state.order = [];
     scope.messagesRef.current = state.messages;
     scope.messagesOrderRef.current = state.order;
+    const args = {...scope, conversationId: id};
+    const stopControls = runEffect(controlsEffect, args);
+    const stopMessages = runEffect(bootstrapEffect, args);
+    const current = Object.fromEntries(calls.slice(-3).map(call => [call.type, call]));
+    return {...current, stop() { stopMessages(); stopControls(); }};
   };
+  return {calls, navigate, state, scope, toasts, switchBackend() { backend = { epoch: backend.epoch + 1 }; }};
+}
 
-  const cleanupFirst = runEffect(bootstrapEffect, scope);
+test("the transcript renders before unresolved metadata or models; controls use the saved model when both arrive", async () => {
+  const {calls, navigate, state} = bootstrapFixture();
+  const view = navigate('current');
+  assert.deepEqual(calls.map(call => call.type).sort(), ['messages', 'models', 'settings'],
+    "all independent reads start before any response settles");
+  assert.equal(state.loading, true);
+  assert.equal(view.messages.options.timeout, undefined);
+  assert.equal(view.settings.options.timeout, undefined);
+  assert.equal(view.messages.options.params.executionTimeline, 1);
+  view.messages.resolve(messageData('latest'));
   await flush();
-  assert.equal(pendingConversations.has("first"), true);
-  pendingConversations.get("first")({ model: null, id: "first" });
+  assert.deepEqual(state.order, ['latest']);
+  assert.equal(state.loading, false);
+  assert.equal(state.controls, null);
+  view.models.resolve([{id: 'default'}, {id: 'saved'}]);
   await flush();
-  assert.equal(pendingMessages.has("first"), true);
-  navigate("second");
-  cleanupFirst();
-  const cleanupSecond = runEffect(bootstrapEffect, {
-    ...scope,
-    conversationId: "second",
-  });
+  assert.equal(state.controls, null);
+  view.settings.resolve({model: 'saved', options: ['conversation-option']});
   await flush();
-  assert.equal(
-    pendingConversations.has("second"),
-    true,
-    "second loading must not wait for first",
-  );
+  assert.equal(state.controls.conversationId, 'current');
+  assert.equal(state.model.id, 'saved');
+  assert.deepEqual(state.settings, ['conversation-option']);
+  view.stop();
+});
 
-  navigate("third");
-  cleanupSecond();
-  const cleanupThird = runEffect(bootstrapEffect, {
-    ...scope,
-    conversationId: "third",
-  });
+test("navigation retires older requests, including those that resolve despite abort", async () => {
+  const {calls, navigate, state} = bootstrapFixture();
+  const first = navigate('first');
+  first.stop();
+  const second = navigate('second');
+  second.stop();
+  const third = navigate('third');
+  assert.equal(calls.filter(call => call.type === 'messages').length, 3);
+  for (const view of [first, second]) {
+    assert.ok(view.messages.options.signal.aborted);
+    assert.ok(view.settings.options.signal.aborted);
+    assert.ok(view.models.options.signal.aborted);
+    view.messages.resolve(messageData('stale'));
+    view.settings.resolve({ id: 'stale' });
+  }
+  third.messages.resolve(messageData('third'));
+  third.settings.resolve({id: 'third'});
   await flush();
-  assert.equal(
-    pendingConversations.has("third"),
-    true,
-    "third loading must not wait for first or second",
-  );
+  assert.deepEqual(state.order, ['third']);
+  assert.equal(state.meta.id, 'third');
+  assert.equal(state.loadedFor, 'third');
+  third.stop();
+});
 
-  pendingConversations.get("second")({ model: null, id: "second" });
+test("a real transcript failure retries only the transcript and coalesces repeated retry actions", async () => {
+  const {calls, navigate, state, scope, toasts} = bootstrapFixture();
+  const view = navigate('attempt');
+  view.messages.reject(new Error('offline'));
+  await flush();
+  assert.equal(state.failed, true);
+  assert.equal(state.loading, false);
+  toasts.values().next().value.action.onClick();
+  void scope.retryMessagesRef.current();
+  assert.deepEqual(calls.map(call => call.type), ['settings', 'models', 'messages', 'messages']);
+  calls.at(-1).resolve(messageData('retry'));
+  await flush();
+  assert.deepEqual(state.order, ['retry']);
+  assert.equal(state.failed, false);
+  assert.equal(state.loading, false);
+  view.stop();
+});
+
+test("a backend switch retires pending results even when the conversation ID matches", async () => {
+  const {navigate, state, switchBackend, toasts} = bootstrapFixture();
+  const view = navigate('same-id');
+  switchBackend();
+  view.messages.reject(new Error('old backend is offline'));
+  view.settings.resolve({id: 'same-id'});
+  view.models.resolve([{id: 'old'}]);
   await flush();
   assert.deepEqual(state.order, []);
   assert.equal(state.meta, null);
-
-  pendingConversations.get("third")({ model: null, id: "third" });
-  await flush();
-  assert.deepEqual(state.order, ["third"]);
-  assert.equal(state.meta.id, "third");
-  assert.equal(state.loading, false);
-
-  pendingMessages.get("first")({
-    messages: { first: { content: "first" } },
-    messagesOrder: ["first"],
-    haveMore: false,
-  });
-  await flush();
-  assert.deepEqual(state.order, ["third"]);
-  assert.equal(state.meta.id, "third");
-  assert.equal(calls.filter((call) => call.url === "/messages").length, 2);
-  assert.equal(state.loadedFor, "third");
-  cleanupThird();
+  assert.equal(state.controls, null);
+  assert.equal(toasts.size, 0);
+  view.stop();
 });

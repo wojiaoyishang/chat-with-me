@@ -86,7 +86,7 @@ Send a complete CWM Protocol v1 event envelope.
 
    **主要协作调用**：``currentRetryFunction``、``Promise.reject``。
 
-.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:2031:15570:FUNCTION
+.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:2031:15590:FUNCTION
 
 .. js:function:: WebSocketProvider({ children, router = null })
 
@@ -115,7 +115,7 @@ Send a complete CWM Protocol v1 event envelope.
 
    **内部回调数量**：5。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:15728:15763:FUNCTION
+.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:15748:15783:FUNCTION
 
 .. js:function:: useWebSocket()
 
@@ -202,7 +202,7 @@ Send a complete CWM Protocol v1 event envelope.
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:2910:14049:FUNCTION
+.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:2910:14069:FUNCTION
 
 .. rubric:: ``useEffect callback @ 53``
 
@@ -471,7 +471,7 @@ Send a complete CWM Protocol v1 event envelope.
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:5053:9782:FUNCTION
+.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:5053:9802:FUNCTION
 
 .. rubric:: ``openConnection``
 
@@ -503,7 +503,7 @@ Send a complete CWM Protocol v1 event envelope.
 
 **内部回调数量**：6。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:5802:6138:FUNCTION
+.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:5822:6158:FUNCTION
 
 .. rubric:: ``onOpen``
 
@@ -525,7 +525,7 @@ Send a complete CWM Protocol v1 event envelope.
 
 **主要协作调用**：``isCurrentTransport``、``transport.close``、``clearReconnectTimer``、``setRealtimeTransport``、``setIsConnected``、``setShowReconnectPrompt``。
 
-.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:6164:6723:FUNCTION
+.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:6184:6743:FUNCTION
 
 .. rubric:: ``onEvent``
 
@@ -548,7 +548,7 @@ Send a complete CWM Protocol v1 event envelope.
 
 **主要协作调用**：``isCurrentTransport``、``setConnectionId``、``publishSubscriptions``、``flushRealtimeEvents``、``globalMessageCallback``。
 
-.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:6749:7826:FUNCTION
+.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:6769:7846:FUNCTION
 
 .. rubric:: ``onMedia``
 
@@ -574,7 +574,7 @@ Send a complete CWM Protocol v1 event envelope.
 
 **主要协作调用**：``isCurrentTransport``、``dispatchIncomingEvent``、``Date.now``、``Number.isFinite``、``Number``。
 
-.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:7860:8137:FUNCTION
+.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:7880:8157:FUNCTION
 
 .. rubric:: ``onProtocolError``
 
@@ -601,7 +601,7 @@ Send a complete CWM Protocol v1 event envelope.
 
 **主要协作调用**：``isCurrentTransport``、``console.error``、``emitEvent``。
 
-.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:8163:9027:FUNCTION
+.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:8183:9047:FUNCTION
 
 .. rubric:: ``onClose``
 
@@ -628,7 +628,7 @@ Send a complete CWM Protocol v1 event envelope.
 
 **主要协作调用**：``isCurrentTransport``、``retireTransport``、``setIsConnected``、``setConnectionId``、``setShowReconnectPrompt``、``emitEvent``、``stopAutomaticReconnect``、``redirectToLogin``、``scheduleReconnect``。
 
-.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:9053:9403:FUNCTION
+.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:9073:9423:FUNCTION
 
 .. rubric:: ``onError``
 
@@ -655,7 +655,7 @@ Send a complete CWM Protocol v1 event envelope.
 
 **主要协作调用**：``isCurrentTransport``、``emitEvent``。
 
-.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:9782:11039:FUNCTION
+.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:9802:11059:FUNCTION
 
 .. rubric:: ``createConnection``
 
@@ -679,7 +679,7 @@ Send a complete CWM Protocol v1 event envelope.
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:10096:10780:FUNCTION
+.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:10116:10800:FUNCTION
 
 .. rubric:: ``openConnection().catch callback @ 190``
 
@@ -704,7 +704,7 @@ Send a complete CWM Protocol v1 event envelope.
 
 **主要协作调用**：``isActive``、``retireTransport``、``setIsConnected``、``setConnectionId``、``setShowReconnectPrompt``、``Number``、``stopAutomaticReconnect``、``redirectToLogin``、``scheduleReconnect``。
 
-.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:10790:10968:FUNCTION
+.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:10810:10988:FUNCTION
 
 .. rubric:: ``openConnection().catch((error) => { if (isActive()) { retireTransport(); setIsConnected(false); setConnectionId(null);… callback @ 205``
 
@@ -726,7 +726,7 @@ Send a complete CWM Protocol v1 event envelope.
 
 **主要协作调用**：``isActive``、``setIsConnecting``。
 
-.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:11062:11302:FUNCTION
+.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:11082:11322:FUNCTION
 
 .. rubric:: ``retry``
 
@@ -748,7 +748,7 @@ Send a complete CWM Protocol v1 event envelope.
 
 **主要协作调用**：``isActive``、``Promise.reject``、``setAutomaticReconnect``、``createConnection``。
 
-.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:11326:11512:FUNCTION
+.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:11346:11532:FUNCTION
 
 .. rubric:: ``resume``
 
@@ -772,7 +772,7 @@ Send a complete CWM Protocol v1 event envelope.
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:11492:11500:FUNCTION
+.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:11512:11520:FUNCTION
 
 .. rubric:: ``createConnection().catch callback @ 223``
 
@@ -792,7 +792,7 @@ Send a complete CWM Protocol v1 event envelope.
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:11513:11957:FUNCTION
+.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:11533:11977:FUNCTION
 
 .. rubric:: ``publishSubscriptions``
 
@@ -818,7 +818,7 @@ Send a complete CWM Protocol v1 event envelope.
 
 **主要协作调用**：``transport.sendEvent``、``generateUUID``、``Date.now``、``realtimeSubscriptions``。
 
-.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:11987:12559:FUNCTION
+.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:12007:12579:FUNCTION
 
 .. rubric:: ``demandChanged``
 
@@ -842,7 +842,7 @@ Send a complete CWM Protocol v1 event envelope.
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:12279:12526:FUNCTION
+.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:12299:12546:FUNCTION
 
 .. rubric:: ``setTimeout callback @ 239``
 
@@ -864,7 +864,7 @@ Send a complete CWM Protocol v1 event envelope.
 
 **主要协作调用**：``hasRealtimeDemand``、``isActive``、``retireTransport``、``setIsConnected``、``setConnectionId``、``setShowReconnectPrompt``。
 
-.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:12595:12679:FUNCTION
+.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:12615:12699:FUNCTION
 
 .. rubric:: ``onVisibilityChange``
 
@@ -890,7 +890,7 @@ Send a complete CWM Protocol v1 event envelope.
 
 **主要协作调用**：``resume``。
 
-.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:13136:13404:FUNCTION
+.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:13156:13424:FUNCTION
 
 .. rubric:: ``subscribeBackend callback @ 257``
 
@@ -912,7 +912,7 @@ Send a complete CWM Protocol v1 event envelope.
 
 **主要协作调用**：``isCurrentConnection``、``clearReconnectTimer``、``retireTransport``、``setIsConnected``、``setConnectionId``。
 
-.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:13421:14042:FUNCTION
+.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:13441:14062:FUNCTION
 
 .. rubric:: ``returned callback @ 265``
 
@@ -939,7 +939,7 @@ Send a complete CWM Protocol v1 event envelope.
 
 **主要协作调用**：``clearReconnectTimer``、``clearTimeout``、``retireDemand``、``window.removeEventListener``、``document.removeEventListener``、``unsubscribe``、``retireTransport``、``setIsConnected``、``setConnectionId``。
 
-.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:14082:14983:FUNCTION
+.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:14102:15003:FUNCTION
 
 .. rubric:: ``useEffect callback @ 282``
 
@@ -969,7 +969,7 @@ Send a complete CWM Protocol v1 event envelope.
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:14210:14753:FUNCTION
+.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:14230:14773:FUNCTION
 
 .. rubric:: ``renew``
 
@@ -995,7 +995,7 @@ Send a complete CWM Protocol v1 event envelope.
 
 **主要协作调用**：``clearTimeout``、``apiClient.post``、``setTimeout``、``Math.max``、``Math.min``。
 
-.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:14840:14976:FUNCTION
+.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:14860:14996:FUNCTION
 
 .. rubric:: ``returned callback @ 301``
 
@@ -1021,7 +1021,7 @@ Send a complete CWM Protocol v1 event envelope.
 
 **主要协作调用**：``clearTimeout``、``window.removeEventListener``。
 
-.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:15038:15205:FUNCTION
+.. CWM-AST-FUNCTION src/context/WebSocketContext.jsx:15058:15225:FUNCTION
 
 .. rubric:: ``useMemo callback @ 308``
 

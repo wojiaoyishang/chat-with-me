@@ -4,13 +4,14 @@ import ExecutionGuidanceAction from './ExecutionGuidanceAction.jsx';
 import {openExecution} from './useExecutionStore.js';
 import ExecutionGuidanceAttachments from './ExecutionGuidanceAttachments.jsx';
 import {isAutomationExecutionGuidance} from './executionStatusModel.js';
+import {hasPagedExecutionTimeline} from './executionTimelineModel.js';
 import MessageOrigin from '../../components/message/MessageOrigin.jsx';
 
 export default function ExecutionGuidanceRecord({activity, execution, highlighted = false}) {
     const replaced = activity.state === 'replaced' || Boolean(activity.replacedByGuidanceId);
     const automated = isAutomationExecutionGuidance(activity);
     const archived = replaced || activity.state === 'withdrawn';
-    const hasRecord = (id) => execution.activities?.some((entry) => entry.id === id);
+    const hasRecord = (id) => hasPagedExecutionTimeline(execution) || execution.activities?.some((entry) => entry.id === id);
     const [expanded, setExpanded] = useState(!archived);
     useEffect(() => { setExpanded(!archived); }, [archived]);
     useEffect(() => { if (highlighted) setExpanded(true); }, [highlighted]);

@@ -19,7 +19,10 @@ Execution 事件
 --------------------------------------------------------------------------------
 
 ``execution.state.changed``
-   后端权威执行快照。Inline Execution Status 与 Execution Window 都从这一状态投影。
+   后端权威执行快照，供 Inline Execution Status 与 Execution Window 同步状态。
+   建立 WebSocket 时传 ``executionTimeline=1`` 可改用轻量投影；当快照声明
+   ``timelineVersion: 1`` 时，执行窗口用 ``timelineRevision`` 和 HTTP 游标增量读取时间线。
+   读取规则见 :doc:`../architecture/execution_runtime`。
 
 ``execution.guidance.add``
    给当前 active ExecutionRun 追加用户信息及附件，在安全 Agent 边界消费；不要求新建执行分段。

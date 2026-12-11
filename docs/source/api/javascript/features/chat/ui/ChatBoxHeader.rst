@@ -143,7 +143,7 @@ src/features/chat/ui/ChatBoxHeader 模块
 
 根据执行分支返回结果；代表性返回表达式为 ``( prevProps.show === nextProps.show && prevProps.className === nextProps.className && prevProps.children === nextProps.children )``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBoxHeader.jsx:2413:7943:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBoxHeader.jsx:2413:8134:FUNCTION
 
 .. rubric:: ``memo callback @ 82``
 
@@ -153,7 +153,7 @@ src/features/chat/ui/ChatBoxHeader 模块
 
 实现 ``memo`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``82``—``225`` 行。
+**性质**：同步局部函数；源码第 ``82``—``226`` 行。
 
 **参数**
 
@@ -168,17 +168,17 @@ src/features/chat/ui/ChatBoxHeader 模块
 
 **内部回调数量**：6。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBoxHeader.jsx:3177:3456:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBoxHeader.jsx:3253:3532:FUNCTION
 
-.. rubric:: ``useMemo callback @ 99``
+.. rubric:: ``useMemo callback @ 100``
 
 .. code-block:: javascript
 
-   useMemo callback @ 99()
+   useMemo callback @ 100()
 
 封装 ``Memo`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``99``—``108`` 行；所属函数 ``memo callback @ 82``。
+**性质**：同步局部函数；源码第 ``100``—``109`` 行；所属函数 ``memo callback @ 82``。
 
 **参数**
 
@@ -192,17 +192,17 @@ src/features/chat/ui/ChatBoxHeader 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBoxHeader.jsx:3217:3448:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBoxHeader.jsx:3293:3524:FUNCTION
 
-.. rubric:: ``quickOptions.map callback @ 100``
+.. rubric:: ``quickOptions.map callback @ 101``
 
 .. code-block:: javascript
 
-   quickOptions.map callback @ 100(option)
+   quickOptions.map callback @ 101(option)
 
 作为 ``quickOptions.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``100``—``107`` 行；所属函数 ``useMemo callback @ 99``。
+**性质**：同步局部函数；源码第 ``101``—``108`` 行；所属函数 ``useMemo callback @ 100``。
 
 **参数**
 
@@ -213,17 +213,17 @@ src/features/chat/ui/ChatBoxHeader 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBoxHeader.jsx:3586:3906:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBoxHeader.jsx:3662:3982:FUNCTION
 
-.. rubric:: ``useMemo callback @ 111``
+.. rubric:: ``useMemo callback @ 112``
 
 .. code-block:: javascript
 
-   useMemo callback @ 111()
+   useMemo callback @ 112()
 
 封装 ``Memo`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``111``—``120`` 行；所属函数 ``memo callback @ 82``。
+**性质**：同步局部函数；源码第 ``112``—``121`` 行；所属函数 ``memo callback @ 82``。
 
 **参数**
 
@@ -233,39 +233,17 @@ src/features/chat/ui/ChatBoxHeader 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBoxHeader.jsx:4072:4265:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBoxHeader.jsx:4148:4341:FUNCTION
 
-.. rubric:: ``useMemo callback @ 123``
-
-.. code-block:: javascript
-
-   useMemo callback @ 123()
-
-封装 ``Memo`` 的 React 状态、订阅与生命周期。
-
-**性质**：同步局部函数；源码第 ``123``—``130`` 行；所属函数 ``memo callback @ 82``。
-
-**参数**
-
-无。
-
-**返回值**
-
-无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
-
-**主要协作调用**：``t``。
-
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBoxHeader.jsx:4336:4512:FUNCTION
-
-.. rubric:: ``useMemo callback @ 132``
+.. rubric:: ``useMemo callback @ 124``
 
 .. code-block:: javascript
 
-   useMemo callback @ 132()
+   useMemo callback @ 124()
 
 封装 ``Memo`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``132``—``139`` 行；所属函数 ``memo callback @ 82``。
+**性质**：同步局部函数；源码第 ``124``—``131`` 行；所属函数 ``memo callback @ 82``。
 
 **参数**
 
@@ -277,17 +255,17 @@ src/features/chat/ui/ChatBoxHeader 模块
 
 **主要协作调用**：``t``。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBoxHeader.jsx:4579:6565:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBoxHeader.jsx:4412:4650:FUNCTION
 
-.. rubric:: ``useMemo callback @ 142``
+.. rubric:: ``useMemo callback @ 133``
 
 .. code-block:: javascript
 
-   useMemo callback @ 142()
+   useMemo callback @ 133()
 
 封装 ``Memo`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``142``—``191`` 行；所属函数 ``memo callback @ 82``。
+**性质**：同步局部函数；源码第 ``133``—``140`` 行；所属函数 ``memo callback @ 82``。
 
 **参数**
 
@@ -297,17 +275,19 @@ src/features/chat/ui/ChatBoxHeader 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBoxHeader.jsx:6738:7768:FUNCTION
+**主要协作调用**：``t``。
 
-.. rubric:: ``useMemo callback @ 194``
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBoxHeader.jsx:4734:6739:FUNCTION
+
+.. rubric:: ``useMemo callback @ 143``
 
 .. code-block:: javascript
 
-   useMemo callback @ 194()
+   useMemo callback @ 143()
 
 封装 ``Memo`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``194``—``221`` 行；所属函数 ``memo callback @ 82``。
+**性质**：同步局部函数；源码第 ``143``—``192`` 行；所属函数 ``memo callback @ 82``。
 
 **参数**
 
@@ -317,17 +297,37 @@ src/features/chat/ui/ChatBoxHeader 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/ui/ChatBoxHeader.jsx:7944:9358:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBoxHeader.jsx:6929:7959:FUNCTION
 
-.. rubric:: ``memo callback @ 225``
+.. rubric:: ``useMemo callback @ 195``
 
 .. code-block:: javascript
 
-   memo callback @ 225(prevProps, nextProps)
+   useMemo callback @ 195()
+
+封装 ``Memo`` 的 React 状态、订阅与生命周期。
+
+**性质**：同步局部函数；源码第 ``195``—``222`` 行；所属函数 ``memo callback @ 82``。
+
+**参数**
+
+无。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+.. CWM-AST-FUNCTION src/features/chat/ui/ChatBoxHeader.jsx:8135:9616:FUNCTION
+
+.. rubric:: ``memo callback @ 226``
+
+.. code-block:: javascript
+
+   memo callback @ 226(prevProps, nextProps)
 
 实现 ``memo`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``225``—``263`` 行。
+**性质**：同步局部函数；源码第 ``226``—``265`` 行。
 
 **参数**
 

@@ -50,6 +50,22 @@ Thinking 卡文本重新构造 ``reasoning_content``。
 用户未手动调整时，分析结束平滑收起并合入后续工作过程；组内新分析同样默认展开，手动选择保持优先。
 分析与后续工具沿用同一工作过程分组，完成后显示“分析完成”；不将后端、加密续接或占位文案作为分析正文。
 
+会话加载与历史分页
+--------------------------------------------------------------------------------
+
+进入已有会话时，并行请求最新的消息页、会话元数据和模型列表；第一批正文返回后立即展示，发送、模型和
+会话设置等控件等待自身所需的数据。消息、会话和模型读取不以 30 秒为失败条件；切换会话或后端时取消
+尚未完成的读取。真实请求失败后按模块重试，已经可见的正文保持原位。
+
+``GET /chat/messages`` 默认取最新 20 条；向上读取使用 ``prevId``。切换到活动分支上的历史节点时传
+``nextId``、``bounded=true``、``limit=20``，读取从锚点起的一页（含锚点）；``haveMoreAfter`` 表示
+仍有后续消息。点击“加载后续消息”才以最后一条可见消息作为 ``afterId`` 读取下一页。主动定位某条
+消息时，``POST /chat/messages/batch`` 使用 ``aroundMessageId`` 取得附近窗口。
+
+已经显示到最新页时，机器人追加或重连可用 ``afterId`` 串行补齐新增页；停留在选定的历史窗口时不会
+自动拉完该窗口之后的历史。同一批在途追加合并处理；服务端确认锚点不再有效，或活动链与已有消息的
+前缀冲突时，才重新校验并读取最新页。
+
 消息协调与 ACK 规则
 --------------------------------------------------------------------------------
 
@@ -67,9 +83,10 @@ Thinking 卡文本重新构造 ``reasoning_content``。
 回调使用当前会话的分支读取器，不可捕获旧闭包。Inspector 时间线属于当时已发内容的历史快照；
 “后端消息”才是当前活动链的即时投影，两者不能混作下一次生成的上下文。
 
-``conversation.messages.loaded`` 之后，后端会恢复活跃 Run 的 Redis Stream collector。前端对
-``message.content.set``、``message.content.delta`` 等 Stream lane 事件按 FIFO 应用，因此无需通过业务
-ACK 来保证 baseline 与 delta 的先后顺序。
+``conversation.messages.loaded`` 发送已载入的活动链消息 ID，后端据此恢复活跃 Run 的 Redis Stream
+collector。消息读取与该事件都用 ``executionTimeline=1`` 请求轻量执行投影，详见
+:doc:`../architecture/execution_runtime`。前端对 ``message.content.set``、``message.content.delta``
+等 Stream lane 事件按 FIFO 应用，因此无需通过业务 ACK 来保证 baseline 与 delta 的先后顺序。
 
 ``composer.status.changed`` 也是状态同步事件。``ChatBox`` 只有在 payload 明确声明 ``reply`` 时才发送
 ``reply_to`` 响应；普通状态广播不得产生无请求的 reply。真正需要用户选择或业务返回值的交互仍按
@@ -180,7 +197,7 @@ Execution Runtime / 新 Execution Mode 交互
 
 Execution Mode 是 ``ExecutionRuntime`` 的可见工作区，直接消费统一的执行状态。
 普通非 Execution Tool 仍在正文显示 Tool Calling Card；解析为 ``execution.promote=true`` 的 Tool 会自动进入 Execution Mode，
-其完整 Tool Calling Card 默认移到右侧 Execution Window，正文只保留轻量 ``executionStatus``、用户补充气泡和 AI 正文。
+其 Tool Calling 详情在右侧 Execution Window 展示，正文保留轻量 ``executionStatus``、用户补充气泡和 AI 正文。
 
 模型也可以在第一个 promoted Tool 之前调用 ``execution_mode_enter`` 手动进入执行模式。完成/阻塞意图通过
 ``execution_finish`` / ``execution_block`` Tool Calling 表达；前端不依赖模型正文 JSON 决定执行终态。
@@ -197,9 +214,9 @@ guidance 若在强制提交前到达则优先处理。前端不实现这套判�
 Execution Window 绑定当前 Execution 的 Assistant ``messageId``。该消息离开当前 ``messagesOrder`` （Branch 切换、Retry/Regenerate、
 Edit/Fork 新路径、删除等）时窗口自动关闭。
 
-Execution Window 的 Tool Calling 与执行日志在 V42 合并成一条按发生时间排序的执行时间线；用户补充、模型/Runtime 活动与
-完整 Tool Calling Card 可以自然穿插显示，不再维护“工具调用”和“执行日志”两个割裂区块。标题栏同时提供显式自动置底
-按钮：默认跟随流式增长，用户向上滚动后暂停，点击按钮才恢复并跳到最新活动。
+Execution Window 的时间线按发生顺序混排用户补充、模型/Runtime 活动与工具调用。历史工具详情在展开时读取，
+正在流式更新的工具继续使用可用的实时数据。标题栏提供显式自动置底按钮：默认跟随流式增长，用户向上滚动后
+暂停，点击按钮才恢复并跳到最新活动。分页、游标及旧服务端兼容见 :doc:`../architecture/execution_runtime`。
 
 消息上下文操作
 --------------------------------------------------------------------------------
@@ -243,7 +260,7 @@ Runtime Inspector 简要模式支持勾选消息、Shift 连续选择，以及�
 
 机器人消息追加通过 ``appendedHistory`` 按末条 ID 串行读取有界增量页，校验当前链前缀，
 保留历史消息对象、视频播放和流式卡片。重连同样补齐后缀；分支变化、删除或切换后端
-使在途增量失效，只有实际结构冲突才重新载入整棵消息树。
+使在途增量失效，只有实际结构冲突才重新校验并读取最新消息页。
 
 Workspace 文件传输正文卡
 --------------------------------------------------------------------------------

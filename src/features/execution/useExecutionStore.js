@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import {shareJsonData} from '../../lib/structuralShare.js';
 import { isUserExecutionGuidance } from './executionStatusModel.js';
+import { EXECUTION_TIMELINE_VERSION, executionTimelineRevision, hasPagedExecutionTimeline } from './executionTimelineModel.js';
 
 const normalizeId = (value) => String(value || '').trim();
 
@@ -41,14 +42,29 @@ export const shouldIgnoreExecutionUpdate = (previous = {}, incoming = {}) => {
     return terminal.includes(previous.status) && incoming.active === true && previous.runId === incoming.runId;
 };
 
-const mergeExecution = (previous, incoming) => shouldIgnoreExecutionUpdate(previous, incoming) ? previous : shareJsonData(previous, {
-    ...previous,
-    ...incoming,
-    thinking:
-        Number(previous.thinking?.revision || 0) > Number(incoming.thinking?.revision || 0)
-            ? previous.thinking
-            : incoming.thinking || previous.thinking,
-});
+const mergeExecution = (previous, incoming) => {
+    const ignore = shouldIgnoreExecutionUpdate(previous, incoming);
+    const timeline = previous.timelineVersion === EXECUTION_TIMELINE_VERSION
+        || incoming.timelineVersion === EXECUTION_TIMELINE_VERSION;
+    const timelineRevision = Math.max(executionTimelineRevision(previous.timelineRevision), executionTimelineRevision(incoming.timelineRevision));
+    if (ignore && (!timeline || (previous.timelineVersion === EXECUTION_TIMELINE_VERSION && previous.timelineRevision === timelineRevision))) return previous;
+    return shareJsonData(previous, {
+        ...previous,
+        ...(!ignore && {
+            ...incoming,
+            thinking: Number(previous.thinking?.revision || 0) > Number(incoming.thinking?.revision || 0)
+                ? previous.thinking
+                : incoming.thinking || previous.thinking,
+        }),
+        ...(timeline && {
+            timelineVersion: EXECUTION_TIMELINE_VERSION,
+            timelineRevision,
+        }),
+    });
+};
+
+const optionalArray = (source, key) => Object.hasOwn(source, key)
+    ? { [key]: Array.isArray(source[key]) ? source[key] : [] } : {};
 
 const normalizeExecution = (incoming = {}) => {
     const executionId = normalizeId(incoming.executionId || incoming.execution_id);
@@ -58,15 +74,15 @@ const normalizeExecution = (incoming = {}) => {
         ...incoming,
         executionId,
         conversationId,
-        plan: Array.isArray(incoming.plan) ? incoming.plan : [],
-        activities: Array.isArray(incoming.activities) ? incoming.activities : [],
-        toolCards: Array.isArray(incoming.toolCards) ? incoming.toolCards : [],
         // Inline/history nodes are partial projections. Only an explicit server
-        // queue (including []) can replace the current pending supplements.
-        ...(Object.prototype.hasOwnProperty.call(incoming, 'pendingGuidance') ? {
-            pendingGuidance: Array.isArray(incoming.pendingGuidance) ? incoming.pendingGuidance : [],
-        } : {}),
-        executionMode: incoming?.executionMode && typeof incoming.executionMode === 'object' ? incoming.executionMode : {},
+        // value can replace an existing queue, action list or other control data.
+        ...optionalArray(incoming, 'plan'),
+        ...optionalArray(incoming, 'activities'),
+        ...optionalArray(incoming, 'toolCards'),
+        ...optionalArray(incoming, 'pendingGuidance'),
+        ...(Object.hasOwn(incoming, 'executionMode') && {
+            executionMode: incoming.executionMode && typeof incoming.executionMode === 'object' ? incoming.executionMode : {},
+        }),
     };
 };
 
@@ -233,7 +249,7 @@ export const useExecutionStore = create((set) => ({
             return { sessions };
         }),
 
-    openGuidanceEditor: (incoming, {guidanceId, mode = 'rewrite'} = {}) => {
+    openGuidanceEditor: (incoming, {guidanceId, mode = 'rewrite', timelineActivity = null} = {}) => {
         let opened = false;
         set((state) => {
         const execution = normalizeExecution(incoming);
@@ -242,7 +258,8 @@ export const useExecutionStore = create((set) => ({
         const existing = state.sessions[cid] || emptySession();
         const session = sessionWithExecution(existing, execution);
         const current = session.executions[execution.executionId];
-        const source = current.activities?.find((activity) => activity.id === guidanceId);
+        const source = current.activities?.find((activity) => activity.id === guidanceId)
+            || (hasPagedExecutionTimeline(current) && timelineActivity?.id === guidanceId ? timelineActivity : null);
         if (!current.active || current.status === 'cancelling' || !source || !isUserExecutionGuidance(source)
             || source.replacedByGuidanceId || source.state === 'replaced') return state;
         if (mode === 'rewrite' && (source.state !== 'withdrawn' || source.canRewrite !== true)) return state;
