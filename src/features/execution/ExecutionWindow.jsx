@@ -33,7 +33,7 @@ import ExecutionErrorMessage from './ExecutionErrorMessage.jsx';
 import ExecutionGuidanceRecord from './ExecutionGuidanceRecord.jsx';
 import AgentMessageRecord from './AgentMessageRecord.jsx';
 import {isQueuedExecutionGuidance, isWidgetExecutionGuidance} from './executionStatusModel.js';
-import {findExecutionTimelineItem} from './executionTimelineModel.js';
+import {compareExecutionTimelineRows, findExecutionTimelineItem} from './executionTimelineModel.js';
 
 const EMPTY_REPLACEMENTS = {};
 
@@ -173,12 +173,16 @@ const ExecutionWindow = memo(
                 if (guidance && guidance.source !== 'agent_message' && isQueuedExecutionGuidance(guidance)) continue;
                 records.push(guidance && guidance !== row.activity ? {...row, activity: guidance} : row);
             }
-            if (timeline.isLatest) {
-                // Keep the mounted live host until the timeline confirms its
-                // canonical row or explicit withdrawal with this same key.
-                for (const [key, card] of timeline.liveCards) {
-                    records.push({type: 'tool_card', card, key, revision: 0});
+            if (timeline.isLatest && timeline.liveCards.size) {
+                // Keep the same position and key when a saved row takes over.
+                // Only sort the display; provisional rows don't extend a page.
+                for (const [id, card] of timeline.liveCards) {
+                    const startedAt = Number(card.startedAt);
+                    const order = Number.isFinite(startedAt) && startedAt > 0
+                        ? startedAt : (timeline.known.get(id)?.row?.order ?? 0);
+                    records.push({type: 'tool_card', card, id, key: id, order, revision: 0});
                 }
+                records.sort(compareExecutionTimelineRows);
             }
             return records;
         }, [paged, legacyTimelineItems, timeline, activities]);
@@ -445,7 +449,7 @@ const ExecutionWindow = memo(
                                                 >
                                                     <div className="mb-1.5 flex items-center gap-2 text-xs text-gray-400">
                                                         <span className="w-[62px] shrink-0 tabular-nums text-gray-400">
-                                                            {fmtTime(card.startedAt)}
+                                                            {fmtTime(paged ? item.order : card.startedAt)}
                                                         </span>
                                                         <ToolCardIcon state={card.state} />
                                                         <Wrench className="h-3.5 w-3.5" aria-hidden="true" />

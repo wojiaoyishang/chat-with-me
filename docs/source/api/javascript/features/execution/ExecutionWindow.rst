@@ -27,7 +27,7 @@ src/features/execution/ExecutionWindow 模块
 顶层函数、组件与 Hook
 --------------------------------------------------------------------------------
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:1917:2053:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:1947:2083:FUNCTION
 
 .. js:function:: realtimeActionErrorMessage(response, fallback)
 
@@ -49,7 +49,7 @@ src/features/execution/ExecutionWindow 模块
 
    **主要协作调用**：``String``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:2073:2354:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:2103:2384:FUNCTION
 
 .. js:function:: fmtTime(value)
 
@@ -68,7 +68,7 @@ src/features/execution/ExecutionWindow 模块
 
    **主要协作调用**：``Number``、``Number.isFinite``、``new Date(number).toLocaleTimeString``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:2375:2654:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:2405:2684:FUNCTION
 
 .. js:function:: PlanIcon({ status })
 
@@ -85,7 +85,7 @@ src/features/execution/ExecutionWindow 模块
 
    根据执行分支返回结果；代表性返回表达式为 ``<CheckCircle2 className="h-4 w-4 text-emerald-500" />``、``<Loader2 className="h-4 w-4 animate-spin text-blue-500" />``、``<CircleDot className="h-4 w-4 text-gray-300" />``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:2679:3109:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:2709:3139:FUNCTION
 
 .. js:function:: ToolCardIcon({ state })
 
@@ -104,7 +104,7 @@ src/features/execution/ExecutionWindow 模块
 
    **主要协作调用**：``String(state || '').toLowerCase``、``String``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:3139:4011:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:3169:4041:FUNCTION
 
 .. js:function:: ActivityStateIcon({ activity, userGuidance })
 
@@ -123,7 +123,7 @@ src/features/execution/ExecutionWindow 模块
 
    **主要协作调用**：``String(activity?.state || '').toLowerCase``、``String``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:4270:4548:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:4300:4578:FUNCTION
 
 .. js:function:: workspaceTransferDirectionForCard(card)
 
@@ -142,7 +142,7 @@ src/features/execution/ExecutionWindow 模块
 
    **主要协作调用**：``Array.isArray``、``String(name || '').trim``、``String``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:4578:4720:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:4608:4750:FUNCTION
 
 .. js:function:: timelineTimestamp(item)
 
@@ -166,7 +166,7 @@ src/features/execution/ExecutionWindow 模块
 
 这些函数没有稳定的模块级导出名称，但仍会影响组件生命周期、事件处理和状态更新，因此逐项记录。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:4754:41753:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:4784:42135:FUNCTION
 
 .. rubric:: ``memo callback @ 101``
 
@@ -176,7 +176,7 @@ src/features/execution/ExecutionWindow 模块
 
 实现 ``memo`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``101``—``641`` 行。
+**性质**：同步局部函数；源码第 ``101``—``645`` 行。
 
 **参数**
 
@@ -196,7 +196,7 @@ src/features/execution/ExecutionWindow 模块
 
 **内部回调数量**：13。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:5909:5961:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:5939:5991:FUNCTION
 
 .. rubric:: ``useMemo callback @ 114``
 
@@ -218,7 +218,7 @@ src/features/execution/ExecutionWindow 模块
 
 **主要协作调用**：``[...(execution?.activities || [])].slice``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:6024:6340:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:6054:6370:FUNCTION
 
 .. rubric:: ``useMemo callback @ 116``
 
@@ -242,7 +242,7 @@ src/features/execution/ExecutionWindow 模块
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:6160:6233:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:6190:6263:FUNCTION
 
 .. rubric:: ``[...(Array.isArray(execution?.toolCards) ? execution.toolCards : [])] .filter callback @ 118``
 
@@ -265,7 +265,7 @@ src/features/execution/ExecutionWindow 模块
 
 **主要协作调用**：``String``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:6262:6339:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:6292:6369:FUNCTION
 
 .. rubric:: ``[...(Array.isArray(execution?.toolCards) ? execution.toolCards : [])] .filter((item) => item && String(item.surface ||… callback @ 119``
 
@@ -291,7 +291,7 @@ src/features/execution/ExecutionWindow 模块
 
 **主要协作调用**：``Number``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:6769:8672:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:6799:8702:FUNCTION
 
 .. rubric:: ``useMemo callback @ 128``
 
@@ -315,7 +315,7 @@ src/features/execution/ExecutionWindow 模块
 
 **内部回调数量**：3。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:6918:7328:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:6948:7358:FUNCTION
 
 .. rubric:: ``toolCards.forEach callback @ 132``
 
@@ -341,7 +341,7 @@ src/features/execution/ExecutionWindow 模块
 
 **主要协作调用**：``String(card?.toolCallId || '').trim``、``String``、``cardToolIds.add``、``items.push``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:7363:8375:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:7393:8405:FUNCTION
 
 .. rubric:: ``activities.forEach callback @ 142``
 
@@ -367,7 +367,7 @@ src/features/execution/ExecutionWindow 模块
 
 **主要协作调用**：``String(activity?.kind || '').toLowerCase``、``String``、``isQueuedExecutionGuidance``、``String(activity?.toolCallId || '').trim``、``cardToolIds.has``、``items.push``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:8402:8632:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:8432:8662:FUNCTION
 
 .. rubric:: ``items.sort callback @ 158``
 
@@ -393,7 +393,7 @@ src/features/execution/ExecutionWindow 模块
 
 **主要协作调用**：``timelineTimestamp``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:8746:9865:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:8776:10226:FUNCTION
 
 .. rubric:: ``useMemo callback @ 165``
 
@@ -403,7 +403,7 @@ src/features/execution/ExecutionWindow 模块
 
 封装 ``Memo`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``165``—``184`` 行；所属函数 ``memo callback @ 101``。
+**性质**：同步局部函数；源码第 ``165``—``188`` 行；所属函数 ``memo callback @ 101``。
 
 **参数**
 
@@ -417,11 +417,11 @@ src/features/execution/ExecutionWindow 模块
 
 * 发起 HTTP 请求或访问外部服务。
 
-**主要协作调用**：``activities.filter((activity) => activity.kind === 'guidance') .map``、``activities.filter``、``currentGuidance.get``、``isQueuedExecutionGuidance``、``records.push``。
+**主要协作调用**：``activities.filter((activity) => activity.kind === 'guidance') .map``、``activities.filter``、``currentGuidance.get``、``isQueuedExecutionGuidance``、``records.push``、``Number``、``Number.isFinite``、``timeline.known.get``、``records.sort``。
 
 **内部回调数量**：2。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:8903:8945:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:8933:8975:FUNCTION
 
 .. rubric:: ``activities.filter callback @ 168``
 
@@ -442,7 +442,7 @@ src/features/execution/ExecutionWindow 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:8969:9006:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:8999:9036:FUNCTION
 
 .. rubric:: ``activities.filter((activity) => activity.kind === 'guidance') .map callback @ 169``
 
@@ -463,7 +463,7 @@ src/features/execution/ExecutionWindow 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:10347:11152:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:10708:11513:FUNCTION
 
 .. rubric:: ``prependHistory``
 
@@ -473,7 +473,7 @@ src/features/execution/ExecutionWindow 模块
 
 实现 ``prependHistory`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``190``—``204`` 行；所属函数 ``memo callback @ 101``。
+**性质**：同步局部函数；源码第 ``194``—``208`` 行；所属函数 ``memo callback @ 101``。
 
 **参数**
 
@@ -487,17 +487,17 @@ src/features/execution/ExecutionWindow 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:10414:11139:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:10775:11500:FUNCTION
 
-.. rubric:: ``loadOlder callback @ 192``
+.. rubric:: ``loadOlder callback @ 196``
 
 .. code-block:: javascript
 
-   loadOlder callback @ 192()
+   loadOlder callback @ 196()
 
 加载与 ``Older`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``192``—``203`` 行；所属函数 ``prependHistory``。
+**性质**：同步局部函数；源码第 ``196``—``207`` 行；所属函数 ``prependHistory``。
 
 **参数**
 
@@ -511,17 +511,17 @@ src/features/execution/ExecutionWindow 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:10680:10866:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:11041:11227:FUNCTION
 
-.. rubric:: ``Array.from(node.querySelectorAll('[data-execution-timeline-id]')).find callback @ 196``
+.. rubric:: ``Array.from(node.querySelectorAll('[data-execution-timeline-id]')).find callback @ 200``
 
 .. code-block:: javascript
 
-   Array.from(node.querySelectorAll('[data-execution-timeline-id]')).find callback @ 196(item)
+   Array.from(node.querySelectorAll('[data-execution-timeline-id]')).find callback @ 200(item)
 
 作为 ``Array.from(node.querySelectorAll('[data-execution-timeline-id]')).find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``196``—``199`` 行；所属函数 ``loadOlder callback @ 192``。
+**性质**：同步局部函数；源码第 ``200``—``203`` 行；所属函数 ``loadOlder callback @ 196``。
 
 **参数**
 
@@ -534,17 +534,17 @@ src/features/execution/ExecutionWindow 模块
 
 **主要协作调用**：``item.getBoundingClientRect``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:11179:11800:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:11540:12161:FUNCTION
 
-.. rubric:: ``useLayoutEffect callback @ 205``
+.. rubric:: ``useLayoutEffect callback @ 209``
 
 .. code-block:: javascript
 
-   useLayoutEffect callback @ 205()
+   useLayoutEffect callback @ 209()
 
 作为 React 副作用回调，在依赖变化或组件挂载/卸载时同步外部状态并返回可选清理函数。
 
-**性质**：同步局部函数；源码第 ``205``—``215`` 行；所属函数 ``memo callback @ 101``。
+**性质**：同步局部函数；源码第 ``209``—``219`` 行；所属函数 ``memo callback @ 101``。
 
 **参数**
 
@@ -558,17 +558,17 @@ src/features/execution/ExecutionWindow 模块
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:11528:11584:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:11889:11945:FUNCTION
 
-.. rubric:: ``Array.from(node.querySelectorAll('[data-execution-timeline-id]')) .find callback @ 212``
+.. rubric:: ``Array.from(node.querySelectorAll('[data-execution-timeline-id]')) .find callback @ 216``
 
 .. code-block:: javascript
 
-   Array.from(node.querySelectorAll('[data-execution-timeline-id]')) .find callback @ 212(item)
+   Array.from(node.querySelectorAll('[data-execution-timeline-id]')) .find callback @ 216(item)
 
 作为 ``Array.from(node.querySelectorAll('[data-execution-timeline-id]')) .find callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``212``—``212`` 行；所属函数 ``useLayoutEffect callback @ 205``。
+**性质**：同步局部函数；源码第 ``216``—``216`` 行；所属函数 ``useLayoutEffect callback @ 209``。
 
 **参数**
 
@@ -579,7 +579,7 @@ src/features/execution/ExecutionWindow 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:11864:12032:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:12225:12393:FUNCTION
 
 .. rubric:: ``returnToLatest``
 
@@ -589,7 +589,7 @@ src/features/execution/ExecutionWindow 模块
 
 实现 ``returnToLatest`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``217``—``221`` 行；所属函数 ``memo callback @ 101``。
+**性质**：同步局部函数；源码第 ``221``—``225`` 行；所属函数 ``memo callback @ 101``。
 
 **参数**
 
@@ -601,7 +601,7 @@ src/features/execution/ExecutionWindow 模块
 
 **主要协作调用**：``onNavigationHandled``、``setAutoFollow``、``loadLatest``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:12066:13196:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:12427:13557:FUNCTION
 
 .. rubric:: ``requestAction``
 
@@ -611,7 +611,7 @@ src/features/execution/ExecutionWindow 模块
 
 实现 ``requestAction`` 对应的前端处理。
 
-**性质**：异步局部函数；源码第 ``223``—``250`` 行；所属函数 ``memo callback @ 101``。
+**性质**：异步局部函数；源码第 ``227``—``254`` 行；所属函数 ``memo callback @ 101``。
 
 **参数**
 
@@ -630,17 +630,17 @@ src/features/execution/ExecutionWindow 模块
 
 **主要协作调用**：``freeze.canMutate``、``setActionPending``、``emitEvent``、``realtimeActionErrorMessage``、``upsertExecution``、``toast.error``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:15563:15602:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:15924:15963:FUNCTION
 
-.. rubric:: ``onClick callback @ 302``
+.. rubric:: ``onClick callback @ 306``
 
 .. code-block:: javascript
 
-   onClick callback @ 302()
+   onClick callback @ 306()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``302``—``302`` 行；所属函数 ``memo callback @ 101``。
+**性质**：同步局部函数；源码第 ``306``—``306`` 行；所属函数 ``memo callback @ 101``。
 
 **参数**
 
@@ -652,17 +652,17 @@ src/features/execution/ExecutionWindow 模块
 
 **主要协作调用**：``requestAction``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:16030:16069:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:16391:16430:FUNCTION
 
-.. rubric:: ``onClick callback @ 312``
+.. rubric:: ``onClick callback @ 316``
 
 .. code-block:: javascript
 
-   onClick callback @ 312()
+   onClick callback @ 316()
 
 处理 ``Click`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``312``—``312`` 行；所属函数 ``memo callback @ 101``。
+**性质**：同步局部函数；源码第 ``316``—``316`` 行；所属函数 ``memo callback @ 101``。
 
 **参数**
 
@@ -674,17 +674,17 @@ src/features/execution/ExecutionWindow 模块
 
 **主要协作调用**：``requestAction``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:16752:16779:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:17113:17140:FUNCTION
 
-.. rubric:: ``onClose callback @ 331``
+.. rubric:: ``onClose callback @ 335``
 
 .. code-block:: javascript
 
-   onClose callback @ 331()
+   onClose callback @ 335()
 
 处理 ``Close`` 用户交互或运行时事件。
 
-**性质**：同步局部函数；源码第 ``331``—``331`` 行；所属函数 ``memo callback @ 101``。
+**性质**：同步局部函数；源码第 ``335``—``335`` 行；所属函数 ``memo callback @ 101``。
 
 **参数**
 
@@ -696,17 +696,17 @@ src/features/execution/ExecutionWindow 模块
 
 **主要协作调用**：``onOpenChange``。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:19101:19622:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:19462:19983:FUNCTION
 
-.. rubric:: ``execution.plan.map callback @ 371``
+.. rubric:: ``execution.plan.map callback @ 375``
 
 .. code-block:: javascript
 
-   execution.plan.map callback @ 371(item)
+   execution.plan.map callback @ 375(item)
 
 作为 ``execution.plan.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``371``—``379`` 行；所属函数 ``memo callback @ 101``。
+**性质**：同步局部函数；源码第 ``375``—``383`` 行；所属函数 ``memo callback @ 101``。
 
 **参数**
 
@@ -717,17 +717,17 @@ src/features/execution/ExecutionWindow 模块
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:23030:41182:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/ExecutionWindow.jsx:23391:41564:FUNCTION
 
-.. rubric:: ``timelineItems.map callback @ 426``
+.. rubric:: ``timelineItems.map callback @ 430``
 
 .. code-block:: javascript
 
-   timelineItems.map callback @ 426(item, index)
+   timelineItems.map callback @ 430(item, index)
 
 作为 ``timelineItems.map callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``426``—``627`` 行；所属函数 ``memo callback @ 101``。
+**性质**：同步局部函数；源码第 ``430``—``631`` 行；所属函数 ``memo callback @ 101``。
 
 **参数**
 

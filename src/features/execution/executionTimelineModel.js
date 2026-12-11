@@ -1,6 +1,9 @@
 export const EXECUTION_TIMELINE_VERSION = 1;
 export const EXECUTION_TIMELINE_PAGE_SIZE = 24;
 
+export const compareExecutionTimelineRows = (left, right) =>
+    left.order - right.order || left.id.localeCompare(right.id);
+
 export const executionTimelineRevision = (value) => {
     const revision = Number(value);
     return Number.isFinite(revision) && revision > 0 ? revision : 0;
@@ -164,7 +167,7 @@ export const mergeExecutionTimeline = (state, page, mode) => {
         }
     }
     const rows = [...visible].map((id) => known.get(id)?.row).filter(Boolean)
-        .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
+        .sort(compareExecutionTimelineRows);
     if (rows.length) {
         // A live tool can precede the first loaded page. Showing that one tool
         // should not claim the intervening historical range as loaded.

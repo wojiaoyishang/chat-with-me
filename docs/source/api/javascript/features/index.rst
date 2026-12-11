@@ -969,9 +969,9 @@
      - 12
      - ``src/features/execution/executionStatusModel.js``
    * - :doc:`src/features/execution/executionTimelineModel </api/javascript/features/execution/executionTimelineModel>`
-     - 16
+     - 17
      - 0
-     - 11
+     - 10
      - ``src/features/execution/executionTimelineModel.js``
    * - :doc:`src/features/execution/executionTimelineReader </api/javascript/features/execution/executionTimelineReader>`
      - 2

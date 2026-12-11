@@ -19,6 +19,7 @@ test('the execution window pages in place, fetches only expanded tool detail, an
     const {createRoot} = await import('react-dom/client');
     const viewport = () => document.querySelector('[aria-label="执行时间线"]');
     const visibleRows = () => [...document.querySelectorAll('[data-execution-timeline-id]')];
+    const visibleRowIds = () => visibleRows().map((row) => row.dataset.executionTimelineId);
     HTMLElement.prototype.scrollTo = function ({top}) { this.scrollTop = top; };
     Object.defineProperties(HTMLElement.prototype, {
         scrollHeight: {configurable: true, get() { return 400 + visibleRows().length * 80; }},
@@ -64,14 +65,15 @@ test('the execution window pages in place, fetches only expanded tool detail, an
     });
     const {Host, openExecution, upsertExecution, useExecutionStore} = await import('../temp/execution-timeline-window-test.mjs');
     const mainScope = {executionId: 'main', conversationId: 'chat', messageId: 'assistant'};
+    const time = (minute) => Date.UTC(2026, 11, 11, 10, 50 + minute);
     const execution = {...mainScope, timelineVersion: 1, timelineRevision: 10, label: '执行中',
         status: 'running', runId: 'run', active: true, updatedAt: 10,
-        toolCards: [{toolCallId: 'live', replacementId: 'live', startedAt: 99, state: 'running'}]};
+        toolCards: [{toolCallId: 'live', replacementId: 'live', startedAt: time(5), state: 'running'}]};
     const otherExecution = {...execution, executionId: 'other', messageId: 'assistant2', toolCards: []};
     const tool = (id, order) => ({id: `tool-card:${id}`, order, revision: 10, type: 'tool_card',
-        card: {toolCallId: id, statusId: `${id}-status`, replacementId: id, state: 'completed', displayNames: [id]}});
+        card: {toolCallId: id, statusId: `${id}-status`, replacementId: id, startedAt: order, state: 'completed', displayNames: [id]}});
     const activity = (id, order) => ({id: `activity:${id}`, order, revision: 10, type: 'activity',
-        activity: {id, label: id, kind: 'model'}});
+        activity: {id, label: id, time: order, kind: 'model'}});
     const replacementsFor = (id, text) => ({
         [id]: {frontend: `[executionWindowTool]\n{{cardReplace id=${id}-log}}`},
         [`${id}-log`]: {frontend: text},
@@ -91,9 +93,15 @@ test('the execution window pages in place, fetches only expanded tool detail, an
         await act(async () => openExecution(execution));
         assert.deepEqual(reads[0].params, {conversationId: 'chat', messageId: 'assistant', limit: 24});
         assert.match(locate('live').textContent, /实时结果保持可见/);
-        await readResult(0, page([activity('current', 2), tool('cold', 3), tool('second', 4)], {previousCursor: 'older-than-current'}));
+        await readResult(0, page([
+            tool('cold', time(2)), activity('tied', time(5)), activity('current', time(53)), tool('second', time(54)),
+        ],
+            {previousCursor: 'older-than-current'}));
         assert.equal(reads.length, 1, 'stored tools do not fetch bodies while collapsed');
         assert.equal(locate('cold').querySelector('[data-execution-detail-ready]'), null, 'bare routing marker does not count as body');
+        const chronologicalRows = ['tool-card:cold', 'activity:tied', 'tool-card:live', 'activity:current', 'tool-card:second'];
+        assert.deepEqual(visibleRowIds(), chronologicalRows, 'an older live card belongs between persisted rows, before newer model activity');
+        const liveNode = locate('live');
 
         await act(async () => upsertExecution({...execution, updatedAt: 11, timelineRevision: 11,
             active: false, status: 'completed', toolCards: [], toolStatusNodes: {live: {state: 'completed'}}}));
@@ -102,16 +110,17 @@ test('the execution window pages in place, fetches only expanded tool detail, an
         await act(async () => reads[1].reject(new Error('同步失败')));
         assert.match(locate('live').textContent, /实时结果保持可见/, 'a transient sync error keeps the live card visible');
         await act(async () => control('重试').click());
-        await readResult(2, page([{...tool('live', 99), revision: 11}], {revision: 11, syncCursor: '11'}));
-        assert.equal(document.querySelectorAll('[data-execution-tool-call-id="live"]').length, 1);
+        await readResult(2, page([{...tool('live', time(5)), revision: 11}], {revision: 11, syncCursor: '11'}));
+        assert.deepEqual(visibleRowIds(), chronologicalRows, 'the canonical row replaces its live card once without moving it');
+        assert.equal(locate('live'), liveNode, 'the handoff preserves the mounted tool card');
         assert.match(locate('live').textContent, /实时结果保持可见/);
 
         await act(settle);
         viewport().scrollTop = 130;
         await act(async () => control('加载更早记录').click());
         assert.deepEqual(reads[3].params, {conversationId: 'chat', messageId: 'assistant', limit: 24, before: 'older-than-current'});
-        await readResult(3, page([activity('earlier', 1)], {syncCursor: 'older-sync-ignored'}));
-        assert.equal(visibleRows()[0].dataset.executionTimelineId, 'activity:earlier');
+        await readResult(3, page([activity('earlier', time(1))], {syncCursor: 'older-sync-ignored'}));
+        assert.deepEqual(visibleRowIds(), ['activity:earlier', ...chronologicalRows]);
         assert.equal(viewport().scrollTop, 210, 'prepending retains the visible row and offset');
 
         await act(async () => control('展开详情', locate('cold')).click());
@@ -122,7 +131,8 @@ test('the execution window pages in place, fetches only expanded tool detail, an
 
         await act(async () => openExecution(execution, {toolCallId: 'old', replacementId: 'old-log'}));
         assert.equal(reads[5].params.aroundToolCallId, 'old');
-        await readResult(5, page([tool('old', 1)], {isLatest: false}));
+        await readResult(5, page([tool('old', time(0))], {isLatest: false}));
+        assert.deepEqual(visibleRowIds(), ['tool-card:old'], 'jumping to a historical page does not mix in the latest rows');
         assert.match(reads[6].uri, /tool-detail$/);
         assert.equal(reads[6].params.toolCallId, 'old');
         await act(async () => openExecution(otherExecution));
