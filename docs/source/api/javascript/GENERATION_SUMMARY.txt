@@ -1,5 +1,5 @@
 CWM frontend JavaScript API generation
-modules=485
+modules=486
 groups=9
 failures=0
-function_nodes=8663
+function_nodes=8674

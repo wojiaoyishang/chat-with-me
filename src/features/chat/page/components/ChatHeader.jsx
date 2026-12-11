@@ -177,7 +177,7 @@ const ChatHeader = memo(
                     </PopoverContent>
                 </Popover>
 
-                <ChatActivityStatus compactionRunning={compactionRunning} compactionCompleted={compactionCompleted}
+                <ChatActivityStatus conversationId={conversationId} compactionRunning={compactionRunning} compactionCompleted={compactionCompleted}
                     forwardingPending={forwardingPending} isMobile={isMobile} t={t} />
 
                 {isWindowMode && (

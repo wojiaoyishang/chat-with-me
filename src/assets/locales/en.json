@@ -578,6 +578,8 @@
     "context_state_tool_forgotten": "Tool result ignored",
     "context_compaction_running": "Organizing context",
     "context_compaction_completed": "Context organized",
+    "task_compaction_running": "Compacting task context",
+    "task_compaction_running_short": "Compacting task",
     "runtime_inspector": "Runtime Inspector",
     "loading_models": "Loading models...",
     "loading_conversation": "Loading conversation...",

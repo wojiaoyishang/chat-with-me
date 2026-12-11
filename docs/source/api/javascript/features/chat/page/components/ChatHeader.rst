@@ -29,7 +29,7 @@ src/features/chat/page/components/ChatHeader 模块
 
 这些函数没有稳定的模块级导出名称，但仍会影响组件生命周期、事件处理和状态更新，因此逐项记录。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/ChatHeader.jsx:924:17077:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/ChatHeader.jsx:924:17109:FUNCTION
 
 .. rubric:: ``memo callback @ 25``
 
@@ -236,7 +236,7 @@ src/features/chat/page/components/ChatHeader 模块
 
 **主要协作调用**：``handleModelItemMouseEnter``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/components/ChatHeader.jsx:11556:11616:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/components/ChatHeader.jsx:11588:11648:FUNCTION
 
 .. rubric:: ``onClick callback @ 230``
 

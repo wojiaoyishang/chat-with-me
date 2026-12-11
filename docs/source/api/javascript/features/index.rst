@@ -104,7 +104,7 @@
      - 0
      - ``src/features/chat/modelCapabilities.js``
    * - :doc:`src/features/chat/page/components/ChatActivityStatus </api/javascript/features/chat/page/components/ChatActivityStatus>`
-     - 1
+     - 2
      - 0
      - 1
      - ``src/features/chat/page/components/ChatActivityStatus.jsx``
@@ -248,6 +248,11 @@
      - 0
      - 36
      - ``src/features/chat/page/hooks/useRuntimeInspector.js``
+   * - :doc:`src/features/chat/page/hooks/useTaskCompactionStatus </api/javascript/features/chat/page/hooks/useTaskCompactionStatus>`
+     - 2
+     - 0
+     - 8
+     - ``src/features/chat/page/hooks/useTaskCompactionStatus.js``
    * - :doc:`src/features/chat/page/openChatWindow </api/javascript/features/chat/page/openChatWindow>`
      - 7
      - 0
@@ -1665,6 +1670,7 @@
    /api/javascript/features/chat/page/hooks/useIndependentChatWindow
    /api/javascript/features/chat/page/hooks/useMessageNavigation
    /api/javascript/features/chat/page/hooks/useRuntimeInspector
+   /api/javascript/features/chat/page/hooks/useTaskCompactionStatus
    /api/javascript/features/chat/page/openChatWindow
    /api/javascript/features/chat/page/utils/appendedHistory
    /api/javascript/features/chat/page/utils/bodyForwardingStatus

@@ -211,6 +211,9 @@ guidance 若在强制提交前到达则优先处理。前端不实现这套判�
 不得隐式抢占。补充消息立即以用户消息变体显示，后端 ``guidancePrompts`` 再把“等待工具调用完成 / 等待模型响应”
 投影在补充气泡组下方。
 
+任务内自动压缩开始时，当前会话顶部显示一条“正在压缩任务上下文”，手机上显示短文案“压缩任务中”。
+提示随运行状态消失，与普通上下文压缩和正文转发提示分别更新。它不会新增聊天消息。
+
 Execution Window 绑定当前 Execution 的 Assistant ``messageId``。该消息离开当前 ``messagesOrder`` （Branch 切换、Retry/Regenerate、
 Edit/Fork 新路径、删除等）时窗口自动关闭。
 
