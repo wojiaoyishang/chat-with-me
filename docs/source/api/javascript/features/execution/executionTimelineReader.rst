@@ -17,7 +17,7 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 * **模块标识**：``src/features/execution/executionTimelineReader``
 * **顶层函数/组件/Hook**：2
 * **类**：0
-* **局部函数与匿名回调**：14
+* **局部函数与匿名回调**：15
 
 主要依赖
 --------------------------------------------------------------------------------
@@ -27,13 +27,13 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 顶层函数、组件与 Hook
 --------------------------------------------------------------------------------
 
-.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:302:415:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:337:450:FUNCTION
 
 .. js:function:: newExecutionTimelineSnapshot()
 
    实现 ``newExecutionTimelineSnapshot`` 对应的前端处理。
 
-   **性质**：同步函数；导出 API；源码第 ``11``—``16`` 行。
+   **性质**：同步函数；导出 API；源码第 ``12``—``17`` 行。
 
    **参数**
 
@@ -45,13 +45,13 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
    **主要协作调用**：``newExecutionTimeline``。
 
-.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:416:7234:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:451:8323:FUNCTION
 
 .. js:function:: createExecutionTimelineReader({scope, read, publish})
 
    Owns one open execution window. All outstanding reads are cancelled on disposal.
 
-   **性质**：同步函数；导出 API；源码第 ``19``—``187`` 行。
+   **性质**：同步函数；导出 API；源码第 ``20``—``204`` 行。
 
    **参数**
 
@@ -68,14 +68,14 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
    **主要协作调用**：``newExecutionTimelineSnapshot``。
 
-   **内部回调数量**：13。这些回调会在本页“局部函数与匿名回调”中逐项列出。
+   **内部回调数量**：14。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
 局部函数与匿名回调
 --------------------------------------------------------------------------------
 
 这些函数没有稳定的模块级导出名称，但仍会影响组件生命周期、事件处理和状态更新，因此逐项记录。
 
-.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:870:960:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:933:1023:FUNCTION
 
 .. rubric:: ``update``
 
@@ -85,7 +85,7 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
 更新与 ``update`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``29``—``32`` 行；所属函数 ``createExecutionTimelineReader``。
+**性质**：同步局部函数；源码第 ``31``—``34`` 行；所属函数 ``createExecutionTimelineReader``。
 
 **参数**
 
@@ -98,7 +98,7 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
 **主要协作调用**：``publish``。
 
-.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:982:1301:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:1045:1364:FUNCTION
 
 .. rubric:: ``readPage``
 
@@ -108,7 +108,7 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
 实现 ``readPage`` 对应的前端处理。
 
-**性质**：异步局部函数；源码第 ``33``—``39`` 行；所属函数 ``createExecutionTimelineReader``。
+**性质**：异步局部函数；源码第 ``35``—``41`` 行；所属函数 ``createExecutionTimelineReader``。
 
 **参数**
 
@@ -126,7 +126,7 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
 **主要协作调用**：``read``、``sameExecutionTimelineScope``、``Array.isArray``。
 
-.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:1328:1394:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:1391:1457:FUNCTION
 
 .. rubric:: ``resetSyncRead``
 
@@ -136,7 +136,7 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
 重置与 ``Sync Read`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``40``—``43`` 行；所属函数 ``createExecutionTimelineReader``。
+**性质**：同步局部函数；源码第 ``42``—``45`` 行；所属函数 ``createExecutionTimelineReader``。
 
 **参数**
 
@@ -148,7 +148,7 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
 **主要协作调用**：``syncRead?.abort``。
 
-.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:1413:3310:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:1476:3400:FUNCTION
 
 .. rubric:: ``sync``
 
@@ -158,7 +158,7 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
 实现 ``sync`` 对应的前端处理。
 
-**性质**：异步局部函数；源码第 ``45``—``84`` 行；所属函数 ``createExecutionTimelineReader``。
+**性质**：异步局部函数；源码第 ``47``—``86`` 行；所属函数 ``createExecutionTimelineReader``。
 
 **参数**
 
@@ -172,7 +172,7 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
 **主要协作调用**：``update``、``readPage``、``Array.isArray``、``windowRead?.controller.abort``、``mergeExecutionTimeline``、``newExecutionTimeline``、``loadWindow``、``scheduleSync``。
 
-.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:3337:3522:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:3427:3612:FUNCTION
 
 .. rubric:: ``scheduleSync``
 
@@ -182,7 +182,7 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
 实现 ``scheduleSync`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``86``—``93`` 行；所属函数 ``createExecutionTimelineReader``。
+**性质**：同步局部函数；源码第 ``88``—``95`` 行；所属函数 ``createExecutionTimelineReader``。
 
 **参数**
 
@@ -196,17 +196,17 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
 **内部回调数量**：1。这些回调也会在本页逐项说明。
 
-.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:3440:3514:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:3530:3604:FUNCTION
 
-.. rubric:: ``queueMicrotask callback @ 89``
+.. rubric:: ``queueMicrotask callback @ 91``
 
 .. code-block:: javascript
 
-   queueMicrotask callback @ 89()
+   queueMicrotask callback @ 91()
 
 实现 ``queueMicrotask`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``89``—``92`` 行；所属函数 ``scheduleSync``。
+**性质**：同步局部函数；源码第 ``91``—``94`` 行；所属函数 ``scheduleSync``。
 
 **参数**
 
@@ -218,7 +218,7 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
 **主要协作调用**：``sync``。
 
-.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:3547:5192:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:3637:5623:FUNCTION
 
 .. rubric:: ``loadWindow``
 
@@ -228,7 +228,7 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
 加载与 ``Window`` 相关的数据或状态。
 
-**性质**：异步局部函数；源码第 ``95``—``132`` 行；所属函数 ``createExecutionTimelineReader``。
+**性质**：异步局部函数；源码第 ``97``—``139`` 行；所属函数 ``createExecutionTimelineReader``。
 
 **参数**
 
@@ -241,9 +241,9 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
 **显式抛出**：``new Error('无法重新加载执行时间线。')``、``new Error('没有找到所选的执行记录。')``。
 
-**主要协作调用**：``windowRead?.controller.abort``、``resetSyncRead``、``update``、``readPage``、``loadWindow``、``mergeExecutionTimeline``、``newExecutionTimeline``、``findExecutionTimelineItem``、``intent.onBeforeMerge``、``scheduleSync``。
+**主要协作调用**：``windowRead?.controller.abort``、``resetSyncRead``、``update``、``readPage``、``loadWindow``、``mergeExecutionTimeline``、``newExecutionTimeline``、``observeExecutionTimelineTools``、``findExecutionTimelineItem``、``intent.onBeforeMerge``、``scheduleSync``。
 
-.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:5207:6287:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:5638:7073:FUNCTION
 
 .. rubric:: ``navigate``
 
@@ -253,7 +253,7 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
 实现 ``navigate`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``135``—``157`` 行；所属函数 ``createExecutionTimelineReader``。
+**性质**：同步局部函数；源码第 ``142``—``168`` 行；所属函数 ``createExecutionTimelineReader``。
 
 **参数**
 
@@ -271,9 +271,9 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
 * 改变前端路由或浏览器历史。
 
-**主要协作调用**：``executionTimelineAnchor``、``findExecutionTimelineItem``、``loadWindow``、``windowRead.controller.abort``、``update``。
+**主要协作调用**：``executionTimelineAnchor``、``liveCards.has``、``findExecutionTimelineItem``、``loadWindow``、``windowRead.controller.abort``、``update``。
 
-.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:6288:6403:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:7074:7189:FUNCTION
 
 .. rubric:: ``loadLatest``
 
@@ -283,7 +283,7 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
 加载与 ``Latest`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``158``—``160`` 行；所属函数 ``createExecutionTimelineReader``。
+**性质**：同步局部函数；源码第 ``169``—``171`` 行；所属函数 ``createExecutionTimelineReader``。
 
 **参数**
 
@@ -295,7 +295,7 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
 **主要协作调用**：``loadWindow``。
 
-.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:6404:6646:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:7190:7432:FUNCTION
 
 .. rubric:: ``loadOlder``
 
@@ -305,7 +305,7 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
 加载与 ``Older`` 相关的数据或状态。
 
-**性质**：同步局部函数；源码第 ``161``—``165`` 行；所属函数 ``createExecutionTimelineReader``。
+**性质**：同步局部函数；源码第 ``172``—``176`` 行；所属函数 ``createExecutionTimelineReader``。
 
 **参数**
 
@@ -318,7 +318,7 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
 **主要协作调用**：``loadWindow``。
 
-.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:6647:6811:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:7433:7597:FUNCTION
 
 .. rubric:: ``observeRevision``
 
@@ -328,7 +328,7 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
 实现 ``observeRevision`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``166``—``169`` 行；所属函数 ``createExecutionTimelineReader``。
+**性质**：同步局部函数；源码第 ``177``—``180`` 行；所属函数 ``createExecutionTimelineReader``。
 
 **参数**
 
@@ -341,7 +341,33 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
 **主要协作调用**：``Math.max``、``executionTimelineRevision``、``scheduleSync``。
 
-.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:6812:6902:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:7598:7900:FUNCTION
+
+.. rubric:: ``observeTools``
+
+.. code-block:: javascript
+
+   observeTools(cards, statusNodes)
+
+实现 ``observeTools`` 对应的前端处理。
+
+**性质**：同步局部函数；源码第 ``181``—``186`` 行；所属函数 ``createExecutionTimelineReader``。
+
+**参数**
+
+``cards``
+   调用方传入的 ``cards`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+
+``statusNodes``
+   调用方传入的 ``statusNodes`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+
+**返回值**
+
+根据执行分支返回结果；代表性返回表达式为 ``undefined``。
+
+**主要协作调用**：``observeExecutionTimelineTools``、``update``。
+
+.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:7901:7991:FUNCTION
 
 .. rubric:: ``reconnect``
 
@@ -351,7 +377,7 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
 实现 ``reconnect`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``170``—``173`` 行；所属函数 ``createExecutionTimelineReader``。
+**性质**：同步局部函数；源码第 ``187``—``190`` 行；所属函数 ``createExecutionTimelineReader``。
 
 **参数**
 
@@ -363,7 +389,7 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
 **主要协作调用**：``scheduleSync``。
 
-.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:6903:7091:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:7992:8180:FUNCTION
 
 .. rubric:: ``retry``
 
@@ -373,7 +399,7 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
 实现 ``retry`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``174``—``180`` 行；所属函数 ``createExecutionTimelineReader``。
+**性质**：同步局部函数；源码第 ``191``—``197`` 行；所属函数 ``createExecutionTimelineReader``。
 
 **参数**
 
@@ -385,7 +411,7 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
 **主要协作调用**：``loadWindow``、``scheduleSync``。
 
-.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:7092:7224:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/executionTimelineReader.js:8181:8313:FUNCTION
 
 .. rubric:: ``dispose``
 
@@ -395,7 +421,7 @@ Owns one open execution window. All outstanding reads are cancelled on disposal.
 
 实现 ``dispose`` 对应的前端处理。
 
-**性质**：同步局部函数；源码第 ``181``—``185`` 行；所属函数 ``createExecutionTimelineReader``。
+**性质**：同步局部函数；源码第 ``198``—``202`` 行；所属函数 ``createExecutionTimelineReader``。
 
 **参数**
 

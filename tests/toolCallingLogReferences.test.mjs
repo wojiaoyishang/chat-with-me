@@ -49,8 +49,8 @@ await build({
     entryPoints: ['src/components/markdown/card-block/status/StatusWidget.jsx'], bundle: true,
     packages: 'external', jsx: 'automatic', format: 'esm', platform: 'node', outfile: 'temp/tool-calling-log-references-test.mjs',
     plugins: [{ name: 'status-fixtures', setup(builder) {
-        builder.onResolve({ filter: /useFrontendFeedback\.js$|FrontendFeedbackButtons\.jsx$|ToolLogBlock\.jsx$|StatusHeader\.jsx$|StickyStatusHeader\.jsx$|IgnoredContextIndicator\.jsx$|CompactedContextIndicator\.jsx$|^@\/lib\/tools\.jsx$|^react-i18next$/ }, ({ path: target }) => ({ path: target, namespace: 'fixture' }));
-        builder.onResolve({ filter: /^@\// }, ({ path: target }) => ({ path: path.resolve(target.replace(/^@\//, 'src/')) }));
+        builder.onResolve({ filter: /useFrontendFeedback\.js$|FrontendFeedbackButtons\.jsx$|ToolLogBlock\.jsx$|StatusHeader\.jsx$|StickyStatusHeader\.jsx$|IgnoredContextIndicator\.jsx$|CompactedContextIndicator\.jsx$|ToolContextActions\.jsx$|^@\/lib\/tools\.jsx$|^react-i18next$/ }, ({ path: target }) => ({ path: target, namespace: 'fixture' }));
+        builder.onResolve({ filter: /^@\// }, ({ path: target, kind }) => builder.resolve(`./${target.slice(2)}`, { kind, resolveDir: path.resolve('src') }));
         builder.onLoad({ filter: /.*/, namespace: 'fixture' }, ({ path: target }) => {
             const contents = target.endsWith('useFrontendFeedback.js') ? 'export default ()=>({states:{}});'
                 : target === 'react-i18next' ? 'export const useTranslation=()=>({t:(key,fallback)=>fallback||key});'

@@ -17,7 +17,7 @@ src/features/execution/useExecutionTimeline 模块
 * **模块标识**：``src/features/execution/useExecutionTimeline``
 * **顶层函数/组件/Hook**：1
 * **类**：0
-* **局部函数与匿名回调**：9
+* **局部函数与匿名回调**：10
 
 主要依赖
 --------------------------------------------------------------------------------
@@ -27,13 +27,13 @@ src/features/execution/useExecutionTimeline 模块
 顶层函数、组件与 Hook
 --------------------------------------------------------------------------------
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionTimeline.js:369:2230:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionTimeline.js:369:2466:FUNCTION
 
 .. js:function:: useExecutionTimeline({execution, open, navigationRequest})
 
    封装 ``useExecutionTimeline`` Hook，向调用组件提供相关状态、动作与生命周期清理。
 
-   **性质**：同步函数；导出 API；源码第 ``7``—``48`` 行。
+   **性质**：同步函数；导出 API；源码第 ``7``—``52`` 行。
 
    **参数**
 
@@ -52,7 +52,7 @@ src/features/execution/useExecutionTimeline 模块
 
    **主要协作调用**：``Boolean``、``hasPagedExecutionTimeline``、``executionTimelineScope``、``useRef``、``useState``、``useEffect``、``useCallback``。
 
-   **内部回调数量**：6。这些回调会在本页“局部函数与匿名回调”中逐项列出。
+   **内部回调数量**：7。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
 局部函数与匿名回调
 --------------------------------------------------------------------------------
@@ -166,7 +166,7 @@ src/features/execution/useExecutionTimeline 模块
 
 **主要协作调用**：``reader.dispose``、``unsubscribe``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionTimeline.js:1577:1687:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionTimeline.js:1577:1694:FUNCTION
 
 .. rubric:: ``useEffect callback @ 32``
 
@@ -176,7 +176,29 @@ src/features/execution/useExecutionTimeline 模块
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``32``—``35`` 行；所属函数 ``useExecutionTimeline``。
+**性质**：同步局部函数；源码第 ``32``—``34`` 行；所属函数 ``useExecutionTimeline``。
+
+**参数**
+
+无。
+
+**返回值**
+
+无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+**主要协作调用**：``readerRef.current?.observeTools``。
+
+.. CWM-AST-FUNCTION src/features/execution/useExecutionTimeline.js:1813:1923:FUNCTION
+
+.. rubric:: ``useEffect callback @ 36``
+
+.. code-block:: javascript
+
+   useEffect callback @ 36()
+
+封装 ``Effect`` 的 React 状态、订阅与生命周期。
+
+**性质**：同步局部函数；源码第 ``36``—``39`` 行；所属函数 ``useExecutionTimeline``。
 
 **参数**
 
@@ -192,17 +214,17 @@ src/features/execution/useExecutionTimeline 模块
 
 **主要协作调用**：``readerRef.current?.navigate``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionTimeline.js:1746:1845:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionTimeline.js:1982:2081:FUNCTION
 
-.. rubric:: ``useEffect callback @ 37``
+.. rubric:: ``useEffect callback @ 41``
 
 .. code-block:: javascript
 
-   useEffect callback @ 37()
+   useEffect callback @ 41()
 
 封装 ``Effect`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``37``—``39`` 行；所属函数 ``useExecutionTimeline``。
+**性质**：同步局部函数；源码第 ``41``—``43`` 行；所属函数 ``useExecutionTimeline``。
 
 **参数**
 
@@ -214,17 +236,17 @@ src/features/execution/useExecutionTimeline 模块
 
 **主要协作调用**：``readerRef.current?.observeRevision``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionTimeline.js:2011:2073:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionTimeline.js:2247:2309:FUNCTION
 
-.. rubric:: ``useCallback callback @ 44``
+.. rubric:: ``useCallback callback @ 48``
 
 .. code-block:: javascript
 
-   useCallback callback @ 44(onBeforeMerge)
+   useCallback callback @ 48(onBeforeMerge)
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``44``—``44`` 行；所属函数 ``useExecutionTimeline``。
+**性质**：同步局部函数；源码第 ``48``—``48`` 行；所属函数 ``useExecutionTimeline``。
 
 **参数**
 
@@ -237,17 +259,17 @@ src/features/execution/useExecutionTimeline 模块
 
 **主要协作调用**：``readerRef.current?.loadOlder``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionTimeline.js:2112:2149:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionTimeline.js:2348:2385:FUNCTION
 
-.. rubric:: ``useCallback callback @ 45``
+.. rubric:: ``useCallback callback @ 49``
 
 .. code-block:: javascript
 
-   useCallback callback @ 45()
+   useCallback callback @ 49()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``45``—``45`` 行；所属函数 ``useExecutionTimeline``。
+**性质**：同步局部函数；源码第 ``49``—``49`` 行；所属函数 ``useExecutionTimeline``。
 
 **参数**
 
@@ -259,17 +281,17 @@ src/features/execution/useExecutionTimeline 模块
 
 **主要协作调用**：``readerRef.current?.loadLatest``。
 
-.. CWM-AST-FUNCTION src/features/execution/useExecutionTimeline.js:2183:2215:FUNCTION
+.. CWM-AST-FUNCTION src/features/execution/useExecutionTimeline.js:2419:2451:FUNCTION
 
-.. rubric:: ``useCallback callback @ 46``
+.. rubric:: ``useCallback callback @ 50``
 
 .. code-block:: javascript
 
-   useCallback callback @ 46()
+   useCallback callback @ 50()
 
 封装 ``Callback`` 的 React 状态、订阅与生命周期。
 
-**性质**：同步局部函数；源码第 ``46``—``46`` 行；所属函数 ``useExecutionTimeline``。
+**性质**：同步局部函数；源码第 ``50``—``50`` 行；所属函数 ``useExecutionTimeline``。
 
 **参数**
 

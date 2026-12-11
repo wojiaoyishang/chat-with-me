@@ -279,7 +279,7 @@
      - 4
      - ``src/features/chat/page/utils/conversationOptions.js``
    * - :doc:`src/features/chat/page/utils/liveMessageReconcile </api/javascript/features/chat/page/utils/liveMessageReconcile>`
-     - 8
+     - 9
      - 0
      - 5
      - ``src/features/chat/page/utils/liveMessageReconcile.js``
@@ -934,9 +934,9 @@
      - 4
      - ``src/features/execution/ExecutionThinkingControl.jsx``
    * - :doc:`src/features/execution/ExecutionTimelineToolDetail </api/javascript/features/execution/ExecutionTimelineToolDetail>`
-     - 1
+     - 2
      - 0
-     - 10
+     - 12
      - ``src/features/execution/ExecutionTimelineToolDetail.jsx``
    * - :doc:`src/features/execution/ExecutionWindow </api/javascript/features/execution/ExecutionWindow>`
      - 7
@@ -969,14 +969,14 @@
      - 12
      - ``src/features/execution/executionStatusModel.js``
    * - :doc:`src/features/execution/executionTimelineModel </api/javascript/features/execution/executionTimelineModel>`
-     - 10
+     - 16
      - 0
-     - 9
+     - 11
      - ``src/features/execution/executionTimelineModel.js``
    * - :doc:`src/features/execution/executionTimelineReader </api/javascript/features/execution/executionTimelineReader>`
      - 2
      - 0
-     - 14
+     - 15
      - ``src/features/execution/executionTimelineReader.js``
    * - :doc:`src/features/execution/guidanceEditorSubmission </api/javascript/features/execution/guidanceEditorSubmission>`
      - 1
@@ -1006,7 +1006,7 @@
    * - :doc:`src/features/execution/useExecutionTimeline </api/javascript/features/execution/useExecutionTimeline>`
      - 1
      - 0
-     - 9
+     - 10
      - ``src/features/execution/useExecutionTimeline.js``
    * - :doc:`src/features/execution/workProcessModel </api/javascript/features/execution/workProcessModel>`
      - 5

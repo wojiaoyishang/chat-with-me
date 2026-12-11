@@ -39,7 +39,7 @@ test('the execution window pages in place, fetches only expanded tool detail, an
 
     await build({
         stdin: {contents: `export {default as Host} from './src/features/execution/ExecutionHost.jsx';
-            export {openExecution,useExecutionStore} from './src/features/execution/useExecutionStore.js';`, resolveDir: process.cwd()},
+            export {openExecution,upsertExecution,useExecutionStore} from './src/features/execution/useExecutionStore.js';`, resolveDir: process.cwd()},
         bundle: true, packages: 'external', jsx: 'automatic', format: 'esm', platform: 'node',
         outfile: 'temp/execution-timeline-window-test.mjs',
         plugins: [{name: 'fixture', setup(builder) {
@@ -62,7 +62,7 @@ test('the execution window pages in place, fetches only expanded tool detail, an
             });
         }}],
     });
-    const {Host, openExecution, useExecutionStore} = await import('../temp/execution-timeline-window-test.mjs');
+    const {Host, openExecution, upsertExecution, useExecutionStore} = await import('../temp/execution-timeline-window-test.mjs');
     const mainScope = {executionId: 'main', conversationId: 'chat', messageId: 'assistant'};
     const execution = {...mainScope, timelineVersion: 1, timelineRevision: 10, label: '执行中',
         status: 'running', runId: 'run', active: true, updatedAt: 10,
@@ -95,31 +95,42 @@ test('the execution window pages in place, fetches only expanded tool detail, an
         assert.equal(reads.length, 1, 'stored tools do not fetch bodies while collapsed');
         assert.equal(locate('cold').querySelector('[data-execution-detail-ready]'), null, 'bare routing marker does not count as body');
 
+        await act(async () => upsertExecution({...execution, updatedAt: 11, timelineRevision: 11,
+            active: false, status: 'completed', toolCards: [], toolStatusNodes: {live: {state: 'completed'}}}));
+        assert.deepEqual(reads[1].params, {conversationId: 'chat', messageId: 'assistant', limit: 24, after: '10'});
+        assert.match(locate('live').textContent, /实时结果保持可见/, 'the live card stays mounted while its final row is syncing');
+        await act(async () => reads[1].reject(new Error('同步失败')));
+        assert.match(locate('live').textContent, /实时结果保持可见/, 'a transient sync error keeps the live card visible');
+        await act(async () => control('重试').click());
+        await readResult(2, page([{...tool('live', 99), revision: 11}], {revision: 11, syncCursor: '11'}));
+        assert.equal(document.querySelectorAll('[data-execution-tool-call-id="live"]').length, 1);
+        assert.match(locate('live').textContent, /实时结果保持可见/);
+
         await act(settle);
         viewport().scrollTop = 130;
         await act(async () => control('加载更早记录').click());
-        assert.deepEqual(reads[1].params, {conversationId: 'chat', messageId: 'assistant', limit: 24, before: 'older-than-current'});
-        await readResult(1, page([activity('earlier', 1)], {syncCursor: 'older-sync-ignored'}));
+        assert.deepEqual(reads[3].params, {conversationId: 'chat', messageId: 'assistant', limit: 24, before: 'older-than-current'});
+        await readResult(3, page([activity('earlier', 1)], {syncCursor: 'older-sync-ignored'}));
         assert.equal(visibleRows()[0].dataset.executionTimelineId, 'activity:earlier');
         assert.equal(viewport().scrollTop, 210, 'prepending retains the visible row and offset');
 
         await act(async () => control('展开详情', locate('cold')).click());
-        assert.match(reads[2].uri, /\/main\/tool-detail$/);
-        assert.deepEqual(reads[2].params, {conversationId: 'chat', messageId: 'assistant', toolCallId: 'cold'});
-        await readResult(2, {...mainScope, toolCallId: 'cold', replacementId: 'cold', replacements: replacementsFor('cold', '已保存的完整工具正文')});
+        assert.match(reads[4].uri, /\/main\/tool-detail$/);
+        assert.deepEqual(reads[4].params, {conversationId: 'chat', messageId: 'assistant', toolCallId: 'cold'});
+        await readResult(4, {...mainScope, toolCallId: 'cold', replacementId: 'cold', replacements: replacementsFor('cold', '已保存的完整工具正文')});
         assert.match(locate('cold').textContent, /已保存的完整工具正文/);
 
         await act(async () => openExecution(execution, {toolCallId: 'old', replacementId: 'old-log'}));
-        assert.equal(reads[3].params.aroundToolCallId, 'old');
-        await readResult(3, page([tool('old', 1)], {isLatest: false}));
-        assert.match(reads[4].uri, /tool-detail$/);
-        assert.equal(reads[4].params.toolCallId, 'old');
+        assert.equal(reads[5].params.aroundToolCallId, 'old');
+        await readResult(5, page([tool('old', 1)], {isLatest: false}));
+        assert.match(reads[6].uri, /tool-detail$/);
+        assert.equal(reads[6].params.toolCallId, 'old');
         await act(async () => openExecution(otherExecution));
-        assert.equal(reads[4].signal.aborted, true);
+        assert.equal(reads[6].signal.aborted, true);
         assert.equal(locate('old'), null);
-        await readResult(4, {...mainScope, toolCallId: 'old', replacementId: 'old', replacements: replacementsFor('old', '旧的请求')});
+        await readResult(6, {...mainScope, toolCallId: 'old', replacementId: 'old', replacements: replacementsFor('old', '旧的请求')});
         assert.doesNotMatch(document.body.textContent, /旧的请求/);
-        assert.equal(reads[5].params.messageId, 'assistant2');
+        assert.equal(reads[7].params.messageId, 'assistant2');
     } finally {
         await act(async () => root.unmount());
         useExecutionStore.setState({sessions: {}});

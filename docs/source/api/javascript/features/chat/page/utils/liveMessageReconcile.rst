@@ -15,7 +15,7 @@ Merge an HTTP snapshot or message.created patch into the browser's state without
 
 * **源码文件**：``src/features/chat/page/utils/liveMessageReconcile.js``
 * **模块标识**：``src/features/chat/page/utils/liveMessageReconcile``
-* **顶层函数/组件/Hook**：8
+* **顶层函数/组件/Hook**：9
 * **类**：0
 * **局部函数与匿名回调**：5
 
@@ -89,13 +89,35 @@ Merge an HTTP snapshot or message.created patch into the browser's state without
 
    **内部回调数量**：1。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/features/chat/page/utils/liveMessageReconcile.js:1029:2093:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/utils/liveMessageReconcile.js:1108:1293:FUNCTION
+
+.. js:function:: hasRoutedToolMarker(entry, text)
+
+   实现 ``hasRoutedToolMarker`` 对应的前端处理。
+
+   **性质**：同步函数；模块内部入口；源码第 ``18``—``19`` 行。
+
+   **参数**
+
+   ``entry``
+      调用方传入的 ``entry`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+
+   ``text``
+      待展示、发送、解析或朗读的文本。
+
+   **返回值**
+
+   无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
+
+   **主要协作调用**：``String(entry.type).toLowerCase``、``String``、``routedToolMarker.test``。
+
+.. CWM-AST-FUNCTION src/features/chat/page/utils/liveMessageReconcile.js:1325:4331:FUNCTION
 
 .. js:function:: mergeReplacementEntry(snapshotEntry, liveEntry, preserveStream)
 
    合并与 ``Replacement Entry`` 相关的数据或状态。
 
-   **性质**：同步函数；模块内部入口；源码第 ``17``—``38`` 行。
+   **性质**：同步函数；模块内部入口；源码第 ``21``—``67`` 行。
 
    **参数**
 
@@ -110,17 +132,17 @@ Merge an HTTP snapshot or message.created patch into the browser's state without
 
    **返回值**
 
-   根据执行分支返回结果；代表性返回表达式为 ``preserveReplacementContextStatus(liveEntry ?? snapshotEntry, snapshotEntry)``、``preserveReplacementContextStatus(snapshotEntry, liveEntry)``、``preserveReplacementContextStatus({ ...liveEntry, ...snapshotEntry, ...(canKeepLiveContent ? {[field]: liveContent} : {}), }, liveEntry)``。
+   根据执行分支返回结果；代表性返回表达式为 ``preserveReplacementContextStatus(liveEntry, snapshotEntry)``、``preserveReplacementContextStatus({...merged, [field]: liveText}, liveEntry)``、``preserveReplacementContextStatus(snapshotEntry, liveEntry)``、``preserveReplacementContextStatus(liveEntry ?? snapshotEntry, snapshotEntry)``。
 
-   **主要协作调用**：``preserveReplacementContextStatus``、``Object.hasOwn``、``liveContent.startsWith``。
+   **主要协作调用**：``hasRoutedToolMarker``、``snapshotText.trim().toLowerCase``、``snapshotText.trim``、``liveText.startsWith``、``liveText.replace(routedToolMarker, '').trim``、``liveText.replace``、``preserveReplacementContextStatus``、``Object.hasOwn``、``liveContent.startsWith``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/utils/liveMessageReconcile.js:2630:4746:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/utils/liveMessageReconcile.js:4868:6984:FUNCTION
 
 .. js:function:: mergeLiveMessageWithSnapshot(snapshotMessage, liveMessage, {preserveStream = true})
 
    合并与 ``Live Message With Snapshot`` 相关的数据或状态。
 
-   **性质**：同步函数；导出 API；源码第 ``49``—``94`` 行。
+   **性质**：同步函数；导出 API；源码第 ``78``—``123`` 行。
 
    **参数**
 
@@ -139,13 +161,13 @@ Merge an HTTP snapshot or message.created patch into the browser's state without
 
    **主要协作调用**：``preserveMessageSettings``、``mergeNetworkData``、``liveContent.startsWith``、``mergeBodyForwardingStatus``、``Object.entries``、``mergeReplacementEntry``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/utils/liveMessageReconcile.js:5043:6185:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/utils/liveMessageReconcile.js:7281:8423:FUNCTION
 
 .. js:function:: mergeSnapshotOrderWithLiveTail(snapshotOrder, currentOrder, messages)
 
    合并与 ``Snapshot Order With Live Tail`` 相关的数据或状态。
 
-   **性质**：同步函数；导出 API；源码第 ``101``—``131`` 行。
+   **性质**：同步函数；导出 API；源码第 ``130``—``160`` 行。
 
    **参数**
 
@@ -166,13 +188,13 @@ Merge an HTTP snapshot or message.created patch into the browser's state without
 
    **内部回调数量**：1。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/features/chat/page/utils/liveMessageReconcile.js:6478:7647:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/utils/liveMessageReconcile.js:8716:9885:FUNCTION
 
 .. js:function:: restoreMissingStreamTail(order, messages, targetMessageId)
 
    实现 ``restoreMissingStreamTail`` 对应的前端处理。
 
-   **性质**：同步函数；导出 API；源码第 ``138``—``169`` 行。
+   **性质**：同步函数；导出 API；源码第 ``167``—``198`` 行。
 
    **参数**
 
@@ -193,13 +215,13 @@ Merge an HTTP snapshot or message.created patch into the browser's state without
 
    **内部回调数量**：1。这些回调会在本页“局部函数与匿名回调”中逐项列出。
 
-.. CWM-AST-FUNCTION src/features/chat/page/utils/liveMessageReconcile.js:7702:8850:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/utils/liveMessageReconcile.js:9940:11088:FUNCTION
 
 .. js:function:: reconcileHistorySnapshotWithLiveState({ snapshotMessages = {}, snapshotOrder = [], currentMessages = {}, currentOrder = [], liveMessageId…)
 
    实现 ``reconcileHistorySnapshotWithLiveState`` 对应的前端处理。
 
-   **性质**：同步函数；导出 API；源码第 ``171``—``195`` 行。
+   **性质**：同步函数；导出 API；源码第 ``200``—``224`` 行。
 
    **参数**
 
@@ -240,17 +262,17 @@ Merge an HTTP snapshot or message.created patch into the browser's state without
 
 无显式 return；普通函数完成时返回 ``undefined``，React 组件可能通过隐式 JSX 分支返回。
 
-.. CWM-AST-FUNCTION src/features/chat/page/utils/liveMessageReconcile.js:6025:6162:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/utils/liveMessageReconcile.js:8263:8400:FUNCTION
 
-.. rubric:: ``suffix.forEach callback @ 124``
+.. rubric:: ``suffix.forEach callback @ 153``
 
 .. code-block:: javascript
 
-   suffix.forEach callback @ 124(messageId)
+   suffix.forEach callback @ 153(messageId)
 
 作为 ``suffix.forEach callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``124``—``129`` 行；所属函数 ``mergeSnapshotOrderWithLiveTail``。
+**性质**：同步局部函数；源码第 ``153``—``158`` 行；所属函数 ``mergeSnapshotOrderWithLiveTail``。
 
 **参数**
 
@@ -263,17 +285,17 @@ Merge an HTTP snapshot or message.created patch into the browser's state without
 
 **主要协作调用**：``seen.has``、``result.push``、``seen.add``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/utils/liveMessageReconcile.js:7601:7642:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/utils/liveMessageReconcile.js:9839:9880:FUNCTION
 
-.. rubric:: ``missingChain.filter callback @ 168``
+.. rubric:: ``missingChain.filter callback @ 197``
 
 .. code-block:: javascript
 
-   missingChain.filter callback @ 168(messageId)
+   missingChain.filter callback @ 197(messageId)
 
 作为 ``missingChain.filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``168``—``168`` 行；所属函数 ``restoreMissingStreamTail``。
+**性质**：同步局部函数；源码第 ``197``—``197`` 行；所属函数 ``restoreMissingStreamTail``。
 
 **参数**
 
@@ -286,17 +308,17 @@ Merge an HTTP snapshot or message.created patch into the browser's state without
 
 **主要协作调用**：``visibleSet.has``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/utils/liveMessageReconcile.js:8011:8070:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/utils/liveMessageReconcile.js:10249:10308:FUNCTION
 
-.. rubric:: ``withoutHistorySentinel(order).filter callback @ 179``
+.. rubric:: ``withoutHistorySentinel(order).filter callback @ 208``
 
 .. code-block:: javascript
 
-   withoutHistorySentinel(order).filter callback @ 179(id)
+   withoutHistorySentinel(order).filter callback @ 208(id)
 
 作为 ``withoutHistorySentinel(order).filter callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``179``—``179`` 行；所属函数 ``reconcileHistorySnapshotWithLiveState``。
+**性质**：同步局部函数；源码第 ``208``—``208`` 行；所属函数 ``reconcileHistorySnapshotWithLiveState``。
 
 **参数**
 
@@ -309,17 +331,17 @@ Merge an HTTP snapshot or message.created patch into the browser's state without
 
 **主要协作调用**：``withoutHistorySentinel(snapshotOrder).includes``、``withoutHistorySentinel``。
 
-.. CWM-AST-FUNCTION src/features/chat/page/utils/liveMessageReconcile.js:8571:8801:FUNCTION
+.. CWM-AST-FUNCTION src/features/chat/page/utils/liveMessageReconcile.js:10809:11039:FUNCTION
 
-.. rubric:: ``protectedIds.forEach callback @ 188``
+.. rubric:: ``protectedIds.forEach callback @ 217``
 
 .. code-block:: javascript
 
-   protectedIds.forEach callback @ 188(messageId)
+   protectedIds.forEach callback @ 217(messageId)
 
 作为 ``protectedIds.forEach callback`` 集合回调，对当前元素执行映射、筛选、排序或归并。
 
-**性质**：同步局部函数；源码第 ``188``—``192`` 行；所属函数 ``reconcileHistorySnapshotWithLiveState``。
+**性质**：同步局部函数；源码第 ``217``—``221`` 行；所属函数 ``reconcileHistorySnapshotWithLiveState``。
 
 **参数**
 

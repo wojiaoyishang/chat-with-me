@@ -36,7 +36,6 @@ import {isQueuedExecutionGuidance, isWidgetExecutionGuidance} from './executionS
 import {findExecutionTimelineItem} from './executionTimelineModel.js';
 
 const EMPTY_REPLACEMENTS = {};
-const TERMINAL_TOOL_STATES = new Set(['completed', 'failed', 'cancelled', 'canceled']);
 
 const realtimeActionErrorMessage = (response, fallback = '操作失败') =>
     response?.value || response?.message || (response?.code ? String(response.code) : '') || fallback;
@@ -168,27 +167,21 @@ const ExecutionWindow = memo(
             const records = [];
             const currentGuidance = new Map(activities.filter((activity) => activity.kind === 'guidance')
                 .map((activity) => [activity.id, activity]));
-            const settledCards = new Set();
             for (const row of timeline.rows) {
-                if (row.type === 'tool_card') settledCards.add(row.card.toolCallId);
                 const guidance = row.activity?.kind === 'guidance'
                     ? (currentGuidance.get(row.activity.id) || row.activity) : null;
                 if (guidance && guidance.source !== 'agent_message' && isQueuedExecutionGuidance(guidance)) continue;
                 records.push(guidance && guidance !== row.activity ? {...row, activity: guidance} : row);
             }
             if (timeline.isLatest) {
-                // The lightweight live state can announce a tool before the
-                // history endpoint returns its first row. Use the same identity
-                // so the visible replacement and approval controls stay mounted.
-                for (const card of toolCards) {
-                    const key = `tool-card:${card.toolCallId}`;
-                    if (!card.toolCallId || settledCards.has(card.toolCallId) || timeline.known.has(key)
-                        || TERMINAL_TOOL_STATES.has(String(card.state || '').toLowerCase())) continue;
+                // Keep the mounted live host until the timeline confirms its
+                // canonical row or explicit withdrawal with this same key.
+                for (const [key, card] of timeline.liveCards) {
                     records.push({type: 'tool_card', card, key, revision: 0});
                 }
             }
             return records;
-        }, [paged, legacyTimelineItems, timeline, activities, toolCards]);
+        }, [paged, legacyTimelineItems, timeline, activities]);
         const navigationItem = paged ? findExecutionTimelineItem(execution, timelineItems, navigationRequest) : null;
         const highlightedKey = useExecutionNavigation({ request: navigationRequest, open, execution, timelineItems,
             ownerMessageId, scrollNode, contentNode, autoFollow, setAutoFollow, onHandled: onNavigationHandled });

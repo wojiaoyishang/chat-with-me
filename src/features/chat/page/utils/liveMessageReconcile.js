@@ -14,7 +14,36 @@ const HISTORY_SENTINEL = '<PREV_MORE>';
 const asOrder = (value) => Array.isArray(value) ? value.filter(Boolean) : [];
 const withoutHistorySentinel = (value) => asOrder(value).filter((id) => id !== HISTORY_SENTINEL);
 
+const routedToolMarker = /^\s*\[executionWindowTool\][^\S\r\n]*(?:\r\n?|\n|$)/i;
+const hasRoutedToolMarker = (entry, text) => typeof text === 'string' && entry?.snapshot !== true
+    && (!entry?.type || String(entry.type).toLowerCase() === 'executionwindowtool') && routedToolMarker.test(text);
+
 const mergeReplacementEntry = (snapshotEntry, liveEntry, preserveStream) => {
+    const snapshotObject = snapshotEntry !== null && typeof snapshotEntry === 'object';
+    const liveObject = liveEntry !== null && typeof liveEntry === 'object';
+    const snapshotText = snapshotObject ? snapshotEntry.content ?? snapshotEntry.frontend ?? snapshotEntry.value : snapshotEntry;
+    const liveText = liveObject ? liveEntry.content ?? liveEntry.frontend ?? liveEntry.value : liveEntry;
+    const snapshotRouted = hasRoutedToolMarker(snapshotEntry, snapshotText);
+    const liveRouted = hasRoutedToolMarker(liveEntry, liveText);
+    if (snapshotRouted || (liveRouted && snapshotEntry != null)) {
+        // Paged history may deliberately omit the routed host's body. Streamed
+        // cards are usually strings while history wraps them in metadata.
+        const sameRoutedPrefix = snapshotRouted && liveRouted
+            && (snapshotText.trim().toLowerCase() === '[executionwindowtool]' || liveText.startsWith(snapshotText));
+        if (preserveStream && sameRoutedPrefix && liveText.replace(routedToolMarker, '').trim()) {
+            if (!snapshotObject) return preserveReplacementContextStatus(liveEntry, snapshotEntry);
+            const field = snapshotEntry.content != null ? 'content' : snapshotEntry.frontend != null ? 'frontend' : 'value';
+            const merged = {...(liveObject ? liveEntry : {}), ...snapshotEntry};
+            // Don't let an alias from an older format shadow the current field.
+            for (const alias of ['content', 'frontend', 'value']) {
+                if (alias !== field && !Object.hasOwn(snapshotEntry, alias)) delete merged[alias];
+            }
+            return preserveReplacementContextStatus({...merged, [field]: liveText}, liveEntry);
+        }
+        // An explicit clear, inline routing change, frozen snapshot, or branch
+        // read must not bring back stale streamed tool content.
+        return preserveReplacementContextStatus(snapshotEntry, liveEntry);
+    }
     if (!snapshotEntry || typeof snapshotEntry !== 'object') return preserveReplacementContextStatus(liveEntry ?? snapshotEntry, snapshotEntry);
     if (!liveEntry || typeof liveEntry !== 'object') return preserveReplacementContextStatus(snapshotEntry, liveEntry);
 

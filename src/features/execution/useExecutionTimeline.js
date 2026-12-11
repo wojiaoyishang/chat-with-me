@@ -30,6 +30,10 @@ export default function useExecutionTimeline({execution, open, navigationRequest
     }, [enabled, executionId, conversationId, messageId]);
 
     useEffect(() => {
+        if (enabled) readerRef.current?.observeTools(execution?.toolCards, execution?.toolStatusNodes);
+    }, [enabled, execution?.toolCards, execution?.toolStatusNodes, executionId, conversationId, messageId]);
+
+    useEffect(() => {
         if (!enabled) return;
         readerRef.current?.navigate(navigationRequest, execution);
     }, [enabled, execution, navigationRequest]);

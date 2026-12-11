@@ -5,6 +5,7 @@ import {
     findExecutionTimelineItem,
     mergeExecutionTimeline,
     newExecutionTimeline,
+    observeExecutionTimelineTools,
     sameExecutionTimelineScope,
 } from './executionTimelineModel.js';
 
@@ -26,6 +27,7 @@ export function createExecutionTimelineReader({scope, read, publish}) {
     let observedRevision = 0;
     let failedWindow = null;
     let lastNavigation = null;
+    let latestTools = null;
     const update = (patch) => {
         snapshot = {...snapshot, ...patch};
         publish(snapshot);
@@ -61,7 +63,7 @@ export function createExecutionTimelineReader({scope, read, publish}) {
                         windowRead?.controller.abort();
                         windowRead = null;
                         failedWindow = null;
-                        update({timeline: mergeExecutionTimeline(newExecutionTimeline(), page, 'latest'),
+                        update({timeline: mergeExecutionTimeline(newExecutionTimeline(snapshot.timeline.liveCards), page, 'latest'),
                             loading: null, windowError: null});
                     } else {
                         void loadWindow({mode: 'latest', reset: true});
@@ -108,11 +110,16 @@ export function createExecutionTimelineReader({scope, read, publish}) {
                 void loadWindow({mode: 'latest', reset: true});
                 return;
             }
-            const next = mergeExecutionTimeline(
-                intent.reset ? newExecutionTimeline() : snapshot.timeline,
+            let next = mergeExecutionTimeline(
+                intent.reset ? newExecutionTimeline(snapshot.timeline.liveCards) : snapshot.timeline,
                 page,
                 intent.mode,
             );
+            if (intent.mode === 'latest' && latestTools && !intent.reset) {
+                // Returning from an anchor changes visibility even if the live
+                // stream hasn't published another tool snapshot yet.
+                next = observeExecutionTimelineTools(next, ...latestTools);
+            }
             if (intent.mode === 'around' && !findExecutionTimelineItem(intent.execution, next.rows, intent.target)) {
                 throw new Error('没有找到所选的执行记录。');
             }
@@ -138,7 +145,11 @@ export function createExecutionTimelineReader({scope, read, publish}) {
                 lastNavigation = target;
                 const anchor = executionTimelineAnchor(execution, target);
                 if (anchor) {
-                    if (!findExecutionTimelineItem(execution, snapshot.timeline.rows, target)) {
+                    const {rows, liveCards, isLatest} = snapshot.timeline;
+                    // An already visible live card can be focused before SQL
+                    // indexes it. Only locate a history page for a missing target.
+                    const live = anchor.aroundToolCallId && isLatest && liveCards.has(`tool-card:${anchor.aroundToolCallId}`);
+                    if (!live && !findExecutionTimelineItem(execution, rows, target)) {
                         void loadWindow({mode: 'around', params: anchor, target, execution});
                         return;
                     }
@@ -166,6 +177,12 @@ export function createExecutionTimelineReader({scope, read, publish}) {
         observeRevision(value) {
             observedRevision = Math.max(observedRevision, executionTimelineRevision(value));
             scheduleSync();
+        },
+        observeTools(cards, statusNodes) {
+            if (disposed) return;
+            latestTools = [cards, statusNodes];
+            const timeline = observeExecutionTimelineTools(snapshot.timeline, cards, statusNodes);
+            if (timeline !== snapshot.timeline) update({timeline});
         },
         reconnect() {
             forceSync = true;
