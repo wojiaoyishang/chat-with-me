@@ -1,3 +1,5 @@
+import { unified } from 'unified';
+import remarkParse from 'remark-parse';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     BookOpen,
@@ -23,6 +25,62 @@ import StoryVideo from '@/features/story/media/StoryVideo.jsx';
 import StoryMediaEditor from '@/features/story/media/StoryMediaEditor.jsx';
 import { getStoryPartImages, normalizeVideoTiming, resolveStoryMediaLayout } from '@/features/story/media/storyMediaLayout.js';
 import { releaseStoryMedia } from '@/features/story/media/storyMediaLifecycle.js';
+
+function Pictures({ images, gallery = false }) {
+    if (!images.length) return null;
+    return <div data-story-image-gallery={gallery || undefined}
+        className={`grid min-w-0 gap-4 ${gallery && images.length > 1 ? 'sm:grid-cols-2' : 'mx-auto w-full max-w-3xl'}`}>
+        {images.map((image, index) => <img key={`${index}:${image.url}`} src={resolveResourceUrl(image.url)}
+            alt={image.alt || ''} loading={gallery ? 'lazy' : 'eager'} decoding="async"
+            className="block max-h-[64vh] w-full rounded-2xl object-contain shadow-sm" />)}
+    </div>;
+}
+
+function Carousel({ images }) {
+    const [index, setIndex] = useState(0);
+    const [paused, setPaused] = useState(false);
+    const delay = images[index].intervalMs ?? 1000;
+    useEffect(() => {
+        if (paused || images.length < 2) return;
+        const timer = setTimeout(() => setIndex(i => (i + 1) % images.length), delay);
+        return () => clearTimeout(timer);
+    }, [index, delay, paused, images.length]);
+    return <div className="relative mx-auto grid w-full max-w-3xl overflow-hidden rounded-2xl bg-amber-100" data-story-carousel>
+        {images.map((image, i) => <img key={i} src={resolveResourceUrl(image.url)} alt={image.alt || ''}
+            aria-hidden={i !== index} className="col-start-1 row-start-1 h-full max-h-[64vh] w-full object-contain motion-safe:transition-opacity"
+            style={{opacity: i === index ? 1 : 0, transitionDuration: `${Math.min(delay / 2, 400)}ms`}} />)}
+        {images.length > 1 && <button type="button" onClick={() => setPaused(value => !value)}
+            className="absolute bottom-3 right-3 rounded-full bg-black/60 px-3 py-1 text-sm text-white">
+            {paused ? '▶' : 'Ⅱ'} · {index + 1} / {images.length}
+        </button>}
+    </div>;
+}
+
+const paragraphParser = unified().use(remarkParse);
+function IllustratedBody({ content, images }) {
+    const blocks = useMemo(() => {
+        if (!images.length) return [{text: content, pictures: []}];
+        const paragraphs = paragraphParser.parse(content).children.filter(node => node.type === 'paragraph');
+        const groups = new Map();
+        for (const image of images) {
+            const offset = paragraphs[image.paragraph - 1]?.position.end.offset ?? content.length;
+            if (!groups.has(offset)) groups.set(offset, []);
+            groups.get(offset).push(image);
+        }
+        let start = 0;
+        const result = [];
+        for (const end of [...groups.keys()].sort((a,b) => a-b)) {
+            result.push({text: content.slice(start, end), pictures: groups.get(end)});
+            start = end;
+        }
+        if (start < content.length) result.push({text: content.slice(start), pictures: []});
+        return result;
+    }, [content, images]);
+    return blocks.map((block, i) => <div key={i}>
+        <MarkdownRenderer content={block.text} />
+        <Pictures images={block.pictures} />
+    </div>);
+}
 
 const FONT_SCALES = { small: 0.88, compact: 0.95, normal: 1, large: 1.15, extraLarge: 1.32 };
 const FONT_LABELS = { small: '小', compact: '较小', normal: '标准', large: '较大', extraLarge: '大' };
@@ -443,14 +501,28 @@ export default function StoryReader({
         changeSequence(next.sequence);
     }, [open, autoPlayActive, waitingForNext, part, parts, changeSequence]);
 
+    const pictures = useMemo(() => getStoryPartImages(part), [part]);
+    const inline = useMemo(() => pictures.filter(image => image.position === 'inline'), [pictures]);
     if (!open || !story) return null;
 
     const scale = FONT_SCALES[fontKey] || 1;
-    const mediaLayout = resolveStoryMediaLayout({ part, fontScale: scale, viewportWidth, videoAspectRatio });
+    const primaryImage = !pictures[0]?.position || pictures[0].position === 'auto' ? pictures[0] : null;
+    const mediaPart = primaryImage ? part : {...part, images: []};
+    const mediaLayout = resolveStoryMediaLayout({ part: mediaPart, fontScale: scale, viewportWidth, videoAspectRatio });
     const videoPosition = mediaLayout.videoPosition;
     const sideVideo = mediaLayout.mode === 'video_side';
     const imageLayout = mediaLayout.imageLayout;
-    const [primaryImage, ...additionalImages] = getStoryPartImages(part);
+    const slots = {left: [], right: [], top: [], bottom: [], carousel: []};
+    pictures.forEach((image, i) => {
+        if (image.position === 'inline') return;
+        let position = image.position || 'auto';
+        if (position === 'auto') {
+            if (!i && !mediaLayout.renderImageInArticle) return;
+            position = i ? 'bottom' : imageLayout.replace('image_', '');
+        }
+        if ((position === 'left' || position === 'right') && (viewportWidth < 1024 || scale >= 1.15 || sideVideo)) position = 'top';
+        (slots[position] || slots.top).push(image);
+    });
     const setPart = (next) => {
         if (!next) return;
         setPartPickerOpen(false);
@@ -520,24 +592,13 @@ export default function StoryReader({
     ) : null;
 
     const storyArticle = part ? (
-        <article
-            className={`grid min-w-0 gap-7 ${imageLayout === 'image_left'
-                ? 'items-center lg:grid-cols-[minmax(0,45fr)_minmax(0,55fr)]'
-                : imageLayout === 'image_right'
-                    ? 'items-center lg:grid-cols-[minmax(0,55fr)_minmax(0,45fr)]'
-                    : 'grid-cols-1'}`}
-        >
-            {primaryImage && mediaLayout.renderImageInArticle && (
-                <figure
-                    className={`overflow-hidden rounded-3xl bg-amber-100 shadow-lg ${imageLayout === 'image_right' ? 'lg:order-2' : ''}`}
-                >
-                    <img
-                        src={resolveResourceUrl(primaryImage.url)}
-                        alt={primaryImage.alt || ''}
-                        className="max-h-[64vh] w-full object-contain"
-                    />
-                </figure>
-            )}
+        <article className="grid min-w-0 gap-7">
+            <Pictures images={slots.top} />
+            {slots.carousel.length > 0 && <Carousel images={slots.carousel} key={JSON.stringify([part.partId, part.sequence, slots.carousel])} />}
+            <div className="grid min-w-0 items-center gap-7" style={{gridTemplateColumns: [
+                slots.left.length && 'minmax(0,1fr)', 'minmax(0,1.5fr)', slots.right.length && 'minmax(0,1fr)',
+            ].filter(Boolean).join(' ')}}>
+            <Pictures images={slots.left} />
             <div
                 ref={storyContentRef}
                 className={`relative mx-auto w-full max-w-3xl ${imageLayout === 'image_right' ? 'lg:order-1' : ''}`}
@@ -550,7 +611,7 @@ export default function StoryReader({
                         <h2 className="mb-5 text-center text-2xl font-bold text-amber-950 sm:text-3xl">{part.title}</h2>
                     )}
                     <div className="story-reader-content">
-                        <MarkdownRenderer content={part.bodyMarkdown || ''} />
+                        <IllustratedBody content={part.bodyMarkdown || ''} images={inline} />
                     </div>
                 </div>
                 <SpeechOverlayHighlighter
@@ -559,26 +620,9 @@ export default function StoryReader({
                     speechState={speechState}
                 />
             </div>
-            {additionalImages.length > 0 && (
-                <div
-                    className={`col-span-full grid gap-4 ${additionalImages.length > 1 ? 'sm:grid-cols-2' : 'mx-auto w-full max-w-3xl'}`}
-                    data-story-image-gallery
-                >
-                    {additionalImages.map((image, index) => (
-                        <figure key={`${index}:${image.url}`} className="min-w-0 overflow-hidden rounded-2xl bg-amber-100 shadow-sm">
-                            <img
-                                src={resolveResourceUrl(image.url)}
-                                alt={image.alt || ''}
-                                width={image.width || undefined}
-                                height={image.height || undefined}
-                                loading="lazy"
-                                decoding="async"
-                                className="block max-h-[64vh] w-full object-contain"
-                            />
-                        </figure>
-                    ))}
-                </div>
-            )}
+            <Pictures images={slots.right} />
+            </div>
+            <Pictures images={slots.bottom} gallery />
         </article>
     ) : null;
 

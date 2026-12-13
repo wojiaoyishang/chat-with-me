@@ -123,6 +123,9 @@ export default function StoryMediaEditor({ target, onClose, onSave, t }) {
                         const url = image.url.trim();
                         if (!url) return [];
                         const entry = { url, alt: image.alt?.trim() || '' };
+                        if (image.position && image.position !== 'auto') entry.position = image.position;
+                        if (image.position === 'inline') entry.paragraph = Number(image.paragraph ?? 1);
+                        if (image.position === 'carousel') entry.intervalMs = Number(image.intervalMs ?? 1000);
                         if (url === image.originalUrl) {
                             entry.width = image.width;
                             entry.height = image.height;
@@ -161,7 +164,7 @@ export default function StoryMediaEditor({ target, onClose, onSave, t }) {
                         {isImage
                             ? t('story_images_edit_description', {
                                 sequence: target?.part?.sequence,
-                                defaultValue: '管理第 {{sequence}} 篇的配图。第一张作为主图，其余按顺序显示在正文下方。',
+                                defaultValue: '管理第 {{sequence}} 篇的配图。可逐张选择位置，轮播图片按顺序淡入淡出。',
                             })
                             : t('story_media_edit_description', {
                                 sequence: target?.part?.sequence,
@@ -216,6 +219,19 @@ export default function StoryMediaEditor({ target, onClose, onSave, t }) {
                                                             aria-label={t('story_image_alt', '图片描述（可选）')}
                                                             placeholder={t('story_image_alt', '图片描述（可选）')}
                                                             onChange={(event) => setImageField(image.id, 'alt', event.target.value)} />
+                                                        <div className="flex flex-wrap items-center gap-2 text-sm">
+                                                            <select aria-label={t('story_position')} disabled={busy} className="h-9 rounded-md border bg-background px-2"
+                                                                value={image.position || 'auto'} onChange={event => setImageField(image.id, 'position', event.target.value)}>
+                                                                {['auto','top','bottom','left','right','inline','carousel'].map(key =>
+                                                                    <option key={key} value={key}>{t(`story_position_${key}`)}</option>)}
+                                                            </select>
+                                                            {image.position === 'inline' && <label className="flex items-center gap-2">{t('story_paragraph')}
+                                                                <Input className="w-24" type="number" min={1} required={!!image.url} disabled={busy} value={image.paragraph ?? 1}
+                                                                    onChange={event => setImageField(image.id, 'paragraph', event.target.value)} /></label>}
+                                                            {image.position === 'carousel' && <label className="flex items-center gap-2">{t('story_interval')}
+                                                                <Input className="w-28" type="number" min={250} max={3600000} required={!!image.url} disabled={busy} value={image.intervalMs ?? 1000}
+                                                                    onChange={event => setImageField(image.id, 'intervalMs', event.target.value)} /></label>}
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </li>

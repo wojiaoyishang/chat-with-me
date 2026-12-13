@@ -370,4 +370,21 @@ test('the story editor uploads multiple photos, reorders them, and preserves a n
     assert.equal(uploads.length, 3, 'a late upload must not start the next file after closing');
     const newer = {...legacy, version: 5, images: saved[0][2].images};
     assert.deepEqual(upsertStoryPart(upsertStoryPart([legacy], newer), legacy), [newer]);
+    const renderSaved = async part => ui.render({canEdit:true, parts:[part]}, {onUpdatePartMedia: async (...args) => saved.push(args)});
+    await renderSaved(newer);
+    const change = async (select, value) => {
+        select.value = value;
+        await act(async () => select.dispatchEvent(new ui.dom.window.Event('change', {bubbles:true})));
+    };
+    const edit = await openEditor();
+    for (const select of edit.querySelectorAll('select')) await change(select, 'carousel');
+    assert.equal(edit.querySelector('input[type=number]').value, '1000');
+    await act(async () => edit.querySelector('button[type=submit]').click());
+    await renderSaved({...newer, version:6, images:saved[1][2].images});
+    assert.equal(ui.host.querySelectorAll('[data-story-carousel] img').length, 2);
+    const again = await openEditor();
+    assert.equal(again.querySelector('select').value, 'carousel');
+    await change(again.querySelector('select'), 'inline');
+    await act(async () => again.querySelector('button[type=submit]').click());
+    assert.deepEqual(saved[2][2].images[0], {...newer.images[0], position:'inline', paragraph:1});
 });
