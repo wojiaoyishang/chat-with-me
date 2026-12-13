@@ -46,7 +46,7 @@
    * - :doc:`src/features/chat/ChatPage </api/javascript/features/chat/ChatPage>`
      - 14
      - 0
-     - 312
+     - 309
      - ``src/features/chat/ChatPage.jsx``
    * - :doc:`src/features/chat/attachmentLibrary </api/javascript/features/chat/attachmentLibrary>`
      - 2
@@ -1286,7 +1286,7 @@
    * - :doc:`src/features/story/StoryReader </api/javascript/features/story/StoryReader>`
      - 1
      - 0
-     - 55
+     - 56
      - ``src/features/story/StoryReader.jsx``
    * - :doc:`src/features/story/StorySelectorButton </api/javascript/features/story/StorySelectorButton>`
      - 1
@@ -1301,7 +1301,7 @@
    * - :doc:`src/features/story/media/StoryMediaEditor </api/javascript/features/story/media/StoryMediaEditor>`
      - 1
      - 0
-     - 9
+     - 31
      - ``src/features/story/media/StoryMediaEditor.jsx``
    * - :doc:`src/features/story/media/StoryVideo </api/javascript/features/story/media/StoryVideo>`
      - 0
@@ -1309,7 +1309,7 @@
      - 4
      - ``src/features/story/media/StoryVideo.jsx``
    * - :doc:`src/features/story/media/storyMediaLayout </api/javascript/features/story/media/storyMediaLayout>`
-     - 7
+     - 8
      - 0
      - 0
      - ``src/features/story/media/storyMediaLayout.js``
@@ -1319,9 +1319,9 @@
      - 0
      - ``src/features/story/media/storyMediaLifecycle.js``
    * - :doc:`src/features/story/storyLibraryState </api/javascript/features/story/storyLibraryState>`
-     - 5
+     - 6
      - 0
-     - 1
+     - 4
      - ``src/features/story/storyLibraryState.js``
    * - :doc:`src/features/tasks/BackendManagementPage </api/javascript/features/tasks/BackendManagementPage>`
      - 1

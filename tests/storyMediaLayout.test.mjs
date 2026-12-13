@@ -5,24 +5,33 @@ import {build} from 'esbuild';
 import {JSDOM} from 'jsdom';
 import React, {act} from 'react';
 import {createRoot} from 'react-dom/client';
+import {upsertStoryPart} from '../src/features/story/storyLibraryState.js';
 import {resolveImageLayout, resolveStoryMediaLayout} from '../src/features/story/media/storyMediaLayout.js';
 import {releaseStoryMedia} from '../src/features/story/media/storyMediaLifecycle.js';
 
 const fixtures = new Map([
-    ['@/lib/tools.jsx', 'export const useLocalSetting=(_key,value)=>[value,()=>{}];'],
-    ['@/lib/virtualUrl.js', 'export const resolveResourceUrl=value=>value;'],
+    ['@/lib/tools.jsx', `
+        export const useLocalSetting=(_key,value)=>[value,()=>{}];
+        export const fileUpload=(file,...callbacks)=>globalThis.storyTestFileUpload(file,...callbacks);
+    `],
+    ['@/lib/virtualUrl.js', `
+        export const resolveResourceUrl=value=>value;
+        export const artifactPreviewVirtualUrl=id=>id?'cwm://artifact/'+id+'/preview':'';
+    `],
     ['@/components/ui/button.tsx', 'export const Button=({variant,size,...props})=><button {...props}/>;'],
+    ['@/components/ui/button', 'export const Button=({variant,size,...props})=><button {...props}/>;'],
     ['@/components/ui/slider', 'export const Slider=()=>null;'],
+    ['@/lib/browserHistoryLayers.js', 'export const useBrowserBackLayer=()=>{};'],
     ['@/lib/utils', 'export const cn=(...values)=>values.filter(Boolean).join(" ");'],
-    ['@/lib/windowLayers.js', 'export const useWindowPopoverLayer=()=>({zIndex:120100});'],
     ['@/components/markdown/MarkdownRenderer.jsx', 'export default ({content})=><p>{content}</p>;'],
     ['@/features/chat/ui/message/components/SpeechOverlayHighlighter.jsx', 'export default ()=>null;'],
-    ['@/features/story/media/StoryMediaEditor.jsx', 'export default ()=>null;'],
 ]);
 await build({
     entryPoints: ['src/features/story/StoryReader.jsx'], outfile: 'temp/story-reader-layout-test.mjs',
     bundle: true, packages: 'external', platform: 'node', format: 'esm', jsx: 'automatic',
     plugins: [{name: 'story-reader-fixtures', setup(builder) {
+        builder.onResolve({filter: /^@\/components\/ui\/(dialog|input)$/}, ({path: name}) =>
+            ({path: path.resolve('src', `${name.slice(2)}.tsx`)}));
         builder.onResolve({filter: /^@\//}, ({path: name}) => fixtures.has(name)
             ? {path: name, namespace: 'fixture'} : {path: path.resolve('src', name.slice(2))});
         builder.onLoad({filter: /.*/, namespace: 'fixture'}, ({path: name}) => ({contents: fixtures.get(name), loader: 'jsx', resolveDir: process.cwd()}));
@@ -57,7 +66,7 @@ test('side media follow the actual desktop breakpoint while pairs remain respons
 
 async function setup(t, viewportWidth = 1440, options = {}) {
     const dom = new JSDOM('<div id="root"></div>', {url: 'http://localhost/stories', pretendToBeVisual: true});
-    const keys = ['window', 'document', 'navigator', 'HTMLElement', 'HTMLInputElement', 'Element', 'Node', 'localStorage', 'MutationObserver', 'CustomEvent', 'Event', 'getComputedStyle', 'requestAnimationFrame', 'cancelAnimationFrame', 'IS_REACT_ACT_ENVIRONMENT'];
+    const keys = ['window', 'document', 'navigator', 'HTMLElement', 'HTMLInputElement', 'NodeFilter', 'Element', 'Node', 'localStorage', 'MutationObserver', 'CustomEvent', 'Event', 'getComputedStyle', 'requestAnimationFrame', 'cancelAnimationFrame', 'IS_REACT_ACT_ENVIRONMENT'];
     const previous = new Map(keys.map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
     for (const key of keys.slice(0, -1)) Object.defineProperty(globalThis, key, {configurable: true, value: ['getComputedStyle', 'requestAnimationFrame', 'cancelAnimationFrame'].includes(key) ? dom.window[key].bind(dom.window) : dom.window[key]});
     Object.defineProperty(dom.window, 'innerWidth', {configurable: true, writable: true, value: viewportWidth});
@@ -75,7 +84,7 @@ async function setup(t, viewportWidth = 1440, options = {}) {
     ];
     let story = {storyId: 7, title: '视频布局故事', parts};
     const callbacks = {parts: [], closed: 0, stopped: 0};
-    const props = {open: true, t: (_key, fallback) => fallback, onChangePart: sequence => callbacks.parts.push(sequence), onClose: () => callbacks.closed++, onStopSpeech: () => callbacks.stopped++};
+    const props = {open: true, t: (_key, fallback) => typeof fallback === 'object' ? fallback.defaultValue : fallback, onChangePart: sequence => callbacks.parts.push(sequence), onClose: () => callbacks.closed++, onStopSpeech: () => callbacks.stopped++};
     const render = async (overrides = {}, readerProps = {}) => {
         story = {...story, ...overrides};
         Object.assign(props, readerProps);
@@ -281,4 +290,84 @@ test('paired image and video frames share their capped sizing and switch cleanly
     assert.equal(deck.querySelector('img').closest('figure').style.flexBasis, '', 'mobile media are no longer zero-basis flex items');
     assert.ok(deck.querySelector('video'));
     assert.match(ui.host.querySelector('article').textContent, /第一篇正文/);
+});
+
+test('a multi-picture part keeps the first image with its video and releases every picture on navigation', async t => {
+    const ui = await setup(t, 390);
+    await ui.render({parts: [
+        {...ui.parts[0], videoPosition: 'auto', images: [
+            {url: '/cover.png', width: 600, height: 900, alt: '主图'},
+            {url: '/detail.png', alt: '细节'},
+            {url: '/scene.png', alt: '场景'},
+        ]},
+        {...ui.parts[1], imageUrl: '/legacy.png'},
+    ]});
+    const photos = [...ui.host.querySelectorAll('main img')];
+    assert.deepEqual(photos.map((img) => img.getAttribute('src')), ['/cover.png', '/detail.png', '/scene.png']);
+    assert.equal(photos[0].closest('[data-story-media-layout]').dataset.storyMediaLayout, 'media_pair');
+    assert.ok(ui.host.querySelector('article [data-story-image-gallery]').contains(photos[1]));
+    assert.equal(photos[2].getAttribute('loading'), 'lazy');
+    await act(async () => [...ui.host.querySelectorAll('button')].find((button) => button.textContent.includes('下一篇')).click());
+    for (const photo of photos) assert.match(photo.getAttribute('src'), /^data:/);
+    assert.equal(ui.host.querySelector('main img').getAttribute('src'), '/legacy.png');
+});
+
+test('the story editor uploads multiple photos, reorders them, and preserves a newer part from a late update', async t => {
+    const ui = await setup(t);
+    const uploads = [];
+    const previousUpload = globalThis.storyTestFileUpload;
+    globalThis.storyTestFileUpload = (value, progress, complete, error) => {
+        const request = {value, progress, complete, error, canceled: false};
+        uploads.push(request);
+        return () => { request.canceled = true; };
+    };
+    t.after(() => {
+        if (previousUpload === undefined) delete globalThis.storyTestFileUpload;
+        else globalThis.storyTestFileUpload = previousUpload;
+    });
+
+    const saved = [];
+    const legacy = {...ui.parts[0], version: 4, imageUrl: '/legacy.png', imageWidth: 480, imageHeight: 320};
+    await ui.render({canEdit: true, parts: [legacy]}, {onUpdatePartMedia: async (...args) => { saved.push(args); }});
+    const openEditor = async () => {
+        await act(async () => ui.host.querySelector('[title="阅读设置"]').click());
+        const manage = [...document.querySelectorAll('button')].find((button) => button.textContent === '管理图片');
+        assert.ok(manage);
+        await act(async () => manage.click());
+        return document.querySelector('[role="dialog"] form');
+    };
+    const chooseFiles = async (form, names) => {
+        const field = form.querySelector('input[type=file]');
+        assert.ok(field.multiple);
+        Object.defineProperty(field, 'files', {
+            configurable: true,
+            value: names.map((name) => new ui.dom.window.File(['image'], name, {type: 'image/png'})),
+        });
+        await act(async () => field.dispatchEvent(new ui.dom.window.Event('change', {bubbles: true})));
+    };
+    const form = await openEditor();
+    await chooseFiles(form, ['a.png', 'b.png']);
+    assert.deepEqual(uploads.map(({value}) => value.name), ['a.png']);
+    await act(async () => uploads[0].complete('first', {artifactId: 'a'}));
+    assert.deepEqual(uploads.map(({value}) => value.name), ['a.png', 'b.png']);
+    await act(async () => uploads[1].complete('second', {artifactId: 'b'}));
+    await act(async () => form.querySelector('li:last-child [aria-label="上移图片"]').click());
+    await act(async () => form.querySelector('li:last-child [aria-label="移除图片"]').click());
+    await act(async () => form.querySelector('button[type=submit]').click());
+    assert.deepEqual(JSON.parse(JSON.stringify(saved)), [[7, 'one', {
+        images: [
+            {url: '/legacy.png', alt: '', width: 480, height: 320},
+            {url: 'cwm://artifact/b/preview', alt: ''},
+        ],
+        expectedVersion: 4,
+    }]]);
+
+    const reopened = await openEditor();
+    await chooseFiles(reopened, ['cancel.png', 'queued.png']);
+    await act(async () => [...reopened.querySelectorAll('button')].find((button) => button.textContent === '取消').click());
+    assert.ok(uploads[2].canceled);
+    await act(async () => uploads[2].complete('stale', {artifactId: 'stale'}));
+    assert.equal(uploads.length, 3, 'a late upload must not start the next file after closing');
+    const newer = {...legacy, version: 5, images: saved[0][2].images};
+    assert.deepEqual(upsertStoryPart(upsertStoryPart([legacy], newer), legacy), [newer]);
 });

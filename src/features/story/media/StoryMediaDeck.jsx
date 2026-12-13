@@ -1,7 +1,7 @@
 import {resolveResourceUrl} from '@/lib/virtualUrl.js';
 
-export default function StoryMediaDeck({part, layout, videoElement}) {
-    if (!part?.imageUrl || !videoElement || layout?.mode !== 'media_pair') return null;
+export default function StoryMediaDeck({image, layout, videoElement}) {
+    if (!image?.url || !videoElement || layout?.mode !== 'media_pair') return null;
 
     const imageGrow = Number(layout.imageFraction || 0.4);
     const videoGrow = Number(layout.videoFraction || 0.6);
@@ -20,8 +20,8 @@ export default function StoryMediaDeck({part, layout, videoElement}) {
             >
                 <div className="relative w-full overflow-hidden" style={{aspectRatio: String(imageRatio), maxHeight: '64vh'}}>
                     <img
-                        src={resolveResourceUrl(part.imageUrl)}
-                        alt={part.imageAlt || ''}
+                        src={resolveResourceUrl(image.url)}
+                        alt={image.alt || ''}
                         className="absolute inset-0 block h-full w-full object-contain"
                     />
                 </div>

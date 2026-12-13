@@ -3,7 +3,7 @@ src/features/story/media/storyMediaLayout 模块
 
 .. js:module:: src/features/story/media/storyMediaLayout
 
-该模块实现 Story 模式的选择、状态或界面。
+Read ordered pictures, with a fallback for stories saved by older backends.
 
 .. note::
 
@@ -15,7 +15,7 @@ src/features/story/media/storyMediaLayout 模块
 
 * **源码文件**：``src/features/story/media/storyMediaLayout.js``
 * **模块标识**：``src/features/story/media/storyMediaLayout``
-* **顶层函数/组件/Hook**：7
+* **顶层函数/组件/Hook**：8
 * **类**：0
 * **局部函数与匿名回调**：0
 
@@ -107,13 +107,32 @@ src/features/story/media/storyMediaLayout 模块
 
    **主要协作调用**：``VIDEO_TIMINGS.has``、``String(value || '').trim``、``String``、``String(value).trim``。
 
-.. CWM-AST-FUNCTION src/features/story/media/storyMediaLayout.js:740:917:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/media/storyMediaLayout.js:818:1030:FUNCTION
+
+.. js:function:: getStoryPartImages(part)
+
+   读取与 ``Story Part Images`` 相关的数据或状态。
+
+   **性质**：同步函数；导出 API；源码第 ``20``—``24`` 行。
+
+   **参数**
+
+   ``part``
+      调用方传入的 ``part`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+
+   **返回值**
+
+   根据执行分支返回结果；代表性返回表达式为 ``part.images``、``[]``、``[{url: part.imageUrl, alt: part.imageAlt, width: part.imageWidth, height: part.imageHeight}]``。
+
+   **主要协作调用**：``Array.isArray``。
+
+.. CWM-AST-FUNCTION src/features/story/media/storyMediaLayout.js:1071:1286:FUNCTION
 
 .. js:function:: resolveImageAspectRatio(part)
 
    解析并确定与 ``Image Aspect Ratio`` 相关的数据或状态。
 
-   **性质**：同步函数；导出 API；源码第 ``19``—``23`` 行。
+   **性质**：同步函数；导出 API；源码第 ``26``—``31`` 行。
 
    **参数**
 
@@ -124,15 +143,15 @@ src/features/story/media/storyMediaLayout 模块
 
    根据执行分支返回结果；代表性返回表达式为 ``width && height ? width / height : 1.3``。
 
-   **主要协作调用**：``finitePositive``。
+   **主要协作调用**：``getStoryPartImages``、``finitePositive``。
 
-.. CWM-AST-FUNCTION src/features/story/media/storyMediaLayout.js:953:1633:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/media/storyMediaLayout.js:1322:2019:FUNCTION
 
 .. js:function:: resolveImageLayout(part, fontScale, {viewportWidth, forceStacked = false, renderImage = true})
 
    解析并确定与 ``Image Layout`` 相关的数据或状态。
 
-   **性质**：同步函数；导出 API；源码第 ``25``—``36`` 行。
+   **性质**：同步函数；导出 API；源码第 ``33``—``44`` 行。
 
    **参数**
 
@@ -149,15 +168,15 @@ src/features/story/media/storyMediaLayout 模块
 
    根据执行分支返回结果；代表性返回表达式为 ``'text_only'``、``'image_top'``、``part.layoutHint``、``part.sequence % 2 === 0 ? 'image_right' : 'image_left'``。
 
-   **主要协作调用**：``finitePositive``、``resolveImageAspectRatio``、``String``。
+   **主要协作调用**：``getStoryPartImages``、``finitePositive``、``resolveImageAspectRatio``、``String``。
 
-.. CWM-AST-FUNCTION src/features/story/media/storyMediaLayout.js:1674:3845:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/media/storyMediaLayout.js:2060:4243:FUNCTION
 
 .. js:function:: resolveStoryMediaLayout({part, fontScale = 1, viewportWidth = 1024, videoAspectRatio = null})
 
    解析并确定与 ``Story Media Layout`` 相关的数据或状态。
 
-   **性质**：同步函数；导出 API；源码第 ``38``—``85`` 行。
+   **性质**：同步函数；导出 API；源码第 ``46``—``93`` 行。
 
    **参数**
 
@@ -168,4 +187,4 @@ src/features/story/media/storyMediaLayout 模块
 
    根据执行分支返回结果；代表性返回表达式为 ``{ mode: hasImage ? 'image_only' : 'text_only', videoPosition: null, imageLayout: resolveImageLayout(part, fontScale, {viewportWidth}), renderImageInArticle: hasImage, }``、``{ mode: 'media_pair', videoPosition: 'auto', imageLayout: 'text_only', renderImageInArticle: false, stacked: narrow, imageAspectRatio: imageRatio, videoAspectRatio: resolvedVideoR…``、``{ mode: sideVideo ? 'video_side' : 'video_stacked', videoPosition, imageLayout: resolveImageLayout(part, fontScale, {viewportWidth, forceStacked: sideVideo}), renderImageInArticle…``。
 
-   **主要协作调用**：``Boolean``、``finitePositive``、``normalizeVideoPosition``、``resolveImageLayout``、``resolveImageAspectRatio``、``clamp``。
+   **主要协作调用**：``getStoryPartImages``、``Boolean``、``finitePositive``、``normalizeVideoPosition``、``resolveImageLayout``、``resolveImageAspectRatio``、``clamp``。

@@ -1,6 +1,14 @@
 export const storyKey = (story) => String(story?.storyId ?? '');
 export const STORY_EXPORT_LIMIT = 100;
 
+/** Merge a part returned by the editor or by story.changed without rolling back newer data. */
+export function upsertStoryPart(parts, part) {
+    const index = parts.findIndex((item) => String(item.partId) === String(part.partId));
+    if (index < 0) return [...parts, part].sort((a, b) => a.sequence - b.sequence);
+    if (Number(parts[index].version || 0) >= Number(part.version || 0)) return parts;
+    return parts.map((item, position) => position === index ? part : item);
+}
+
 export function flattenStoryConversations(items) {
     const result = [];
     const seen = new Set();

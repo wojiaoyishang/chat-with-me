@@ -21,7 +21,7 @@ import { resolveResourceUrl } from '@/lib/virtualUrl.js';
 import StoryMediaDeck from '@/features/story/media/StoryMediaDeck.jsx';
 import StoryVideo from '@/features/story/media/StoryVideo.jsx';
 import StoryMediaEditor from '@/features/story/media/StoryMediaEditor.jsx';
-import { normalizeVideoTiming, resolveStoryMediaLayout } from '@/features/story/media/storyMediaLayout.js';
+import { getStoryPartImages, normalizeVideoTiming, resolveStoryMediaLayout } from '@/features/story/media/storyMediaLayout.js';
 import { releaseStoryMedia } from '@/features/story/media/storyMediaLifecycle.js';
 
 const FONT_SCALES = { small: 0.88, compact: 0.95, normal: 1, large: 1.15, extraLarge: 1.32 };
@@ -450,10 +450,12 @@ export default function StoryReader({
     const videoPosition = mediaLayout.videoPosition;
     const sideVideo = mediaLayout.mode === 'video_side';
     const imageLayout = mediaLayout.imageLayout;
+    const [primaryImage, ...additionalImages] = getStoryPartImages(part);
     const setPart = (next) => {
         if (!next) return;
         setPartPickerOpen(false);
         if (next.sequence === part?.sequence) return;
+        setMediaEditor(null);
         setWaitingForNext(false);
         setSuppressedVideoAutoplayKey('');
         changeSequence(next.sequence);
@@ -525,13 +527,13 @@ export default function StoryReader({
                     ? 'items-center lg:grid-cols-[minmax(0,55fr)_minmax(0,45fr)]'
                     : 'grid-cols-1'}`}
         >
-            {part.imageUrl && mediaLayout.renderImageInArticle && (
+            {primaryImage && mediaLayout.renderImageInArticle && (
                 <figure
                     className={`overflow-hidden rounded-3xl bg-amber-100 shadow-lg ${imageLayout === 'image_right' ? 'lg:order-2' : ''}`}
                 >
                     <img
-                        src={resolveResourceUrl(part.imageUrl)}
-                        alt={part.imageAlt || ''}
+                        src={resolveResourceUrl(primaryImage.url)}
+                        alt={primaryImage.alt || ''}
                         className="max-h-[64vh] w-full object-contain"
                     />
                 </figure>
@@ -557,6 +559,26 @@ export default function StoryReader({
                     speechState={speechState}
                 />
             </div>
+            {additionalImages.length > 0 && (
+                <div
+                    className={`col-span-full grid gap-4 ${additionalImages.length > 1 ? 'sm:grid-cols-2' : 'mx-auto w-full max-w-3xl'}`}
+                    data-story-image-gallery
+                >
+                    {additionalImages.map((image, index) => (
+                        <figure key={`${index}:${image.url}`} className="min-w-0 overflow-hidden rounded-2xl bg-amber-100 shadow-sm">
+                            <img
+                                src={resolveResourceUrl(image.url)}
+                                alt={image.alt || ''}
+                                width={image.width || undefined}
+                                height={image.height || undefined}
+                                loading="lazy"
+                                decoding="async"
+                                className="block max-h-[64vh] w-full object-contain"
+                            />
+                        </figure>
+                    ))}
+                </div>
+            )}
         </article>
     ) : null;
 
@@ -608,7 +630,7 @@ export default function StoryReader({
                             {part && story.canEdit === true && onUpdatePartMedia && (
                                 <div className="mb-4 grid grid-cols-2 gap-2 border-b pb-4">
                                     <Button variant="outline" size="sm" onClick={() => editMedia('image')}>
-                                        {t('story_edit_image', '修改图片')}
+                                        {t('story_edit_images', '管理图片')}
                                     </Button>
                                     <Button variant="outline" size="sm" onClick={() => editMedia('video')}>
                                         {t('story_edit_video', '修改视频')}
@@ -697,7 +719,7 @@ export default function StoryReader({
                     </div>
                 ) : mediaLayout.mode === 'media_pair' ? (
                     <div className="mx-auto max-w-6xl space-y-8">
-                        <StoryMediaDeck part={part} layout={mediaLayout} videoElement={videoElement} />
+                        <StoryMediaDeck image={primaryImage} layout={mediaLayout} videoElement={videoElement} />
                         {storyArticle}
                     </div>
                 ) : sideVideo ? (

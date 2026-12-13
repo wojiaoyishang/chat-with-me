@@ -16,14 +16,22 @@ export const normalizeVideoTiming = (value) => VIDEO_TIMINGS.has(String(value ||
     ? String(value).trim()
     : 'alongside';
 
+/** Read ordered pictures, with a fallback for stories saved by older backends. */
+export const getStoryPartImages = (part) => {
+    if (Array.isArray(part?.images)) return part.images;
+    if (!part?.imageUrl) return [];
+    return [{url: part.imageUrl, alt: part.imageAlt, width: part.imageWidth, height: part.imageHeight}];
+};
+
 export const resolveImageAspectRatio = (part) => {
-    const width = finitePositive(part?.imageWidth, 0);
-    const height = finitePositive(part?.imageHeight, 0);
+    const [image] = getStoryPartImages(part);
+    const width = finitePositive(image?.width, 0);
+    const height = finitePositive(image?.height, 0);
     return width && height ? width / height : 1.3;
 };
 
 export const resolveImageLayout = (part, fontScale, {viewportWidth, forceStacked = false, renderImage = true} = {}) => {
-    if (!part?.imageUrl || !renderImage) return 'text_only';
+    if (!getStoryPartImages(part).length || !renderImage) return 'text_only';
     if (forceStacked) return 'image_top';
     if (finitePositive(viewportWidth, 1024) < ARTICLE_SIDE_BREAKPOINT) return 'image_top';
     if (fontScale >= 1.15) return 'image_top';
@@ -36,7 +44,7 @@ export const resolveImageLayout = (part, fontScale, {viewportWidth, forceStacked
 };
 
 export const resolveStoryMediaLayout = ({part, fontScale = 1, viewportWidth = 1024, videoAspectRatio = null} = {}) => {
-    const hasImage = Boolean(part?.imageUrl);
+    const hasImage = getStoryPartImages(part).length > 0;
     const hasVideo = Boolean(part?.videoUrl);
     const narrow = finitePositive(viewportWidth, 1024) < 768;
     const explicitVideoPosition = normalizeVideoPosition(part?.videoPosition);

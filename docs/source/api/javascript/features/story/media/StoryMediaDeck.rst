@@ -27,9 +27,9 @@ src/features/story/media/StoryMediaDeck 模块
 顶层函数、组件与 Hook
 --------------------------------------------------------------------------------
 
-.. CWM-AST-FUNCTION src/features/story/media/StoryMediaDeck.jsx:55:1543:FUNCTION
+.. CWM-AST-FUNCTION src/features/story/media/StoryMediaDeck.jsx:55:1532:FUNCTION
 
-.. js:function:: StoryMediaDeck({part, layout, videoElement})
+.. js:function:: StoryMediaDeck({image, layout, videoElement})
 
    渲染 ``StoryMediaDeck`` React 组件，并协调该界面的状态、事件和子组件。
 
@@ -37,8 +37,8 @@ src/features/story/media/StoryMediaDeck 模块
 
    **参数**
 
-   ``{part, layout, videoElement}``
-      调用方传入的 ``part, layout, videoElement`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
+   ``{image, layout, videoElement}``
+      调用方传入的 ``image, layout, videoElement`` 参数；具体结构由调用位置和 TypeScript/JSDoc 约束。
 
    **返回值**
 

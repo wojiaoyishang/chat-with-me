@@ -30,6 +30,7 @@ import useRuntimeInspector from '@/features/chat/page/hooks/useRuntimeInspector.
 import useMessageNavigation from '@/features/chat/page/hooks/useMessageNavigation.js';
 import QuickUserMessageNavigator from '@/features/chat/page/components/QuickUserMessageNavigator.jsx';
 import StoryReader from '@/features/story/StoryReader.jsx';
+import { upsertStoryPart } from '@/features/story/storyLibraryState.js';
 import useConversationFreeze from './freeze/useConversationFreeze.js';
 import ConversationFreezeNotice from './freeze/ConversationFreezeNotice.jsx';
 import {ConversationFreezeContext} from './freeze/ConversationFreezeContext.jsx';
@@ -1191,23 +1192,33 @@ function ChatPage({
     const updateStoryPartMedia = useCallback(
         async (storyId, partId, changes) => {
             if (!conversationId) throw new Error(t('story_media_save_failed', '保存失败，请重试。'));
-            const data = await apiClient.patch(
-                `${apiEndpoint.CHAT_STORIES_ENDPOINT}/${storyId}/parts/${partId}/media`,
-                changes,
-                { params: { conversationId } },
-            );
+            let data;
+            try {
+                data = await apiClient.patch(
+                    `${apiEndpoint.CHAT_STORIES_ENDPOINT}/${storyId}/parts/${partId}/media`,
+                    changes,
+                    { params: { conversationId } },
+                );
+            } catch (error) {
+                if (Number(error.code) === 409 && error.data?.part) {
+                    setActiveStory((current) => Number(current?.storyId) === Number(storyId)
+                        ? { ...current, parts: upsertStoryPart(current.parts || [], error.data.part) }
+                        : current);
+                }
+                throw error;
+            }
             const nextStory = data.story;
             setStories((current) =>
-                current.map((item) => (Number(item.storyId) === Number(storyId) ? { ...item, ...nextStory } : item)),
+                current.map((item) => Number(item.storyId) === Number(storyId) && !(Number(nextStory.version) < Number(item.version))
+                    ? { ...item, ...nextStory }
+                    : item),
             );
             setActiveStory((current) => {
                 if (Number(current?.storyId) !== Number(storyId)) return current;
                 return {
                     ...current,
-                    ...nextStory,
-                    parts: (current.parts || []).map((item) =>
-                        Number(item.partId) === Number(partId) ? data.part : item,
-                    ),
+                    ...(Number(nextStory.version) < Number(current.version) ? {} : nextStory),
+                    parts: upsertStoryPart(current.parts || [], data.part),
                 };
             });
             toast.success(t('story_media_saved', '故事媒体已更新'));
@@ -1351,7 +1362,7 @@ function ChatPage({
 
                 setStories((current) => {
                     const index = current.findIndex((item) => Number(item.storyId) === Number(incomingStory.storyId));
-                    if (index < 0) return current;
+                    if (index < 0 || Number(incomingStory.version) < Number(current[index].version)) return current;
                     const next = [...current];
                     const merged = { ...next[index], ...incomingStory };
                     if (incomingStory.canEdit === undefined && next[index].canEdit !== undefined) {
@@ -1362,19 +1373,11 @@ function ChatPage({
                 });
                 setActiveStory((current) => {
                     if (Number(current?.storyId) !== Number(incomingStory.storyId)) return current;
-                    const next = { ...current, ...incomingStory };
-                    if (incomingStory.canEdit === undefined && current.canEdit !== undefined) {
-                        next.canEdit = current.canEdit;
-                    }
-                    if (operation === 'part_appended' && value.part) {
-                        const existing = Array.isArray(current.parts) ? current.parts : [];
-                        next.parts = [...existing.filter((item) => item.partId !== value.part.partId), value.part].sort(
-                            (a, b) => a.sequence - b.sequence,
-                        );
-                    } else if (operation === 'part_updated' && value.part) {
-                        next.parts = (current.parts || []).map((item) =>
-                            item.partId === value.part.partId ? value.part : item,
-                        );
+                    const next = Number(incomingStory.version) < Number(current.version)
+                        ? { ...current }
+                        : { ...current, ...incomingStory, canEdit: incomingStory.canEdit ?? current.canEdit };
+                    if (value.part && (operation === 'part_appended' || operation === 'part_updated')) {
+                        next.parts = upsertStoryPart(current.parts || [], value.part);
                     }
                     return next;
                 });
