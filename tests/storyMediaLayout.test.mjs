@@ -292,7 +292,7 @@ test('paired image and video frames share their capped sizing and switch cleanly
     assert.match(ui.host.querySelector('article').textContent, /第一篇正文/);
 });
 
-test('a multi-picture part keeps the first image with its video and releases every picture on navigation', async t => {
+test('default pictures share one rotating frame above the text and release on navigation', async t => {
     const ui = await setup(t, 390);
     await ui.render({parts: [
         {...ui.parts[0], videoPosition: 'auto', images: [
@@ -304,9 +304,25 @@ test('a multi-picture part keeps the first image with its video and releases eve
     ]});
     const photos = [...ui.host.querySelectorAll('main img')];
     assert.deepEqual(photos.map((img) => img.getAttribute('src')), ['/cover.png', '/detail.png', '/scene.png']);
-    assert.equal(photos[0].closest('[data-story-media-layout]').dataset.storyMediaLayout, 'media_pair');
-    assert.ok(ui.host.querySelector('article [data-story-image-gallery]').contains(photos[1]));
-    assert.equal(photos[2].getAttribute('loading'), 'lazy');
+    const frame = ui.host.querySelector('article [data-story-carousel]');
+    assert.ok(photos.every(photo => frame.contains(photo)));
+    assert.ok(frame.compareDocumentPosition(ui.host.querySelector('.story-reader-content')) & 4);
+    assert.deepEqual(photos.map(photo => photo.style.opacity), ['1', '0', '0']);
+    await act(async () => new Promise(resolve => setTimeout(resolve, 1100)));
+    assert.deepEqual(photos.map(photo => photo.style.opacity), ['0', '1', '0']);
+    assert.equal(ui.host.querySelector('header select').value, '1');
+    await act(async () => frame.querySelector('[aria-label="暂停轮播"]').click());
+    const swipe = async dx => act(async () => {
+        for (const [type, clientX] of [['pointerdown', 100], ['pointerup', 100 + dx]]) {
+            frame.dispatchEvent(new ui.dom.window.MouseEvent(type, {bubbles: true, clientX}));
+        }
+    });
+    await swipe(-80);
+    await act(async () => new Promise(resolve => setTimeout(resolve, 1050)));
+    assert.equal(photos[2].style.opacity, '1');
+    await swipe(80);
+    assert.equal(photos[1].style.opacity, '1');
+    await act(async () => frame.querySelector('[aria-label="继续轮播"]').click());
     await act(async () => [...ui.host.querySelectorAll('button')].find((button) => button.textContent.includes('下一篇')).click());
     for (const photo of photos) assert.match(photo.getAttribute('src'), /^data:/);
     assert.equal(ui.host.querySelector('main img').getAttribute('src'), '/legacy.png');

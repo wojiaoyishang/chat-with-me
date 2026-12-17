@@ -36,23 +36,71 @@ function Pictures({ images, gallery = false }) {
     </div>;
 }
 
-function Carousel({ images }) {
+const carouselSpeeds = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 3];
+
+function Carousel({ images, speed, t }) {
     const [index, setIndex] = useState(0);
     const [paused, setPaused] = useState(false);
-    const delay = images[index].intervalMs ?? 1000;
+    const [dragging, setDragging] = useState(false);
+    const start = useRef(null);
+    const bar = useRef(null);
+    const progress = useRef({index: 0, fraction: 0});
+    const delay = (images[index].intervalMs ?? 1000) / speed;
+    const count = images.length;
+    const move = useCallback(step => setIndex(i => (i + step + count) % count), [count]);
     useEffect(() => {
-        if (paused || images.length < 2) return;
-        const timer = setTimeout(() => setIndex(i => (i + 1) % images.length), delay);
-        return () => clearTimeout(timer);
-    }, [index, delay, paused, images.length]);
-    return <div className="relative mx-auto grid w-full max-w-3xl overflow-hidden rounded-2xl bg-amber-100" data-story-carousel>
-        {images.map((image, i) => <img key={i} src={resolveResourceUrl(image.url)} alt={image.alt || ''}
-            aria-hidden={i !== index} className="col-start-1 row-start-1 h-full max-h-[64vh] w-full object-contain motion-safe:transition-opacity"
+        const line = bar.current;
+        if (!line) return;
+        const fraction = progress.current.index === index ? progress.current.fraction : 0;
+        progress.current = {index, fraction};
+        line.style.transform = `scaleX(${fraction})`;
+        if (paused || dragging) return;
+        const remaining = delay * (1 - fraction);
+        const started = performance.now();
+        const animation = line.animate?.([{transform: `scaleX(${fraction})`}, {transform: 'scaleX(1)'}],
+            {duration: remaining, fill: 'forwards'});
+        const timer = setTimeout(() => move(1), remaining);
+        return () => {
+            clearTimeout(timer);
+            progress.current.fraction = Math.min(1, fraction + (performance.now() - started) / delay);
+            animation?.cancel();
+        };
+    }, [index, delay, paused, dragging, move]);
+    const control = 'absolute top-1/2 -translate-y-1/2 rounded-full bg-black/40 p-2 text-white hover:bg-black/65';
+    return <div className="relative mx-auto aspect-[4/3] max-h-[64vh] w-full max-w-3xl overflow-hidden rounded-2xl bg-amber-100 touch-pan-y select-none" data-story-carousel
+        onPointerDown={event => {
+            if (count < 2 || event.button !== 0 || event.target.closest('button') || start.current) return;
+            event.currentTarget.setPointerCapture?.(event.pointerId);
+            start.current = {id: event.pointerId, x: event.clientX, y: event.clientY};
+            setDragging(true);
+        }}
+        onPointerUp={event => {
+            const origin = start.current;
+            if (!origin || origin.id !== event.pointerId) return;
+            start.current = null;
+            setDragging(false);
+            const dx = event.clientX - origin.x;
+            if (Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(event.clientY - origin.y)) move(dx < 0 ? 1 : -1);
+        }}
+        onLostPointerCapture={() => { start.current = null; setDragging(false); }}
+        onPointerCancel={() => { start.current = null; setDragging(false); }}>
+        {images.map((image, i) => <img key={i} draggable={false} src={resolveResourceUrl(image.url)} alt={image.alt || ''}
+            aria-hidden={i !== index} className="absolute inset-0 h-full w-full object-contain motion-safe:transition-opacity"
             style={{opacity: i === index ? 1 : 0, transitionDuration: `${Math.min(delay / 2, 400)}ms`}} />)}
-        {images.length > 1 && <button type="button" onClick={() => setPaused(value => !value)}
-            className="absolute bottom-3 right-3 rounded-full bg-black/60 px-3 py-1 text-sm text-white">
-            {paused ? '▶' : 'Ⅱ'} · {index + 1} / {images.length}
-        </button>}
+        {count > 1 && <>
+            <button type="button" className={`${control} left-2`} aria-label={t('story_slide_prev', '上一张')} onClick={() => move(-1)}><ChevronLeft size={20}/></button>
+            <button type="button" className={`${control} right-2`} aria-label={t('story_slide_next', '下一张')} onClick={() => move(1)}><ChevronRight size={20}/></button>
+            <button type="button" onClick={() => setPaused(value => !value)}
+                aria-label={paused ? t('story_slide_resume', '继续轮播') : t('story_slide_pause', '暂停轮播')}
+                className="absolute bottom-5 right-3 rounded-full bg-black/60 px-3 py-1 text-sm text-white">
+                {paused ? '▶' : 'Ⅱ'} · {index + 1} / {count}
+            </button>
+            <div className="absolute inset-x-3 bottom-2 flex gap-1" aria-hidden="true">
+                {images.map((_, i) => <div key={i} className="h-1 flex-1 overflow-hidden rounded-full bg-black/30">
+                    <div ref={i === index ? bar : null} className="h-full origin-left bg-white" style={{transform: `scaleX(${i < index ? 1 : 0})`}} />
+                </div>)}
+            </div>
+        </>}
     </div>;
 }
 
@@ -99,6 +147,8 @@ export default function StoryReader({
     t,
 }) {
     const [sequence, setSequence] = useState(1);
+    const [savedSpeed, setSpeed] = useLocalSetting('storyReader:carouselSpeed', 1);
+    const speed = carouselSpeeds.includes(savedSpeed) ? savedSpeed : 1;
     const [savedVideoVolume, setVideoVolume] = useLocalSetting('storyReader:videoVolume', 1);
     const videoVolume = Number.isFinite(Number(savedVideoVolume))
         ? Math.max(0, Math.min(1, Number(savedVideoVolume)))
@@ -506,7 +556,8 @@ export default function StoryReader({
     if (!open || !story) return null;
 
     const scale = FONT_SCALES[fontKey] || 1;
-    const primaryImage = !pictures[0]?.position || pictures[0].position === 'auto' ? pictures[0] : null;
+    const autoCarousel = pictures.filter(image => ['auto', 'carousel', 'top'].includes(image.position || 'auto')).length > 1;
+    const primaryImage = !autoCarousel && (!pictures[0]?.position || pictures[0].position === 'auto') ? pictures[0] : null;
     const mediaPart = primaryImage ? part : {...part, images: []};
     const mediaLayout = resolveStoryMediaLayout({ part: mediaPart, fontScale: scale, viewportWidth, videoAspectRatio });
     const videoPosition = mediaLayout.videoPosition;
@@ -516,6 +567,7 @@ export default function StoryReader({
     pictures.forEach((image, i) => {
         if (image.position === 'inline') return;
         let position = image.position || 'auto';
+        if (autoCarousel && (position === 'auto' || position === 'top')) position = 'carousel';
         if (position === 'auto') {
             if (!i && !mediaLayout.renderImageInArticle) return;
             position = i ? 'bottom' : imageLayout.replace('image_', '');
@@ -594,7 +646,7 @@ export default function StoryReader({
     const storyArticle = part ? (
         <article className="grid min-w-0 gap-7">
             <Pictures images={slots.top} />
-            {slots.carousel.length > 0 && <Carousel images={slots.carousel} key={JSON.stringify([part.partId, part.sequence, slots.carousel])} />}
+            {slots.carousel.length > 0 && <Carousel speed={speed} t={t} images={slots.carousel} key={JSON.stringify([part.partId, part.sequence, slots.carousel])} />}
             <div className="grid min-w-0 items-center gap-7" style={{gridTemplateColumns: [
                 slots.left.length && 'minmax(0,1fr)', 'minmax(0,1.5fr)', slots.right.length && 'minmax(0,1fr)',
             ].filter(Boolean).join(' ')}}>
@@ -664,6 +716,14 @@ export default function StoryReader({
                     </div>
                 </div>
                 <div className="flex items-center gap-1">
+                    {autoCarousel && <label className="flex shrink-0 items-center gap-1 text-xs text-amber-900">
+                        <span className="hidden sm:inline">{t('story_slide_speed', '轮播速度')}</span>
+                        <select className="h-8 rounded-lg border border-amber-200 bg-amber-50 px-1" value={speed}
+                            aria-label={t('story_slide_speed', '轮播速度')} title={t('story_slide_speed', '轮播速度')}
+                            onChange={event => setSpeed(Number(event.target.value))}>
+                            {carouselSpeeds.map(rate => <option key={rate} value={rate}>{rate}×</option>)}
+                        </select>
+                    </label>}
                     <Popover open={settingsOpen} onOpenChange={setSettingsOpen}>
                         <PopoverTrigger asChild>
                             <Button variant="ghost" size="icon" title={t('story_display_settings', '阅读设置')}>
