@@ -756,12 +756,12 @@
     "executionThinking": {
         "persistent": "持续思考",
         "inFlight": "本轮思考中",
-        "enabled": "下一轮思考：开",
-        "disabled": "下一轮思考：关",
-        "hint": "控制下一次尚未开始的模型请求；成功完成后自动关闭。持续思考由执行工具控制。",
+        "enabled": "任务思考：开",
+        "disabled": "任务思考：关",
+        "hint": "从下一次模型请求起持续生效，直到再次调整或当前任务结束。",
         "unsupported": "当前模型不支持切换思考",
         "error": "无法修改思考状态，请重试。",
-        "nextRequest": "下一次模型请求的思考强度"
+        "remainingRequests": "当前任务后续请求的思考强度"
     },
     "documentCollaborators": {
         "title": "在线协作者",

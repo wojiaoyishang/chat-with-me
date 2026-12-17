@@ -10,15 +10,11 @@ export default function ExecutionThinkingControl({ execution }) {
     const [draft, setDraft] = useState(null);
     const thinking = execution?.thinking || {};
     const items = thinking.items || [];
-    const selected = thinking.nextOverride
-        ? thinking.nextOnce
-            ? thinking.nextEffort
-            : 'none'
-        : thinking.persistent
-          ? thinking.defaultEffort !== 'none'
-              ? thinking.defaultEffort
-              : items.find((item) => item.id !== 'none')?.id
-          : 'none';
+    const selected = thinking.persistent
+        ? thinking.defaultEffort !== 'none'
+            ? thinking.defaultEffort
+            : items.find((item) => item.id !== 'none')?.id
+        : 'none';
     const value = items.some((item) => item.id === selected)
         ? selected
         : items.find((item) => item.id !== 'none')?.id || 'none';
@@ -30,7 +26,7 @@ export default function ExecutionThinkingControl({ execution }) {
                 conversationId: execution.conversationId,
                 runId: execution.runId || null,
                 turnId: execution.turnId || null,
-                payload: { executionId: execution.executionId, enable: effort !== 'none', effort },
+                payload: { executionId: execution.executionId, scope: 'execution', enable: effort !== 'none', effort },
             });
             if (response?.success !== true) throw new Error(response?.value || t('executionThinking.error'));
             if (response.value?.execution) upsertExecution(response.value.execution);
@@ -46,7 +42,7 @@ export default function ExecutionThinkingControl({ execution }) {
         <BuiltinSliderButton
             tool={{
                 mode: 'slider',
-                text: 'executionThinking.nextRequest',
+                text: 'executionThinking.remainingRequests',
                 items,
                 disabled: pending || !thinking.supported || !execution?.active || execution.status === 'cancelling',
             }}

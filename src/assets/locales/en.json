@@ -757,12 +757,12 @@
     "executionThinking": {
         "persistent": "Persistent thinking",
         "inFlight": "Thinking this round",
-        "enabled": "Next round: on",
-        "disabled": "Next round: off",
-        "hint": "Applies to the next unstarted request; clears after success. Execution tools control persistent thinking.",
+        "enabled": "Task reasoning: on",
+        "disabled": "Task reasoning: off",
+        "hint": "Applies from the next request until changed or the current task ends.",
         "unsupported": "This model does not support thinking controls",
         "error": "Unable to change thinking. Please retry.",
-        "nextRequest": "Reasoning for the next model request"
+        "remainingRequests": "Reasoning for all remaining requests in this task"
     },
     "documentCollaborators": {
         "title": "Online collaborators",
