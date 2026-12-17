@@ -83,7 +83,7 @@ export default function InspectorMessageBrowser({section, activeMessageId, onJum
         setCompactionOpen(true);
     };
 
-    const run = async (action, instruction = '') => {
+    const run = async (action, options = {}) => {
         if (!conversationId || !selected.size || request.current || !freeze.canMutate()) return;
         const compress = action === 'compress';
         if (compress && (!compactionSelection || selectionChanged || compressionBlock)) return;
@@ -99,7 +99,7 @@ export default function InspectorMessageBrowser({section, activeMessageId, onJum
             let result = await apiClient.post(endpoint, {
                 action, messageIds: selection.messageIds,
                 ...(selection.orderFingerprint ? {orderFingerprint: selection.orderFingerprint} : {}),
-                ...(compress ? {instruction} : {}),
+                ...(compress ? options : {}),
             }, {signal: controller.signal});
             if (!active()) return;
             if (compress) {
@@ -173,7 +173,7 @@ export default function InspectorMessageBrowser({section, activeMessageId, onJum
                 </div>
             </div>}/>
         <MessageCompactionDialog open={compactionOpen} onOpenChange={setCompactionOpen}
-            onSubmit={instruction => run('compress', instruction)} messageCount={compactionSelection?.messageIds.length}
+            onSubmit={options => run('compress', options)} messageCount={compactionSelection?.messageIds.length}
             pending={pending === 'compress'} blocked={freeze.blocked || Boolean(selectionChanged || compressionBlock)}
             error={error || (!pending && (selectionChanged ? '消息链已变化，请关闭后重新选择。' : compressionBlock))}/>
     </div>;

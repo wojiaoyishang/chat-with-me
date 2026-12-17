@@ -22,7 +22,7 @@ export default function useMessageContextAction({conversationId, messageId, tool
         return () => { request.current?.abort(); request.current = null; };
     }, [identity]);
 
-    const run = async (action, {instruction = ''} = {}) => {
+    const run = async (action, options = {}) => {
         if (request.current || !freeze.canMutate()) return false;
         const controller = new AbortController();
         const requestIdentity = identity;
@@ -35,7 +35,7 @@ export default function useMessageContextAction({conversationId, messageId, tool
             const endpoint = `${apiEndpoint.CHAT_MESSAGES_ENDPOINT}/${encodeURIComponent(messageId)}/context`;
             let response = await apiClient.post(endpoint, {
                 conversationId, action, ...(toolCallId ? {toolCallId} : {}),
-                ...(action === 'compress' ? {instruction} : {}),
+                ...(action === 'compress' ? options : {}),
             }, {signal: controller.signal});
             if (!active()) return false;
             if (action === 'compress') {

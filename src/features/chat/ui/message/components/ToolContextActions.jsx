@@ -24,8 +24,8 @@ export default function ToolContextActions({conversationId, messageId, toolCallI
         </>}
         <MessageCompactionDialog tool open={compactionOpen} onOpenChange={setCompactionOpen}
             pending={action.pending} error={action.error} blocked={action.blocked}
-            onSubmit={async instruction => {
-                if (await action.run('compress', {instruction})) setCompactionOpen(false);
+            onSubmit={async options => {
+                if (await action.run('compress', options)) setCompactionOpen(false);
             }}/>
     </span>;
 }

@@ -122,8 +122,8 @@ export default function MessageSettingsMenu({msg, msgId, conversationId, readonl
         </DropdownMenu>
         <MessageCompactionDialog open={compactionOpen} pending={contextAction.pending} error={contextAction.error} blocked={freeze.blocked}
             onOpenChange={next => {setCompactionOpen(next); onOpenChange?.(open || next);}}
-            onSubmit={async instruction => {
-                if (await contextAction.run('compress', {instruction})) {
+            onSubmit={async options => {
+                if (await contextAction.run('compress', options)) {
                     setCompactionOpen(false);
                     onOpenChange?.(false);
                 }

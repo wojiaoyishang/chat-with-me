@@ -253,6 +253,22 @@ test('compression polls only its accepted job and applies its result without rel
     assert.equal(ui.fixture.toasts.at(-1)[0], '上下文已压缩');
 });
 
+test('manual compression requires text and submits a summary without AI instructions', async t => {
+    const ui = await setup(t, {post: async () => ({jobId: 'job', status: 'completed', result: {contextRevision: 8}})});
+    await ui.render();
+    await ui.open();
+    await ui.click(ui.button('压缩此消息'));
+    await ui.click(ui.button('手动填写'));
+    assert.ok(ui.button('保存摘要').disabled);
+    const input = document.querySelector('textarea');
+    await act(async () => {
+        Object.getOwnPropertyDescriptor(ui.dom.window.HTMLTextAreaElement.prototype, 'value').set.call(input, '保留这句话');
+        input.dispatchEvent(new ui.dom.window.Event('input', {bubbles: true}));
+    });
+    await ui.click(ui.button('保存摘要'));
+    assert.deepEqual(ui.fixture.posts[0][1], {conversationId: 'chat-one', action: 'compress', summary: '保留这句话'});
+});
+
 test('tool compression also accepts a prompt and cancelling the dialog sends no request', async t => {
     const ui = await setup(t, {post: async () => ({jobId: 'tool-job', status: 'completed', result: {contextRevision: 8}})});
     await ui.renderTool();
