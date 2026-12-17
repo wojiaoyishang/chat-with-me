@@ -99,7 +99,7 @@ const timelineTimestamp = (item) => {
 };
 
 const ExecutionWindow = memo(
-    ({ execution, open, onOpenChange, dockTarget = null, dockMount = null, ownerMessage = null, navigationRequest = null,
+    ({ execution, selectedModel, open, onOpenChange, dockTarget = null, dockMount = null, ownerMessage = null, navigationRequest = null,
         onNavigationHandled }) => {
         const freeze = useConversationMutationGuard(execution?.conversationId);
         const [actionPending, setActionPending] = useState(false);
@@ -235,7 +235,8 @@ const ExecutionWindow = memo(
                     conversationId: execution.conversationId,
                     runId: execution.runId || null,
                     turnId: execution.turnId || null,
-                    payload: { executionId: execution.executionId },
+                    payload: { executionId: execution.executionId,
+                        ...(event === 'execution.resume' && {model: selectedModel.id}) },
                 });
                 if (result?.success === false) throw new Error(realtimeActionErrorMessage(result));
                 if (event === 'execution.cancel') {
@@ -296,14 +297,16 @@ const ExecutionWindow = memo(
                 <div className="min-w-0 text-xs leading-5 text-gray-400">
                     {active
                         ? '追加要求请直接在聊天输入框发送；Runtime 会在安全边界纳入当前执行。'
-                        : '执行记录仍可查看；可恢复执行会创建新的实际 Run 继续执行。'}
+                        : recoverable
+                            ? selectedModel?.id ? `将使用当前模型继续：${selectedModel.name || selectedModel.id}` : '请先在聊天页选择模型。'
+                            : '执行记录仍可查看。'}
                 </div>
                 <div className="flex shrink-0 gap-2">
                     {active && <ExecutionPauseControl execution={execution} />}
                     {recoverable && !active && (
                         <Button
                             variant="outline"
-                            disabled={freeze.blocked || actionPending}
+                            disabled={freeze.blocked || actionPending || !selectedModel?.id}
                             onClick={() => requestAction('execution.resume')}
                         >
                             <RotateCcw className="mr-1.5 h-4 w-4" />

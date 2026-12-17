@@ -4,7 +4,7 @@ import {onEvent} from '@/context/useEventStore.jsx';
 import ExecutionWindow from './ExecutionWindow.jsx';
 import {closeExecution, consumeExecutionNavigation, upsertExecution, useExecutionStore} from './useExecutionStore.js';
 
-const ExecutionHost = memo(({conversationId, messageOrder = [], messages = {}}) => {
+const ExecutionHost = memo(({conversationId, selectedModel, messageOrder = [], messages = {}}) => {
     const normalized = String(conversationId || '').trim();
     const session = useExecutionStore((state) => normalized ? state.sessions[normalized] || null : null);
     const execution = session?.activeExecutionId ? session.executions[session.activeExecutionId] || null : null;
@@ -79,6 +79,7 @@ const ExecutionHost = memo(({conversationId, messageOrder = [], messages = {}}) 
         <ExecutionWindow
             key={JSON.stringify([normalized, execution.executionId, ownerMessageId])}
             execution={execution}
+            selectedModel={selectedModel}
             open
             dockTarget={dockTarget}
             dockMount={dockMount}

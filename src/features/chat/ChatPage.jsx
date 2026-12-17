@@ -4026,7 +4026,8 @@ function ChatPage({
                         data-cwm-conversation-id={conversationId || ''}
                         className="relative h-full w-0 shrink-0 overflow-hidden bg-white"
                     />
-                    <ExecutionHost conversationId={conversationId} messageOrder={messagesOrder} messages={messages} />
+                    <ExecutionHost conversationId={conversationId} messageOrder={messagesOrder} messages={messages}
+                        selectedModel={selectedModel} />
 
                     {avatarSceneOpen && (
                         <AvatarScenePanel
