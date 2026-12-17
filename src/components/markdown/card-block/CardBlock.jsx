@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import ExecutionPlan from '@/features/execution/ExecutionPlan.jsx';
 import {
     BookOpen,
     Code,
@@ -236,6 +237,8 @@ const CardBlock = memo(({
                 />
             );
 
+        case 'executionPlan':
+            return <ExecutionPlan content={content} />;
         case 'executionStatus':
             return (
                 <ExecutionStatus

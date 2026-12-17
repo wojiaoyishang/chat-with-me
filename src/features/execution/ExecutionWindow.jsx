@@ -33,6 +33,7 @@ import ExecutionErrorMessage from './ExecutionErrorMessage.jsx';
 import ExecutionGuidanceRecord from './ExecutionGuidanceRecord.jsx';
 import AgentMessageRecord from './AgentMessageRecord.jsx';
 import {isQueuedExecutionGuidance, isWidgetExecutionGuidance} from './executionStatusModel.js';
+import ExecutionPlan from './ExecutionPlan.jsx';
 import {compareExecutionTimelineRows, findExecutionTimelineItem} from './executionTimelineModel.js';
 
 const EMPTY_REPLACEMENTS = {};
@@ -366,7 +367,7 @@ const ExecutionWindow = memo(
                             </section>
                         )}
 
-                        {Array.isArray(execution?.plan) && execution.plan.length > 0 && (
+                        {execution?.checklist?.length > 0 ? <ExecutionPlan items={execution.checklist} /> : Array.isArray(execution?.plan) && execution.plan.length > 0 && (
                             <section className="mb-6">
                                 <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-400">
                                     执行计划
