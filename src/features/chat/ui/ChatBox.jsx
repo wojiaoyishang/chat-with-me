@@ -903,9 +903,11 @@ function ChatBox({
         const execution = retry
             ? useExecutionStore.getState().sessions[conversationId]?.executions[retry.execution.executionId] || retry.execution
             : activeExecutionRef.current;
-        const initialSendButtonStatus = turnSubmissionPhaseRef.current === 'running' && sendButtonStatusRef.current === 'normal'
+        const buttonStatus = turnSubmissionPhaseRef.current === 'running' && sendButtonStatusRef.current === 'normal'
             ? 'generating'
             : sendButtonStatusRef.current;
+        // A late task status must never turn an edit into an empty stop request.
+        const initialSendButtonStatus = wasEditing && buttonStatus === 'generating' ? 'normal' : buttonStatus;
         const executionStatus = String(execution?.status || '').toLowerCase();
         const executionAcceptsGuidance = Boolean(
             execution?.active && executionStatus !== 'cancelling' && executionStatus !== 'cancelled',
@@ -1129,7 +1131,7 @@ function ChatBox({
                     messageContent: currentContent,
                     toolsStatus: buildOutboundToolsStatus(),
                     isEditMessage: wasEditing,
-                    editMessageId: editMessageId,
+                    editMessageId: activeEditDraft?.messageId ?? editMessageId,
                     attachments: attachmentsMeta,
                     sendButtonStatus: initialSendButtonStatus,
                     admissionPolicy: 'auto',
@@ -1240,7 +1242,7 @@ function ChatBox({
                 keyboardExecutionStatus !== 'cancelling' &&
                 (Boolean(messageContentRef.current.trim()) || attachmentsMetaRef.current.length > 0) &&
                 !executionGuidancePendingRef.current;
-            if (sendButtonStatusRef.current !== 'normal' && !canSteerExecution) {
+            if (sendButtonStatusRef.current !== 'normal' && !canSteerExecution && !isEditMessageRef.current) {
                 toast.warning(t('is_generating_try_later'));
                 return;
             }
@@ -2897,12 +2899,12 @@ function ChatBox({
                                 }
                             >
                                 <ComposerPrimaryAction
-                                    status={effectiveSendButtonStatus}
+                                    status={isEditMessage && effectiveSendButtonStatus === 'generating' ? 'normal' : effectiveSendButtonStatus}
                                     submissionPending={submissionPending}
                                     messageContent={messageContent}
                                     attachmentsMeta={attachmentsMeta}
                                     onSend={handleSendMessage}
-                                    executionActive={Boolean(activeExecution?.active)}
+                                    executionActive={!isEditMessage && Boolean(activeExecution?.active)}
                                     executionStatus={activeExecution?.status || ''}
                                     executionGuidancePending={isExecutionGuidancePending}
                                     isEditMessage={isEditMessage}

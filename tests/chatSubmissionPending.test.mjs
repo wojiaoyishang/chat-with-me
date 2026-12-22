@@ -318,6 +318,22 @@ test('manual system/assistant saves retain the composer lock without entering mo
     }
 });
 
+test('a stale generating status cannot convert an assistant edit into a stop', async () => {
+    const harness = composerHarness({
+        currentRole: {name: 'assistant'},
+        isEditMessageRef: {current: true},
+        editDraftRef: {current: {messageId: 'task', mode: 'edit'}},
+        sendButtonStatusRef: {current: 'generating'},
+        onSendMessage: (value) => { harness.state.sends.push(value); return {success: true}; },
+    });
+    await harness.send();
+    const [request] = harness.state.sends;
+    assert.equal(request.editMessageId, 'task');
+    assert.equal(request.isEditMessage, true);
+    assert.equal(request.messageContent, 'message');
+    assert.equal(request.sendButtonStatus, 'normal');
+});
+
 test('reconnection keeps loading until an authoritative restored status replaces the old turn lock', () => {
     for (const restoredStatus of ['normal', 'generating', 'disabled']) {
         const state = { syncs: 0, submission: { turnId: 'old-turn', phase: 'running' } };
