@@ -494,6 +494,7 @@ const ModelCallDetails = ({ section }) => {
                             )}
                         </section>
 
+                        <ToolEnvironmentUsage selected={selected} />
                         <div className="flex flex-wrap gap-2">
                             {Object.entries(roleCounts).map(([role, count]) => (
                                 <Badge key={role} variant="outline">
@@ -741,6 +742,21 @@ const ContextBrowser = ({ section, onJump }) => {
 
 const ReplacementTree = ({ nodes, query = '' }) => nodes.length ? <div className="mt-2 space-y-1 border-l pl-3">{nodes.map((node, index) => <LazyDetails key={`${node.id}-${index}-${query.trim()}`} open={Boolean(query.trim() && JSON.stringify(node).toLowerCase().includes(query.trim().toLowerCase()))} className="text-xs"><summary className="cursor-pointer font-mono text-muted-foreground">replacement: <InspectorHighlight text={`${node.id}${node.diagnostic ? ` · ${node.diagnostic}` : ''}`} query={query} /></summary><pre className="pretty-scrollbar my-2 max-h-52 overflow-auto whitespace-pre-wrap break-words"><InspectorHighlight text={node.content || node.diagnostic || '(empty)'} query={query} /></pre><ReplacementTree nodes={node.children || []} query={query} /></LazyDetails>)}</div> : null;
 
+const ToolEnvironmentUsage = ({selected}) => (
+    selected?.toolExecutions?.some(row => row.metadata?.environment?.length) && (
+        <details className="rounded-lg border p-3 text-sm">
+            <summary className="cursor-pointer font-medium">本次工具引用的环境变量</summary>
+            {selected.toolExecutions.flatMap(row => (row.metadata?.environment || []).map((v, index) => (
+                <div key={row.toolExecutionId + ':' + index} className="mt-2 flex flex-wrap items-center gap-2 break-all">
+                    <code>{v.name}</code>
+                    <Badge variant="outline">{{global:'全局', account:'账户', session:'会话'}[v.scope]} · {v.kind}</Badge>
+                    <span className="text-xs text-muted-foreground" title={v.revision}>{v.tool} · {v.revision.slice(0, 8)}</span>
+                </div>
+            )))}
+        </details>
+    )
+);
+
 const ToolBrowser = ({ section, onLoadToolCall, loadingToolCallId }) => {
     const calls = Array.isArray(section?.modelCalls) ? section.modelCalls : [];
     const [selectedId, setSelectedId] = useState(section?.selectedModelCallId || calls.at(-1)?.modelCallId || '');
@@ -819,6 +835,7 @@ const ToolBrowser = ({ section, onLoadToolCall, loadingToolCallId }) => {
                     </div>
                 ) : (
                     <>
+                        <ToolEnvironmentUsage selected={selected} />
                         <section className="flex flex-wrap gap-2">
                             <Badge>{tools.providerManaged ? 'Provider Native' : 'Prompt Managed'}</Badge>
                             <Badge variant="outline">启用 {tools.enabledNames?.length || 0}</Badge>

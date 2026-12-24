@@ -544,6 +544,9 @@ export function ResourceNode({ item, context, renderFields }) {
         const columns = item.columns || [];
         const valueText = (record, column) => {
             const value = getValue(record, column.key || column.field);
+            if (column.copyable && typeof value === 'string' && value) {
+                return <ReadonlyTextNode item={{variant:'inline', text:column.label, copyable:true}} value={value} context={context} />;
+            }
             return Object.hasOwn(column.labels || {}, String(value)) ? column.labels[String(value)] : displayValue(value);
         };
         const renderCards = () => <SettingsCardGrid columns={item.columnsCount}>{rows.map((record, index) => {
