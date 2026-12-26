@@ -41,6 +41,7 @@ const SelectItem = props => <option {...props}/>;
 const Virtuoso = React.forwardRef(({data, itemContent}, _ref) => <div>{data.map((item, index) => <div key={item.messageId}>{itemContent(index, item)}</div>)}</div>);
 const {Checkbox, MessageSummaryItem} = require('../temp/inspector-selection-components.cjs');
 const useConversationMutationGuard = () => fixture.freeze;
+const apiEndpoint = {CHAT_COMPACTION_RUNS_ENDPOINT: '/chat/compaction-runs'};
 const apiClient = {
     post: (...args) => {fixture.calls.push(args); return fixture.post(...args)},
     get: (...args) => {fixture.reads.push(args); return fixture.get(...args)},
@@ -256,6 +257,56 @@ test('advanced input window validates recent tokens, ignores hidden values and r
     await ui.click(ui.button('开始压缩'));
     assert.equal(ui.fixture.calls[1][1].windowMode, 'force');
     assert.equal('recentTokens' in ui.fixture.calls[1][1], false);
+});
+
+test('batch compression lazily validates the selected summary model parameters, including zero', async t => {
+    const ui = await setup(t);
+    ui.fixture.get = async () => ({
+        modelName: 'Summary', thinking: [{id: 'none', name: '关闭'}, {id: 'high', name: '高'}],
+        defaultThinking: 'high', defaultRecall: true, parameters: {
+            temperature: {title: '温度', type: 'number', minimum: 0, maximum: 2, multipleOf: 0.01},
+            top_p: {title: 'Top P', type: 'number', minimum: 0, maximum: 1},
+            max_tokens: {title: '最大输出 Token', type: 'integer', minimum: 1},
+        },
+    });
+    ui.fixture.post = async () => ({jobId: 'job', status: 'completed', result: {contextRevision: 5, messageStates: {}}});
+    await ui.click(ui.checkbox('a'));
+    await ui.click(ui.checkbox('d'));
+    await ui.click(ui.button('压缩所选'));
+    assert.equal(ui.fixture.reads.length, 0);
+    const details = document.querySelector('details');
+    const expand = () => act(async () => {
+        details.open = true;
+        details.dispatchEvent(new Event('toggle'));
+    });
+    await expand();
+    assert.equal(ui.fixture.reads[0][0], '/chat/compaction-runs/options');
+    assert.equal(ui.fixture.reads[0][1].params.conversationId, 'owned');
+    assert.match(details.textContent, /压缩模型 · Summary.*思考强度.*跟随会话 · 高.*跟随会话 · 允许.*context_recall/s);
+    const [, thinking, recall] = details.querySelectorAll('select');
+    const change = (control, value) => act(async () => {
+        const field = typeof control === 'string' ? details.querySelector('input[name="' + control + '"]') : control;
+        field.value = value;
+        field.dispatchEvent(new Event(field.tagName === 'INPUT' ? 'input' : 'change', {bubbles: true}));
+    });
+    await change(thinking, 'none');
+    await change(recall, 'deny');
+    for (const [field, value] of [['temperature', '2.1'], ['temperature', '0.005'], ['max_tokens', '3.5'], ['max_tokens', '0']]) {
+        await change(field, value);
+        assert.equal(ui.button('开始压缩').disabled, true);
+        await change(field, '');
+        assert.equal(ui.button('开始压缩').disabled, false);
+    }
+    await change('temperature', '0');
+    await change('max_tokens', '4096');
+    details.open = false;
+    await expand();
+    assert.equal(ui.fixture.reads.length, 1);
+    await ui.click(ui.button('开始压缩'));
+    assert.deepEqual(JSON.parse(JSON.stringify(ui.fixture.calls[0][1])), {
+        action: 'compress', messageIds: ['a', 'd'], orderFingerprint: 'chain', instruction: '',
+        thinking: 'none', allowRecall: false, parameters: {temperature: 0, max_tokens: 4096},
+    });
 });
 
 test('compression refuses a stale selection and disallows protected messages', async t => {

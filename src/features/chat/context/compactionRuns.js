@@ -41,7 +41,7 @@ export function mergeRunPage(previous, page) {
         if (!Number.isInteger(event.seq) || event.seq <= after) continue;
         after = event.seq;
         const last = entries.at(-1);
-        if (['text_delta', 'tool_delta'].includes(event.kind) && last?.kind === event.kind
+        if (['thinking_delta', 'text_delta', 'tool_delta'].includes(event.kind) && last?.kind === event.kind
             && (!event.name || !last.name || event.name === last.name)) {
             entries[entries.length - 1] = {...last, name: last.name || event.name,
                 text: (last.text || '') + (event.text || '')};
@@ -52,4 +52,30 @@ export function mergeRunPage(previous, page) {
     if (Number.isInteger(page.nextAfter)) after = Math.max(after, page.nextAfter);
     if (page.hasMore && after <= previous.after) throw new Error('压缩记录位置无效，请重试。');
     return {run: page.run, entries, after};
+}
+
+// Calls are serialized. Keep a provider usage report (or an older commit marker)
+// between the arguments and result, and never match across a new generation.
+export function compactionTraceRows(entries) {
+    const rows = [];
+    for (const entry of entries) {
+        const last = rows.at(-1);
+        if (entry.kind === 'stage' && entry.stage === 'generating' && entry.round === 1
+            && last?.entry.kind === 'stage' && last.entry.stage === 'generating' && !last.entry.round) {
+            last.entry = {...last.entry, ...entry};
+            continue;
+        }
+        if (last?.entry.kind === 'tool_delta' && !last.outcome) {
+            if (!last.metadata && (entry.kind === 'usage' || (entry.kind === 'stage' && entry.stage === 'committing'))) {
+                last.metadata = entry;
+                continue;
+            }
+            if (entry.kind === 'tool_result' && (!entry.name || !last.entry.name || entry.name === last.entry.name)) {
+                last.outcome = entry;
+                continue;
+            }
+        }
+        rows.push({entry});
+    }
+    return rows;
 }

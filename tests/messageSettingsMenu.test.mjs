@@ -8,9 +8,12 @@ import {createRoot} from 'react-dom/client';
 
 const translations = JSON.parse(fs.readFileSync('src/assets/locales/zh.json', 'utf8'));
 const realComponents = new Set(['MessageItem.jsx', 'MessageActions.jsx', 'MessageTools.jsx', 'MessagePaginator.jsx', 'MessageSettingsMenu.jsx', 'MessageCompactionDialog.jsx', 'MessageBadges.jsx', 'ToolContextActions.jsx', 'IgnoredContextIndicator.jsx', 'ContextStateIndicator.jsx', 'MessageContextBadges.jsx', 'ConversationFreezeContext.jsx']);
+realComponents.add('ContextUsageRing.jsx');
 await build({
     stdin: {contents: `export {default} from './src/features/chat/ui/message/components/MessageItem.jsx';
         export {default as ToolContextActions} from './src/features/chat/ui/message/components/ToolContextActions.jsx';
+        export {HistoryCompactionDialog} from './src/features/chat/context/ContextUsageRing.jsx';
+        export {openHistoryCompaction} from './src/features/chat/context/compactionRuns.js';
         export {useExecutionStore} from './src/features/execution/useExecutionStore.js';`, resolveDir: process.cwd()},
     outfile: 'temp/message-settings-react-test.mjs',
     bundle: true, packages: 'external', platform: 'node', format: 'esm', jsx: 'automatic',
@@ -26,8 +29,8 @@ await build({
             let contents;
             if (path === '@/lib/apiClient.js') contents = 'export default {get:(...args)=>globalThis.__messageSettings.api.get(...args),patch:(...args)=>globalThis.__messageSettings.api.patch(...args),post:(...args)=>globalThis.__messageSettings.api.post(...args)}';
             else if (path.endsWith('/compactionRuns.js')) contents = fs.readFileSync('src/features/chat/context/compactionRuns.js', 'utf8');
-            else if (path === '@/config.js') contents = 'export const apiEndpoint={CHAT_MESSAGES_ENDPOINT:"/chat/messages",CHAT_MESSAGE_CONFIG_ENDPOINT:"/chat/message-config"}';
-            else if (path === '@/context/useEventStore.jsx') contents = 'export const emitEvent=envelope=>{globalThis.__messageSettings.events.push(envelope);globalThis.__messageSettings.apply?.(envelope);return{then:()=>Promise.resolve()}}';
+            else if (path === '@/config.js') contents = 'export const apiEndpoint={CHAT_MESSAGES_ENDPOINT:"/chat/messages",CHAT_MESSAGE_CONFIG_ENDPOINT:"/chat/message-config",CHAT_COMPACTION_RUNS_ENDPOINT:"/chat/compaction-runs"}';
+            else if (path === '@/context/useEventStore.jsx') contents = 'export const onEvent=()=>{},emitEvent=envelope=>{globalThis.__messageSettings.events.push(envelope);globalThis.__messageSettings.apply?.(envelope);return{then:()=>Promise.resolve()}}';
             else if (path === 'react-i18next') contents = 'export const useTranslation=()=>({t:(key,args)=>globalThis.__messageSettings.t(key,args)})';
             else if (path === 'sonner') contents = 'export const toast={success:(...args)=>globalThis.__messageSettings.toasts.push(args),error:(...args)=>globalThis.__messageSettings.toasts.push(args)}';
             else if (path === '@/lib/tools.jsx') contents = 'export const useIsMobile=()=>Boolean(globalThis.__messageSettings.mobile)';
@@ -84,7 +87,8 @@ async function setup(t, api = {}, initial = {}) {
         },
     };
     globalThis.__messageSettings = fixture;
-    const {default: MessageItem, ToolContextActions, useExecutionStore} = await import(`../temp/message-settings-react-test.mjs?test=${++moduleId}`);
+    const {default: MessageItem, ToolContextActions, useExecutionStore, HistoryCompactionDialog, openHistoryCompaction} =
+        await import(`../temp/message-settings-react-test.mjs?test=${++moduleId}`);
     const container = document.getElementById('root'), root = createRoot(container);
     function Harness({msgId = 'message-one', conversationId = 'chat-one', message = baseMessage(), additional = [], relatedMessages = {}}) {
         const [patches, setPatches] = useState({});
@@ -122,7 +126,11 @@ async function setup(t, api = {}, initial = {}) {
     const renderTool = (props = {}) => act(async () => root.render(
         React.createElement(ToolContextActions, {conversationId: 'chat-one', messageId: 'message-one', toolCallId: 'tool-one', ...props})));
 
-    return {container, dom, fixture, render, renderTool, button, click, open, useExecutionStore};
+    const openHistory = async conversationId => {
+        await act(async () => root.render(React.createElement(HistoryCompactionDialog, {conversationId})));
+        await act(async () => openHistoryCompaction(conversationId));
+    };
+    return {container, dom, fixture, render, renderTool, openHistory, button, click, open, useExecutionStore};
 }
 
 test('resumed execution makes its original message readonly until the authoritative execution ends', async t => {
@@ -273,10 +281,22 @@ test('compression polls only its accepted job and applies its result without rel
 });
 
 test('manual compression requires text and submits a summary without AI instructions', async t => {
-    const ui = await setup(t, {post: async () => ({jobId: 'job', status: 'completed', result: {contextRevision: 8}})});
+    const ui = await setup(t, {
+        get: async path => path === '/chat/message-config' ? catalog : {
+            modelName: '摘要', thinking: [{id: 'high', name: '高'}], parameters: {max_tokens: {type: 'integer', minimum: 1}},
+        },
+        post: async () => ({jobId: 'job', status: 'completed', result: {contextRevision: 8}}),
+    });
     await ui.render();
     await ui.open();
     await ui.click(ui.button('压缩此消息'));
+    await ui.click(document.querySelector('details summary'));
+    const field = document.querySelector('[name="max_tokens"]');
+    await act(async () => {
+        field.value = '-50';
+        field.dispatchEvent(new Event('input', {bubbles: true}));
+    });
+    assert.ok(ui.button('开始压缩').disabled);
     await ui.click(ui.button('手动填写'));
     assert.equal(document.querySelector('select'), null, 'handwritten summaries do not use model settings');
     assert.ok(ui.button('保存摘要').disabled);
@@ -321,6 +341,56 @@ test('tool compaction can override a conversation level with automatic selection
     assert.deepEqual(ui.fixture.posts[0][1], {
         conversationId: 'chat-one', action: 'compress', toolCallId: 'tool-one', instruction: '', level: 'auto',
     });
+});
+
+test('tool compaction retries model options, overrides inherited thinking and allows recall for one job', async t => {
+    const ui = await setup(t, {
+        get: async () => {
+            if (ui.fixture.gets.length === 1) throw new Error('选项读取失败');
+            return {modelName: '摘要模型', thinking: [{id: 'medium', name: '中'}], defaultThinking: 'medium', defaultRecall: false, parameters: {}};
+        },
+        post: async () => ({jobId: 'tool-job', status: 'completed', result: {contextRevision: 8}}),
+    });
+    await ui.renderTool();
+    await ui.click(ui.button('压缩'));
+    await ui.click(document.querySelector('details summary'));
+    assert.match(document.body.textContent, /选项读取失败/);
+    assert.equal(ui.button('开始压缩').disabled, false);
+    await ui.click(ui.button('重新加载'));
+    const [, thinking, recall] = document.querySelectorAll('details select');
+    await act(async () => {
+        thinking.value = 'default';
+        thinking.dispatchEvent(new Event('change', {bubbles: true}));
+        recall.value = 'allow';
+        recall.dispatchEvent(new Event('change', {bubbles: true}));
+    });
+    await ui.click(ui.button('开始压缩'));
+    assert.deepEqual(ui.fixture.posts[0][1], {
+        conversationId: 'chat-one', action: 'compress', toolCallId: 'tool-one', instruction: '', thinking: 'default', allowRecall: true,
+    });
+    assert.ok(ui.fixture.gets[1][1].signal.aborted);
+});
+
+test('history compaction passes the conversation ID to advanced options and inherits untouched choices', async t => {
+    const ui = await setup(t, {
+        get: async () => ({modelName: '摘要模型', thinking: [], parameters: {top_p: {type: 'number', maximum: 1}}}),
+        post: async () => ({jobId: 'history-job', status: 'completed', result: {contextRevision: 8}}),
+    });
+    await ui.openHistory('chat-two');
+    assert.equal(ui.fixture.gets.length, 0);
+    assert.equal(ui.button('手动填写'), undefined);
+    await ui.click(document.querySelector('details summary'));
+    assert.equal(ui.fixture.gets[0][0], '/chat/compaction-runs/options');
+    assert.deepEqual(ui.fixture.gets[0][1].params, {conversationId: 'chat-two'});
+    assert.doesNotMatch(document.body.textContent, /思考强度/);
+    await act(async () => {
+        const field = document.querySelector('[name="top_p"]');
+        field.value = '0.8';
+        field.dispatchEvent(new Event('input', {bubbles: true}));
+    });
+    await ui.click(ui.button('开始压缩'));
+    assert.equal(ui.fixture.posts[0][0], '/chat/conversations/chat-two/context');
+    assert.deepEqual(ui.fixture.posts[0][1], {action: 'compact_history', instruction: '', parameters: {top_p: 0.8}});
 });
 
 test('duplicate forget clicks send one request and failures leave the original context intact', async t => {

@@ -154,6 +154,6 @@ export function HistoryCompactionDialog({conversationId}) {
             if (active()) setPending(false);
         }
     }
-    return open && <MessageCompactionDialog history open={open} onOpenChange={setOpen} blocked={freeze.blocked}
+    return open && <MessageCompactionDialog history conversationId={conversationId} open={open} onOpenChange={setOpen} blocked={freeze.blocked}
         pending={pending} error={error} onSubmit={start}/>;
 }

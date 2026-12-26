@@ -32,6 +32,8 @@ async function setup(t) {
         '@/config.js': "export const apiEndpoint={CHAT_COMPACTION_RUNS_ENDPOINT:'/runs'}",
         '@/lib/apiClient.js': 'export default {get:(...args)=>globalThis.getPage(...args)}',
         '@/lib/clientText.js': 'export const formatLocalTimestamp = String',
+        '@/lib/tools.jsx': 'export const copyTextToClipboard=text=>globalThis.copiedText.push(text)',
+        sonner: 'export const toast={success(){},error(){}}',
         '@/components/ui/dialog': `export const Dialog=({children})=><div>{children}</div>,
             DialogContent=Dialog,DialogHeader=Dialog,DialogTitle=Dialog,DialogDescription=Dialog,DialogClose=Dialog`,
         '@/components/ui/badge': 'export const Badge=({children})=><span>{children}</span>',
@@ -50,7 +52,7 @@ async function setup(t) {
                 builder.onResolve({filter: /^react\//}, ({path}) => ({path, external: true}));
                 builder.onResolve({filter: /^\.\/Inspector\w+\.jsx$/}, ({path}) => ({path, namespace: 'otherTab'}));
                 builder.onLoad({filter: /.*/, namespace: 'otherTab'}, () => ({loader: 'jsx', contents: 'export default ()=>null'}));
-                builder.onResolve({filter: /^@\//}, ({path}) => ({path, namespace: 'mock'}));
+                builder.onResolve({filter: /^(?:@\/|sonner$)/}, ({path}) => ({path, namespace: 'mock'}));
                 builder.onLoad({filter: /.*/, namespace: 'mock'}, ({path}) => ({loader: 'jsx', contents: mocks[path]}));
             },
         }]});
@@ -58,9 +60,15 @@ async function setup(t) {
     const dom = new JSDOM('<div id="root"></div>');
     globalThis.window = dom.window;
     globalThis.document = dom.window.document;
+    globalThis.copiedText = [];
     globalThis.IS_REACT_ACT_ENVIRONMENT = true;
     const root = createRoot(document.querySelector('#root'));
-    t.after(async () => { await act(() => root.unmount()); dom.window.close(); delete globalThis.getPage; });
+    t.after(async () => {
+        await act(() => root.unmount());
+        dom.window.close();
+        delete globalThis.getPage;
+        delete globalThis.copiedText;
+    });
     return {...components, root};
 }
 
@@ -161,6 +169,81 @@ test('inline task resumes after network loss, renders inert output and closes on
     await act(async () => changeBackend());
     assert.equal(reads[3].signal.aborted, true);
     assert.doesNotMatch(document.body.textContent, /压缩记录/);
+});
+
+async function openDetail({Host, Inline, root}, run) {
+    await act(async () => root.render(React.createElement(React.Fragment, null,
+        React.createElement(Host), React.createElement(Inline, {
+            conversationId: run.conversationId, content: JSON.stringify({runId: run.runId, state: run.status}),
+        }))));
+    await act(async () => document.querySelector('button').click());
+}
+
+test('multi-round traces expose only public analysis, pair tool results and copy inert Markdown', async t => {
+    const view = await setup(t);
+    const run = {runId: 'analysis', conversationId: 'chat-1', kind: 'task', status: 'completed'};
+    const body = '**计划**\n\n![附件](https://example.invalid/ping)\n\n[打开](javascript:alert(1))\n\n{{cardReplace id=x type=widget}}\n\n<img src=x>';
+    const events = [
+        {kind: 'stage', stage: 'generating', segment: 1, total: 2},
+        {kind: 'stage', stage: 'generating', round: 1, thinking: 'high', recallAvailable: true},
+        {kind: 'thinking_delta', text: '公开'},
+        {kind: 'thinking_delta', text: '分析'},
+        {kind: 'text_delta', text: body},
+        {kind: 'tool_delta', name: 'context_recall', text: '{"query":"A"}'},
+        {kind: 'usage', inputTokens: 11, outputTokens: 9},
+        {kind: 'tool_result', name: 'context_recall', success: true, result: '找到 <img src=x>'},
+        {kind: 'stage', stage: 'generating', round: 2},
+        {kind: 'thinking_delta', text: '再次分析'},
+        {kind: 'tool_delta', name: 'context_recall', text: '{"query":"B"}'},
+        {kind: 'tool_result', name: 'context_recall', success: false, error: '召回失败：超时'},
+        {kind: 'stage', stage: 'generating', round: 3},
+        {kind: 'tool_delta', name: 'context_compaction_submit', text: '{}'},
+        {kind: 'tool_result', name: 'context_compaction_submit', success: true, result: '已验证'},
+        {kind: 'finished', status: 'completed', summary: '**最终摘要**'},
+        {kind: 'private_reasoning', text: '隐藏内容'},
+    ].map((event, index) => ({...event, seq: index + 1}));
+    globalThis.getPage = async () => ({run, events});
+    await openDetail(view, run);
+    const buttons = () => [...document.querySelectorAll('button')];
+    const analyses = buttons().filter(b => b.textContent.includes('分析记录'));
+    assert.match(document.body.textContent, /第 1 轮 · 生成摘要 · 第 1\/2 段 · 思考：high · 可召回上下文/);
+    assert.equal(analyses.length, 2);
+    assert.equal(analyses[0].getAttribute('aria-expanded'), 'false');
+    await act(async () => analyses[0].click());
+    await act(async () => buttons().find(b => b.textContent.includes('已召回')).click());
+    assert.match(document.body.textContent, /第 1 轮.*公开分析.*计划.*context_recall.*已召回.*模型用量.*找到.*第 2 轮.*调用失败.*召回失败：超时.*第 3 轮.*context_compaction_submit.*已提交.*最终摘要/s);
+    assert.doesNotMatch(document.body.textContent, /隐藏内容|再次分析/);
+    assert.equal(document.querySelector('img,a,script,iframe,input,video'), null);
+    assert.ok([...document.querySelectorAll('strong')].some(s => s.textContent === '计划'));
+    await act(async () => document.querySelector('[aria-label="复制正文"]').click());
+    await act(async () => document.querySelector('[aria-label="复制压缩摘要"]').click());
+    assert.deepEqual(globalThis.copiedText, [body, '**最终摘要**']);
+});
+
+test('live analysis expands, merges replayed pages and collapses when text starts', {timeout: 8000}, async t => {
+    const view = await setup(t);
+    const run = {runId: 'analysis', conversationId: 'chat-1', kind: 'task', status: 'running'};
+    let fetching, finish;
+    const nextPageRequested = new Promise(resolve => {fetching = resolve;});
+    const nextPage = new Promise(resolve => {finish = resolve;});
+    const first = {seq: 1, kind: 'thinking_delta', text: '开始'};
+    globalThis.getPage = async (url, {params}) => {
+        if (!params.after) return {run, hasMore: true, events: [first]};
+        fetching();
+        return nextPage;
+    };
+    await openDetail(view, run);
+    await nextPageRequested;
+    const toggle = document.querySelector('button[aria-expanded]');
+    assert.equal(toggle.getAttribute('aria-expanded'), 'true');
+    assert.match(document.body.textContent, /正在分析.*开始/s);
+    await act(async () => finish({run: {...run, status: 'completed'}, events: [
+        first, {seq: 2, kind: 'thinking_delta', text: '补充'}, {seq: 3, kind: 'text_delta', text: '回答'},
+    ]}));
+    assert.equal(toggle.getAttribute('aria-expanded'), 'false');
+    assert.doesNotMatch(document.body.textContent, /开始补充/);
+    await act(async () => toggle.click());
+    assert.match(document.body.textContent, /分析记录开始补充回答/);
 });
 
 test('mobile edit follows the keyboard even when only visualViewport changes; blur restores full chat height', t => {

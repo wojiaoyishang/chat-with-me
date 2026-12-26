@@ -1,11 +1,16 @@
-import {memo, useEffect, useRef, useState} from 'react';
-import {ArrowLeft, Clock3, LoaderCircle, Wrench} from 'lucide-react';
+import {memo, useEffect, useMemo, useRef, useState} from 'react';
+import {ArrowLeft, Check, ChevronDown, CircleAlert, Clock3, Copy, LoaderCircle, Wrench} from 'lucide-react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import {toast} from 'sonner';
 import {Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle} from '@/components/ui/dialog';
 import {Button} from '@/components/ui/button';
 import {apiEndpoint} from '@/config.js';
 import apiClient from '@/lib/apiClient.js';
 import {formatLocalTimestamp} from '@/lib/clientText.js';
-import {isRunning, kinds, levelLabel, mergeRunPage, stages, statuses, tokenCount} from './compactionRuns.js';
+import {copyTextToClipboard} from '@/lib/tools.jsx';
+import {compactionTraceRows, isRunning, kinds, levelLabel, mergeRunPage, stages, statuses, tokenCount} from './compactionRuns.js';
+import useFollowOutputScroll from '../../../components/markdown/card-block/blocks/useFollowOutputScroll.js';
 import CompactionRunList, {RunReason, RunStatus, WindowNotice} from './CompactionRunList.jsx';
 
 const endpoint = apiEndpoint.CHAT_COMPACTION_RUNS_ENDPOINT;
@@ -27,41 +32,139 @@ function WindowMetrics({data}) {
 
 const isWindowStage = entry => entry.kind === 'stage' && entry.stage === 'generating' && entry.windowMode;
 
-const EventRow = memo(function EventRow({entry}) {
-    const {kind, text, name} = entry;
+// Trace content is untrusted data. Use the same Markdown dialect as the chat
+// without its cards, media fetches, custom URI handlers or executable controls.
+const plugins = [remarkGfm];
+const readOnlyElements = {
+    a: ({children}) => <span>{children}</span>,
+    img: ({alt}) => <span className="text-muted-foreground">[图片{alt ? `：${alt}` : ''}]</span>,
+    input: ({checked}) => <span>{checked ? '☑' : '☐'}</span>,
+    blockquote: ({children}) => <blockquote className="cwm-md-quote">{children}</blockquote>,
+    table: ({children}) => <div className="cwm-md-table-scroll pretty-scrollbar max-w-full overflow-x-auto"><table className="cwm-md-table">{children}</table></div>,
+};
+
+const Prose = memo(function Prose({text}) {
+    if (!text) return null;
+    return <div className="min-w-0 space-y-2 text-sm leading-relaxed [overflow-wrap:anywhere] [&_h1]:font-semibold [&_h2]:font-semibold [&_h3]:font-semibold [&_ul]:list-disc [&_ol]:list-decimal [&_ul]:pl-5 [&_ol]:pl-5 [&_pre]:whitespace-pre-wrap [&_pre]:rounded-lg [&_pre]:bg-muted [&_pre]:p-3 [&_code]:text-xs">
+        <ReactMarkdown remarkPlugins={plugins} components={readOnlyElements}>{text}</ReactMarkdown>
+    </div>;
+});
+
+function CopyButton({label, text}) {
+    const copy = async () => {
+        try {
+            await copyTextToClipboard(text);
+            toast.success('已复制');
+        } catch {
+            toast.error('复制失败，请手动选择文本复制。');
+        }
+    };
+    return <Button type="button" size="icon-sm" variant="ghost" className="size-7 shrink-0"
+        onClick={copy} aria-label={`复制${label}`} title={`复制${label}`}>
+        <Copy className="size-3.5"/>
+    </Button>;
+}
+
+function Disclosure({initiallyOpen, title, children, copy}) {
+    const [manual, setManual] = useState(null);
+    const open = manual ?? initiallyOpen;
+    return <div className="min-w-0">
+        <div className="flex min-w-0 items-center gap-1 text-sm text-muted-foreground">
+            <button type="button" aria-expanded={open} onClick={() => setManual(!open)}
+                className="flex min-h-8 min-w-0 flex-1 cursor-pointer items-center gap-2 text-left hover:text-foreground">
+                {title}
+                <ChevronDown aria-hidden className={`ml-auto size-3.5 shrink-0 motion-safe:transition-transform ${open ? 'rotate-180' : ''}`}/>
+            </button>
+            {copy}
+        </div>
+        {open && <div className="min-w-0 space-y-2 pt-1 motion-safe:animate-in motion-safe:fade-in-0">{children}</div>}
+    </div>;
+}
+
+function ToolText({text, label, active, failed}) {
+    const {scrollContainerRef, handleScroll, handleTouchMove, handleWheel} =
+        useFollowOutputScroll({contentKey: text, enabled: Boolean(active)});
+    const tone = failed ? 'border-red-300/50 bg-red-500/5 text-destructive'
+        : active != null ? 'border-sky-300/50 bg-sky-500/5' : 'border-border bg-muted/30';
+    return <div className={`overflow-hidden rounded-lg border text-xs ${tone}`}>
+        <div className="flex items-center justify-between gap-2 border-b pl-3 pr-1">
+            <span>{label}</span><CopyButton label={label} text={text}/>
+        </div>
+        <pre ref={scrollContainerRef} onWheel={handleWheel} onTouchMove={handleTouchMove} onScroll={handleScroll}
+            className="pretty-scrollbar m-0 max-h-60 overflow-auto whitespace-pre-wrap px-3 py-2 font-mono text-xs leading-5 [overflow-wrap:anywhere]">{text}</pre>
+    </div>;
+}
+
+function ToolEvent({entry, outcome, metadata, active}) {
+    const response = entry.kind === 'tool_result' ? entry : outcome;
+    const name = entry.name || response?.name;
+    const recall = name === 'context_recall';
+    const failed = response?.success === false;
+    const waiting = active && !response;
+    const label = waiting ? '调用中' : !response ? '未记录结果' : failed ? '调用失败' : recall ? '已召回' : '已提交';
+    const args = useMemo(() => {
+        if (entry.kind !== 'tool_delta' || !entry.text) return '';
+        try { return JSON.stringify(JSON.parse(entry.text), null, 2); } catch { return entry.text; }
+    }, [entry]);
+    const icon = waiting ? <LoaderCircle className="size-4 shrink-0 motion-safe:animate-spin"/>
+        : failed ? <CircleAlert className="size-4 shrink-0 text-destructive"/>
+        : response ? <Check className="size-4 shrink-0 text-emerald-600"/> : <Wrench className="size-4 shrink-0"/>;
+    return <Disclosure initiallyOpen={!response || failed || !response.result} title={<>
+        {icon}<span className="min-w-0 [overflow-wrap:anywhere]">{name || '提交摘要'}</span>
+        <span className={`shrink-0 text-xs ${failed ? 'text-destructive' : ''}`}>{label}</span>
+    </>}>
+        {args && <ToolText label="调用参数" text={args} active={waiting}/>}
+        {metadata && <EventRow entry={metadata}/>}
+        {response?.result && <ToolText label="调用结果" text={response.result}/>}
+        {response?.error && <ToolText label="错误信息" text={response.error} failed/>}
+    </Disclosure>;
+}
+
+const EventRow = memo(function EventRow({entry, active, metadata, outcome}) {
+    const {kind, text} = entry;
     if (kind === 'stage') return <div className="text-xs text-muted-foreground">
+        {entry.stage === 'generating' && entry.round > 0 && <span className="font-medium text-foreground">第 {entry.round} 轮 · </span>}
         {stages[entry.stage] || statuses[entry.stage] || entry.stage}
+        {entry.segment > 0 && <span> · 第 {entry.segment}/{entry.total} 段</span>}
+        {entry.thinking && <span> · 思考：{entry.thinking}</span>}
+        {entry.recallAvailable === true && <span> · 可召回上下文</span>}
+        {entry.recallAvailable === false && <p className="mt-1 text-amber-700 dark:text-amber-300">
+            本次无法召回历史，已使用现有上下文。请检查临时召回开关和 context_recall 权限。
+        </p>}
         {isWindowStage(entry) && <WindowMetrics data={entry}/>}
     </div>;
     if (kind === 'usage') return <p className="text-xs text-muted-foreground">
         模型用量 · 输入 {tokenCount(entry.inputTokens)} / 输出 {tokenCount(entry.outputTokens)} Tokens
     </p>;
-    if (kind === 'tool_result') return <div className={`text-xs ${entry.success ? 'text-emerald-600' : 'text-destructive'}`}>
-        {name} · {entry.success ? '已提交' : entry.error || '提交失败'}
-    </div>;
-    if (kind === 'tool_delta') {
-        let args = text;
-        try { args = JSON.stringify(JSON.parse(text), null, 2); } catch { /* Streaming arguments are not yet a complete object. */ }
-        return <details className="rounded-lg border bg-muted/30 p-3 text-xs" open>
-            <summary className="cursor-pointer"><Wrench className="mx-1 inline size-3.5" />{name || '提交摘要'}</summary>
-            <pre className="mt-2 whitespace-pre-wrap leading-relaxed">{args}</pre>
-        </details>;
+    if (kind === 'tool_result' || kind === 'tool_delta') {
+        return <ToolEvent entry={entry} metadata={metadata} outcome={outcome} active={active}/>;
     }
-    if (kind === 'text_delta') return <p className="whitespace-pre-wrap text-sm leading-relaxed">{text}</p>;
-    if (kind === 'finished' && entry.summary) return <details className="rounded-lg border p-3 text-sm" open>
-        <summary className="cursor-pointer text-xs font-medium">压缩摘要</summary>
-        <p className="mt-2 whitespace-pre-wrap leading-relaxed">{entry.summary}</p>
-    </details>;
+    if (kind === 'thinking_delta' && text) return <Disclosure initiallyOpen={active} title={active
+        ? <><LoaderCircle className="size-4 motion-safe:animate-spin"/>正在分析</> : <><Check className="size-4"/>分析记录</>}>
+        <div className="border-l-2 pl-3 text-muted-foreground"><Prose text={text}/></div>
+    </Disclosure>;
+    if (kind === 'text_delta' && text) return <div className="min-w-0">
+        <Prose text={text}/>
+        <div className="flex justify-end text-muted-foreground"><CopyButton label="正文" text={text}/></div>
+    </div>;
+    if (kind === 'finished' && entry.summary) return <div className="rounded-lg border px-3 py-2">
+        <Disclosure initiallyOpen title={<strong className="font-medium text-foreground">压缩摘要</strong>}
+            copy={<CopyButton label="压缩摘要" text={entry.summary}/>}>
+            <Prose text={entry.summary}/>
+        </Disclosure>
+    </div>;
     return null;
 });
 
 function RunDetails({runId, conversationId, onHistory}) {
     const cursor = useRef({entries: [], after: 0});
     const [{run, entries}, setRecord] = useState(cursor.current);
+    const rows = useMemo(() => compactionTraceRows(entries), [entries]);
     const [error, setError] = useState('');
     const [retry, setRetry] = useState(0);
     const body = useRef(null);
     const follow = useRef(true);
+    const wasRunning = useRef(false);
     useEffect(() => {
         const controller = new AbortController();
         const {signal} = controller;
@@ -95,7 +198,9 @@ function RunDetails({runId, conversationId, onHistory}) {
         return () => { controller.abort(); clearTimeout(timer); };
     }, [conversationId, runId, retry]);
     useEffect(() => {
-        if (isRunning(run) && follow.current && body.current) body.current.scrollTop = body.current.scrollHeight;
+        const running = isRunning(run);
+        if ((running || wasRunning.current) && follow.current && body.current) body.current.scrollTop = body.current.scrollHeight;
+        wasRunning.current = running;
     }, [entries, run]);
     const source = run?.conversationId || conversationId;
     const sourceIds = run?.messageIds || (run?.messageId ? [run.messageId] : []);
@@ -132,7 +237,7 @@ function RunDetails({runId, conversationId, onHistory}) {
                     {artifactIds.length > 0 && <div>摘要 · {artifactIds.join('\n摘要 · ')}</div>}
                 </div>
             </details>}
-            {entries.map(entry => <EventRow key={entry.seq} entry={entry} />)}
+            {rows.map((row, index) => <EventRow key={row.entry.seq} {...row} active={isRunning(run) && index === rows.length - 1} />)}
             {!error && (!run || isRunning(run)) && <span className="inline-flex items-center gap-2 text-xs text-muted-foreground">
                 <LoaderCircle className="size-3.5 motion-safe:animate-spin"/>{run ? '等待后续进度…' : '正在载入压缩过程…'}
             </span>}
