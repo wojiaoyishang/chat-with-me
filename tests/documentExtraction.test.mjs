@@ -629,6 +629,33 @@ test("task popup honors server capabilities and does not offer unsafe cleanup re
   }
 });
 
+test("compression observations are read-only and open their own trace rather than task management", async () => {
+  const dom = environment();
+  const current = {taskId: 'c1', kind: 'context.compact', status: 'running', stage: 'generating',
+    title: '任务内压缩', compaction: {conversationId: 'chat', status: 'running'}};
+  const skipped = {...current, taskId: 'c2', status: 'completed', stage: 'skipped', compaction: {status: 'skipped'}};
+  const opened = [];
+  window.addEventListener('cwm:open-compaction-runs', event => opened.push(event.detail));
+  globalThis.extractionTest = {
+    navigate: () => assert.fail('should open an inline monitor'),
+    get: async () => ({definitions: [], tasks: [current, skipped]}),
+    taskState: {tasks: {c1: current, c2: skipped}, open: true, setOpen: () => {}, show: () => {}, merge: () => {}},
+  };
+  const Component = await bundled('src/features/tasks/TaskCenter.jsx', 'temp/task-compaction-popup-test.mjs');
+  const root = createRoot(document.getElementById('root'));
+  try {
+    await act(async () => root.render(React.createElement(Component)));
+    assert.match(document.body.textContent, /生成摘要/);
+    assert.match(document.body.textContent, /已跳过/);
+    assert.doesNotMatch(document.body.textContent, /cancel|取消/i);
+    document.querySelector('article button').click();
+    assert.deepEqual(opened, [{runId: 'c1', conversationId: 'chat'}]);
+  } finally {
+    await act(async () => root.unmount());
+    dom.window.close();
+  }
+});
+
 test("closed task popup loads only its badge summary and defers full data until opened", async () => {
   const dom = environment(), calls = [];
   globalThis.extractionTest = {

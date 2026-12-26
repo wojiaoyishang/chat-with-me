@@ -100,6 +100,7 @@ const MessageItem = memo(
             setSwitchingMessageId,
             setFadeMessages,
             isActionActive,
+            isMobile,
             readonly,
             speechState,
             onSettingsOpenChange: setIsSettingsOpen,
@@ -228,12 +229,12 @@ const MessageItem = memo(
                     {isExpanded ? (
                         <>
                             <ChevronUp size={16} />
-                            {t('collapse')}
+                            <span className="max-[400px]:sr-only">{t('collapse')}</span>
                         </>
                     ) : (
                         <>
                             <ChevronDown size={16} />
-                            {t('expand')}
+                            <span className="max-[400px]:sr-only">{t('expand')}</span>
                         </>
                     )}
                 </button>

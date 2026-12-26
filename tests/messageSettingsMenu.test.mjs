@@ -25,6 +25,7 @@ await build({
         builder.onLoad({filter: /.*/, namespace: 'fixture'}, ({path}) => {
             let contents;
             if (path === '@/lib/apiClient.js') contents = 'export default {get:(...args)=>globalThis.__messageSettings.api.get(...args),patch:(...args)=>globalThis.__messageSettings.api.patch(...args),post:(...args)=>globalThis.__messageSettings.api.post(...args)}';
+            else if (path.endsWith('/compactionRuns.js')) contents = fs.readFileSync('src/features/chat/context/compactionRuns.js', 'utf8');
             else if (path === '@/config.js') contents = 'export const apiEndpoint={CHAT_MESSAGES_ENDPOINT:"/chat/messages",CHAT_MESSAGE_CONFIG_ENDPOINT:"/chat/message-config"}';
             else if (path === '@/context/useEventStore.jsx') contents = 'export const emitEvent=envelope=>{globalThis.__messageSettings.events.push(envelope);globalThis.__messageSettings.apply?.(envelope);return{then:()=>Promise.resolve()}}';
             else if (path === 'react-i18next') contents = 'export const useTranslation=()=>({t:(key,args)=>globalThis.__messageSettings.t(key,args)})';
@@ -35,13 +36,16 @@ await build({
             else if (path === '@/components/modal/universalModal.js') contents = 'export const openRemoteUniversalModal=()=>{}';
             else if (path === '@/features/chat/attachmentVision.js') contents = 'export const normalizeAttachmentList=value=>Array.isArray(value)?value:[]';
             else if (path === '@/components/message/messageOriginModel.js') contents = 'export const messageAutomationOrigin=()=>null';
-            else if (path.endsWith('messageActions.js')) contents = 'export const handleMessageAction=()=>{}';
+            else if (path.endsWith('messageActions.js')) contents = 'export const handleMessageAction=(...args)=>globalThis.__messageSettings.actions.push(args)';
             else if (path.endsWith('speechContent.js')) contents = 'export const canSpeakMessage=()=>false';
             else if (path.endsWith('/tooltip')) contents = 'import{createContext,useContext,useState,cloneElement}from"react";import{createPortal}from"react-dom";const C=createContext({});export const Tooltip=({children,open,onOpenChange})=>{const[state,setState]=useState(false);return <C.Provider value={{open:open??state,setOpen:onOpenChange||setState}}>{children}</C.Provider>};export const TooltipTrigger=({children})=>{const c=useContext(C);return cloneElement(children,{onMouseEnter:event=>{children.props.onMouseEnter?.(event);c.setOpen(true)},onMouseLeave:event=>{children.props.onMouseLeave?.(event);c.setOpen(false)},onFocus:event=>{children.props.onFocus?.(event);c.setOpen(true)},onBlur:event=>{children.props.onBlur?.(event);c.setOpen(false)}})};export const TooltipContent=({children})=>useContext(C).open?createPortal(<div role="tooltip">{children}</div>,document.body):null';
             else if (path.endsWith('/popover')) contents = 'import{createContext,useContext,useState,cloneElement}from"react";import{createPortal}from"react-dom";const C=createContext({});export const Popover=({children,open,onOpenChange})=>{const[state,setState]=useState(false);return <C.Provider value={{open:open??state,setOpen:onOpenChange||setState}}>{children}</C.Provider>};export const PopoverTrigger=({children,asChild,...props})=>{const c=useContext(C);return cloneElement(children,{...props,onClick:event=>{children.props.onClick?.(event);props.onClick?.(event);if(!event.defaultPrevented)c.setOpen(!c.open)}})};export const PopoverContent=({children})=>useContext(C).open?createPortal(<section role="dialog" data-test-popover="true">{children}</section>,document.body):null';
             else if (path.endsWith('/avatar')) contents = 'export const Avatar=({children})=><span>{children}</span>;export const AvatarFallback=Avatar;export const AvatarImage=()=>null';
             else if (path.endsWith('/button')) contents = 'export const Button=({children,variant,size,...props})=><button {...props}>{children}</button>';
             else if (path.endsWith('/textarea')) contents = 'export const Textarea=({onChange,...props})=><textarea {...props} onInput={onChange}/>';
+            else if (path.endsWith('/select')) contents = `
+                export const Select=({value,onValueChange,disabled,children})=><select disabled={disabled} value={value} onChange={event=>onValueChange(event.target.value)}>{children}</select>;
+                export const SelectTrigger=()=>null, SelectValue=()=>null, SelectContent=({children})=>children, SelectItem=props=><option {...props}/>;`;
             else if (path.endsWith('/dialog')) contents = 'import{createContext,useContext}from"react";import{createPortal}from"react-dom";const C=createContext({});export const Dialog=({children,open,onOpenChange})=><C.Provider value={{open,onOpenChange}}>{children}</C.Provider>;export const DialogContent=({children,...props})=>useContext(C).open?createPortal(<section role="dialog" {...props}>{children}</section>,document.body):null;export const DialogHeader=({children})=><header>{children}</header>;export const DialogFooter=({children})=><footer>{children}</footer>;export const DialogTitle=({children})=><h2>{children}</h2>;export const DialogDescription=({children})=><p>{children}</p>';
             else if (path.endsWith('/badge')) contents = 'import{cloneElement}from"react";export const Badge=({children,asChild,variant,className,...props})=>{if(!asChild)return <span data-slot="badge" className={className} {...props}>{children}</span>;const merged={...props,"data-slot":"badge",className:[className,children.props.className].filter(Boolean).join(" ")};for(const key of Object.keys(props)){if(/^on[A-Z]/.test(key)&&typeof props[key]==="function"&&typeof children.props[key]==="function")merged[key]=event=>{children.props[key](event);props[key](event)}}return cloneElement(children,merged)}';
             else if (path.endsWith('/dropdown-menu')) contents = 'import{createContext,useContext,cloneElement}from"react";import{createPortal}from"react-dom";const C=createContext({});export const DropdownMenu=({children,...props})=><C.Provider value={props}>{children}</C.Provider>;export const DropdownMenuTrigger=({children})=>{const c=useContext(C);return cloneElement(children,{onClick:event=>{children.props.onClick?.(event);if(!children.props.disabled)c.onOpenChange(!c.open)}})};export const DropdownMenuContent=({children,side,align,sideOffset,collisionPadding,onCloseAutoFocus,...props})=>useContext(C).open?createPortal(<section role="menu" {...props}>{children}</section>,document.body):null;export const DropdownMenuItem=({children,onSelect,...props})=><button role="menuitem" {...props} onClick={event=>onSelect?.(event)}>{children}</button>;export const DropdownMenuLabel=({children})=><header>{children}</header>;export const DropdownMenuSeparator=()=>null';
@@ -70,7 +74,7 @@ async function setup(t, api = {}, initial = {}) {
     for (const key of keys) Object.defineProperty(globalThis, key, {configurable: true, value: dom.window[key]});
     globalThis.IS_REACT_ACT_ENVIRONMENT = true;
     const fixture = {
-        gets: [], patches: [], posts: [], events: [], toasts: [], mobile: false,
+        gets: [], patches: [], posts: [], events: [], toasts: [], actions: [], mobile: false,
         t: (key, args) => key.split('.').reduce((object, part) => object?.[part], translations) || args?.defaultValue || key,
         api: {
             get: async (...args) => { fixture.gets.push(args); return api.get ? api.get(...args) : catalog; },
@@ -236,6 +240,13 @@ test('compression polls only its accepted job and applies its result without rel
     await ui.open();
     await ui.click(ui.button('压缩此消息'));
     assert.equal(ui.fixture.posts.length, 0, 'the prompt dialog precedes submission');
+    const level = document.querySelector('select');
+    assert.equal(level.value, 'inherit');
+    assert.deepEqual([...level.options].map(item => item.value), ['inherit', 'auto', 'light', 'standard', 'deep']);
+    await act(async () => {
+        level.value = 'standard';
+        level.dispatchEvent(new ui.dom.window.Event('change', {bubbles: true}));
+    });
     const input = document.querySelector('textarea');
     await act(async () => {
         Object.getOwnPropertyDescriptor(ui.dom.window.HTMLTextAreaElement.prototype, 'value').set.call(input, '保留日期和约定');
@@ -243,7 +254,14 @@ test('compression polls only its accepted job and applies its result without rel
     });
     await ui.click(ui.button('开始压缩'));
     assert.equal(ui.fixture.posts[0][1].instruction, '保留日期和约定');
+    assert.equal(ui.fixture.posts[0][1].level, 'standard');
     assert.ok(ui.button('正在压缩…').disabled);
+    const opened = [];
+    window.addEventListener('cwm:open-compaction-runs', event => opened.push(event.detail));
+    await ui.click(ui.button('查看进度'));
+    assert.equal(document.querySelector('[role="dialog"]'), null);
+    assert.deepEqual(opened, [{conversationId: 'chat-one', runId: 'manual-job'}]);
+    assert.equal(ui.fixture.posts[0][2].signal.aborted, false, 'viewing progress keeps the accepted job active');
     await act(async () => { await new Promise(resolve => setTimeout(resolve, 1570)); });
     assert.equal(ui.fixture.gets.length, 2);
     assert.deepEqual(ui.fixture.gets[1][1].params, {conversationId: 'chat-one', jobId: 'manual-job'});
@@ -259,6 +277,7 @@ test('manual compression requires text and submits a summary without AI instruct
     await ui.open();
     await ui.click(ui.button('压缩此消息'));
     await ui.click(ui.button('手动填写'));
+    assert.equal(document.querySelector('select'), null, 'handwritten summaries do not use model settings');
     assert.ok(ui.button('保存摘要').disabled);
     const input = document.querySelector('textarea');
     await act(async () => {
@@ -274,12 +293,33 @@ test('tool compression also accepts a prompt and cancelling the dialog sends no 
     await ui.renderTool();
     await ui.click(ui.button('压缩'));
     assert.match(document.querySelector('[role="dialog"]').textContent, /压缩工具结果/);
+    const level = document.querySelector('select');
+    await act(async () => {
+        level.value = 'light';
+        level.dispatchEvent(new ui.dom.window.Event('change', {bubbles: true}));
+    });
     await ui.click(ui.button('取消'));
     assert.equal(document.querySelector('[role="dialog"]'), null);
     assert.equal(ui.fixture.posts.length, 0);
     await ui.click(ui.button('压缩'));
+    assert.equal(document.querySelector('select').value, 'inherit', 'a cancelled choice is not carried over');
     await ui.click(ui.button('开始压缩'));
     assert.deepEqual(ui.fixture.posts[0][1], {conversationId: 'chat-one', action: 'compress', toolCallId: 'tool-one', instruction: ''});
+});
+
+test('tool compaction can override a conversation level with automatic selection', async t => {
+    const ui = await setup(t, {post: async () => ({jobId: 'tool-job', status: 'completed', result: {contextRevision: 8}})});
+    await ui.renderTool();
+    await ui.click(ui.button('压缩'));
+    const level = document.querySelector('select');
+    await act(async () => {
+        level.value = 'auto';
+        level.dispatchEvent(new ui.dom.window.Event('change', {bubbles: true}));
+    });
+    await ui.click(ui.button('开始压缩'));
+    assert.deepEqual(ui.fixture.posts[0][1], {
+        conversationId: 'chat-one', action: 'compress', toolCallId: 'tool-one', instruction: '', level: 'auto',
+    });
 });
 
 test('duplicate forget clicks send one request and failures leave the original context intact', async t => {
@@ -440,7 +480,7 @@ test('message hints group details and badges before user/system buttons and afte
     }
 });
 
-test('mobile right-aligned message controls and badges stay in one horizontally scrollable row', async t => {
+test('a narrow mobile toolbar keeps edit, copy and more on one line and exposes full badges and overflow actions', async t => {
     const ui = await setup(t);
     ui.fixture.mobile = true;
     Object.defineProperty(window, 'innerWidth', {value: 320, configurable: true});
@@ -453,20 +493,39 @@ test('mobile right-aligned message controls and badges stay in one horizontally 
     const scroll = ui.container.querySelector('[data-message-tools]');
     const buttons = scroll.querySelector('[data-message-buttons]');
     const hints = scroll.querySelector('[data-message-hints]');
-    assert.ok(buttons.querySelectorAll('button').length >= 7);
-    assert.match(scroll.className, /overflow-x-auto/);
-    for (const group of [buttons.parentElement, buttons, hints, hints.querySelector('[data-message-badges]')]) {
+    assert.deepEqual([...buttons.querySelectorAll('button')].map(button => button.getAttribute('aria-label')),
+        ['edit_message', 'copy_message', 'more'].map(key => ui.fixture.t(key)));
+    assert.doesNotMatch(scroll.className, /overflow-x-auto/);
+    for (const group of [buttons.parentElement, buttons, hints]) {
         assert.equal(group.classList.contains('flex-wrap'), false);
         assert.equal(group.classList.contains('flex-nowrap'), true);
         assert.equal(group.classList.contains('shrink-0'), true);
     }
-    for (const badge of hints.querySelectorAll('[data-message-badge]')) {
-        assert.ok(badge.classList.contains('whitespace-nowrap'));
-        assert.ok(badge.querySelector('span').classList.contains('whitespace-nowrap'));
-    }
+    const badges = hints.querySelector('[data-message-badges="compact"]');
+    await ui.click(badges);
+    assert.match(document.querySelector('[data-test-popover]').textContent, /一条保留完整文字的较长消息标记/);
+    await ui.click(badges);
     assert.ok(ui.container.querySelector('[aria-label="打开消息分支选择器"]'));
     await ui.open();
-    assert.ok(document.querySelector('[role="menu"]'), 'the more menu still opens from the scrollable toolbar');
+    for (const key of ['delete_message', 'progenerate_message', 'regenerate_message', 'fork_message']) {
+        assert.ok(ui.button(ui.fixture.t(key)), key);
+    }
+    await ui.click(ui.button(ui.fixture.t('fork_message')));
+    assert.equal(ui.fixture.actions[0][0], 'fork');
+    assert.deepEqual(ui.fixture.actions[0][2], {msgId: 'message-one', conversationId: 'chat-one'});
+});
+
+test('mobile assistant controls do not split badges and action buttons into two rows', async t => {
+    const ui = await setup(t);
+    ui.fixture.mobile = true;
+    await ui.render({message: baseMessage({position: 'left', role: 'assistant',
+        tip: '消息详情', allowRegenerate: true, messageConfig: serverConfig(false, {badges: [protectedBadge]})})});
+    const scroll = ui.container.querySelector('[data-message-tools]');
+    const buttons = scroll.querySelector('[data-message-buttons]');
+    assert.doesNotMatch(scroll.className, /overflow-x-auto/);
+    for (const part of [buttons.parentElement, buttons, scroll.querySelector('[data-message-hints]')]) {
+        assert.ok(part.classList.contains('flex-nowrap'));
+    }
 });
 
 test('backend arrays define multiple badges and their full labels independently from compression state', async t => {

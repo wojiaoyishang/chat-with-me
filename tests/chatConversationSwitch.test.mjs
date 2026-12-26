@@ -111,6 +111,18 @@ const deferred = () => {
   const promise = new Promise((yes, no) => { resolve = yes; reject = no; });
   return { promise, resolve, reject };
 };
+
+test('a conversation initialized by WS seeds permits tail recovery without navigating away first', () => {
+  const scope = {
+    ...bootstrapFixture().scope,
+    conversationId: 'first', isNewConversationIdRef: {current: true},
+    lastHydratedConversationIdRef: {current: null}, isMessageLoadedRef: {current: false},
+    setIsNewConversationId() {},
+  };
+  runEffect(bootstrapEffect, scope);
+  assert.equal(scope.lastHydratedConversationIdRef.current, 'first');
+  assert.equal(scope.isMessageLoadedRef.current, true);
+});
 const flush = async () => {
   for (let index = 0; index < 8; index += 1) await Promise.resolve();
 };
@@ -224,6 +236,29 @@ function bootstrapFixture() {
   };
   return {calls, navigate, state, scope, toasts, switchBackend() { backend = { epoch: backend.epoch + 1 }; }};
 }
+
+test('a rejected chain cannot restore a deleted live tail from before disconnection', async () => {
+  const {scope, state, navigate} = bootstrapFixture();
+  const view = navigate('chat');
+  const stale = {parent: {content: 'old parent'}, deleted: {prevMessage: 'parent', content: 'deleted'}};
+  scope.messagesRef.current = stale;
+  scope.messagesOrderRef.current = ['parent', 'deleted'];
+  scope.lastHydratedConversationIdRef.current = 'chat';
+  scope.liveStreamMessageIdsRef.current.add('deleted');
+  const liveRuns = {current: new Map([['run', new Set(['deleted'])]])};
+  const retire = effectSource('        const reloadActiveBranch = () => {', '        const appendSync = createAppendSynchronizer');
+  runEffect(retire + '\nreloadActiveBranch();', {
+    ...scope, liveStreamRunMessagesRef: liveRuns, isMessageLoadedRef: {current: true},
+    generateUUID: () => 'new', setRandomMark() {},
+  });
+  view.messages.resolve(messageData('parent'));
+  await flush();
+  assert.deepEqual(state.order, ['parent']);
+  assert.equal(state.messages.deleted, undefined);
+  assert.equal(liveRuns.current.size, 0);
+  assert.equal(scope.liveStreamMessageIdsRef.current.size, 0);
+  view.stop();
+});
 
 test("the transcript renders before unresolved metadata or models; controls use the saved model when both arrive", async () => {
   const {calls, navigate, state} = bootstrapFixture();

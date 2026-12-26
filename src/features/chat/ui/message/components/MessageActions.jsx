@@ -14,6 +14,7 @@ const MessageActions = memo(({
                                  setSwitchingMessageId,
                                  setFadeMessages,
                                  isActionActive = true,
+                                 isMobile = false,
                                  readonly,
                                  speechState,
                                  onSettingsOpenChange,
@@ -25,7 +26,8 @@ const MessageActions = memo(({
     const isMid = msg.position === 'mid';
     const showPaginator = messages?.[msg?.prevMessage]?.messages?.length > 1;
     const ignoredIndicator = isRight && msg?.contextState?.forgotten === true ? (
-        <IgnoredContextIndicator conversationId={conversationId} messageId={msgId} label={t('context_state_forgotten')} />
+        <IgnoredContextIndicator conversationId={conversationId} messageId={msgId} label={t('context_state_forgotten')}
+            className={isMobile ? 'w-6 !px-1' : ''} />
     ) : null;
     const readonlyCompactions = Array.isArray(msg?.contextState?.compactions) ? msg.contextState.compactions : [];
     const hasReadonlyContextSummary = readonly && (isRight || isMid) && readonlyCompactions.length > 0;
@@ -46,6 +48,7 @@ const MessageActions = memo(({
                     conversationId={conversationId}
                     messages={messages}
                     isRight={isRight}
+                    compact={isMobile}
                     onSwitchMessage={onSwitchMessage}
                     switchingMessageId={switchingMessageId}
                     setSwitchingMessageId={setSwitchingMessageId}
@@ -62,7 +65,8 @@ const MessageActions = memo(({
         return (
             <div
                 data-message-tools="true"
-                className={`flex min-w-0 max-w-full items-center gap-1 overflow-x-auto overscroll-x-contain pb-1 transition-opacity duration-200 [-webkit-overflow-scrolling:touch] ${toolVisibilityClassName} ${extraClassName}`}
+                className={`flex min-w-0 max-w-full items-center gap-1 pb-1 transition-opacity duration-200 ${toolVisibilityClassName} ${isMobile
+                    ? 'flex-nowrap' : `overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch] ${extraClassName}`}`}
             >
                 {ignoredIndicator}
                 {shouldShowTools && <MessageTools
@@ -70,7 +74,8 @@ const MessageActions = memo(({
                     msgId={msgId}
                     conversationId={conversationId}
                     readonly={readonly}
-                    singleLine={isRight}
+                    singleLine={isRight || isMobile}
+                    isMobile={isMobile}
                     speechState={speechState}
                     onSettingsOpenChange={onSettingsOpenChange}
                 />}
@@ -100,7 +105,7 @@ const MessageActions = memo(({
         return (
             <div
                 data-message-action-area="true"
-                className="flex w-full min-w-0 items-center justify-end mt-1 min-h-[2rem] pr-12 transition-all duration-300"
+                className={`flex w-full min-w-0 items-center justify-end mt-1 min-h-[2rem] transition-all duration-300 ${isMobile ? 'min-[400px]:pr-12' : 'pr-12'}`}
             >
                 <div className="ml-auto flex min-w-0 max-w-full items-center justify-end gap-1">
                     {renderTools('max-w-[calc(100vw-7rem)] sm:max-w-full')}

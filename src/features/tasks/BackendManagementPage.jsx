@@ -15,6 +15,7 @@ import {
   Paperclip,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { openCompactionRuns } from "../chat/context/compactionRuns.js";
 import apiClient, { isAuthRedirectError } from "@/lib/apiClient.js";
 import { BASE_BACKEND_URL } from "@/config.js";
 import { backendApiUrl, backendOrigin, getBackendConnection, isCurrentConnection } from '../../runtime/backend/connection.js';
@@ -196,6 +197,10 @@ export default function BackendManagementPage({
       }
       if (kind === "knowledge" && message.type === "cwm.graph-physics-change" && typeof message.enabled === "boolean") {
         setLocalSetting(KNOWLEDGE_GRAPH_PHYSICS_ANIMATION_SETTING_KEY, message.enabled);
+      }
+      if (kind === "tasks" && message.type === "cwm.compaction-run" && typeof message.runId === "string") {
+        openCompactionRuns({ runId: message.runId });
+        return;
       }
       if (kind === "tasks" && message.type === "cwm.workflow-editor") {
         setWorkflowRequest(

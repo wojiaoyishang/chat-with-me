@@ -8,6 +8,7 @@ import {JSDOM} from 'jsdom';
 import React, {act} from 'react';
 import {createRoot} from 'react-dom/client';
 import {watchCompactionJob} from '../src/features/chat/page/utils/compactionJob.js';
+import {levels, openCompactionRuns} from '../src/features/chat/context/compactionRuns.js';
 
 await build({
     stdin: {contents: `export {Checkbox} from './src/components/ui/checkbox.tsx';
@@ -32,6 +33,10 @@ const DialogFooter = ({children}) => <footer>{children}</footer>;
 const DialogTitle = ({children}) => <h2>{children}</h2>;
 const DialogDescription = ({children}) => <p>{children}</p>;
 const Textarea = ({onChange, ...props}) => <textarea {...props} onInput={onChange}/>;
+const Select = ({value, onValueChange, disabled, children}) =>
+    <select disabled={disabled} value={value} onChange={event => onValueChange(event.target.value)}>{children}</select>;
+const SelectTrigger = () => null, SelectValue = () => null, SelectContent = ({children}) => children;
+const SelectItem = props => <option {...props}/>;
 const Virtuoso = React.forwardRef(({data, itemContent}, _ref) => <div>{data.map((item, index) => <div key={item.messageId}>{itemContent(index, item)}</div>)}</div>);
 const {Checkbox, MessageSummaryItem} = require('../temp/inspector-selection-components.cjs');
 const useConversationMutationGuard = () => fixture.freeze;
@@ -56,7 +61,7 @@ async function setup(t) {
         post: async () => ({contextRevision: 3, messageStates: {}})};
     const context = {require: createRequire(import.meta.url), exports: {}, fixture,
         requestAnimationFrame: globalThis.requestAnimationFrame, cancelAnimationFrame: globalThis.cancelAnimationFrame,
-        AbortController, watchCompactionJob};
+        AbortController, watchCompactionJob, levels, openCompactionRuns};
     vm.runInNewContext(code, context);
     const Component = context.exports.Component;
     const root = createRoot(document.getElementById('root'));
@@ -174,6 +179,12 @@ test('compression submits only chosen messages and their instruction; reports co
     await ui.click(ui.button('压缩所选'));
     assert.match(document.querySelector('[role="dialog"] h2').textContent, /压缩所选的 2 条消息/);
     assert.equal(ui.fixture.calls.length, 0);
+    const level = document.querySelector('select');
+    assert.equal(level.value, 'inherit');
+    await act(async () => {
+        level.value = 'deep';
+        level.dispatchEvent(new Event('change', {bubbles: true}));
+    });
     const editor = document.querySelector('textarea');
     await act(async () => {
         editor.value = ' 保留决定和时间 ';
@@ -193,9 +204,12 @@ test('compression submits only chosen messages and their instruction; reports co
     const [endpoint, payload] = ui.fixture.calls[0];
     assert.equal(endpoint, '/chat/conversations/owned/context');
     assert.deepEqual(JSON.parse(JSON.stringify(payload)), {
-        action: 'compress', messageIds: ['a', 'd'], orderFingerprint: 'chain', instruction: '保留决定和时间',
+        action: 'compress', messageIds: ['a', 'd'], orderFingerprint: 'chain', instruction: '保留决定和时间', level: 'deep',
     });
     assert.equal(ui.fixture.events[0].payload.value.status, 'compressing');
+    await ui.click(ui.button('后台运行'));
+    assert.equal(document.querySelector('[role="dialog"]'), null);
+    assert.equal(ui.fixture.calls[0][2].signal.aborted, false, 'minimizing keeps the accepted job active');
     await act(async () => {await polled;});
     assert.equal(ui.fixture.reads[0][0], endpoint);
     assert.equal(ui.fixture.reads[0][1].params.jobId, 'compress-1');

@@ -123,6 +123,85 @@ function synchronizer(load) {
     return {sync, events, get state() {return state;}};
 }
 
+test('reconnect refreshes the unchanged assistant anchor before acknowledging its stream snapshot', async () => {
+    let resolve;
+    const f = synchronizer(() => new Promise(done => {resolve = done;}));
+    f.state.messages.a.content = 'partial';
+    const pending = f.sync.request({recoveredConnection: true});
+    assert.equal(f.events.completed, 0);
+    resolve(snapshot(['a'], ['a'], {a: {...message('a'), content: 'partial + generated while offline', readonly: false}}));
+    await pending;
+    assert.equal(f.state.messages.a.content, 'partial + generated while offline');
+    assert.equal(f.state.messages.a.readonly, false);
+    assert.equal(f.events.completed, 1);
+});
+
+test('reconnect resumes an older snapshot without doubling its replay; new WS changes still win', async () => {
+    for (const newer of [false, true]) {
+        let resolve;
+        const f = synchronizer(() => new Promise(done => {resolve = done;}));
+        f.state.liveMessageIds = new Set(['a']);
+        f.state.messages.a.content = 'snapshot + stream';
+        const pending = f.sync.request({recoveredConnection: true});
+        if (newer) f.state.messages = {a: {...f.state.messages.a, content: 'snapshot + stream + new'}};
+        resolve(snapshot(['a'], ['a'], {a: {...message('a'), content: 'snapshot'}}));
+        await pending;
+        assert.equal(f.state.messages.a.content, newer ? 'snapshot + stream + new' : 'snapshot');
+    }
+});
+
+test('a reconnect retires a stalled read and replaces a queued placeholder even without a new message ID', async () => {
+    let first;
+    const f = synchronizer((anchor, {signal}) => {
+        if (first) return snapshot([anchor], [anchor], {[anchor]: {...message(anchor), content: 'done'}});
+        first = signal;
+        return new Promise((_, reject) => signal.addEventListener('abort', () => reject(signal.reason)));
+    });
+    f.state.messages.a.content = '{{cardReplace type=queuing}}\n';
+    const pending = f.sync.request();
+    await f.sync.request({recoveredConnection: true});
+    await pending;
+    assert.equal(first.aborted, true);
+    assert.equal(f.state.messages.a.content, 'done');
+    assert.equal(f.events.completed, 1);
+    assert.equal(f.events.errors, 0);
+});
+
+test('reconnect refreshes the tool state of an unchanged ID without retaining deleted cards', async () => {
+    const f = synchronizer(async () => snapshot(['a'], ['a'], {
+        a: {...message('a'), extraInfo: {replace: {tool: '[DONE]'}}},
+    }));
+    f.state.messages.a.extraInfo.replace = {tool: '[RUNNING]', deleted: '[FAILED]'};
+    await f.sync.request({recoveredConnection: true});
+    assert.deepEqual(f.state.messages.a.extraInfo.replace, {tool: '[DONE]'});
+});
+
+test('late catch-up response after a branch switch does not reload or overwrite that branch', async () => {
+    let resolve;
+    const f = synchronizer(() => new Promise(done => {resolve = done;}));
+    const pending = f.sync.request({recoveredConnection: true});
+    f.state.order = ['b'];
+    f.state.messages = {b: message('b')};
+    resolve(snapshot(['a', 'c'], ['a', 'c']));
+    await pending;
+    assert.deepEqual(f.state.order, ['b']);
+    assert.deepEqual(f.events, {applied: 0, completed: 0, mismatch: 0, errors: 0});
+});
+
+test('late loaded handshake is retired if the server invalidates the chain', async () => {
+    let guard, recovered;
+    const state = {ready: true, order: ['a'], messages: {a: message('a')}};
+    const sync = createAppendSynchronizer({
+        read: () => state, load: async () => snapshot(['a'], ['a']), apply() {},
+        complete: (current, isReconnect) => {guard = current; recovered = isReconnect;},
+    });
+    await sync.request({recoveredConnection: true});
+    assert.equal(recovered, true);
+    assert.equal(guard(), true);
+    sync.invalidate();
+    assert.equal(guard(), false);
+});
+
 test('bursty trigger events coalesce and catch up bounded pages without a global reload', async () => {
     let resolve;
     let calls = 0;

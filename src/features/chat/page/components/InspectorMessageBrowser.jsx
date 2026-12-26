@@ -23,6 +23,7 @@ export default function InspectorMessageBrowser({section, activeMessageId, onJum
     const [pending, setPending] = useState('');
     const [error, setError] = useState('');
     const [compactionOpen, setCompactionOpen] = useState(false);
+    const [jobId, setJobId] = useState(null);
     const [compactionSelection, setCompactionSelection] = useState(null);
     const anchor = useRef(null);
     const request = useRef(null);
@@ -93,6 +94,7 @@ export default function InspectorMessageBrowser({section, activeMessageId, onJum
         const publish = (event, payload) => emitEvent({event, payload, conversationId, localOnly: true});
         request.current = controller;
         setPending(action);
+        setJobId(null);
         setError('');
         try {
             const endpoint = `/chat/conversations/${encodeURIComponent(conversationId)}/context`;
@@ -103,6 +105,7 @@ export default function InspectorMessageBrowser({section, activeMessageId, onJum
             }, {signal: controller.signal});
             if (!active()) return;
             if (compress) {
+                setJobId(result?.jobId);
                 result = await watchCompactionJob({
                     initialState: result,
                     read: jobId => apiClient.get(endpoint, {params: {jobId}, signal: controller.signal}),
@@ -173,6 +176,7 @@ export default function InspectorMessageBrowser({section, activeMessageId, onJum
                 </div>
             </div>}/>
         <MessageCompactionDialog open={compactionOpen} onOpenChange={setCompactionOpen}
+            conversationId={conversationId} jobId={pending ? jobId : null}
             onSubmit={options => run('compress', options)} messageCount={compactionSelection?.messageIds.length}
             pending={pending === 'compress'} blocked={freeze.blocked || Boolean(selectionChanged || compressionBlock)}
             error={error || (!pending && (selectionChanged ? '消息链已变化，请关闭后重新选择。' : compressionBlock))}/>

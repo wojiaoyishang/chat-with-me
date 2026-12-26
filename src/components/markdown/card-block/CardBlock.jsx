@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import ExecutionPlan from '@/features/execution/ExecutionPlan.jsx';
+import CompactionInlineStatus from '@/features/chat/context/CompactionInlineStatus.jsx';
 import {
     BookOpen,
     Code,
@@ -239,6 +240,8 @@ const CardBlock = memo(({
 
         case 'executionPlan':
             return <ExecutionPlan content={content} />;
+        case 'executionCompaction':
+            return <CompactionInlineStatus content={content} conversationId={conversationId} snapshot={snapshot} />;
         case 'executionStatus':
             return (
                 <ExecutionStatus

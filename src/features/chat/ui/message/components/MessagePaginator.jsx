@@ -6,12 +6,15 @@ import {Popover, PopoverTrigger} from '@/components/ui/popover';
 import BranchMessageSelectorDialog from './BranchMessageSelectorDialog.jsx';
 import {useConversationMutationGuard} from '../../../freeze/ConversationFreezeContext.jsx';
 
+const EMPTY_BRANCH = [];
+
 const MessagePaginator = memo(({
                                    msg,
                                    msgId,
                                    conversationId,
                                    messages,
                                    isRight,
+                                   compact = false,
                                    onSwitchMessage,
                                    switchingMessageId,
                                    setSwitchingMessageId,
@@ -22,7 +25,7 @@ const MessagePaginator = memo(({
     const freeze = useConversationMutationGuard(conversationId);
     const prevMsgId = msg?.prevMessage;
     const msgPrev = messages?.[prevMsgId];
-    const branchMessages = Array.isArray(msgPrev?.messages) ? msgPrev.messages : [];
+    const branchMessages = Array.isArray(msgPrev?.messages) ? msgPrev.messages : EMPTY_BRANCH;
     const activeMessageId = branchMessages.includes(msgPrev?.nextMessage)
         ? msgPrev.nextMessage
         : msgId;
@@ -85,7 +88,7 @@ const MessagePaginator = memo(({
                 size="icon-sm"
                 onClick={() => handleSwitch('prev')}
                 disabled={freeze.blocked || disabledPrev || switchingMessageId !== null}
-                className="size-6 rounded-full"
+                className={`size-6 rounded-full ${compact ? 'max-[400px]:hidden' : ''}`}
                 aria-label={t('prev_page')}
             >
                 <ChevronLeft className="size-3"/>
@@ -103,11 +106,11 @@ const MessagePaginator = memo(({
                         variant="ghost"
                         size="sm"
                         disabled={freeze.blocked || switchingMessageId !== null}
-                        className="h-6 min-w-12 px-1.5 text-xs font-normal tabular-nums text-muted-foreground hover:text-foreground"
+                        className={`h-6 ${compact ? 'min-w-10' : 'min-w-12'} px-1.5 text-xs font-normal tabular-nums text-muted-foreground hover:text-foreground`}
                         aria-label={t('open_message_branch_selector') || '打开消息分支选择器'}
                         title={t('open_message_branch_selector') || '打开消息分支选择器'}
                     >
-                        {msgIdIndex + 1} / {totalPages}
+                        <span className={compact ? 'max-w-16 truncate' : undefined}>{msgIdIndex + 1} / {totalPages}</span>
                     </Button>
                 </PopoverTrigger>
 
@@ -128,7 +131,7 @@ const MessagePaginator = memo(({
                 size="icon-sm"
                 onClick={() => handleSwitch('next')}
                 disabled={freeze.blocked || disabledNext || switchingMessageId !== null}
-                className="size-6 rounded-full"
+                className={`size-6 rounded-full ${compact ? 'max-[400px]:hidden' : ''}`}
                 aria-label={t('next_page')}
             >
                 <ChevronRight className="size-3"/>

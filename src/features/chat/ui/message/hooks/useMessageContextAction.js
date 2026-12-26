@@ -11,6 +11,7 @@ export default function useMessageContextAction({conversationId, messageId, tool
     const {t} = useTranslation();
     const freeze = useConversationMutationGuard(conversationId);
     const [pending, setPending] = useState('');
+    const [jobId, setJobId] = useState(null);
     const [error, setError] = useState('');
     const request = useRef(null);
     const identity = `${conversationId}:${messageId}:${toolCallId || ''}`;
@@ -30,6 +31,7 @@ export default function useMessageContextAction({conversationId, messageId, tool
         const active = () => !controller.signal.aborted && currentIdentity.current === requestIdentity;
         const publish = (event, payload) => emitEvent({event, payload, conversationId, localOnly: true});
         setPending(action);
+        setJobId(null);
         setError('');
         try {
             const endpoint = `${apiEndpoint.CHAT_MESSAGES_ENDPOINT}/${encodeURIComponent(messageId)}/context`;
@@ -39,6 +41,7 @@ export default function useMessageContextAction({conversationId, messageId, tool
             }, {signal: controller.signal});
             if (!active()) return false;
             if (action === 'compress') {
+                setJobId(response?.jobId);
                 response = await watchCompactionJob({
                     initialState: response,
                     read: jobId => apiClient.get(endpoint, {params: {conversationId, jobId}, signal: controller.signal}),
@@ -64,5 +67,5 @@ export default function useMessageContextAction({conversationId, messageId, tool
             if (request.current === controller) request.current = null;
         }
     };
-    return {run, pending, error, blocked: freeze.blocked};
+    return {run, pending, error, blocked: freeze.blocked, jobId: pending ? jobId : null};
 }

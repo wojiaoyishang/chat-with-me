@@ -1,5 +1,6 @@
 import {Bookmark, Check, Clock3, EyeOff, Info, LockKeyhole, Pin, ShieldCheck, Tag, TriangleAlert} from 'lucide-react';
 import {Badge} from '@/components/ui/badge';
+import {Popover, PopoverContent, PopoverTrigger} from '@/components/ui/popover';
 import {normalizeMessageBadges} from '../utils/messageBadgesModel.js';
 
 const ICONS = Object.freeze({
@@ -22,9 +23,25 @@ const TONES = Object.freeze({
     danger: 'border-red-200/80 bg-red-50 text-red-700 dark:border-red-400/30 dark:bg-red-400/10 dark:text-red-300',
 });
 
-export default function MessageBadges({badges, singleLine = false}) {
+export default function MessageBadges({badges, singleLine = false, compact = false}) {
     const items = normalizeMessageBadges(badges);
     if (!items.length) return null;
+    if (compact) {
+        const first = items[0];
+        const Icon = Object.hasOwn(ICONS, first.icon) ? ICONS[first.icon] : Info;
+        const tone = Object.hasOwn(TONES, first.tone) ? TONES[first.tone] : TONES.neutral;
+        return <Popover>
+            <PopoverTrigger asChild>
+                <button type="button" data-message-badges="compact" aria-label={items.map(item => item.label).join('、')}
+                    className={`inline-flex size-6 shrink-0 items-center justify-center rounded-full border ${tone}`}>
+                    <Icon size={14} aria-hidden/>
+                </button>
+            </PopoverTrigger>
+            <PopoverContent side="top" collisionPadding={12} className="w-fit max-w-[calc(100vw-1.5rem)] p-2">
+                <MessageBadges badges={items}/>
+            </PopoverContent>
+        </Popover>;
+    }
     return (
         <span data-message-badges="true" className={`flex items-center gap-1 ${singleLine ? 'shrink-0 flex-nowrap' : 'min-w-0 max-w-full flex-wrap'}`}>
             {items.map((badge) => {

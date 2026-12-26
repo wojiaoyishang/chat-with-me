@@ -32,6 +32,7 @@ import InspectorEventTimeline from './InspectorEventTimeline.jsx';
 import InspectorBackendMessages from './InspectorBackendMessages.jsx';
 import InspectorMediaBadges from './InspectorMediaBadges.jsx';
 import InspectorAttachments from './InspectorAttachments.jsx';
+import {openCompactionRuns} from '../../context/compactionRuns.js';
 
 const formatNumber = (value) => (value == null ? '—' : Number(value || 0).toLocaleString());
 
@@ -672,7 +673,9 @@ const ContextBrowser = ({ section, onJump }) => {
                         <Archive className="size-4" />
                         Context Compaction
                     </h3>
-                    <span className="text-xs text-muted-foreground">原始消息不会被删除</span>
+                    <Button size="sm" variant="outline" onClick={() => openCompactionRuns({conversationId: section.conversationId})}>
+                        查看压缩记录
+                    </Button>
                 </div>
                 {artifacts.length === 0 ? (
                     <EmptyState>当前会话没有上下文压缩 Artifact。</EmptyState>
@@ -694,6 +697,10 @@ const ContextBrowser = ({ section, onJump }) => {
                                     {formatNumber(artifact.tokenBefore)} → {formatNumber(artifact.tokenAfter)} tokens
                                 </span>
                             </div>
+                            {artifact.compactionRunId && <Button size="sm" variant="link" className="h-7 px-0"
+                                onClick={() => openCompactionRuns({conversationId: section.conversationId, runId: artifact.compactionRunId})}>
+                                查看压缩过程
+                            </Button>}
                             {artifact.instruction ? (
                                 <p className="mt-2 text-xs text-muted-foreground">指令：{artifact.instruction}</p>
                             ) : null}
@@ -1067,8 +1074,8 @@ const RuntimeInspectorDialog = memo(
                       items: briefItems,
                       focusMessageId: activeMessageId,
                   }
-                : currentTab?.id === 'timeline'
-                  ? { ...currentTab.section, conversationId: document?.conversationId }
+                : currentTab?.id === 'timeline' || currentTab?.section?.type === 'context-browser'
+                  ? { ...currentTab.section, conversationId: conversationId || document?.conversationId }
                   : currentTab?.section;
 
         const handleJump = (messageId) => {

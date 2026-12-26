@@ -10,6 +10,7 @@ import {
 } from './systemNotifications.js';
 import NotificationCenter from './NotificationCenter.jsx';
 import TaskCenter from '@/features/tasks/TaskCenter.jsx';
+import CompactionRunHost from '@/features/chat/context/CompactionRunHost.jsx';
 import { useTaskStore } from '@/features/tasks/useTaskStore.js';
 import { emitEvent } from '@/context/useEventStore.jsx';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -475,6 +476,7 @@ const NotificationHost = ({ currentConversationId, isConversationVisible = true,
     return (
         <>
             <TaskCenter />
+            <CompactionRunHost />
             <NotificationCenter onOpenNotification={openNotification} />
         </>
     );

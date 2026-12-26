@@ -1,6 +1,6 @@
 import { createMessageStreamBatch, MESSAGE_STREAM_EVENTS } from './page/utils/messageStreamBatch.js';
 import {MarkdownRenderBudgetContext} from '@/components/markdown/markdownRenderBudget.js';
-import { createAppendSynchronizer, reconcileAppendedHistory, reconcileBranchWindow } from './page/utils/appendedHistory.js';
+import { createAppendSynchronizer, linkSeededMessage, needsAssistantSnapshot, reconcileAppendedHistory, reconcileBranchWindow } from './page/utils/appendedHistory.js';
 import { projectMessageDeletion } from './page/utils/messageDeletion.js';
 import { ConversationOptionsWriter } from './page/utils/conversationOptions.js';
 import { getBackendConnection, isCurrentConnection } from '@/runtime/backend/connection.js';
@@ -200,7 +200,6 @@ function ChatPage({
     const realtimeVoiceStartInFlightRef = useRef(false);
     const turnSubmissionRef = useRef(null);
     const [turnSubmission, setTurnSubmission] = useState(null);
-    const messagesLoadedIdempotencyKeyRef = useRef(generateUUID());
     const [isLoading, setIsLoading] = useState(false);
     const [isLoadingError, setIsLoadingError] = useState(false);
     const retryMessagesRef = useRef(null);
@@ -395,8 +394,8 @@ function ChatPage({
         }
         setContextCompactionState(normalized);
         const status = String(normalized?.status || '').toLowerCase();
-        if (['completed', 'failed', 'discarded'].includes(status)) {
-            const delay = status === 'completed' ? 1800 : 800;
+        if (['completed', 'failed', 'discarded', 'cancelled', 'skipped'].includes(status)) {
+            const delay = status === 'completed' ? 3000 : 6000;
             contextCompactionClearTimerRef.current = setTimeout(() => {
                 setContextCompactionState((current) =>
                     current?.jobId && normalized?.jobId && current.jobId !== normalized.jobId ? current : {},
@@ -1699,7 +1698,7 @@ function ChatPage({
         };
     }, [cancelHistoryWindowRead, conversationId]);
 
-    const emitMessagesLoaded = useCallback((isCurrent = () => true) => {
+    const emitMessagesLoaded = useCallback((isCurrent = () => true, recovered = false) => {
         const connection = getBackendConnection();
         const active = () => isCurrent() && isCurrentConnection(connection)
             && activeConversationIdRef.current === conversationId;
@@ -1709,7 +1708,10 @@ function ChatPage({
             emitEvent({
                 event: 'conversation.messages.loaded',
                 payload: {
-                    idempotencyKey: messagesLoadedIdempotencyKeyRef.current,
+                    // This is a new read handshake even when the previous ACK
+                    // was lost. Reusing its key suppresses server stream setup.
+                    idempotencyKey: generateUUID(),
+                    recoverComposer: recovered || turnSubmissionRef.current?.phase === 'recovering',
                     messagesOrder: messagesOrderRef.current[0] === '<PREV_MORE>'
                         ? messagesOrderRef.current.slice(1) : messagesOrderRef.current,
                     executionTimeline: 1,
@@ -1720,9 +1722,7 @@ function ChatPage({
                 },
             }).then((payload) => {
                 if (!active()) return;
-                if (payload.success) {
-                    messagesLoadedIdempotencyKeyRef.current = generateUUID();
-                } else {
+                if (!payload.success) {
                     console.error('Cannot load the execution,', payload.value);
                 }
             }).catch(() => {});
@@ -2544,6 +2544,15 @@ function ChatPage({
         const connection = getBackendConnection();
         const appendIsCurrent = () => !disposed && activeConversationIdRef.current === conversationId
             && isCurrentConnection(connection);
+        const reloadActiveBranch = () => {
+            // The server rejected our visible chain. Do not reattach deleted
+            // pre-disconnect messages as a live tail of the new snapshot.
+            liveStreamMessageIdsRef.current.clear();
+            liveStreamRunMessagesRef.current.clear();
+            lastHydratedConversationIdRef.current = null;
+            isMessageLoadedRef.current = false;
+            setRandomMark(generateUUID());
+        };
         const appendSync = createAppendSynchronizer({
             isCurrent: appendIsCurrent,
             read: () => {
@@ -2566,8 +2575,8 @@ function ChatPage({
                 setMessagesOrder(order);
                 scrollToBottomAfterRender(wasAutoScroll, {streaming: true});
             },
-            complete: () => emitMessagesLoaded(appendIsCurrent),
-            mismatch: () => setRandomMark(generateUUID()),
+            complete: emitMessagesLoaded,
+            mismatch: reloadActiveBranch,
             error: () => toast.warning('新消息暂未同步，已有内容已保留', {
                 id: `chat-append-${conversationId}`, action: {label: '重试', onClick: () => {
                     if (appendIsCurrent()) appendSync.request();
@@ -2603,7 +2612,7 @@ function ChatPage({
             ],
             conversationId,
         }).then(({ event, payload, reply, eventRunId, eventTurnId }) => {
-            if (['conversation.messages.reload_requested', 'conversation.messages.reconciled', 'conversation.deleted'].includes(event)) {
+            if (['conversation.messages.reload_requested', 'conversation.deleted'].includes(event)) {
                 appendSync.invalidate();
             }
             if (MESSAGE_STREAM_EVENTS.has(event)) {
@@ -2732,7 +2741,8 @@ function ChatPage({
                                     // live stream. Share the same merge policy as HTTP
                                     // hydration; edits still replace content explicitly.
                                     newMessages[key] = mergeLiveMessageWithSnapshot(incomingValue, oldMessage, {
-                                        preserveStream: !payload.isEdit && liveStreamMessageIdsRef.current.has(key),
+                                        preserveStream: !payload.isEdit && (liveStreamMessageIdsRef.current.has(key)
+                                            || (payload.autoAddOrder && incomingValue.role === 'assistant')),
                                     });
                                 } else {
                                     newMessages[key] = incomingValue;
@@ -2764,6 +2774,19 @@ function ChatPage({
                             }
                         }
 
+                        if (payload.autoAddOrder && !historyNavigationLockedRef.current) {
+                            let order = messagesOrderRef.current;
+                            for (const id of messageIds) {
+                                const message = newMessages[id];
+                                if (!message || typeof message !== 'object') continue;
+                                if (!message.prevMessage) message.prevMessage = order.at(-1);
+                                order = linkSeededMessage(newMessages, order, id, payload.orderReplace);
+                            }
+                            if (order !== messagesOrderRef.current) {
+                                messagesOrderRef.current = order;
+                                setMessagesOrder(order);
+                            }
+                        }
                         setMessages(newMessages);
                         messagesRef.current = newMessages;
                         if (eventRunId) ensureStreamMessagesVisible(messageIds);
@@ -2868,7 +2891,7 @@ function ChatPage({
                         });
                         setMessages(newMessages);
                         messagesRef.current = newMessages;
-                        if (messagesRef.current[payload.value].nextMessage) {
+                        if (messagesRef.current[payload.value]?.nextMessage) {
                             emitEvent({
                                 event: 'message.switching.changed',
                                 payload: {
@@ -3008,7 +3031,7 @@ function ChatPage({
                 }
                 case 'turn.started':
                     if (turnSubmissionRef.current?.turnId === eventTurnId) {
-                        const running = { ...turnSubmissionRef.current, phase: 'running' };
+                        const running = { ...turnSubmissionRef.current, phase: 'running', messageId: payload.messageId };
                         turnSubmissionRef.current = running;
                         setTurnSubmission(running);
                     }
@@ -3019,6 +3042,10 @@ function ChatPage({
                             markLiveStreamMessages([payload.messageId], eventRunId);
                         }
                         setRandomMark(generateUUID());
+                    } else if (payload.messageId && !messagesOrderRef.current.includes(payload.messageId)) {
+                        // A seed may have been missed during the first mount.
+                        // The committed parent and assistant now exist in SQL.
+                        appendSync.request();
                     }
                     break;
                 case 'turn.completed':
@@ -3034,6 +3061,12 @@ function ChatPage({
                     // stale HTTP/reconcile snapshot.
                     if (eventRunId) {
                         window.setTimeout(() => clearLiveStreamRun(eventRunId), 1800);
+                    }
+                    if (payload.messageId) {
+                        const current = messagesRef.current[payload.messageId];
+                        if (!messagesOrderRef.current.includes(payload.messageId) || needsAssistantSnapshot(current)) {
+                            appendSync.request();
+                        }
                     }
                     // 后端只会在最终消息写入数据库之后发送终态 Turn 事件。
                     // 重新读取摘要，替换生成开始时缓存下来的空 Assistant 占位。
@@ -3057,7 +3090,7 @@ function ChatPage({
                         cancelHistoryWindowRead();
                         setIsLoadingLaterHistory(false);
                         appendSync.invalidate();
-                        setRandomMark(generateUUID());
+                        reloadActiveBranch();
                     }
                     if (
                         messageSummariesRef.current.length > 0 ||
@@ -3079,10 +3112,18 @@ function ChatPage({
                 case 'conversation.messages.reload_requested':
                     cancelHistoryWindowRead();
                     setIsLoadingLaterHistory(false);
-                    setRandomMark(generateUUID());
+                    reloadActiveBranch();
                     break;
                 case 'conversation.messages.reconciled':
-                    emitMessagesLoaded();
+                    if (payload.completedMessageId) {
+                        // A fast worker can persist and unregister before the
+                        // very first stream reader attaches.
+                        if (turnSubmissionRef.current?.messageId === payload.completedMessageId) {
+                            turnSubmissionRef.current = null;
+                            setTurnSubmission(null);
+                        }
+                        appendSync.request();
+                    } else if (!appendSync.loading) emitMessagesLoaded();
                     break;
                 case 'message.knowledge.nodes_added':
                     if (payload.value && typeof payload.value === 'object') {
@@ -3183,13 +3224,16 @@ function ChatPage({
         });
         const unsubscribe2 = onEvent({
             event: 'transport.connected',
+            direction: 'incoming',
         }).then(() => {
             if (turnSubmissionRef.current) {
                 const recovering = { ...turnSubmissionRef.current, phase: 'recovering' };
                 turnSubmissionRef.current = recovering;
                 setTurnSubmission(recovering);
             }
-            if (isMessageLoadedRef.current) emitMessagesLoaded();
+            // Refresh the last body even if its ID did not change. Only then
+            // reattach the reader to the cursor persisted for that snapshot.
+            if (isMessageLoadedRef.current) appendSync.request({recoveredConnection: true});
         });
         const unsubscribe3 = onEvent({
             event: 'speech.*',
@@ -3470,6 +3514,10 @@ function ChatPage({
         if (isNewConversationIdRef.current) {
             // The first message already carries the pending settings. Avoid a
             // racing GET that can replace them with defaults before persistence.
+            // The first window is seeded over WS instead; let its turn and
+            // reconnect events use the same incremental reads as an opened chat.
+            lastHydratedConversationIdRef.current = conversationId;
+            isMessageLoadedRef.current = true;
             isNewConversationIdRef.current = false;
             setIsNewConversationId(false);
             return;
@@ -3927,6 +3975,7 @@ function ChatPage({
                                     onClick={handleManualScrollToBottomClick}
                                 />
                                 <ChatBox
+                                    onOpenRuntimeInspector={handleOpenRuntimeInspector}
                                     immersive={avatarImmersive}
                                     controlsLoading={!conversationControlsReady}
                                     settingsRefreshRevision={`${modelSettingsRefreshRevision}:${runtimeOptionsRefreshRevision}`}

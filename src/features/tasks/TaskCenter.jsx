@@ -12,6 +12,7 @@ import { onEvent } from '@/context/useEventStore.jsx';
 import { useTaskStore } from './useTaskStore.js';
 import { downloadAttachmentResource } from '@/lib/resourceDownload.js';
 import RunObservation from './RunObservation.jsx';
+import {openCompactionRuns, stages, statuses} from '../chat/context/compactionRuns.js';
 import { toast } from 'sonner';
 import { backendAccountKey, loadBootstrapResource } from '@/runtime/backend/bootstrapRequests.js';
 
@@ -93,7 +94,8 @@ export default function TaskCenter() {
             reconnect();
         };
     }, [ownerKey]);
-    const stageName = (task, stage) => definitions[task.kind]?.stages?.find((item) => item.key === stage)?.name ||
+    const stageName = (task, stage) => (task.kind === 'context.compact' && (stages[stage] || statuses[stage])) ||
+        definitions[task.kind]?.stages?.find((item) => item.key === stage)?.name ||
         t(`taskCenter.${stage}`, { defaultValue: taskStatusNames[stage] || stage || '等待执行' });
     const openManagement = (taskId) => {
         setOpen(false);
@@ -202,7 +204,7 @@ export default function TaskCenter() {
                             <div className="flex items-start justify-between gap-3">
                                 <h3 className="min-w-0 break-words font-medium">{task.title}</h3>
                                 <span className="shrink-0 text-xs text-muted-foreground">
-                                    {task.status === 'completed' && task.result?.partial ? '部分完成' : t(`taskCenter.${task.status}`, { defaultValue: taskStatusNames[task.status] || task.status })}
+                                    {statuses[task.compaction?.status] || (task.status === 'completed' && task.result?.partial ? '部分完成' : t(`taskCenter.${task.status}`, { defaultValue: taskStatusNames[task.status] || task.status }))}
                                 </span>
                             </div>
                             <div className="text-sm text-muted-foreground">{stageName(task, task.stage)}</div>
@@ -244,8 +246,10 @@ export default function TaskCenter() {
                                 </ul>
                             )}
                             <div className="flex flex-wrap gap-2">
-                                <Button size="sm" variant="outline" onClick={() => openManagement(task.taskId)}>
-                                    <ArrowUpRight className="mr-1 size-4" />查看任务详情
+                                <Button size="sm" variant="outline" onClick={() => task.kind === 'context.compact'
+                                    ? openCompactionRuns({runId: task.taskId, conversationId: task.compaction?.conversationId})
+                                    : openManagement(task.taskId)}>
+                                    <ArrowUpRight className="mr-1 size-4" />{task.kind === 'context.compact' ? '查看压缩过程' : '查看任务详情'}
                                 </Button>
                                 {task.kind === 'conversation.fork' && task.status === 'completed' && task.result?.conversationId && (
                                     <Button size="sm" onClick={() => {
@@ -278,7 +282,7 @@ export default function TaskCenter() {
                                         </Button>
                                     ))}
                                 </div>
-                                {definitions[task.kind]?.capabilities?.cancel !== false && ['queued', 'pending', 'running', 'pause_requested', 'paused'].includes(task.status) && task.stage !== 'registering' && (
+                                {task.kind !== 'context.compact' && definitions[task.kind]?.capabilities?.cancel !== false && ['queued', 'pending', 'running', 'pause_requested', 'paused'].includes(task.status) && task.stage !== 'registering' && (
                                     <Button
                                         size="sm"
                                         variant="outline"

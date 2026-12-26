@@ -24,6 +24,7 @@ import ComposerPrimaryAction from './chatbox/components/ComposerPrimaryAction';
 import VoiceInputButton from './chatbox/components/VoiceInputButton';
 import VoicePermissionDialog from './chatbox/components/VoicePermissionDialog';
 import ChatBoxInteractionHost from './chatbox/components/ChatBoxInteractionHost';
+import ContextUsageRing, {HistoryCompactionDialog} from '../context/ContextUsageRing.jsx';
 import PendingExecutionGuidanceQueue from './chatbox/components/PendingExecutionGuidanceQueue.jsx';
 import { getAttachmentId, getVisionAttachmentIds } from '../attachmentVision.js';
 import { appendLibraryAttachments } from '../attachmentLibrary.js';
@@ -183,6 +184,7 @@ function ChatBox({
     dropTargetRef,
     editorHostRef,
     selectedModel,
+    onOpenRuntimeInspector,
     isWindowMode = false,
     immersive = false,
     onVoicePcmReady,
@@ -2013,100 +2015,37 @@ function ChatBox({
                     break;
                 }
 
-                case 'composer.message.seeded': // 原地发送消息
-                    if (payload.msgId && payload.value && payload.value.name) {
-                        emitEvent({
-                            event: 'message.order.changed',
-                            payload: {},
-                            conversationId: conversationId,
-                            localOnly: true,
-                        }).then((messagesOrder) => {
-                            messagesOrder = messagesOrder.value;
-
-                            if (payload.value.content === undefined) payload.value.content = messageContentRef.current;
-                            if (!payload.value.attachments) payload.value.attachments = attachmentsMeta;
-                            if (!payload.value.allowRegenerate) payload.value.allowRegenerate = false;
-                            if (!payload.value.prevMessage)
-                                payload.value.prevMessage = messagesOrder[messagesOrder.length - 1];
-                            if (!payload.value.position) payload.value.position = 'right';
-                            if (!payload.value.nextMessage) payload.value.nextMessage = null;
-                            if (!payload.value.messages) payload.value.messages = [];
-
-                            emitEvent({
-                                event: 'message.created',
-                                payload: {
-                                    value: {
-                                        [payload.msgId]: payload.value,
-                                    },
-                                    isEdit: payload.isEdit,
-                                },
-                                conversationId: conversationId,
-                                localOnly: true,
-                            }).then((data) => {
-                                if (!data.success) {
-                                    reply({ success: false });
-                                    return;
-                                }
-
-                                if (payload.autoAddOrder) {
-                                    const prevIndex = messagesOrder.indexOf(payload.value.prevMessage);
-
-                                    let newMessagesOrder;
-
-                                    if (prevIndex !== -1) {
-                                        if (payload.orderReplace) {
-                                            // 是否是替换模式
-                                            newMessagesOrder = [
-                                                ...messagesOrder.slice(0, prevIndex + 1),
-                                                payload.msgId,
-                                                ...messagesOrder.slice(prevIndex + 2),
-                                            ];
-                                        } else {
-                                            newMessagesOrder = [
-                                                ...messagesOrder.slice(0, prevIndex + 1),
-                                                payload.msgId,
-                                            ];
-                                        }
-                                    } else {
-                                        // 找不到 prevMessage，直接追加
-                                        newMessagesOrder = [...messagesOrder, payload.msgId];
-                                    }
-
-                                    emitEvent({
-                                        event: 'message.order.changed',
-                                        payload: {
-                                            value: newMessagesOrder,
-                                        },
-                                        conversationId: conversationId,
-                                        localOnly: true,
-                                    }).then(() => {
-                                        // 修改消息链
-                                        emitEvent({
-                                            event: 'message.children.changed',
-                                            payload: {
-                                                msgId: payload.value.prevMessage,
-                                                value: payload.msgId,
-                                                switch: true,
-                                            },
-                                            conversationId: conversationId,
-                                            localOnly: true,
-                                        }).then(() => {
-                                            // Composer clearing is an explicit server event (`composer.clear`).
-                                            // `composer.message.seeded` only materializes the optimistic/user message.
-                                            // Keeping those responsibilities separate prevents an out-of-order seeded
-                                            // event from erasing a newer normal draft typed after the submitted Turn.
-                                            reply(data);
-                                        });
-                                    });
-                                }
-                            });
-                        });
-                    } else {
-                        console.error('Shot-Message Failed. Need msgId, value, value.name in payload at least.');
+                case 'composer.message.seeded': {
+                    if (!payload.msgId || !payload.value || !payload.value.name) {
                         reply({ success: false });
+                        break;
                     }
-
+                    // Link the seed against the latest order in ChatPage. Reading
+                    // and writing the order in separate async events used to let
+                    // the user and assistant overwrite each other's snapshots.
+                    const isAssistant = payload.value.role === 'assistant';
+                    const value = {
+                        content: isAssistant ? '' : messageContentRef.current,
+                        attachments: isAssistant ? [] : attachmentsMeta,
+                        allowRegenerate: false,
+                        position: isAssistant ? 'left' : 'right',
+                        nextMessage: null,
+                        messages: [],
+                        ...payload.value,
+                    };
+                    emitEvent({
+                        event: 'message.created',
+                        payload: {
+                            value: { [payload.msgId]: value },
+                            isEdit: payload.isEdit,
+                            autoAddOrder: payload.autoAddOrder,
+                            orderReplace: payload.orderReplace,
+                        },
+                        conversationId,
+                        localOnly: true,
+                    }).then((result) => reply(result), () => reply({ success: false }));
                     break;
+                }
             }
         },
         [canMutateConversation,
@@ -2735,9 +2674,11 @@ function ChatBox({
                 targetRef={dropTargetRef}
             />
             <ChatBoxInteractionHost conversationId={conversationId} />
+            {conversationId && <HistoryCompactionDialog key={conversationId} conversationId={conversationId} />}
             <div
                 ref={rootRef}
                 inert={conversationFreeze.blocked ? true : undefined}
+                data-chat-composer="true"
                 data-composer-frozen={conversationFreeze.blocked || undefined}
                 className={`pointer-events-none relative isolate mx-auto flex w-full max-w-225 flex-col overflow-hidden px-4 pb-4 ${immersive ? 'pt-4' : 'pt-0'}`}
                 style={{ maxHeight: rootMaxHeightStyle }}
@@ -2836,6 +2777,10 @@ function ChatBox({
                             <ToolButtons {...toolButtonsProps} />
                         </div>
                         <div className={`flex shrink-0 items-center ${isSmallScreen ? 'space-x-1' : 'space-x-2'}`}>
+                            {selectedModel?.context_window_tokens > 0 && <ContextUsageRing
+                                key={`${conversationId}:${selectedModel.id}`} conversationId={conversationId}
+                                windowTokens={selectedModel.context_window_tokens} modelId={selectedModel.id}
+                                onInspect={onOpenRuntimeInspector} />}
                             {visibleBuiltinTools
                                 .filter((tool) => tool.name === 'enable_thinking')
                                 .map((tool) => (
@@ -2998,6 +2943,7 @@ export default memo(ChatBox, (prevProps, nextProps) => {
         prevProps.dropTargetRef === nextProps.dropTargetRef &&
         prevProps.editorHostRef === nextProps.editorHostRef &&
         prevProps.selectedModel === nextProps.selectedModel &&
+        prevProps.onOpenRuntimeInspector === nextProps.onOpenRuntimeInspector &&
         JSON.stringify(prevProps.selectedWorkspaceIds || []) === JSON.stringify(nextProps.selectedWorkspaceIds || []) &&
         prevProps.isWindowMode === nextProps.isWindowMode &&
         prevProps.immersive === nextProps.immersive &&

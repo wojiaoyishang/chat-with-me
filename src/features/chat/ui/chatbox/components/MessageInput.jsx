@@ -1,5 +1,6 @@
 import React, {memo, useCallback, useEffect, useLayoutEffect, useRef} from 'react';
 import ThreeDotLoading from '@/components/ui/ThreeDotLoading.jsx';
+import {watchComposerViewport} from '../utils/composerViewport.js';
 
 const MIN_TEXTAREA_HEIGHT = 48;
 const MAX_TEXTAREA_HEIGHT = 512;
@@ -28,6 +29,7 @@ const MessageInput = memo(({
                                placeholder,
                                textareaRef,
                                isEditMessage,
+                               isSmallScreen,
                                isVoiceRecording = false,
                                isVoiceRecognizing = false,
                                voiceWaveformLevels = [],
@@ -39,6 +41,7 @@ const MessageInput = memo(({
     const animationFrameRef = useRef(null);
     const isFirstAdjustRef = useRef(true);
     const lastMeasuredWidthRef = useRef(0);
+    const viewportLimitRef = useRef(MAX_TEXTAREA_HEIGHT);
 
     const cancelHeightAnimation = useCallback(() => {
         if (animationFrameRef.current) {
@@ -99,16 +102,16 @@ const MessageInput = memo(({
         clone.style.height = 'auto';
 
         const contentHeight = Math.max(MIN_TEXTAREA_HEIGHT, clone.scrollHeight);
-        const targetHeight = Math.min(contentHeight, MAX_TEXTAREA_HEIGHT);
+        const targetHeight = Math.min(contentHeight, viewportLimitRef.current);
 
         return {contentHeight, targetHeight};
     }, [textareaRef]);
 
     const settleTextarea = useCallback((textarea, contentHeight, targetHeight) => {
         textarea.style.height = `${targetHeight}px`;
-        textarea.style.overflowY = contentHeight > MAX_TEXTAREA_HEIGHT ? 'auto' : 'hidden';
+        textarea.style.overflowY = contentHeight > targetHeight ? 'auto' : 'hidden';
 
-        if (contentHeight > MAX_TEXTAREA_HEIGHT && document.activeElement === textarea) {
+        if (contentHeight > targetHeight && document.activeElement === textarea && textarea.selectionEnd === textarea.value.length) {
             textarea.scrollTop = textarea.scrollHeight;
         }
     }, []);
@@ -178,6 +181,18 @@ const MessageInput = memo(({
             adjustTextareaHeight({immediate: true});
         }
     }, [value, isEditMessage, isVoiceRecording, isVoiceRecognizing, adjustTextareaHeight]);
+
+    useLayoutEffect(() => {
+        const textarea = textareaRef.current;
+        if (!textarea || isVoiceRecording || isVoiceRecognizing) return;
+        if (!isSmallScreen && !window.matchMedia?.('(pointer: coarse)').matches) return;
+        return watchComposerViewport(textarea, available => {
+            const limit = Math.max(MIN_TEXTAREA_HEIGHT, Math.min(MAX_TEXTAREA_HEIGHT, available));
+            if (viewportLimitRef.current === limit) return;
+            viewportLimitRef.current = limit;
+            adjustTextareaHeight({immediate: true});
+        });
+    }, [isSmallScreen, isEditMessage, isVoiceRecording, isVoiceRecognizing, textareaRef, adjustTextareaHeight]);
 
     useEffect(() => {
         if (isVoiceRecording || isVoiceRecognizing) return undefined;
@@ -290,6 +305,7 @@ const MessageInput = memo(({
         prevProps.isReadOnly === nextProps.isReadOnly &&
         prevProps.placeholder === nextProps.placeholder &&
         prevProps.isEditMessage === nextProps.isEditMessage &&
+        prevProps.isSmallScreen === nextProps.isSmallScreen &&
         prevProps.isVoiceRecording === nextProps.isVoiceRecording &&
         prevProps.isVoiceRecognizing === nextProps.isVoiceRecognizing &&
         prevProps.voiceWaveformLevels === nextProps.voiceWaveformLevels &&

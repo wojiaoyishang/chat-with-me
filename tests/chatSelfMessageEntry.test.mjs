@@ -100,6 +100,17 @@ const broadcastTurn = (event, eventRunId, conversationId = 'main') => act(async 
 const liveRegion = () => document.querySelector('[role="status"][aria-live="polite"]');
 const taskHint = () => [...liveRegion().querySelectorAll('span')].find(node => node.textContent === labels.task_compaction_running);
 
+test('ordinary and task compression chips open the matching progress record', async t => {
+    const ui = headerFixture(t);
+    const targets = [];
+    window.addEventListener('cwm:open-compaction-runs', e => targets.push(e.detail));
+    await ui.render({...headerProps, contextCompactionState: {status: 'compressing', jobId: 'job-1'}});
+    await broadcastExecution();
+    liveRegion().querySelector('[title^="正在整理上下文"]').click();
+    taskHint().closest('button').click();
+    assert.deepEqual(targets, [{conversationId: 'main', runId: 'job-1'}, {conversationId: 'main', runId: marker.id}]);
+});
+
 test('task compaction appears once, clears on the matching update, and leaves other activity visible', async t => {
     const ui = headerFixture(t);
     await ui.render({...headerProps, isMobile: true, contextCompactionState: {status: 'compressing'}, forwardingPending: 2});

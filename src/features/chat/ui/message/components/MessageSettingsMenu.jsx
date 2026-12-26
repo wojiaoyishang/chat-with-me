@@ -11,7 +11,7 @@ import useMessageConfigCatalog from '../hooks/useMessageConfigCatalog.js';
 import useMessageContextAction from '../hooks/useMessageContextAction.js';
 import MessageCompactionDialog from './MessageCompactionDialog.jsx';
 
-export default function MessageSettingsMenu({msg, msgId, conversationId, readonly = false, onOpenChange}) {
+export default function MessageSettingsMenu({msg, msgId, conversationId, readonly = false, onOpenChange, overflowActions = []}) {
     const {t} = useTranslation();
     const freeze = useConversationMutationGuard(conversationId);
     const [open, setOpen] = useState(false);
@@ -23,7 +23,8 @@ export default function MessageSettingsMenu({msg, msgId, conversationId, readonl
     const identity = `${conversationId}:${msgId}`;
     const currentIdentity = useRef(identity);
     currentIdentity.current = identity;
-    const {items, loading, error, retry} = useMessageConfigCatalog(open);
+    const configurable = Boolean(conversationId && msgId && !String(msgId).startsWith('<') && !readonly && msg?.readonly !== true && msg?.messageConfig?.canConfigure !== false);
+    const {items, loading, error, retry} = useMessageConfigCatalog(open && configurable);
     const contextAction = useMessageContextAction({conversationId, messageId: msgId});
     const busy = saving || Boolean(contextAction.pending);
     const forgotten = Boolean(msg?.contextState?.forgotten);
@@ -42,7 +43,6 @@ export default function MessageSettingsMenu({msg, msgId, conversationId, readonl
         onOpenChange?.(next || compactionOpen);
         if (next) setSaveError('');
     };
-    const configurable = Boolean(conversationId && msgId && !String(msgId).startsWith('<') && !readonly && msg?.readonly !== true && msg?.messageConfig?.canConfigure !== false);
     const save = async (definition) => {
         if (!freeze.canMutate() || !configurable || inFlight.current || contextAction.pending) return;
         const previous = typeof msg?.messageConfig?.[definition.key] === 'boolean' ? msg.messageConfig[definition.key] : definition.default !== false;
@@ -70,7 +70,7 @@ export default function MessageSettingsMenu({msg, msgId, conversationId, readonl
         }
     };
 
-    if (!configurable) return null;
+    if (!configurable && !overflowActions.length) return null;
     return (
         <><DropdownMenu open={open} onOpenChange={changeOpen}>
             <DropdownMenuTrigger asChild>
@@ -78,8 +78,16 @@ export default function MessageSettingsMenu({msg, msgId, conversationId, readonl
                     {busy ? <Loader2 size={16} className="animate-spin text-gray-600"/> : <MoreHorizontal size={16} className="text-gray-600 hover:text-gray-800"/>}
                 </button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent side="top" align="end" sideOffset={6} collisionPadding={12} className="w-64" data-message-settings="true" onClick={event => event.stopPropagation()} onPointerDown={event => event.stopPropagation()}
+            <DropdownMenuContent side="top" align="end" sideOffset={6} collisionPadding={12} className="max-h-[min(75dvh,var(--radix-dropdown-menu-content-available-height))] w-64 max-w-[calc(100vw-1.5rem)] overflow-y-auto" data-message-settings="true" onClick={event => event.stopPropagation()} onPointerDown={event => event.stopPropagation()}
                 onCloseAutoFocus={event => {if (compactionOpen) event.preventDefault();}}>
+                {overflowActions.map(action => (
+                    <DropdownMenuItem key={action.id} disabled={busy || action.disabled} className={action.id === 'delete' ? 'text-destructive' : undefined}
+                        onSelect={() => {changeOpen(false); action.run();}}>
+                        <action.Icon className="size-4"/><span>{action.label}</span>
+                    </DropdownMenuItem>
+                ))}
+                {configurable && <>
+                {!!overflowActions.length && <DropdownMenuSeparator/>}
                 <DropdownMenuLabel>{t('messageConfig.title')}</DropdownMenuLabel>
                 <DropdownMenuSeparator/>
                 {loading && <div role="status" className="flex items-center gap-2 px-2 py-2 text-xs text-muted-foreground"><Loader2 className="h-3.5 w-3.5 animate-spin"/>{t('loading')}</div>}
@@ -118,9 +126,11 @@ export default function MessageSettingsMenu({msg, msgId, conversationId, readonl
                 <p className="px-2 py-1.5 text-xs leading-relaxed text-muted-foreground">{t('messageContext.hint')}</p>
                 {contextAction.error && <p role="alert" className="break-words px-2 py-2 text-xs text-destructive">{contextAction.error}</p>}
                 {saveError && <p role="alert" className="break-words px-2 py-2 text-xs text-destructive">{saveError}</p>}
+                </>}
             </DropdownMenuContent>
         </DropdownMenu>
         <MessageCompactionDialog open={compactionOpen} pending={contextAction.pending} error={contextAction.error} blocked={freeze.blocked}
+            conversationId={conversationId} jobId={contextAction.jobId}
             onOpenChange={next => {setCompactionOpen(next); onOpenChange?.(open || next);}}
             onSubmit={async options => {
                 if (await contextAction.run('compress', options)) {

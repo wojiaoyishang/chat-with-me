@@ -75,9 +75,6 @@ const ChatHeader = memo(
         const agentSessionName = conversationMeta?.agentSession?.name;
         const agentSessionDepth = Number(conversationMeta?.agentSession?.depth || 1);
         const nestedAllowed = conversationMeta?.agentSession?.allowNestedSubagents !== false;
-        const compactionStatus = String(contextCompactionState?.status || '').toLowerCase();
-        const compactionRunning = ['planning', 'compressing', 'committing'].includes(compactionStatus);
-        const compactionCompleted = compactionStatus === 'completed';
 
         useEffect(() => {
             if (isModelPopoverOpen) {
@@ -126,7 +123,7 @@ const ChatHeader = memo(
                                 isAgentSession ? 'cursor-default disabled:opacity-100' : 'cursor-pointer'
                             }`}
                         >
-                            <span className="flex min-w-0 flex-1 items-center gap-2">
+                            <span className="flex min-w-0 items-center gap-2">
                                 {controlsLoading && <Loader2 className="size-4 shrink-0 animate-spin"/>}
                                 <span
                                     className="min-w-0 flex-1"
@@ -153,7 +150,7 @@ const ChatHeader = memo(
                             </span>
                             {!isAgentSession && (
                                 <ChevronDown
-                                    className={`ml-2 h-4 w-4 shrink-0 transition-transform duration-200 ${isModelPopoverOpen ? 'rotate-180' : ''}`}
+                                    className={`h-4 w-4 shrink-0 transition-transform duration-200 ${isModelPopoverOpen ? 'rotate-180' : ''}`}
                                 />
                             )}
                         </Button>
@@ -177,7 +174,7 @@ const ChatHeader = memo(
                     </PopoverContent>
                 </Popover>
 
-                <ChatActivityStatus conversationId={conversationId} compactionRunning={compactionRunning} compactionCompleted={compactionCompleted}
+                <ChatActivityStatus conversationId={conversationId} compaction={contextCompactionState}
                     forwardingPending={forwardingPending} isMobile={isMobile} t={t} />
 
                 {isWindowMode && (

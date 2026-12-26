@@ -125,6 +125,7 @@ export const EventName = Object.freeze({
     CONTEXT_TOAST_SHOW: 'context.toast.show',
     CONTEXT_STATE_CHANGED: 'context.state.changed',
     CONTEXT_COMPACTION_STATE_CHANGED: 'context.compaction_state.changed',
+    CONTEXT_USAGE_CHANGED: 'context.usage.changed',
     SIDEBAR_CONVERSATIONS_RELOAD: 'sidebar.conversations.reload',
     SIDEBAR_CONVERSATION_TITLE_CHANGED: 'sidebar.conversation.title_changed',
     SIDEBAR_CONVERSATION_DATE_CHANGED: 'sidebar.conversation.date_changed',

@@ -19,17 +19,17 @@ export default function useTaskCompactionStatus(conversationId) {
         let runId = null;
         let executionId = null;
         let revision = 0;
-        let shown = false;
-        const update = (running) => {
-            if (running === shown) return;
-            shown = running;
-            setActivity(running ? scope : null);
+        let shown = null;
+        const update = (id) => {
+            if (id === shown) return;
+            shown = id;
+            setActivity(id ? {scope, id} : null);
         };
         const resetRun = (nextRunId = null) => {
             runId = nextRunId;
             executionId = null;
             revision = 0;
-            update(false);
+            update(null);
         };
         const retireRun = (id) => {
             retiredRuns.add(id);
@@ -68,7 +68,7 @@ export default function useTaskCompactionStatus(conversationId) {
                 revision = updatedAt;
                 const marker = execution.taskCompaction;
                 update(active && execution.executionMode?.active === true && marker?.state === 'running'
-                    && typeof marker.id === 'string' && marker.id.length > 0);
+                    && typeof marker.id === 'string' && marker.id.length > 0 ? marker.id : null);
             });
         const unsubscribeTransport = onEvent({event: ['transport.connected', 'transport.disconnected'],
             directions: ['incoming', 'local'], keepAlive: false}).then(({event}) => {
@@ -82,5 +82,5 @@ export default function useTaskCompactionStatus(conversationId) {
         };
     }, [scope]);
 
-    return activity === scope;
+    return activity?.scope === scope ? activity.id : null;
 }

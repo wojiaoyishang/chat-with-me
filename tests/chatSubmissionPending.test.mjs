@@ -8,6 +8,8 @@ import { JSDOM } from 'jsdom';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { MESSAGE_STREAM_EVENTS } from '../src/features/chat/page/utils/messageStreamBatch.js';
+import {linkSeededMessage, needsAssistantSnapshot} from '../src/features/chat/page/utils/appendedHistory.js';
+import {mergeLiveMessageWithSnapshot} from '../src/features/chat/page/utils/liveMessageReconcile.js';
 
 const pageSource = fs.readFileSync('src/features/chat/ChatPage.jsx', 'utf8');
 const composerSource = fs.readFileSync('src/features/chat/ui/ChatBox.jsx', 'utf8');
@@ -342,7 +344,7 @@ test('reconnection keeps loading until an authoritative restored status replaces
             turnSubmissionRef: { current: state.submission },
             setTurnSubmission: (value) => { state.submission = value; },
             isMessageLoadedRef: { current: true },
-            emitMessagesLoaded: () => { state.syncs += 1; },
+            appendSync: { request: ({recoveredConnection}) => { if (recoveredConnection) state.syncs += 1; } },
         };
         const reconnect = eventHandler(pageSource, 'transport.connected', scope);
         const status = eventHandler(pageSource, 'composer.status.changed', scope);
@@ -361,6 +363,74 @@ test('reconnection keeps loading until an authoritative restored status replaces
         status({ event: 'composer.status.changed', payload: { value: 'normal' } });
         assert.equal(scope.turnSubmissionRef.current.phase, 'pending');
     }
+});
+
+test('assistant and user seeds commit a single linked pair in either order, including late duplicate frames', async () => {
+    for (const sequence of [['ai', 'user', 'user'], ['user', 'ai', 'user']]) {
+        const scope = {
+            messagesOrderRef: {current: ['parent']}, messagesRef: {current: {parent: {messages: []}}},
+            historyNavigationLockedRef: {current: false}, liveStreamMessageIdsRef: {current: new Set()},
+            isAutoScrollEnabledRef: {current: false}, setMessages() {}, setMessagesOrder() {},
+            scrollToBottomAfterRender() {}, linkSeededMessage, mergeLiveMessageWithSnapshot,
+        };
+        const receive = eventHandler(pageSource, 'message.*', scope);
+        const publish = callback(composerSource, 'handleEventBroadcast', {
+            conversationId: 'conversation', messageContentRef: {current: ''}, attachmentsMeta: [],
+            emitEvent: (event) => new Promise(resolve => receive({...event, reply: resolve})),
+        });
+        const values = {
+            user: {name: 'U', role: 'user', prevMessage: 'parent', nextMessage: 'ai', content: 'hi', messages: ['ai']},
+            ai: {name: 'A', role: 'assistant', prevMessage: 'user', content: ''},
+        };
+        const replies = [];
+        for (const id of sequence) {
+            publish({event: 'composer.message.seeded', payload: {msgId: id, value: values[id], autoAddOrder: true},
+                reply: (result) => replies.push(result.success)});
+            if (id === 'ai') scope.messagesRef.current.ai.content = 'hello';
+        }
+        await tick();
+        assert.deepEqual(replies, [true, true, true]);
+        assert.deepEqual(scope.messagesOrderRef.current, ['parent', 'user', 'ai']);
+        assert.deepEqual(scope.messagesRef.current.parent.messages, ['user']);
+        assert.equal(scope.messagesRef.current.ai.content, 'hello');
+    }
+});
+
+test('missing or unfilled assistant is repaired, completed visible replies require no history read', () => {
+    let reads = 0;
+    const scope = {
+        turnSubmissionRef: {current: null}, messageSummariesRef: {current: []}, runtimeInspectorOpenRef: {current: false},
+        showQuickUserMessageNavigator: false, messagesOrderRef: {current: ['parent']}, messagesRef: {current: {}},
+        needsAssistantSnapshot,
+        appendSync: {request() { reads++; }},
+    };
+    const receive = eventHandler(pageSource, 'turn.completed', scope);
+    const finish = () => receive({event: 'turn.completed', eventTurnId: 'turn', payload: {messageId: 'ai'}});
+    finish();
+    scope.messagesOrderRef.current.push('ai');
+    scope.messagesRef.current.ai = {role: 'assistant', content: '{{cardReplace type=queuing}}\n'};
+    finish();
+    assert.equal(reads, 2);
+    scope.messagesRef.current.ai.content = 'complete';
+    finish();
+    assert.equal(reads, 2);
+});
+
+test('a worker finishing before stream setup clears only its own submission and reads the durable tail', () => {
+    const events = [];
+    const scope = {
+        turnSubmissionRef: {current: {messageId: 'current', phase: 'running'}},
+        setTurnSubmission: (value) => events.push(value),
+        appendSync: {invalidate() {}, request: () => events.push('read')},
+        emitMessagesLoaded: () => events.push('attach'),
+    };
+    const event = 'conversation.messages.reconciled';
+    const receive = eventHandler(pageSource, event, scope);
+    receive({event, payload: {}});
+    receive({event, payload: {completedMessageId: 'old'}});
+    assert.equal(scope.turnSubmissionRef.current.messageId, 'current');
+    receive({event, payload: {completedMessageId: 'current'}});
+    assert.deepEqual(events, ['attach', 'read', null, 'read']);
 });
 
 test('a late failed response from an old conversation cannot clear the new conversation admission', async () => {
