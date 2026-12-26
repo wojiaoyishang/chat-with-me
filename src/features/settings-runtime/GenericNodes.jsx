@@ -146,7 +146,15 @@ export function ActionButton({ action, context, scope = {}, callbacks, disabled 
 }
 
 export function ActionsNode({ item, context }) {
-    return <div className="flex flex-wrap items-start gap-2 py-2">{(item.actions || []).map((action, index) => <ActionButton key={action.id || index} action={action} context={context} />)}</div>;
+    const controls = (item.actions || []).map((action, index) => <ActionButton key={action.id || index} action={action} context={context} />);
+    if (item.layout === 'grid') return <div className="min-w-0 space-y-2 py-2">
+        {item.text && <h4 className="text-xs font-medium text-muted-foreground">{item.text}</h4>}
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-2 [&>button]:h-auto [&>button]:min-h-9 [&>button]:whitespace-normal [&>button]:px-1.5 [&>button]:text-xs">
+            {controls}
+        </div>
+        {item.description && <p className="text-xs leading-5 text-muted-foreground">{item.description}</p>}
+    </div>;
+    return <div className="flex flex-wrap items-start gap-2 py-2">{controls}</div>;
 }
 
 /** Read-only content stays selectable; clipboard access occurs only on a user click. */

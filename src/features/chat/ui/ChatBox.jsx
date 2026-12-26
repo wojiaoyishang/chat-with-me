@@ -193,6 +193,7 @@ function ChatBox({
     onRealtimeVoiceStart,
     settingsRefreshRevision = '',
     turnSubmissionPhase = '',
+    generationRef,
     selectedWorkspaceIds = [],
     onWorkspaceChange,
 }) {
@@ -309,6 +310,12 @@ function ChatBox({
         protocol: null,
     });
     const [activeExecution, setActiveExecution] = useState(null);
+    const generating = activeExecution?.active || ['loading', 'generating'].includes(effectiveSendButtonStatus);
+    useEffect(() => {
+        if (!generationRef || !generating) return;
+        generationRef.current = conversationId;
+        return () => { generationRef.current = null; };
+    }, [conversationId, generationRef, generating]);
     const [isExecutionGuidancePending, setIsExecutionGuidancePending] = useState(false);
     const [, refreshGuidanceSubmission] = useState(0);
     const executionSession = useExecutionStore((state) => state.sessions[conversationId]);
@@ -2929,6 +2936,7 @@ export default memo(ChatBox, (prevProps, nextProps) => {
         prevProps.settingsRefreshRevision === nextProps.settingsRefreshRevision &&
         prevProps.conversationId === nextProps.conversationId &&
         prevProps.turnSubmissionPhase === nextProps.turnSubmissionPhase &&
+        prevProps.generationRef === nextProps.generationRef &&
         prevProps.uploadFiles === nextProps.uploadFiles &&
         prevProps.onSendMessage === nextProps.onSendMessage &&
         prevProps.FilePickerCallback === nextProps.FilePickerCallback &&

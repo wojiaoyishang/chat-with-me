@@ -58,9 +58,6 @@ test("switching an existing conversation clears its visible messages while adopt
       realtimeVoiceStopRef: { current: null },
       clearWorkspaceTransfers() {},
       setSettingsInstanceKey() {},
-      setInitialSettingValues(value) {
-        state.initialSettings = value;
-      },
       setAdvancedSettingsValues(value) {
         state.settings = value;
       },
@@ -102,7 +99,7 @@ test("switching an existing conversation clears its visible messages while adopt
   assert.deepEqual(adopted.state.order, ["old"]);
   assert.equal(adopted.state.messages.old.content, "旧对话");
   assert.deepEqual(adopted.state.settings, { model: "draft" });
-  assert.equal(adopted.state.initialSettings, null);
+  assert.deepEqual(switched.state.settings, {});
 });
 
 const deferred = () => {

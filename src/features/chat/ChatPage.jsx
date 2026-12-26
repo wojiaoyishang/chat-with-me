@@ -2,7 +2,7 @@ import { createMessageStreamBatch, MESSAGE_STREAM_EVENTS } from './page/utils/me
 import {MarkdownRenderBudgetContext} from '@/components/markdown/markdownRenderBudget.js';
 import { createAppendSynchronizer, linkSeededMessage, needsAssistantSnapshot, reconcileAppendedHistory, reconcileBranchWindow } from './page/utils/appendedHistory.js';
 import { projectMessageDeletion } from './page/utils/messageDeletion.js';
-import { ConversationOptionsWriter } from './page/utils/conversationOptions.js';
+import useConversationSettings from './page/hooks/useConversationSettings.js';
 import { getBackendConnection, isCurrentConnection } from '@/runtime/backend/connection.js';
 import { openChatWindow } from './page/openChatWindow.js';
 import { Loader2, Mic, MicOff, Minimize2, PhoneOff, X } from 'lucide-react';
@@ -282,89 +282,13 @@ function ChatPage({
     useEffect(() => {
         if (remoteSettingsPanel && remoteSettingsPanel.conversationId !== conversationId) setIsSidebarOpen(false);
     }, [conversationId, remoteSettingsPanel]);
-    const [advancedSettings, setAdvancedSettings] = useState([]);
-    const [initialSettingValues, setInitialSettingValues] = useState({});
-    const [advancedSettingsValues, setAdvancedSettingsValues] = useState({});
+    const {
+        advancedSettings, setAdvancedSettings, advancedSettingsValues, setAdvancedSettingsValues,
+        conversationMeta, setConversationMeta, avatarModelRevision, applyAgentConfiguration, queueAgentConfiguration,
+        getOptionWriter, writer: settingsWriter, onSettingChange, generationRef, validationRef, onApply,
+    } = useConversationSettings({conversationId, activeConversationIdRef, models, setSelectedModel});
     const [widgetChatBoxHostElement, setWidgetChatBoxHostElement] = useState(null);
     const [settingsInstanceKey, setSettingsInstanceKey] = useState(() => `conversationless-${Date.now()}`);
-    const [conversationMeta, setConversationMeta] = useState(null);
-    const optionWritersRef = useRef(new Map());
-    const getOptionWriter = useCallback((target) => {
-        const scope = getBackendConnection();
-        const key = `${scope.id}:${scope.epoch}:${target}`;
-        if (!optionWritersRef.current.has(key)) {
-            optionWritersRef.current.set(key, new ConversationOptionsWriter({
-                save: (patch) => {
-                    if (!isCurrentConnection(scope)) throw new Error('后端连接已切换，请重新打开会话设置');
-                    return apiClient.patch(`/chat/conversations/${encodeURIComponent(target)}/options`, {patch});
-                },
-                onValues: (values) => {
-                    if (!isCurrentConnection(scope) || activeConversationIdRef.current !== target) return;
-                    setAdvancedSettingsValues(values);
-                    setInitialSettingValues(values);
-                },
-                onError: (error) => toast.error(error.message || '会话设置保存失败，请重试'),
-            }));
-        }
-        return optionWritersRef.current.get(key);
-    }, []);
-    useEffect(() => () => {
-        for (const writer of optionWritersRef.current.values()) void writer.flush().catch(() => {});
-    }, []);
-    const agentConfigurationTimerRef = useRef(null);
-    const pendingAgentConfigurationRef = useRef(null);
-    const agentConfigurationQueueRef = useRef(Promise.resolve());
-    const modelCatalogRef = useRef(models);
-    modelCatalogRef.current = models;
-    const applyAgentConfiguration = useCallback((data) => {
-        if (data?.session?.conversationId !== activeConversationIdRef.current) return;
-        setConversationMeta((current) => ({ ...current, model: data.session.model, agentSession: data.session }));
-        const model = modelCatalogRef.current.find((entry) => entry.id === data.session.model);
-        if (model) setSelectedModel(model);
-        if (!pendingAgentConfigurationRef.current) {
-            setAdvancedSettings(data.schema || []);
-            setAdvancedSettingsValues(data.options || {});
-            setInitialSettingValues(data.options || {});
-        }
-    }, []);
-    const flushAgentConfiguration = useCallback(() => {
-        const pending = pendingAgentConfigurationRef.current;
-        pendingAgentConfigurationRef.current = null;
-        if (!pending) return;
-        agentConfigurationQueueRef.current = agentConfigurationQueueRef.current
-            .catch(() => {})
-            .then(async () => {
-                const data = await apiClient.post(
-                    `/chat/agent-sessions/${encodeURIComponent(pending.conversationId)}/configuration`,
-                    { patch: pending.patch },
-                );
-                applyAgentConfiguration(data);
-            })
-            .catch((error) => toast.error(error.message || '子会话配置保存失败'));
-    }, [applyAgentConfiguration]);
-    const queueAgentConfiguration = useCallback(
-        (patch) => {
-            const target = activeConversationIdRef.current;
-            if (!target) return;
-            const current = pendingAgentConfigurationRef.current;
-            if (current && current.conversationId !== target) flushAgentConfiguration();
-            const previous = pendingAgentConfigurationRef.current?.patch || {};
-            pendingAgentConfigurationRef.current = {
-                conversationId: target,
-                patch: { ...previous, ...patch, options: { ...(previous.options || {}), ...(patch.options || {}) } },
-            };
-            clearTimeout(agentConfigurationTimerRef.current);
-            agentConfigurationTimerRef.current = setTimeout(flushAgentConfiguration, 300);
-        },
-        [flushAgentConfiguration],
-    );
-    useEffect(
-        () => () => {
-            clearTimeout(agentConfigurationTimerRef.current);
-            flushAgentConfiguration();
-        },
-        [conversationId, flushAgentConfiguration],
-    );
     const [contextCompactionState, setContextCompactionState] = useState({});
     const contextCompactionClearTimerRef = useRef(null);
     const [stories, setStories] = useState([]);
@@ -638,7 +562,7 @@ function ChatPage({
                 setPreviewModel(model);
             }
         },
-        [isMobile, conversationMeta?.conversationKind, queueAgentConfiguration],
+        [isMobile, conversationMeta?.conversationKind, queueAgentConfiguration, setAdvancedSettings],
     );
     const handleModelItemMouseEnter = useCallback(
         (model) => {
@@ -1087,10 +1011,6 @@ function ChatPage({
         setShowScrollToBottomButton,
     });
 
-    const [avatarModelRevision, setAvatarModelRevision] = useState(0);
-    const avatarSelectionQueue = useRef(Promise.resolve());
-    const avatarConversationRef = useRef(conversationId);
-    avatarConversationRef.current = conversationId;
     const [avatarSceneOpen, setAvatarSceneOpen] = useState(false);
     const [avatarExpanded, setAvatarExpanded] = useState(false);
     const [avatarHistoryOpen, setAvatarHistoryOpen] = useState(false);
@@ -1446,7 +1366,9 @@ function ChatPage({
 
             const sendMessage = async (conversationId) => {
                 try {
-                    await getOptionWriter(conversationId).flush();
+                    await getOptionWriter(conversationId).flush({
+                        applyDraft: sendButtonStatus !== 'generating', initial: advancedSettingsValues,
+                    });
                 } catch {
                     releaseSubmission();
                     return {success: false, value: '会话设置尚未保存，请重试后发送', conversationId};
@@ -3322,10 +3244,7 @@ function ChatPage({
         if (!isCreatingConversation) {
             turnSubmissionRef.current = null;
             setTurnSubmission(null);
-            setInitialSettingValues({});
             setAdvancedSettingsValues({});
-        } else {
-            setInitialSettingValues(null);
         }
         setConversationMeta(null);
         applyContextCompactionState({});
@@ -3348,7 +3267,7 @@ function ChatPage({
             });
             errorToastsIds.current.clear();
         }
-    }, [conversationId, setMessages, applyContextCompactionState]);
+    }, [conversationId, setMessages, applyContextCompactionState, setAdvancedSettings, setAdvancedSettingsValues, setConversationMeta]);
 
     useEffect(() => {
         if (!conversationId) return undefined;
@@ -3411,7 +3330,7 @@ function ChatPage({
                 return null;
             }
         },
-        [conversationId, t],
+        [conversationId, setAdvancedSettings, t],
     );
 
     useEffect(() => {
@@ -3508,7 +3427,7 @@ function ChatPage({
             toast.dismiss(toastId('models'));
             toast.dismiss(toastId('conversation'));
         };
-    }, [applyContextCompactionState, conversationId, getOptionWriter, loadAvailableModels, t]);
+    }, [applyContextCompactionState, conversationId, getOptionWriter, loadAvailableModels, setAdvancedSettings, setConversationMeta, t]);
 
     useEffect(() => {
         if (isNewConversationIdRef.current) {
@@ -3981,6 +3900,7 @@ function ChatPage({
                                     settingsRefreshRevision={`${modelSettingsRefreshRevision}:${runtimeOptionsRefreshRevision}`}
                                     onSendMessage={handleSendMessage}
                                     turnSubmissionPhase={turnSubmission?.phase || ''}
+                                    generationRef={generationRef}
                                     conversationId={conversationId}
                                     attachmentsMeta={attachments}
                                     setAttachments={setAttachments}
@@ -4016,7 +3936,6 @@ function ChatPage({
                                             workspaceIds: normalized,
                                             workspaceId: normalized.length === 1 ? normalized[0] : null,
                                         }));
-                                        setInitialSettingValues(null);
                                     }}
                                 />
                             </div>
@@ -4126,58 +4045,13 @@ function ChatPage({
                             endpoint={remoteSettingsPanel.endpoint} conversationId={remoteSettingsPanel.conversationId}
                             initialDetailEndpoint={remoteSettingsPanel.initialDetailEndpoint} /> : undefined}
                         advancedSettings={advancedSettings}
-                        initialSettingValues={initialSettingValues || advancedSettingsValues}
+                        initialSettingValues={advancedSettingsValues}
+                        writer={settingsWriter}
+                        validationRef={validationRef}
+                        onApply={onApply}
                         settingsInstanceKey={settingsInstanceKey}
                         conversationId={conversationId}
-                        onSettingChange={(values, change) => {
-                            if (conversationMeta?.conversationKind === 'agent_session') {
-                                const changed = Object.fromEntries(
-                                    Object.entries(values).filter(
-                                        ([key, value]) =>
-                                            key !== 'avatarModelId' &&
-                                            JSON.stringify(value) !== JSON.stringify(advancedSettingsValues[key]),
-                                    ),
-                                );
-                                if (Object.keys(changed).length) queueAgentConfiguration({ options: changed });
-                            } else if (conversationId && change) {
-                                const patch = change.patch || (change.path?.length === 1 ? {[change.path[0]]: change.value} : {});
-                                const allowed = Object.fromEntries(Object.entries(patch).filter(([key]) => !['avatarModelId', 'workspaceId', 'workspaceIds'].includes(key)));
-                                if (Object.keys(allowed).length) getOptionWriter(conversationId).edit(allowed,
-                                    Object.keys(allowed).some((key) => key.startsWith('botForward')) || typeof change.value !== 'string' ? 0 : 200);
-                            }
-
-                            if (
-                                conversationId &&
-                                values.avatarModelId &&
-                                values.avatarModelId !== advancedSettingsValues.avatarModelId
-                            ) {
-                                const targetConversation = conversationId;
-                                const previousModel = advancedSettingsValues.avatarModelId;
-                                avatarSelectionQueue.current = avatarSelectionQueue.current
-                                    .catch(() => {})
-                                    .then(async () => {
-                                        const result = await emitEvent({
-                                            event: 'avatar.scene.select',
-                                            conversationId: targetConversation,
-                                            payload: { modelId: values.avatarModelId },
-                                        });
-                                        if (!result.success) throw new Error(result.message || '角色模型保存失败');
-                                        if (avatarConversationRef.current === targetConversation)
-                                            setAvatarModelRevision((revision) => revision + 1);
-                                    })
-                                    .catch((error) => {
-                                        toast.error(error.message || '角色模型保存失败');
-                                        if (avatarConversationRef.current === targetConversation)
-                                            setAdvancedSettingsValues((current) =>
-                                                current.avatarModelId === values.avatarModelId
-                                                    ? { ...current, avatarModelId: previousModel }
-                                                    : current,
-                                            );
-                                    });
-                            }
-                            setAdvancedSettingsValues(values);
-                            setInitialSettingValues(null);
-                        }}
+                        onSettingChange={onSettingChange}
                         t={t}
                         containerRef={chatPageRef}
                         isWindowMode={isWindowMode}

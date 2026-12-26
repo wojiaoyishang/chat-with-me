@@ -2,13 +2,13 @@ import clientAdapter from '@/runtime/backend/clientAdapter.js';
 import { applyRules, findSettingsField as findField, getValue, matchesCondition, pageValues, pathParts, resolveValue, setValue, settingsChildFields, settingsPublicContext } from '@/features/settings-runtime/model.js';
 import { getSettingsComponent } from '@/features/settings-runtime/registry.js';
 import { ActionsNode, ActionButton, AsyncOperationNode, ConnectionCardNode, DescriptorDialog, DiffNode, FileNode, MatrixNode, ProfileCardNode, ProfileSummaryNode, ReadonlyImageNode, ReadonlyTextNode, ResourceNode, SecretMapNode, TableNode } from '@/features/settings-runtime/GenericNodes.jsx';
-import { SettingsSection } from '@/features/settings-runtime/SettingsPresentation.jsx';
+import { SettingsIcon, SettingsSection } from '@/features/settings-runtime/SettingsPresentation.jsx';
 import SettingsFormLayout from '@/features/settings-runtime/SettingsFormLayout.jsx';
 import { requestSettingsNavigation } from '@/features/settings-runtime/navigation.js';
 import { useSettingsFieldLayout } from '@/features/settings-runtime/formLayout.js';
 import SettingsTabs from '@/features/settings-runtime/SettingsTabs.jsx';
 import { useActionExecutor } from '@/features/settings-runtime/useActionExecutor.js';
-import { validateSettingsScope } from '@/features/settings-runtime/validation.js';
+import { SETTINGS_REVEAL_EVENT, validateSettingsScope } from '@/features/settings-runtime/validation.js';
 import '@/features/settings-runtime/extensions.jsx';
 import { useConfirmation } from '@/components/ui/useConfirmation.jsx';
 import OrderedOptionsEditor from './OrderedOptionsEditor.jsx';
@@ -2267,8 +2267,58 @@ function SettingItemRenderer({ item, path }) {
         : <fieldset disabled={isDisabled} className="contents min-w-0" data-settings-field={path.join('.')}>{render()}</fieldset>}</SettingsContext.Provider>;
 }
 
+function renderRootField(field, index) {
+    return <SettingItemRenderer key={field.id || `${field.name || 'field'}:${index}`}
+        item={field} path={field.name ? pathParts(field.name) : []} />;
+}
+
+// Group the presentation only. Rules, visibility and patches use the same flat
+// form across sections, even when the controlling field is collapsed.
+function CollapsibleFields({config}) {
+    const sections = useMemo(() => {
+        const groups = [{fields: []}];
+        for (const field of config) {
+            if (field.type === 'heading' && field.text) groups.push({heading: field, fields: []});
+            else groups.at(-1).fields.push(field);
+        }
+        return groups.filter(({fields}) => fields.length);
+    }, [config]);
+    return <div className="min-w-0 divide-y divide-border/70">
+        {sections.map(({heading, fields}) => heading
+            ? <FieldSection key={heading.id || heading.text} heading={heading} fields={fields} />
+            : fields.map(renderRootField))}
+    </div>;
+}
+
+function FieldSection({heading, fields}) {
+    const [open, setOpen] = useState(Boolean(heading.expanded));
+    const body = useRef(null);
+    const id = React.useId();
+    useEffect(() => {
+        const show = () => setOpen(true);
+        const host = body.current;
+        host.addEventListener(SETTINGS_REVEAL_EVENT, show);
+        return () => host.removeEventListener(SETTINGS_REVEAL_EVENT, show);
+    }, []);
+    return <section className="min-w-0 py-1">
+        <h3>
+            <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}
+                className="flex w-full items-center gap-2.5 rounded-lg px-1 py-2.5 text-left text-sm font-semibold transition-colors hover:bg-muted/60">
+                <SettingsIcon icon={heading.icon} className="size-4 shrink-0 text-muted-foreground" />
+                <span className="min-w-0 flex-1 break-words">{heading.text}</span>
+                {heading.applyAt === 'live' && <span aria-hidden="true" className="shrink-0 text-xs font-normal text-muted-foreground">自动应用</span>}
+                <ChevronDown aria-hidden="true" className={`size-4 shrink-0 text-muted-foreground motion-safe:transition-transform ${open ? '' : '-rotate-90'}`} />
+            </button>
+        </h3>
+        <div ref={body} id={id} hidden={!open} className={open ? 'cwm-settings-reveal min-w-0 pb-1' : ''}>
+            {heading.description && <p className="pb-1 text-xs leading-5 text-muted-foreground">{heading.description}</p>}
+            {fields.map(renderRootField)}
+        </div>
+    </section>;
+}
+
 // ─── Main Component ────────────────────────────────────────────────
-export default function DynamicSettings({ config = [], onChange, initialValues, initialDialog, className, onImageUpload, runtimeContext = {}, validationRef, onSave, disabled = false }) {
+export default function DynamicSettings({ config = [], onChange, initialValues, initialDialog, className, onImageUpload, runtimeContext = {}, validationRef, onSave, disabled = false, collapsibleHeadings = false }) {
     const [values, setValues] = useState(() => buildDefaults(config, initialValues));
     const valuesRef = useRef(values);
     const onChangeRef = useRef(onChange);
@@ -2413,7 +2463,7 @@ export default function DynamicSettings({ config = [], onChange, initialValues, 
     return <SettingsContext.Provider value={ctx}>
         <div ref={(node) => { editorScope.current = node; if (node) node._cwmSettingsValues = valuesRef; if (validationRef) validationRef.current = node; }}
             className={`cwm-settings-fields @container/settings-fields grid w-full min-w-0 grid-cols-1 gap-4 ${className || ''}`}>
-            {config.map((field, index) => <SettingItemRenderer key={field.id || `${field.name || 'field'}:${index}`} item={field} path={field.name ? pathParts(field.name) : []} />)}
+            {collapsibleHeadings ? <CollapsibleFields config={config} /> : config.map(renderRootField)}
         </div>
         <DescriptorDialog open={descriptorDialog.open} descriptor={descriptorDialog.value} context={ctx} renderFields={renderFields}
             onClose={closeDescriptorDialog} onExited={exitDescriptorDialog} onApply={applyDescriptorDialog} onReplace={replaceDescriptorDialog} />

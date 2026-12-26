@@ -6,6 +6,7 @@ import { build } from 'esbuild';
 import { JSDOM } from 'jsdom';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
+import { ConversationOptionsWriter } from '../src/features/chat/page/utils/conversationOptions.js';
 
 const bundle = `temp/conversation-sidebar-${process.pid}.mjs`;
 await build({
@@ -23,7 +24,7 @@ await build({
 const { default: RightSidebar } = await import(pathToFileURL(path.resolve(bundle)).href);
 const storageKey = 'chat-with-me:conversation-settings-sidebar-width';
 
-async function mountSidebar(width, storedWidth) {
+async function mountSidebar(width, storedWidth, extra = {}) {
     const dom = new JSDOM('<div id="root"></div>', { url: 'http://localhost/', pretendToBeVisual: true });
     for (const key of ['window', 'document', 'HTMLElement', 'Element', 'Node']) globalThis[key] = dom.window[key];
     globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -35,9 +36,30 @@ async function mountSidebar(width, storedWidth) {
     const props = { isOpen: true, onClose: () => { closed += 1; }, advancedSettings: [{ type: 'text', name: 'value' }],
         settingsInstanceKey: 'chat-one', conversationId: 'chat-one', initialSettingValues: {},
         t: (key) => key === 'close' ? '关闭设置' : 'Advanced Conversation Settings', containerRef: { current: container } };
-    await act(async () => root.render(React.createElement(RightSidebar, props)));
+    await act(async () => root.render(React.createElement(RightSidebar, {...props, ...extra})));
     return { container, get closed() { return closed; }, close: async () => { await act(async () => root.unmount()); dom.window.close(); } };
 }
+
+test('the floating bar stays outside the scrolling form, retries a failed apply and clears on success', async () => {
+    const saves = [];
+    const writer = new ConversationOptionsWriter({save: async (patch) => {
+        saves.push(patch);
+        if (saves.length === 1) throw new Error('offline');
+        return {revision: 1, options: patch};
+    }, onValues() {}, onError() {}});
+    const ui = await mountSidebar(320, undefined, {writer, onApply: () => writer.flush({applyDraft: true}).catch(() => {})});
+    try {
+        const apply = () => [...document.querySelectorAll('button')].find((button) => button.textContent === '应用');
+        assert.equal(apply(), undefined);
+        await act(async () => writer.change({patch: {effort: 'high'}}, [{name: 'effort', applyAt: 'request'}], true));
+        assert.equal(apply().closest('.overflow-y-auto'), null);
+        await act(async () => apply().click());
+        assert.match(document.querySelector('[role="status"]').textContent, /失败/);
+        await act(async () => apply().click());
+        assert.equal(apply(), undefined);
+        assert.deepEqual(saves, [{effort: 'high'}, {effort: 'high'}]);
+    } finally { await ui.close(); }
+});
 
 test('desktop resizing preserves saved width and the mounted settings draft', async () => {
     const ui = await mountSidebar(1200, 420);

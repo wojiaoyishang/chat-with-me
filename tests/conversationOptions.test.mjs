@@ -18,6 +18,74 @@ test('delivery snapshots replace counts and delayed HTTP/WS metadata cannot resu
 
 const deferred = () => { let resolve, reject; const promise = new Promise((a, b) => { resolve = a; reject = b; }); return {promise, resolve, reject}; };
 
+const fields = [
+    {name: 'executionRuntimeMode', default: 'auto', applyAt: 'request'},
+    {name: 'toolCallResultRole', default: 'user', applyAt: 'request'},
+    {name: 'executionCompactionThinking', type: 'select', default: 'inherit', applyAt: 'live'},
+    {name: 'executionAutoCompaction', type: 'switch', default: false, applyAt: 'live'},
+];
+
+test('active drafts survive live saves and arriving snapshots; apply is atomic even while editing again', async () => {
+    const requests = [], values = [];
+    const writer = new ConversationOptionsWriter({
+        save: (patch) => { const result = deferred(); requests.push({patch, ...result}); return result.promise; },
+        onValues: (value) => values.push(value), onError: assert.fail,
+    });
+    writer.apply({revision: 1, options: {toolCallResultRole: 'assistant'}});
+    const change = {executionRuntimeMode: 'off', toolCallResultRole: 'user'};
+    writer.change({patch: change}, fields, true);
+    assert.equal(writer.snapshot().count, 2);
+    writer.change({patch: {botForwardEnabled: true}}, fields, true);
+    assert.deepEqual(requests[0].patch, {botForwardEnabled: true});
+    requests[0].resolve({revision: 2, options: {botForwardEnabled: true}});
+    await writer.flush();
+    assert.deepEqual(values.at(-1), {...change, botForwardEnabled: true});
+    const saving = writer.flush({applyDraft: true});
+    assert.deepEqual(requests[1].patch, change);
+    writer.change({patch: {toolCallResultRole: 'system'}}, fields, true);
+    requests[1].resolve({revision: 3, options: change});
+    await saving;
+    assert.equal(writer.snapshot().count, 1);
+    assert.equal(values.at(-1).toolCallResultRole, 'system');
+    writer.discard();
+    assert.equal(values.at(-1).toolCallResultRole, 'user');
+    assert.equal(writer.snapshot().count, 0);
+});
+
+test('reverting a default clears the bar and idle edits are still automatically saved', async () => {
+    const saved = [];
+    const writer = new ConversationOptionsWriter({save: async (patch) => {
+        saved.push(patch); return {revision: 1, options: patch};
+    }, onValues() {}, onError: assert.fail});
+    const change = (value, active) => writer.change({patch: {toolCallResultRole: value}}, fields, active);
+    change('assistant', true);
+    change('user', true);
+    assert.equal(writer.snapshot().count, 0);
+    assert.deepEqual(saved, []);
+    change('assistant', false);
+    await writer.flush();
+    assert.deepEqual(saved, [{toolCallResultRole: 'assistant'}]);
+});
+
+test('task compression applies during generation without sending unrelated drafts', async () => {
+    const saved = [], values = [];
+    const writer = new ConversationOptionsWriter({save: async (patch) => {
+        saved.push(patch); return {revision: saved.length, options: patch};
+    }, onValues: (value) => values.push(value), onError: assert.fail});
+    writer.change({patch: {executionRuntimeMode: 'off'}}, fields, true);
+    writer.change({patch: {executionAutoCompaction: true}}, fields, true);
+    assert.deepEqual(saved, [{executionAutoCompaction: true}]);
+    await writer.flush();
+    writer.change({patch: {executionCompactionThinking: 'high'}, value: 'high'}, fields, true);
+    assert.deepEqual(saved[1], {executionCompactionThinking: 'high'});
+    await writer.flush();
+    assert.equal(writer.snapshot().count, 1);
+    assert.equal(values.at(-1).executionRuntimeMode, 'off');
+    await writer.flush({applyDraft: true});
+    assert.deepEqual(saved[2], {executionRuntimeMode: 'off'});
+    assert.equal(writer.snapshot().count, 0);
+});
+
 test('saves serialize, preserve defaults, and a WS ack cannot erase a newer draft', async () => {
     const requests = [], values = [];
     const writer = new ConversationOptionsWriter({

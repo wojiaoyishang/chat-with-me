@@ -1,6 +1,6 @@
 import React, {memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {motion as Motion} from 'framer-motion';
-import {X} from 'lucide-react';
+import {LoaderCircle, X} from 'lucide-react';
 import DynamicSettings from '@/components/setting/DynamicSettings.jsx';
 
 const DEFAULT_DESKTOP_WIDTH = 360;
@@ -30,6 +30,30 @@ function storeDesktopWidth(width) {
     }
 }
 
+function SettingsApplyBar({writer, onApply}) {
+    const {count, applying, failed} = React.useSyncExternalStore(writer.subscribe, writer.snapshot);
+    if (!count && !applying) return null;
+    return (
+        <div className="cwm-settings-reveal relative shrink-0 border-t bg-background px-4 pt-3 pb-[max(.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_12px_rgb(0_0_0/0.04)]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+                <span role="status" className={`text-sm font-medium ${failed ? 'text-destructive' : ''}`}>
+                    {applying ? '正在应用…' : failed ? '保存失败，请重试' : `${count} 项待应用`}
+                </span>
+                <div className="ml-auto flex items-center gap-1">
+                    {!failed && !applying && <button type="button" className="rounded-md px-2 py-1.5 text-sm text-muted-foreground hover:bg-muted"
+                        onClick={() => writer.discard()}>撤销</button>}
+                    <button type="button" disabled={applying} onClick={onApply}
+                        className="inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-60">
+                        {applying && <LoaderCircle aria-hidden="true" className="size-3.5 animate-spin" />}
+                        应用
+                    </button>
+                </div>
+            </div>
+            <p className="mt-1 text-xs leading-5 text-muted-foreground">从下一次模型请求起生效，不打断当前输出。</p>
+        </div>
+    );
+}
+
 const RightSidebar = memo(({
                                isOpen,
                                onClose,
@@ -38,6 +62,9 @@ const RightSidebar = memo(({
                                settingsInstanceKey,
                                conversationId,
                                onSettingChange,
+                               onApply,
+                               writer,
+                               validationRef,
                                t,
                                containerRef,
                                isWindowMode,
@@ -57,7 +84,9 @@ const RightSidebar = memo(({
         return `${settingsInstanceKey ?? 'conversationless'}:${names}`;
     }, [advancedSettings, settingsInstanceKey]);
 
-    useLayoutEffect(() => {
+    // On an initially open panel, the parent's host ref is assigned after
+    // descendant layout effects. Measure once both ends have mounted.
+    useEffect(() => {
         const container = containerRef?.current;
         if (!container) return;
 
@@ -185,6 +214,8 @@ const RightSidebar = memo(({
                             config={advancedSettings}
                             initialValues={initialSettingValues}
                             onChange={onSettingChange ?? null}
+                            validationRef={validationRef}
+                            collapsibleHeadings
                             runtimeContext={{surface: 'conversation', conversationId}}
                         />
                     </div>
@@ -195,9 +226,27 @@ const RightSidebar = memo(({
                 )}
             </div>
         );
-    }, [advancedSettings, dynamicSettingsKey, initialSettingValues, conversationId, onSettingChange, t, children]);
+    }, [advancedSettings, dynamicSettingsKey, initialSettingValues, conversationId, onSettingChange, t, children, validationRef]);
 
     if (lockedMode === null) return null;
+    const panel = <>
+        <div className="flex min-w-0 items-start justify-between gap-3 border-b border-border/60 px-4 py-4 shrink-0">
+            <span className="min-w-0 break-words text-sm font-medium leading-6 text-gray-700">
+                {title || t('advanced_conversation_settings')}
+            </span>
+            <button
+                onClick={onClose}
+                className="shrink-0 p-1 rounded hover:bg-gray-100 cursor-pointer transition-colors"
+                aria-label={t('close')}
+            >
+                <X className="h-4 w-4 text-gray-500"/>
+            </button>
+        </div>
+        <div className="min-h-0 min-w-0 flex-1 overflow-y-auto px-4 pb-6 pt-2">
+            {sidebarContent()}
+        </div>
+        {children === undefined && writer && <SettingsApplyBar writer={writer} onApply={onApply} />}
+    </>;
 
     if (lockedMode) {
         return (
@@ -224,21 +273,7 @@ const RightSidebar = memo(({
                     <span className="absolute inset-y-0 left-0 w-px bg-transparent transition-colors group-hover:bg-blue-400 group-focus-visible:bg-blue-400 group-active:bg-blue-500"/>
                 </div>
                 <div className="min-h-0 min-w-0 h-full flex flex-col" style={{width: desktopWidth}}>
-                    <div className="flex min-w-0 items-start justify-between gap-3 border-b border-border/60 px-4 py-4 shrink-0">
-                        <span className="min-w-0 break-words text-sm font-medium leading-6 text-gray-700">
-                            {title || t('advanced_conversation_settings')}
-                        </span>
-                        <button
-                            onClick={onClose}
-                            className="shrink-0 p-1 rounded hover:bg-gray-100 cursor-pointer transition-colors"
-                            aria-label={t('close')}
-                        >
-                            <X className="h-4 w-4 text-gray-500"/>
-                        </button>
-                    </div>
-                    <div className="min-h-0 min-w-0 flex-1 overflow-y-auto px-4 pb-6 pt-2">
-                        {sidebarContent()}
-                    </div>
+                    {panel}
                 </div>
             </Motion.div>
         );
@@ -269,21 +304,7 @@ const RightSidebar = memo(({
                     : 'fixed top-0 right-0 min-h-0 min-w-0 h-full w-full max-w-sm bg-white shadow-xl z-50 flex flex-col'
                 }
             >
-                <div className="flex min-w-0 items-start justify-between gap-3 border-b border-border/60 px-4 py-4 shrink-0">
-                    <span className="min-w-0 break-words text-sm font-medium leading-6 text-gray-700">
-                        {title || t('advanced_conversation_settings')}
-                    </span>
-                    <button
-                        onClick={onClose}
-                        className="shrink-0 p-1 rounded hover:bg-gray-100 cursor-pointer transition-colors"
-                        aria-label={t('close')}
-                    >
-                        <X className="h-4 w-4 text-gray-500"/>
-                    </button>
-                </div>
-                <div className="min-h-0 min-w-0 flex-1 overflow-y-auto px-4 pb-6 pt-2">
-                    {sidebarContent()}
-                </div>
+                {panel}
             </Motion.div>
         </>
     );
