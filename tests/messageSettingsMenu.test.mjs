@@ -43,6 +43,7 @@ await build({
             else if (path.endsWith('/avatar')) contents = 'export const Avatar=({children})=><span>{children}</span>;export const AvatarFallback=Avatar;export const AvatarImage=()=>null';
             else if (path.endsWith('/button')) contents = 'export const Button=({children,variant,size,...props})=><button {...props}>{children}</button>';
             else if (path.endsWith('/textarea')) contents = 'export const Textarea=({onChange,...props})=><textarea {...props} onInput={onChange}/>';
+            else if (path.endsWith('/input')) contents = 'export const Input=({onChange,...props})=><input {...props} onInput={onChange}/>';
             else if (path.endsWith('/select')) contents = `
                 export const Select=({value,onValueChange,disabled,children})=><select disabled={disabled} value={value} onChange={event=>onValueChange(event.target.value)}>{children}</select>;
                 export const SelectTrigger=()=>null, SelectValue=()=>null, SelectContent=({children})=>children, SelectItem=props=><option {...props}/>;`;

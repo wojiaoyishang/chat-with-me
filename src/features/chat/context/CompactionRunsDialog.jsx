@@ -1,91 +1,38 @@
 import {memo, useEffect, useRef, useState} from 'react';
-import {ArrowLeft, Check, ChevronRight, CircleAlert, Clock3, LoaderCircle, RefreshCw, Wrench} from 'lucide-react';
+import {ArrowLeft, Clock3, LoaderCircle, Wrench} from 'lucide-react';
 import {Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle} from '@/components/ui/dialog';
 import {Button} from '@/components/ui/button';
 import {apiEndpoint} from '@/config.js';
 import apiClient from '@/lib/apiClient.js';
 import {formatLocalTimestamp} from '@/lib/clientText.js';
 import {isRunning, kinds, levelLabel, mergeRunPage, stages, statuses, tokenCount} from './compactionRuns.js';
+import CompactionRunList, {RunReason, RunStatus, WindowNotice} from './CompactionRunList.jsx';
 
 const endpoint = apiEndpoint.CHAT_COMPACTION_RUNS_ENDPOINT;
-const pageSize = 30;
-const failureNames = {
-    stale_context_revision: '压缩时上下文已变更，未应用旧摘要。',
-    source_branch_changed: '压缩范围已不在当前消息链中。',
-    source_branch_changed_before_commit: '提交前消息分支已变化。',
-    source_message_protected: '来源中有不可压缩消息。',
-    source_message_protected_before_commit: '提交前消息已设置保护。',
-    insufficient_token_gain: '节省的 Token 不足，保留原文。',
-    ineffective_summary: '摘要没有缩短上下文，保留原文。',
-    empty_source: '没有可压缩的内容。',
-    enqueue_failed: '未能加入压缩队列。',
-};
 
-function RunStatus({run}) {
-    const active = isRunning(run);
-    const complete = run.status === 'completed';
-    const Icon = active ? LoaderCircle : complete ? Check : CircleAlert;
-    const color = active ? 'text-primary' : complete ? 'text-emerald-600' : 'text-amber-600';
-    return <span role="status" className={`inline-flex shrink-0 items-center gap-1.5 text-xs ${color}`}>
-        <Icon aria-hidden className={`size-3.5 ${active ? 'motion-safe:animate-spin' : ''}`} />
-        {(active && stages[run.stage]) || statuses[run.status] || '状态未知'}
-    </span>;
+function WindowMetrics({data}) {
+    if (!['force', 'recent'].includes(data?.windowMode)) return null;
+    const mode = data.windowMode === 'force' ? '强制发送完整上下文' : '优先保留最近上下文';
+    return <div className="mt-1.5 space-y-1 rounded-lg bg-muted/40 px-3 py-2 text-xs">
+        <div className="font-medium text-foreground">摘要模型窗口 · {mode}（Token 估算）</div>
+        <div className="flex flex-wrap gap-x-3 gap-y-1 tabular-nums text-muted-foreground">
+            {data.windowTokens > 0 && <span>窗口上限 {tokenCount(data.windowTokens)} Tokens</span>}
+            {data.originalTokens != null && <span>原始输入 {tokenCount(data.originalTokens)} Tokens</span>}
+            {data.windowInputTokens != null && <span>实际输入 {tokenCount(data.windowInputTokens)} Tokens</span>}
+            {data.removedTokens != null && <span>裁剪 {tokenCount(data.removedTokens)} Tokens</span>}
+        </div>
+        <WindowNotice run={data}/>
+    </div>;
 }
 
-function RunList({conversationId, onSelect}) {
-    const [page, setPage] = useState(0);
-    const [revision, setRevision] = useState(0);
-    const [result, setResult] = useState({});
-    useEffect(() => {
-        const controller = new AbortController();
-        const {signal} = controller;
-        let timer;
-        const read = async () => {
-            try {
-                const response = await apiClient.get(endpoint, {params: {conversationId, offset: page * pageSize, limit: pageSize}, signal});
-                if (signal.aborted) return;
-                setResult({page, items: response.items, hasMore: response.hasMore});
-                if (response.items.some(isRunning)) timer = setTimeout(read, 2500);
-            } catch (cause) {
-                if (!signal.aborted) setResult({page, error: cause.message || '获取压缩记录失败。'});
-            }
-        };
-        void read();
-        return () => { controller.abort(); clearTimeout(timer); };
-    }, [conversationId, page, revision]);
-    return <>
-        <div className="min-h-0 flex-1 overflow-y-auto px-4 sm:px-5">
-            {result.page !== page ? <p role="status" className="py-5 text-sm text-muted-foreground">正在载入记录…</p>
-                : result.error ? <p role="alert" className="py-5 text-sm text-destructive">{result.error}</p>
-                : !result.items?.length ? <p className="py-8 text-center text-sm text-muted-foreground">此会话暂无压缩记录。</p>
-                : result.items.map(run => <button key={run.runId} type="button" onClick={() => onSelect(run.runId)}
-                    className="flex w-full items-center gap-2 border-b py-3 text-left transition-colors last:border-none hover:bg-muted/50 focus-visible:ring-2">
-                    <span className="min-w-0 flex-1 space-y-1">
-                        <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium">
-                            {kinds[run.kind] || '上下文压缩'}<span className="text-xs font-normal text-muted-foreground">{levelLabel(run)}</span>
-                        </span>
-                        <span className="flex flex-wrap gap-x-3 break-words text-xs text-muted-foreground">
-                            <time>{formatLocalTimestamp(run.createdAt)}</time>
-                            {run.tokenBefore != null && <span>{tokenCount(run.tokenBefore)} → {tokenCount(run.tokenAfter)} Tokens</span>}
-                        </span>
-                    </span>
-                    <RunStatus run={run} /><ChevronRight className="size-4 shrink-0 text-muted-foreground" />
-                </button>)}
-        </div>
-        <div className="flex items-center justify-between gap-2 border-t px-4 py-3">
-            <Button size="sm" variant="ghost" onClick={() => setRevision(n => n + 1)}><RefreshCw />刷新</Button>
-            <div className="flex items-center gap-2 text-xs">
-                <Button size="sm" variant="outline" disabled={!page} onClick={() => setPage(page - 1)}>上一页</Button>
-                {page + 1}
-                <Button size="sm" variant="outline" disabled={result.page !== page || !result.hasMore} onClick={() => setPage(page + 1)}>下一页</Button>
-            </div>
-        </div>
-    </>;
-}
+const isWindowStage = entry => entry.kind === 'stage' && entry.stage === 'generating' && entry.windowMode;
 
 const EventRow = memo(function EventRow({entry}) {
     const {kind, text, name} = entry;
-    if (kind === 'stage') return <div className="text-xs text-muted-foreground">{stages[entry.stage] || statuses[entry.stage] || entry.stage}</div>;
+    if (kind === 'stage') return <div className="text-xs text-muted-foreground">
+        {stages[entry.stage] || statuses[entry.stage] || entry.stage}
+        {isWindowStage(entry) && <WindowMetrics data={entry}/>}
+    </div>;
     if (kind === 'usage') return <p className="text-xs text-muted-foreground">
         模型用量 · 输入 {tokenCount(entry.inputTokens)} / 输出 {tokenCount(entry.outputTokens)} Tokens
     </p>;
@@ -151,7 +98,6 @@ function RunDetails({runId, conversationId, onHistory}) {
         if (isRunning(run) && follow.current && body.current) body.current.scrollTop = body.current.scrollHeight;
     }, [entries, run]);
     const source = run?.conversationId || conversationId;
-    const reason = run?.error || run?.detail || failureNames[run?.reason] || run?.reason;
     const sourceIds = run?.messageIds || (run?.messageId ? [run.messageId] : []);
     const artifactIds = run?.artifactIds || (run?.artifactId ? [run.artifactId] : []);
     return <>
@@ -170,13 +116,14 @@ function RunDetails({runId, conversationId, onHistory}) {
                 {run.tokenBefore != null && <span>{tokenCount(run.tokenBefore)} → {tokenCount(run.tokenAfter)} Tokens</span>}
                 {run.savedTokens > 0 && <span>节省 {tokenCount(run.savedTokens)} Tokens</span>}
             </div>
-            {reason && <p className="[overflow-wrap:anywhere] text-muted-foreground">{reason}</p>}
         </div>}
         <div ref={body} className="pretty-scrollbar min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-4 [overflow-wrap:anywhere] sm:p-5"
             onScroll={event => {
                 const {scrollTop, scrollHeight, clientHeight} = event.currentTarget;
                 follow.current = scrollHeight - scrollTop - clientHeight < 30;
             }}>
+            <RunReason run={run} />
+            {!entries.some(isWindowStage) && <WindowMetrics data={run}/>}
             {(sourceIds.length > 0 || artifactIds.length > 0 || run?.toolCallId) && <details className="text-xs text-muted-foreground">
                 <summary className="cursor-pointer">关联消息与摘要</summary>
                 <div className="mt-2 max-h-36 space-y-1 overflow-auto whitespace-pre-wrap rounded-lg bg-muted/30 p-2 font-mono">
@@ -209,7 +156,7 @@ export default function CompactionRunsDialog({conversationId, runId, onClose}) {
                 <DialogDescription className="text-xs">{selected ? '关闭窗口不影响正在进行的压缩。' : '当前会话的消息、工具结果和任务压缩记录。'}</DialogDescription>
             </DialogHeader>
             {selected ? <RunDetails key={selected} runId={selected} conversationId={scope}
-                onHistory={id => {setScope(id); setSelected(null);}} /> : <RunList conversationId={scope} onSelect={setSelected} />}
+                onHistory={id => {setScope(id); setSelected(null);}} /> : <CompactionRunList conversationId={scope} onSelect={setSelected} />}
         </DialogContent>
     </Dialog>;
 }

@@ -33,6 +33,7 @@ const DialogFooter = ({children}) => <footer>{children}</footer>;
 const DialogTitle = ({children}) => <h2>{children}</h2>;
 const DialogDescription = ({children}) => <p>{children}</p>;
 const Textarea = ({onChange, ...props}) => <textarea {...props} onInput={onChange}/>;
+const Input = ({onChange, ...props}) => <input {...props} onInput={onChange}/>;
 const Select = ({value, onValueChange, disabled, children}) =>
     <select disabled={disabled} value={value} onChange={event => onValueChange(event.target.value)}>{children}</select>;
 const SelectTrigger = () => null, SelectValue = () => null, SelectContent = ({children}) => children;
@@ -220,6 +221,41 @@ test('compression submits only chosen messages and their instruction; reports co
     assert.equal(ui.fixture.successes[0], '已压缩 2 条消息');
     assert.equal(document.querySelector('[role="dialog"]'), null);
     assert.equal(ui.checkbox('d').getAttribute('data-state'), 'unchecked');
+});
+
+test('advanced input window validates recent tokens, ignores hidden values and resets on reopening', async t => {
+    const ui = await setup(t);
+    ui.fixture.post = async () => ({jobId: 'job', status: 'completed', result: {contextRevision: 5, messageStates: {}}});
+    await ui.click(ui.checkbox('a'));
+    await ui.click(ui.button('压缩所选'));
+    const mode = () => document.querySelector('details select');
+    const select = async value => act(async () => {
+        mode().value = value;
+        mode().dispatchEvent(new Event('change', {bubbles: true}));
+    });
+    const change = async value => act(async () => {
+        const input = document.querySelector('details input');
+        input.value = value;
+        input.dispatchEvent(new Event('input', {bubbles: true}));
+    });
+    await select('recent');
+    await change('4000001');
+    assert.equal(ui.button('开始压缩').disabled, true);
+    await change('8192');
+    await ui.click(ui.button('开始压缩'));
+    assert.equal(ui.fixture.calls[0][1].recentTokens, 8192);
+    assert.equal(ui.fixture.calls[0][1].windowMode, 'recent');
+    await ui.click(ui.checkbox('a'));
+    await ui.click(ui.button('压缩所选'));
+    assert.equal(mode().value, 'inherit');
+    await select('recent');
+    assert.equal(document.querySelector('details input').value, '');
+    await change('-1');
+    await select('force');
+    assert.equal(document.querySelector('details input'), null);
+    await ui.click(ui.button('开始压缩'));
+    assert.equal(ui.fixture.calls[1][1].windowMode, 'force');
+    assert.equal('recentTokens' in ui.fixture.calls[1][1], false);
 });
 
 test('compression refuses a stale selection and disallows protected messages', async t => {

@@ -6,6 +6,7 @@ import {
     Cpu,
     Database,
     FileJson2,
+    History,
     Layers3,
     Loader2,
     LocateFixed,
@@ -33,6 +34,7 @@ import InspectorBackendMessages from './InspectorBackendMessages.jsx';
 import InspectorMediaBadges from './InspectorMediaBadges.jsx';
 import InspectorAttachments from './InspectorAttachments.jsx';
 import {openCompactionRuns} from '../../context/compactionRuns.js';
+import CompactionRunList from '../../context/CompactionRunList.jsx';
 
 const formatNumber = (value) => (value == null ? '—' : Number(value || 0).toLocaleString());
 
@@ -657,6 +659,20 @@ const ContextBrowser = ({ section, onJump }) => {
                 </div>
             </section>
 
+            {section.conversationId && <section className="space-y-2" aria-label="压缩任务记录">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="flex items-center gap-2 text-sm font-semibold">
+                        <History className="size-4" />压缩任务记录
+                    </h3>
+                    <Button size="sm" variant="outline" onClick={() => openCompactionRuns({conversationId: section.conversationId})}>
+                        全部记录
+                    </Button>
+                </div>
+                <div className="min-w-0 rounded-xl border">
+                    <CompactionRunList key={section.conversationId} conversationId={section.conversationId} inline />
+                </div>
+            </section>}
+
             <section className="space-y-2">
                 <h3 className="flex items-center gap-2 text-sm font-semibold">
                     <Database className="size-4" />
@@ -668,15 +684,10 @@ const ContextBrowser = ({ section, onJump }) => {
             </section>
 
             <section className="space-y-3">
-                <div className="flex items-center justify-between gap-3">
-                    <h3 className="flex items-center gap-2 text-sm font-semibold">
-                        <Archive className="size-4" />
-                        Context Compaction
-                    </h3>
-                    <Button size="sm" variant="outline" onClick={() => openCompactionRuns({conversationId: section.conversationId})}>
-                        查看压缩记录
-                    </Button>
-                </div>
+                <h3 className="flex items-center gap-2 text-sm font-semibold">
+                    <Archive className="size-4" />
+                    Context Compaction
+                </h3>
                 {artifacts.length === 0 ? (
                     <EmptyState>当前会话没有上下文压缩 Artifact。</EmptyState>
                 ) : (
